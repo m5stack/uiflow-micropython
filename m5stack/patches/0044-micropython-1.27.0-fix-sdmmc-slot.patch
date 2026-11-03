@@ -1,0 +1,10 @@
+--- a/ports/esp32/machine_sdcard.c
++++ b/ports/esp32/machine_sdcard.c
+@@ -307,6 +307,7 @@
+     else {
+         sdmmc_host_t _temp_host = SDMMC_HOST_DEFAULT();
+         _temp_host.max_freq_khz = freq / 1000;
++        _temp_host.slot = slot_num;
+         self->host = _temp_host;
+     }
+     #endif
