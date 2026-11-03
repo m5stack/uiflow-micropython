@@ -78,6 +78,7 @@ _ADV_IND = const(0x00)
 _ADV_DIRECT_IND = const(0x01)
 _ADV_SCAN_IND = const(0x02)
 _ADV_NONCONN_IND = const(0x03)
+_ADV_SCAN_RSP = const(0x04)
 
 _FLAG_BROADCAST = const(0x0001)
 _FLAG_READ = const(0x0002)
@@ -97,6 +98,7 @@ _FLAG_WRITE_AUTHORIZED = const(0x4000)
 
 _ADV_TYPE_FLAGS = const(0x01)
 _ADV_TYPE_NAME = const(0x09)
+_ADV_TYPE_SHORT_NAME = const(0x08)
 _ADV_TYPE_UUID16_COMPLETE = const(0x3)
 _ADV_TYPE_UUID32_COMPLETE = const(0x5)
 _ADV_TYPE_UUID128_COMPLETE = const(0x7)
@@ -123,7 +125,7 @@ def advertising_payload(limited_disc=False, br_edr=False, name=None, services=No
     )
 
     if name:
-        _append(_ADV_TYPE_NAME, name)
+        _append(_ADV_TYPE_NAME, name.encode() if isinstance(name, str) else name)
 
     if services:
         for uuid in services:
@@ -152,19 +154,75 @@ def decode_field(payload, adv_type):
     return result
 
 
+def _advertising_payloads(name, services, appearance=0):
+    # Legacy advertising and scan response each have a 31-byte budget.
+    payloads = [bytearray(b"\x02\x01\x06"), bytearray()]
+    if appearance:
+        payloads[1].extend(struct.pack("<BBH", 3, _ADV_TYPE_APPEARANCE, appearance))
+    for width, complete, more in (
+        (2, _ADV_TYPE_UUID16_COMPLETE, _ADV_TYPE_UUID16_MORE),
+        (4, _ADV_TYPE_UUID32_COMPLETE, _ADV_TYPE_UUID32_MORE),
+        (16, _ADV_TYPE_UUID128_COMPLETE, _ADV_TYPE_UUID128_MORE),
+    ):
+        values = []
+        for uuid in services:
+            value = bytes(uuid)
+            if len(value) == width and value not in values:
+                values.append(value)
+        chunks = []
+        offset = 0
+        for payload in payloads:
+            count = max(0, (31 - len(payload) - 2) // width)
+            chunk = b"".join(values[offset : offset + count])
+            chunks.append(chunk)
+            offset += len(chunk) // width
+        if offset < len(values):
+            raise ValueError("service UUIDs exceed legacy advertising capacity")
+        for index, chunk in enumerate(chunks):
+            if chunk:
+                kind = more if chunks[1 - index] else complete
+                payloads[index].extend(bytes((len(chunk) + 1, kind)) + chunk)
+    if name:
+        name = name.encode() if isinstance(name, str) else bytes(name)
+        available = [max(0, 31 - len(payload) - 2) for payload in payloads]
+        index = 0 if len(name) <= available[0] else 1
+        kind = _ADV_TYPE_NAME
+        if len(name) > available[index]:
+            index = 0 if available[0] >= available[1] else 1
+            full_name = name
+            name = name[: available[index]]
+            # Find a codepoint boundary without relying on optional runtime
+            # UTF-8 validation when decoding a shortened local name.
+            if len(name) < len(full_name) and full_name[len(name)] & 0xC0 == 0x80:
+                while name and name[-1] & 0xC0 == 0x80:
+                    name = name[:-1]
+                name = name[:-1]
+            kind = _ADV_TYPE_SHORT_NAME
+        if name:
+            payloads[index].extend(bytes((len(name) + 1, kind)) + name)
+    return payloads[0], payloads[1]
+
+
 def decode_name(payload):
-    n = decode_field(payload, _ADV_TYPE_NAME)
+    n = decode_field(payload, _ADV_TYPE_NAME) or decode_field(payload, _ADV_TYPE_SHORT_NAME)
     return str(n[0], "utf-8") if n else ""
 
 
 def decode_services(payload):
     services = []
-    for u in decode_field(payload, _ADV_TYPE_UUID16_COMPLETE):
-        services.append(bluetooth.UUID(struct.unpack("<h", u)[0]))
-    for u in decode_field(payload, _ADV_TYPE_UUID32_COMPLETE):
-        services.append(bluetooth.UUID(struct.unpack("<d", u)[0]))
-    for u in decode_field(payload, _ADV_TYPE_UUID128_COMPLETE):
-        services.append(bluetooth.UUID(u))
+    for width, complete, more in (
+        (2, _ADV_TYPE_UUID16_COMPLETE, _ADV_TYPE_UUID16_MORE),
+        (4, _ADV_TYPE_UUID32_COMPLETE, _ADV_TYPE_UUID32_MORE),
+        (16, _ADV_TYPE_UUID128_COMPLETE, _ADV_TYPE_UUID128_MORE),
+    ):
+        for field in decode_field(payload, complete) + decode_field(payload, more):
+            for offset in range(0, len(field) - width + 1, width):
+                value = field[offset : offset + width]
+                if width == 2:
+                    value = struct.unpack("<H", value)[0]
+                elif width == 4:
+                    value = struct.unpack("<I", value)[0]
+                services.append(bluetooth.UUID(value))
     return services
 
 
@@ -175,7 +233,10 @@ class Server:
         self._parent = parent
         self._connected_devices = set()
         self._rx_buffer = bytearray()
-        self._payload = advertising_payload(name=name, appearance=_ADV_APPEARANCE_GENERIC_COMPUTER)
+        self._name = name
+        self._payload, self._resp_payload = _advertising_payloads(
+            name, [], _ADV_APPEARANCE_GENERIC_COMPUTER
+        )
         self._buf_size = buf_size
         self._services = []
         self._value_handles = ()
@@ -200,6 +261,11 @@ class Server:
 
     def start(self, interval_us=500000):
         self._verbose and print(self._services)
+        self._payload, self._resp_payload = _advertising_payloads(
+            self._name,
+            [service[0] for service in self._services],
+            _ADV_APPEARANCE_GENERIC_COMPUTER,
+        )
         self._value_handles = self._ble.gatts_register_services(self._services)
 
         for i in range(len(self._services)):
@@ -263,7 +329,7 @@ class Server:
         return self._connected_devices
 
     def _start_advertising(self, interval_us=500000):
-        self._ble.gap_advertise(interval_us, adv_data=self._payload)
+        self._ble.gap_advertise(interval_us, adv_data=self._payload, resp_data=self._resp_payload)
 
     class Client:
         def __init__(self, server, connect_handle, addr_type, addr) -> None:
@@ -349,10 +415,12 @@ class Client:
         self, timeout=2000, connect_on_found=True, target_name_prefix="M5UiFlow", target_uuid=None
     ):
         self._target_name_prefix = target_name_prefix
-        self._target_uuid = target_uuid
+        self._target_uuid = bluetooth.UUID(target_uuid) if target_uuid is not None else None
         self._connect_on_found = connect_on_found
         self._scan_results = []
-        self._ble.gap_scan(timeout, 30000, 30000)
+        self._scan_packets = {}
+        self._scan_seen = set()
+        self._ble.gap_scan(timeout, 30000, 30000, True)
 
     def connect(self, addr_type, addr):
         self._server_addr_type = addr_type
@@ -374,25 +442,38 @@ class Client:
     def _irq(self, event, data):
         if event == _IRQ_SCAN_RESULT:
             addr_type, addr, adv_type, rssi, adv_data = data
+            key = (addr_type, bytes(addr))
+            if key in self._scan_seen:
+                return
             if adv_type in (_ADV_IND, _ADV_DIRECT_IND):
-                if self._target_name_prefix:
-                    if not decode_name(adv_data).startswith(self._target_name_prefix):
-                        return
-                self._verbose and print(
-                    "Found device %s at rssi %d, adv_type %d"
-                    % (decode_name(adv_data), rssi, adv_type)
-                )
-                self._scan_results.append(
-                    (decode_name(adv_data), addr_type, addr, adv_type, rssi, adv_data)
-                )
-                if self._connect_on_found:
-                    self._ble.gap_scan(None)
-                    self.connect(addr_type, addr)
-                try:
-                    if self._server_found_cb:
-                        schedule(self._server_found_cb, (self, self._scan_results[-1]))
-                except:
-                    pass
+                # Keep a copy: IRQ memoryviews are only valid during the IRQ.
+                self._scan_packets[key] = (adv_type, bytes(adv_data))
+            elif adv_type == _ADV_SCAN_RSP and key in self._scan_packets:
+                adv_type, primary = self._scan_packets[key]
+                adv_data = primary + bytes(adv_data)
+            else:
+                return
+            if self._target_name_prefix and not decode_name(adv_data).startswith(
+                self._target_name_prefix
+            ):
+                return
+            if self._target_uuid is not None and self._target_uuid not in decode_services(
+                adv_data
+            ):
+                return
+            self._scan_seen.add(key)
+            self._verbose and print("Found device", decode_name(adv_data), "at rssi", rssi)
+            self._scan_results.append(
+                (decode_name(adv_data), addr_type, key[1], adv_type, rssi, bytes(adv_data))
+            )
+            if self._connect_on_found:
+                self._ble.gap_scan(None)
+                self.connect(addr_type, key[1])
+            try:
+                if self._server_found_cb:
+                    schedule(self._server_found_cb, (self, self._scan_results[-1]))
+            except:
+                pass
 
         elif event == _IRQ_SCAN_DONE:
             try:
