@@ -660,6 +660,45 @@ msgstr ""
 msgid "setRotation.png"
 msgstr ""
 
+#: ../../source/hardware/display.rst:481
+msgid "Set the display backlight brightness."
+msgstr "设置显示屏的背光亮度。"
+
+#: ../../source/hardware/display.rst:483
+msgid "Backlight level from 0 (off) to 255 (maximum)."
+msgstr "背光亮度，取值范围为 0（关闭）到 255（最亮）。"
+
+#: ../../source/hardware/display.rst:485
+msgid ""
+"To convert a percentage from 0 to 100 to a brightness level, use "
+"``percent * 255 // 100``. On boards without software backlight control, "
+"changing this setting has no visible effect."
+msgstr "使用 ``percent * 255 // 100`` 将 0 到 100 的百分比换算为亮度值。如果主机不支持通过软件控制背光，修改此设置不会改变屏幕亮度。"
+
+#: ../../source/hardware/display.rst:491
+msgid "|setBrightness.png|"
+msgstr ""
+
+#: ../../source/refs/hardware.display.ref:10
+msgid "setBrightness.png"
+msgstr ""
+
+#: ../../source/hardware/display.rst:501
+msgid "Get the configured backlight level."
+msgstr "获取当前设置的背光亮度。"
+
+#: ../../source/hardware/display.rst:503
+msgid "The brightness setting from 0 to 255."
+msgstr "设定的亮度值，范围为 0 到 255。"
+
+#: ../../source/hardware/display.rst:508
+msgid "|getBrightness.png|"
+msgstr ""
+
+#: ../../source/refs/hardware.display.ref:11
+msgid "getBrightness.png"
+msgstr ""
+
 #: ../../source/hardware/display.rst:363
 msgid "Set the color depth of the canvas."
 msgstr "设置画布的颜色深度。"
@@ -1432,6 +1471,19 @@ msgstr ""
 #: ../../source/hardware/display.rst:858
 msgid "Draw a filled arc."
 msgstr "绘制一个填充弧线。"
+
+#: ../../source/hardware/display.rst:1063
+msgid ""
+"You can pass ``r0`` and ``r1`` in either order. The smaller radius "
+"defines the inner edge and the larger radius defines the outer edge. Set "
+"``angle0`` to ``0`` and ``angle1`` to ``360`` to draw a complete ring."
+msgstr "``r0`` 和 ``r1`` 的顺序不限，较小的值为内半径，较大的值为外半径。将 ``angle0`` 设为 ``0``、``angle1`` 设为 ``360`` 即可绘制完整的圆环。"
+
+#: ../../source/hardware/display.rst:1068
+msgid ""
+"``fillArc()`` draws edges without anti-aliasing. For smoother edges, draw"
+" on a larger canvas and scale it down."
+msgstr "``fillArc()`` 绘制的边缘没有抗锯齿效果。要让边缘更平滑，可以先在更大的画布上绘制，再缩小显示。"
 
 #: ../../source/hardware/display.rst:870
 msgid "|fillarc.png|"

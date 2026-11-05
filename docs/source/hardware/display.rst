@@ -476,6 +476,43 @@ in the Canvas examples are separate drawing targets.
 
                 M5.Lcd.setRotation(2)
 
+    .. method:: setBrightness(brightness)
+
+        Set the display backlight brightness.
+
+        :param int brightness: Backlight level from 0 (off) to 255 (maximum).
+
+        To convert a percentage from 0 to 100 to a brightness level, use
+        ``percent * 255 // 100``. On boards without software backlight
+        control, changing this setting has no visible effect.
+
+        UiFlow2 Code Block:
+
+            |setBrightness.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                M5.Lcd.setBrightness(100)
+
+    .. method:: getBrightness()
+
+        Get the configured backlight level.
+
+        :return: The brightness setting from 0 to 255.
+        :rtype: int
+
+        UiFlow2 Code Block:
+
+            |getBrightness.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                brightness = M5.Lcd.getBrightness()
+
     .. method:: setColorDepth(bpp)
 
         Set the color depth of the canvas.
@@ -1020,6 +1057,16 @@ in the Canvas examples are separate drawing targets.
         :param int angle0: starting angle in degrees (required)
         :param int angle1: ending angle in degrees (required)
         :param int color: fill color in RGB888 format (optional, reuses the current color when omitted or set to -1)
+
+        .. note::
+
+            You can pass ``r0`` and ``r1`` in either order. The smaller radius
+            defines the inner edge and the larger radius defines the outer
+            edge. Set ``angle0`` to ``0`` and ``angle1`` to ``360`` to draw a
+            complete ring.
+
+            ``fillArc()`` draws edges without anti-aliasing. For smoother
+            edges, draw on a larger canvas and scale it down.
 
         UiFlow2 Code Block:
 

@@ -352,6 +352,29 @@ M5.Lcd.getCursor()
 ```python
 M5.Lcd.setRotation(2)
 ```
+### `setBrightness(brightness)`
+
+        Set the display backlight brightness.
+
+        - Parameter `brightness` (`int`): Backlight level from 0 (off) to 255 (maximum).
+
+        To convert a percentage from 0 to 100 to a brightness level, use
+        `percent * 255 // 100`. On boards without software backlight
+        control, changing this setting has no visible effect.
+
+```python
+M5.Lcd.setBrightness(100)
+```
+### `getBrightness()`
+
+        Get the configured backlight level.
+
+        - Returns: The brightness setting from 0 to 255.
+        - Return type: int
+
+```python
+brightness = M5.Lcd.getBrightness()
+```
 ### `setColorDepth(bpp)`
 
         Set the color depth of the canvas.
@@ -737,6 +760,14 @@ M5.Lcd.drawArc(50, 50, 20, 30, 0, 180, 0xFF0000)
         - Parameter `angle0` (`int`): starting angle in degrees (required)
         - Parameter `angle1` (`int`): ending angle in degrees (required)
         - Parameter `color` (`int`): fill color in RGB888 format (optional, reuses the current color when omitted or set to -1)
+
+> Note: You can pass `r0` and `r1` in either order. The smaller radius
+> defines the inner edge and the larger radius defines the outer
+> edge. Set `angle0` to `0` and `angle1` to `360` to draw a
+> complete ring.
+>
+> `fillArc()` draws edges without anti-aliasing. For smoother
+> edges, draw on a larger canvas and scale it down.
 
 ```python
 M5.Lcd.fillArc(50, 50, 20, 30, 0, 180, 0x00FF00)
