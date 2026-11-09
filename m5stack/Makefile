@@ -63,6 +63,7 @@ boards := \
 	M5STACK_StampS3Bat:stamps3bat    \
 	M5STACK_StampP4:stampp4          \
 	M5STACK_StampP4X:stampp4x        \
+	M5STACK_StamP4X_Hub:stamp4x_hub \
 	M5STACK_CoreP4X:corep4x          \
 	M5STACK_StackChan:stackchan      \
 	M5STACK_ChainCaptain:chaincaptain\
@@ -127,6 +128,7 @@ BOARD_TYPE_DEF := \
 	stampp4     \
 	chaincaptain\
 	stampp4x    \
+	stamp4x_hub \
 	corep4x     \
 	stackchan   \
 	papercolor  \

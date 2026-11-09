@@ -92,6 +92,9 @@ const pwr_obj_t m5_power   = {&mp_power_type,     &(M5.Power)  };
 const pwr_obj_t m5_imu     = {&mp_imu_type,       &(M5.Imu)    };
 const pwr_obj_t m5_led     = {&mp_led_type,       &(M5.Led)    };
       als_obj_t m5_als     = {&mp_als_type,       &(M5.Als)    };
+#if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32P4)
+const pwr_obj_t m5_ina226 = {&mp_ina226_type,   &(M5.Power.Ina226)};
+#endif
       btn_obj_t m5_btnA    = {&mp_btn_type,       &(M5.BtnA),   {0}};
       btn_obj_t m5_btnB    = {&mp_btn_type,       &(M5.BtnB),   {0}};
       btn_obj_t m5_btnC    = {&mp_btn_type,       &(M5.BtnC),   {0}};

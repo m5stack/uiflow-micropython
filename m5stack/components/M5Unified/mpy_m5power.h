@@ -16,3 +16,4 @@ typedef struct _pwr_obj_t {
 } pwr_obj_t;
 
 extern const mp_obj_type_t mp_power_type;
+extern const mp_obj_type_t mp_ina226_type;

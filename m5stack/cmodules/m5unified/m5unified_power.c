@@ -39,6 +39,42 @@ const mp_obj_type_t mp_power_port_mask_enum = {
 };
 #endif
 
+// -------- INA226 wrapper
+#if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32P4)
+MAKE_METHOD_0(ina226, isEnabled);
+MAKE_METHOD_0(ina226, getBusVoltage);
+MAKE_METHOD_0(ina226, getShuntVoltage);
+MAKE_METHOD_0(ina226, getShuntCurrent);
+MAKE_METHOD_0(ina226, getPower);
+MAKE_METHOD_0(ina226, readShuntCurrent);
+
+static const mp_rom_map_elem_t ina226_member_table[] = {
+    MAKE_TABLE(ina226, isEnabled),
+    MAKE_TABLE(ina226, getBusVoltage),
+    MAKE_TABLE(ina226, getShuntVoltage),
+    MAKE_TABLE(ina226, getShuntCurrent),
+    MAKE_TABLE(ina226, getPower),
+    MAKE_TABLE(ina226, readShuntCurrent),
+};
+
+static MP_DEFINE_CONST_DICT(ina226_member, ina226_member_table);
+
+#ifdef MP_OBJ_TYPE_GET_SLOT
+MP_DEFINE_CONST_OBJ_TYPE(
+    mp_ina226_type,
+    MP_QSTR_INA226,
+    MP_TYPE_FLAG_NONE,
+    locals_dict, (mp_obj_dict_t *)&ina226_member
+    );
+#else
+const mp_obj_type_t mp_ina226_type = {
+    .base = { &mp_type_type },
+    .name = MP_QSTR_INA226,
+    .locals_dict = (mp_obj_dict_t *)&ina226_member,
+};
+#endif
+#endif
+
 MAKE_METHOD_KW(power, setExtOutput, 1);
 MAKE_METHOD_0(power, getExtOutput);
 MAKE_METHOD_KW(power, setIRPower, 1);
@@ -65,9 +101,14 @@ MAKE_METHOD_1(power, setVibration);
 MAKE_METHOD_0(power, getType);
 MAKE_METHOD_1(power, getPortVbus);
 MAKE_METHOD_1(power, getPortCurrent);
+MAKE_METHOD_2(power, setGroveOutput);
+MAKE_METHOD_1(power, getGroveOutput);
 
 static const mp_rom_map_elem_t power_member_table[] = {
     { MP_ROM_QSTR(MP_QSTR_PORT),        MP_ROM_PTR(&mp_power_port_mask_enum) },
+    #if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32P4)
+    { MP_ROM_QSTR(MP_QSTR_Ina226),      MP_OBJ_FROM_PTR(&m5_ina226) },
+    #endif
     // control functions
     MAKE_TABLE(power, setExtOutput),
     MAKE_TABLE(power, getExtOutput),
@@ -95,6 +136,8 @@ static const mp_rom_map_elem_t power_member_table[] = {
     MAKE_TABLE(power, getType),
     MAKE_TABLE(power, getPortVbus),
     MAKE_TABLE(power, getPortCurrent),
+    MAKE_TABLE(power, setGroveOutput),
+    MAKE_TABLE(power, getGroveOutput),
 };
 
 static MP_DEFINE_CONST_DICT(power_member, power_member_table);

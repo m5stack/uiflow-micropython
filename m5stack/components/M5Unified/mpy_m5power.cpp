@@ -21,6 +21,12 @@ namespace m5
         return (Power_Class *)(((pwr_obj_t *)MP_OBJ_TO_PTR(self))->btn);
     }
 
+    #if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32P4)
+    static inline INA226_Class *getIna226(const mp_obj_t& self) {
+        return (INA226_Class *)(((pwr_obj_t *)MP_OBJ_TO_PTR(self))->btn);
+    }
+    #endif
+
     mp_obj_t power_setExtOutput(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args) {
         enum {ARG_enable, ARG_port_mask};
         const mp_arg_t allowed_args[] = {
@@ -311,5 +317,52 @@ namespace m5
         return mp_const_none;
         #endif
     }
+
+    static uint8_t grove_channel(mp_obj_t channel) {
+        mp_int_t value = mp_obj_get_int(channel);
+        if (value < 0 || value > 15) {
+            mp_raise_ValueError(MP_ERROR_TEXT("Grove channel must be 0-15"));
+        }
+        return (uint8_t)value;
+    }
+
+    mp_obj_t power_setGroveOutput(mp_obj_t self, mp_obj_t channel, mp_obj_t enable) {
+        uint8_t index = grove_channel(channel);
+        return mp_obj_new_bool(getPower(self)->setGroveOutput(index, mp_obj_is_true(enable)));
+    }
+
+    mp_obj_t power_getGroveOutput(mp_obj_t self, mp_obj_t channel) {
+        return mp_obj_new_bool(getPower(self)->getGroveOutput(grove_channel(channel)));
+    }
+
+    #if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32P4)
+    mp_obj_t ina226_isEnabled(mp_obj_t self) {
+        return mp_obj_new_bool(getIna226(self)->isEnabled());
+    }
+
+    mp_obj_t ina226_getBusVoltage(mp_obj_t self) {
+        return mp_obj_new_float(getIna226(self)->getBusVoltage());
+    }
+
+    mp_obj_t ina226_getShuntVoltage(mp_obj_t self) {
+        return mp_obj_new_float(getIna226(self)->getShuntVoltage());
+    }
+
+    mp_obj_t ina226_getShuntCurrent(mp_obj_t self) {
+        return mp_obj_new_float(getIna226(self)->getShuntCurrent());
+    }
+
+    mp_obj_t ina226_getPower(mp_obj_t self) {
+        return mp_obj_new_float(getIna226(self)->getPower());
+    }
+
+    mp_obj_t ina226_readShuntCurrent(mp_obj_t self) {
+        float ampere = 0.0f;
+        if (!getIna226(self)->readShuntCurrent(&ampere)) {
+            return mp_const_none;
+        }
+        return mp_obj_new_float(ampere);
+    }
+    #endif
 }
 }

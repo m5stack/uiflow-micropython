@@ -47,4 +47,5 @@ extern btn_obj_t m5_btnEXT;
 extern gfx_obj_t m5_display;
 extern touch_obj_t m5_touch;
 extern als_obj_t m5_als;
+extern const pwr_obj_t m5_ina226;
 extern const mic_obj_t m5_mic;

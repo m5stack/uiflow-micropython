@@ -86,6 +86,9 @@ class Startup:
                 self.network.ifconfig((ip, netmask, gateway, dns))
             return True
         elif self.network_type == "ETH":
+            if lan_if is None:
+                print("No Ethernet interface configured")
+                return False
             self.network = lan_if
             self.network.active(True)
             if protocol == "STATIC":
@@ -99,6 +102,12 @@ class Startup:
 
     def connect_status(self) -> int:
         return self.network.status()
+
+    def network_got_ip(self):
+        if self.network_type == "ETH":
+            return network.ETH_GOT_IP
+        else:
+            return network.STAT_GOT_IP
 
     def local_ip(self) -> str:
         return self.network.ifconfig()[0]
@@ -240,7 +249,9 @@ def _prepare_board(board_id):
         nvs.commit()
 
 
-def _connect_network_only(board_id, net_mode, ssid, pswd):
+def _connect_network_only(
+    board_id, net_mode, ssid, pswd, protocol="DHCP", ip="", netmask="", gateway="", dns=""
+):
     startup = Startup(network_type=net_mode)
     lan_if = None
     if board_id in (M5.BOARD.M5Unit_PoEP4, M5.BOARD.M5Unit_PoEP4X):
@@ -256,6 +267,13 @@ def _connect_network_only(board_id, net_mode, ssid, pswd):
             from stamplc import PoEStamPLC
 
             lan_if = PoEStamPLC()
+    elif board_id == M5.BOARD.M5StamP4XHub:
+        if net_mode == "ETH":
+            from .headless import create_hub_lan
+
+            lan_if = create_hub_lan()
+        startup.connect_network(ssid, pswd, lan_if, protocol, ip, netmask, gateway, dns)
+        return
     startup.connect_network(ssid, pswd, lan_if)
     if board_id == _BOARD_M5COREP4X and net_mode == "ETH":
         if lan_if.set_default_netif() != 0:
@@ -313,6 +331,7 @@ def startup(boot_opt, timeout: int = 60) -> None:
             M5.BOARD.M5StampS3Mini,
             M5.BOARD.M5StampP4,
             M5.BOARD.M5StampP4X,
+            M5.BOARD.M5StamP4XHub,
             M5.BOARD.M5StampC5,
             M5.BOARD.M5StampC6,
             M5.BOARD.M5NanoC6,
@@ -322,7 +341,12 @@ def startup(boot_opt, timeout: int = 60) -> None:
             from .headless import Headless_Startup
 
             headless = Headless_Startup()
-            headless.startup(net_mode, ssid, pswd, timeout=timeout)
+            if board_id == M5.BOARD.M5StamP4XHub:
+                headless.startup(
+                    net_mode, ssid, pswd, protocol, ip, netmask, gateway, dns, timeout
+                )
+            else:
+                headless.startup(net_mode, ssid, pswd, timeout=timeout)
         elif board_id == M5.BOARD.M5StackCoreS3:
             from .cores3 import CoreS3_Startup
 
@@ -502,7 +526,7 @@ def startup(boot_opt, timeout: int = 60) -> None:
 
     # Only connect to network, not show any menu
     elif boot_opt is BOOT_OPT_NETWORK:
-        _connect_network_only(board_id, net_mode, ssid, pswd)
+        _connect_network_only(board_id, net_mode, ssid, pswd, protocol, ip, netmask, gateway, dns)
     else:
         print("Boot options not processed.")
     return boot_opt

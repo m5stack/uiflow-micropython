@@ -59,6 +59,23 @@ STATUS_LED_PINS = {
 }
 
 
+def create_hub_lan():
+    from driver.ip101gri import IP101GRI
+
+    return IP101GRI(
+        mdc_pin=31,
+        mdio_pin=36,
+        power_pin=52,
+        ref_clk_pin=32,
+        tx_en_pin=33,
+        txd0_pin=41,
+        txd1_pin=35,
+        crs_dv_pin=28,
+        rxd0_pin=29,
+        rxd1_pin=30,
+    )
+
+
 # Headless startup menu
 class Headless_Startup:
     COLOR_RED = 0xFF0000  # WiFi not connected
@@ -67,6 +84,7 @@ class Headless_Startup:
     COLOR_WHITE = 0xFFFFFF
 
     def __init__(self) -> None:
+        self._is_wifi = True
         self._board = M5.getBoard()
         led_pin = STATUS_LED_PINS.get(self._board)
         self._wifi_led = StampStatusLED(led_pin) if led_pin is not None else None
@@ -113,7 +131,9 @@ class Headless_Startup:
         print("MAC: " + mac[0:6] + "_" + mac[6:])
 
     def show_error(self, ssid: str, error: str) -> None:
-        print("SSID: " + ssid + "\r\nNotice: " + error)
+        if self._is_wifi:
+            print("SSID: " + ssid)
+        print("Notice: " + error)
 
     def startup(
         self,
@@ -128,11 +148,19 @@ class Headless_Startup:
         timeout: int = 60,
     ) -> None:
         self.show_mac()
+        self._is_wifi = net_mode == "WIFI"
+        lan_if = None
+        if net_mode == "ETH":
+            if self._board != M5.BOARD.M5StamP4XHub:
+                self.show_error("", "Ethernet is unavailable on this board")
+                return
+            lan_if = create_hub_lan()
 
-        self._net_if = Startup(network_type=net_mode)  # type: ignore
+        self._net_if = Startup(network_type=net_mode)
         if self._net_if.connect_network(
             ssid=ssid,
             pswd=pswd,
+            lan_if=lan_if,
             protocol=protocol,
             ip=ip,
             netmask=netmask,
@@ -141,13 +169,13 @@ class Headless_Startup:
         ):
             if self._wifi_led is not None:
                 self._wifi_led.blink(500)
-            print("Connecting to " + ssid + " ", end="")
+            print("Connecting to " + (ssid if self._is_wifi else "Ethernet") + " ", end="")
             start = time.ticks_ms()
             success = False
             animation_frame = 0
             while time.ticks_diff(time.ticks_ms(), start) < timeout * 1000:
                 status = self._net_if.connect_status()
-                if status is network.STAT_GOT_IP:
+                if status == self._net_if.network_got_ip():
                     if self._wifi_led is not None:
                         self._wifi_led.on()
                     access_code = M5Things.accesscode()
@@ -175,8 +203,12 @@ class Headless_Startup:
                 print(" ")
                 self._set_status_color(self.COLOR_RED)
                 self.show_error(ssid, "TIMEOUT")
+                status = self._net_if.connect_status()
+                describe = (
+                    self._net_if.wifi_status_str if self._is_wifi else self._net_if.eth_status_str
+                )
                 print(
-                    f"[NET]: {self._net_if.wifi_status_str(status)} | "
+                    f"[NET]: {describe(status)} | "
                     f"[MQTT]: {self._net_if.m5things_status_str(M5Things.status())}"
                 )
         else:

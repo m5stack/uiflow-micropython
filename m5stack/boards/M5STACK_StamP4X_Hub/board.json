@@ -1,0 +1,20 @@
+{
+    "deploy": [
+        "../deploy.md"
+    ],
+    "docs": "",
+    "features": [
+        "BLE",
+        "External Flash",
+        "WiFi",
+        "ETH"
+    ],
+    "images": [
+        "generic_p4.jpg"
+    ],
+    "mcu": "esp32p4",
+    "product": "M5Stack StamP4X Hub",
+    "thumbnail": "",
+    "url": "https://www.espressif.com/en/products/modules",
+    "vendor": "M5Stack"
+}

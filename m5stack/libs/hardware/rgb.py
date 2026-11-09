@@ -76,6 +76,7 @@ class RGB:
                 M5.BOARD.M5PaperColor,
                 M5.BOARD.M5PaperMono,
                 M5.BOARD.M5ChainCaptain,
+                M5.BOARD.M5StamP4XHub,
             ]:
                 cls._instance = M5LED()
                 return cls._instance
