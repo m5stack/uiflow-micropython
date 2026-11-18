@@ -5,7 +5,6 @@
 import machine
 import time
 import struct
-import m5utils
 import warnings
 import _thread
 import micropython
@@ -21,6 +20,10 @@ CMD_GET_DEVICE_UID = 0xF8  # Get device UID
 CMD_ENUM_REQUEST = 0xFC  # Enumeration request
 CMD_HEARTBEAT = 0xFD  # Heartbeat command
 CMD_ENUM_RESPONSE = 0xFE  # Enumeration response
+
+ENUM_TIMEOUT_MS = 300
+ENUM_RETRIES = 1
+HOTPLUG_POLL_MS = 1000
 
 STATUS_OK = 0x00  # Operation successful.
 STATUS_PARAMETER_ERROR = 0x01  # Parameter error.
@@ -77,6 +80,9 @@ class ChainLinkLayer:
         self._recv_data = RecvData(self.RECV_STATE_HEAD1, 0, bytearray(), 0)
         self._packet_queue = []
         self._device_num = 0
+        self._enumerating = False
+        self._enumeration_requested = False
+        self._enumeration_received = False
 
     # CRC 校验算法：就是求和
     def _crc(self, indx, cmd, data):
@@ -196,7 +202,9 @@ class ChainLinkLayer:
                     if crc != self._recv_data.crc:
                         warnings.warn("CRC check failed")
                     else:
-                        if self._recv_data.cmd not in (CMD_HEARTBEAT, CMD_ENUM_REQUEST):
+                        if self._recv_data.cmd == CMD_ENUM_REQUEST:
+                            self._enumeration_requested = True
+                        elif self._recv_data.cmd != CMD_HEARTBEAT:
                             self._packet_queue.append(
                                 (
                                     self._recv_data.recv_time,
@@ -255,13 +263,13 @@ class ChainLinkLayer:
                 ]
                 if match_indices:
                     last_idx = match_indices[-1]
-                    payload = self._packet_queue[last_idx][2]
+                    payload = self._packet_queue[last_idx][3]
                     # 反向删除，避免索引移动
                     for idx in reversed(match_indices):
                         del self._packet_queue[idx]
                     return (True, payload)
 
-            if time.ticks_diff(time.ticks_ms(), start) > timeout_ms:
+            if time.ticks_diff(time.ticks_ms(), start) >= timeout_ms:
                 break
             time.sleep_ms(10)
         return (False, bytearray())
@@ -291,7 +299,7 @@ class ChainLinkLayer:
             ]
             if match_indices:
                 last_idx = match_indices[-1]
-                payload = self._packet_queue[last_idx][2]
+                payload = self._packet_queue[last_idx][3]
                 # 反向删除，避免索引移动
                 for idx in reversed(match_indices):
                     del self._packet_queue[idx]
@@ -418,15 +426,23 @@ class ChainLinkLayer:
         state, _ = self.send(0xFD, CMD_HEARTBEAT, bytes())
         return state
 
-    def get_device_num(self, timeout_ms: int = 3000, retries: int = 3) -> int:
-        """Get connected device number."""
-        state, response = self.send(
-            0xFF, CMD_ENUM_RESPONSE, b"\x00", timeout_ms=timeout_ms, retries=retries
-        )
-        if state and response:
-            self._device_num = response[0]
+    def get_device_num(
+        self, timeout_ms: int = ENUM_TIMEOUT_MS, retries: int = ENUM_RETRIES
+    ) -> int:
+        """Query the current chain; discard replies from an earlier enumeration."""
+        if self._enumerating:
             return self._device_num
-        return 0
+        self._enumerating = True
+        try:
+            self.receive_packet(0xFF, CMD_ENUM_RESPONSE, remove_repeated=True)
+            state, response = self.send(
+                0xFF, CMD_ENUM_RESPONSE, b"\x00", timeout_ms=timeout_ms, retries=retries
+            )
+            self._enumeration_received = bool(state and response)
+            self._device_num = response[0] if self._enumeration_received else 0
+            return self._device_num
+        finally:
+            self._enumerating = False
 
     def send(
         self,
@@ -484,14 +500,15 @@ class ChainBus:
         self._device = []
         self._event = {}
         self.chainll = ChainLinkLayer(self.uart, verbose=self._verbose)
-        # self.timer = m5utils.Timer(
-        #     0, mode=m5utils.Timer.ONE_SHOT, period=3000, callback=self._device_connect_task
-        # )
         self.new_device_handler = None
         self.disconnect_device_handler = None
+        self._device_scan_pending = False
+        self._disconnect_misses = 0
+        self._last_device_scan = time.ticks_ms()
+        self.device_num = 0
         self._running = True
         _thread.start_new_thread(self._recv_task, ())
-        self.device_num = self.chainll.get_device_num(timeout_ms=300, retries=1)
+        self.device_num = self.chainll.get_device_num()
 
     def register_device(self, device):
         """Register a Chain device.
@@ -537,9 +554,13 @@ class ChainBus:
                 return response
         return b""
 
-    def get_device_num(self, timeout_ms: int = 3000, retries: int = 3) -> int:
+    def get_device_num(
+        self, timeout_ms: int = ENUM_TIMEOUT_MS, retries: int = ENUM_RETRIES
+    ) -> int:
         """Get connected device number.
 
+        :param int timeout_ms: Timeout per attempt, in milliseconds (default 300).
+        :param int retries: Number of attempts (default 1). Increase for long chains.
         :return: Number of connected devices.
         :rtype: int
 
@@ -558,14 +579,14 @@ class ChainBus:
     def set_device_connected_handler(self, handler):
         """Set new device connection handler callback.
 
-        :param function handler: Callback function.
+        :param function handler: Called with ``(device_id, device_type)``; None disables it.
         """
         self.new_device_handler = handler
 
     def set_device_disconnected_handler(self, handler):
         """Set device disconnection handler callback.
 
-        :param function handler: Callback function.
+        :param function handler: Called with ``(device_id,)``; None disables it.
         """
         self.disconnect_device_handler = handler
 
@@ -590,10 +611,11 @@ class ChainBus:
                         self._dispatch_event(payload_map, response)
 
             # 5s clear old packets in queue
-            if time.ticks_ms() - last_clear_time > 5000:
+            if time.ticks_diff(time.ticks_ms(), last_clear_time) > 5000:
                 self.chainll._clear_old_packets()
                 last_clear_time = time.ticks_ms()
 
+            self._schedule_device_scan()
             time.sleep_ms(10)
 
     def _dispatch_event(self, payload_map, response):
@@ -606,23 +628,57 @@ class ChainBus:
             if callback:
                 micropython.schedule(callback, payload)
 
-    def _device_connect_task(self, timer):
-        new_device_num = self.chainll.get_device_num()
-        if new_device_num < self.device_num:
-            # device disconnected
-            if self.disconnect_device_handler:
-                for device_id in range(new_device_num + 1, self.device_num + 1):
-                    micropython.schedule(self.disconnect_device_handler, (device_id,))
-        elif new_device_num > self.device_num:
-            # new device connected
-            if self.new_device_handler:
-                for device_id in range(self.device_num + 1, new_device_num + 1):
-                    device_type = self.chainll.get_device_type(device_id)
-                    micropython.schedule(self.new_device_handler, (device_id, device_type))
-        self.device_num = new_device_num
-        self.timer.init(
-            period=3000, mode=m5utils.Timer.ONE_SHOT, callback=self._device_connect_task
-        )
+    def _schedule_device_scan(self):
+        # Run queries on the VM, leaving this thread free to receive their replies.
+        if not (self.new_device_handler or self.disconnect_device_handler):
+            return
+        if self._device_scan_pending or self.chainll._enumerating:
+            return
+        elapsed = time.ticks_diff(time.ticks_ms(), self._last_device_scan)
+        if elapsed < 100:
+            return
+        if not self.chainll._enumeration_requested and elapsed < HOTPLUG_POLL_MS:
+            return
+        self._device_scan_pending = True
+        try:
+            micropython.schedule(self._device_connect_task, None)
+        except RuntimeError:
+            # The VM scheduler is full. Keep the request for the next receive pass.
+            self._device_scan_pending = False
+
+    def _device_connect_task(self, _):
+        try:
+            if not self._running or self.chainll._enumerating:
+                return
+            self.chainll._enumeration_requested = False
+            new_device_num = self.chainll.get_device_num()
+            if new_device_num == 0 and self.device_num and not self.chainll._enumeration_received:
+                self._disconnect_misses += 1
+                if self._disconnect_misses < 2:
+                    return
+            else:
+                self._disconnect_misses = 0
+            old_device_num = self.device_num
+            self.device_num = new_device_num
+            if new_device_num < old_device_num and self.disconnect_device_handler:
+                for device_id in range(new_device_num + 1, old_device_num + 1):
+                    self.disconnect_device_handler((device_id,))
+            elif new_device_num > old_device_num and self.new_device_handler:
+                for device_id in range(old_device_num + 1, new_device_num + 1):
+                    state, response = self.chainll.send(
+                        device_id,
+                        CMD_GET_DEVICE_TYPE,
+                        b"",
+                        timeout_ms=ENUM_TIMEOUT_MS,
+                        retries=ENUM_RETRIES,
+                    )
+                    device_type = (
+                        struct.unpack("<H", response)[0] if state and len(response) == 2 else -1
+                    )
+                    self.new_device_handler((device_id, device_type))
+        finally:
+            self._last_device_scan = time.ticks_ms()
+            self._device_scan_pending = False
 
     def deinit(self):
         """Deinitialize the Chain bus."""
