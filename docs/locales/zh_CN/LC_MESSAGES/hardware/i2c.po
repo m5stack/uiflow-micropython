@@ -44,6 +44,10 @@ msgid "Scan PORT.A on Tough."
 msgstr ""
 
 #: ../../source/hardware/i2c.rst:29
+msgid "On StickS3, connect external Units to Grove using I2C0 with SDA on GPIO9 and SCL on GPIO10. M5Unified uses I2C1 with SDA on GPIO47 and SCL on GPIO48. The I2C constructor can reuse this bus with the same pins. Requesting different pins on the occupied bus raises ``OSError(EBUSY)`` and leaves the original configuration unchanged. The following example scans Grove."
+msgstr "在 StickS3 上，通过 Grove 接口连接外部 Unit 时使用 I2C0，SDA 接 GPIO9，SCL 接 GPIO10。M5Unified 使用 I2C1，SDA 为 GPIO47，SCL 为 GPIO48。使用相同的引脚可以复用该总线。总线被占用时，指定其他引脚会抛出 ``OSError(EBUSY)``，原配置保持不变。以下示例扫描 Grove 接口。"
+
+#: ../../source/hardware/i2c.rst:29
 msgid "**API**"
 msgstr ""
 

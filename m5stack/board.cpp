@@ -20,6 +20,23 @@ extern "C" {
     #include "hal/i2c_ll.h"
     #endif
 
+    // Match the ESP-IDF bus installed by in_i2c_init(), including boards whose
+    // internal peripherals and external connector share one controller.
+    bool board_i2c_is_internal(uint8_t port, int scl, int sda)
+    {
+        int in_scl = M5.getPin(m5::pin_name_t::in_i2c_scl);
+        int in_sda = M5.getPin(m5::pin_name_t::in_i2c_sda);
+        int in_port = 0;
+#if SOC_I2C_NUM > 1 && !defined(CONFIG_IDF_TARGET_ESP32C5) && !defined(CONFIG_IDF_TARGET_ESP32C6)
+        if (in_scl != M5.getPin(m5::pin_name_t::ex_i2c_scl)
+            || in_sda != M5.getPin(m5::pin_name_t::ex_i2c_sda)) {
+            in_port = 1;
+        }
+#endif
+        return in_scl >= 0 && in_sda >= 0 && port == in_port
+            && scl == in_scl && sda == in_sda;
+    }
+
     static void in_i2c_init(void)
     {
         gpio_num_t in_scl = (gpio_num_t)M5.getPin(m5::pin_name_t::in_i2c_scl);

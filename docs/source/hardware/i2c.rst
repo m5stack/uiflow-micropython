@@ -26,9 +26,11 @@ Scan PORT.A on Tough.
     i2c0 = I2C(0, scl=Pin(33), sda=Pin(32), freq=100000)
     print(i2c0.scan())
 
-StickS3 uses Grove SDA GPIO9 and SCL GPIO10. The built-in system bus is
-SDA GPIO47 / SCL GPIO48 and is managed by M5Unified; do not reinitialize it
-to access external Units. For the external Grove bus:
+On StickS3, connect external Units to Grove using I2C0 with SDA on GPIO9
+and SCL on GPIO10. M5Unified uses I2C1 with SDA on GPIO47 and SCL on GPIO48.
+The I2C constructor can reuse this bus with the same pins. Requesting
+different pins on the occupied bus raises ``OSError(EBUSY)`` and leaves
+the original configuration unchanged. The following example scans Grove.
 
 .. code-block:: python
 
@@ -37,7 +39,7 @@ to access external Units. For the external Grove bus:
 
     M5.begin()
     M5.Power.setExtOutput(True)
-    grove = I2C(1, scl=Pin(10), sda=Pin(9), freq=100000)
+    grove = I2C(0, scl=Pin(10), sda=Pin(9), freq=100000)
     print(grove.scan())  # An empty list is normal when no I2C Unit is attached.
 
 See the `StopWatch pin table <../controllers/stopwatch.html>`_ for its

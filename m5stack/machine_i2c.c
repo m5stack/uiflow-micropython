@@ -52,6 +52,7 @@
 typedef struct _machine_hw_i2c_obj_t {
     mp_obj_base_t base;
     i2c_master_bus_handle_t bus_handle;
+    bool owns_bus;
     #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 5, 0)
     i2c_master_dev_handle_t dev_handle;
     #endif
@@ -66,6 +67,17 @@ typedef struct _machine_hw_i2c_obj_t {
 } machine_hw_i2c_obj_t;
 
 static machine_hw_i2c_obj_t machine_hw_i2c_obj[I2C_NUM_MAX];
+
+extern bool board_i2c_is_internal(uint8_t port, int scl, int sda);
+
+static void machine_hw_i2c_check_pins(machine_hw_i2c_obj_t *self, int scl, int sda) {
+    i2c_master_bus_handle_t existing_bus;
+    if (i2c_master_get_bus_handle(self->port, &existing_bus) == ESP_OK &&
+        !(self->owns_bus && self->bus_handle == existing_bus) &&
+        !board_i2c_is_internal(self->port, scl, sda)) {
+        mp_raise_OSError(MP_EBUSY);
+    }
+}
 
 #if defined(CONFIG_IDF_TARGET_ESP32C5)
 extern bool toughc5_i2c_is_shared(void);
@@ -168,6 +180,8 @@ static int machine_hw_i2c_toughc5_transfer(machine_hw_i2c_obj_t *self, uint16_t 
 
 static void machine_hw_i2c_init(machine_hw_i2c_obj_t *self, bool first_init) {
 
+    machine_hw_i2c_check_pins(self, self->scl, self->sda);
+
     #if defined(CONFIG_IDF_TARGET_ESP32C5)
     // The pin arguments may have changed since the previous construction. Use
     // the transaction state itself rather than the new pins to recover first.
@@ -178,14 +192,17 @@ static void machine_hw_i2c_init(machine_hw_i2c_obj_t *self, bool first_init) {
 
     #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 5, 0)
     if (!first_init && self->dev_handle) {
-        i2c_master_bus_rm_device(self->dev_handle);
+        check_esp_err(i2c_master_bus_rm_device(self->dev_handle));
         self->dev_handle = NULL;
     }
     #endif
 
     if (!first_init && self->bus_handle) {
-        i2c_del_master_bus(self->bus_handle);
+        if (self->owns_bus) {
+            check_esp_err(i2c_del_master_bus(self->bus_handle));
+        }
         self->bus_handle = NULL;
+        self->owns_bus = false;
     }
 
     #if defined(CONFIG_IDF_TARGET_ESP32C5)
@@ -196,29 +213,30 @@ static void machine_hw_i2c_init(machine_hw_i2c_obj_t *self, bool first_init) {
     }
     #endif
 
-    // Start of modification section, by M5Stack
-    if (i2c_master_get_bus_handle(self->port, &self->bus_handle) == ESP_OK) {
-        i2c_del_master_bus(self->bus_handle);
-        self->bus_handle = NULL;
+    // Reuse the internal bus only with its real pins; never delete a bus owned
+    // by M5Unified or the codec. Other free ports honor the requested pins.
+    i2c_master_bus_handle_t existing_bus;
+    if (i2c_master_get_bus_handle(self->port, &existing_bus) == ESP_OK) {
+        self->bus_handle = existing_bus;
+    } else {
+        i2c_master_bus_config_t bus_cfg = {
+            .i2c_port = self->port,
+            .scl_io_num = self->scl,
+            .sda_io_num = self->sda,
+            .clk_source = I2C_CLK_SRC_DEFAULT,
+            .glitch_ignore_cnt = 7,
+            .flags.enable_internal_pullup = true,
+        };
+        check_esp_err(i2c_new_master_bus(&bus_cfg, &self->bus_handle));
+        self->owns_bus = true;
     }
-
-    i2c_master_bus_config_t bus_cfg = {
-        .i2c_port = self->port,
-        .scl_io_num = self->scl,
-        .sda_io_num = self->sda,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags.enable_internal_pullup = true,
-    };
-    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_cfg, &self->bus_handle));
-    // End of modification section, by M5Stack
     #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 5, 0)
     i2c_device_config_t dev_cfg = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
         .device_address = 0,  // Will be replaced
         .scl_speed_hz = self->freq,
     };
-    ESP_ERROR_CHECK(i2c_master_bus_add_device(self->bus_handle, &dev_cfg, &self->dev_handle));
+    check_esp_err(i2c_master_bus_add_device(self->bus_handle, &dev_cfg, &self->dev_handle));
     #endif
 }
 
@@ -506,12 +524,16 @@ mp_obj_t machine_hw_i2c_make_new(const mp_obj_type_t *type, size_t n_args, size_
         self->timeout_us = I2C_DEFAULT_TIMEOUT_US;
     }
 
-    if (args[ARG_scl].u_obj != MP_OBJ_NULL) {
-        self->scl = machine_pin_get_id(args[ARG_scl].u_obj);
-    }
-    if (args[ARG_sda].u_obj != MP_OBJ_NULL) {
-        self->sda = machine_pin_get_id(args[ARG_sda].u_obj);
-    }
+    int scl = args[ARG_scl].u_obj != MP_OBJ_NULL
+        ? machine_pin_get_id(args[ARG_scl].u_obj) : self->scl;
+    int sda = args[ARG_sda].u_obj != MP_OBJ_NULL
+        ? machine_pin_get_id(args[ARG_sda].u_obj) : self->sda;
+    #if MICROPY_HW_ESP_NEW_I2C_DRIVER
+    // Reject an incompatible reassignment before changing a live object's pins.
+    machine_hw_i2c_check_pins(self, scl, sda);
+    #endif
+    self->scl = scl;
+    self->sda = sda;
     if (args[ARG_freq].u_int != -1) {
         self->freq = args[ARG_freq].u_int;
     }

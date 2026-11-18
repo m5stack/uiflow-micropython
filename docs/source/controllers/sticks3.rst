@@ -46,10 +46,11 @@ StickS3 supports the following built-in functions and connected peripherals:
 Grove and System I2C
 ---------------------
 
-Grove uses SDA GPIO9 and SCL GPIO10. The internal system I2C bus uses
-SDA GPIO47 / SCL GPIO48 and is managed by M5Unified. Use ``I2C(1, ...)`` with
-the external Grove pins, not a new bus on GPIO1/GPIO2 or the internal pins.
-Enable Grove power when the connected peripheral needs the board's 5V output.
+On StickS3, use ``I2C(0, ...)`` for Grove with SDA on GPIO9 and SCL on GPIO10.
+Enable Grove power if the peripheral needs the board's 5 V output.
+M5Unified uses I2C1 internally with SDA on GPIO47 and SCL on GPIO48.
+You can share I2C1 with those pins. Requesting different pins on the occupied
+bus raises ``OSError(EBUSY)`` and leaves its configuration unchanged.
 See the `I2C scan example <../hardware/i2c.html>`_ and the
 `official StickS3 pin map <https://docs.m5stack.com/en/core/StickS3>`_.
 
