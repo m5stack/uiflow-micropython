@@ -7,6 +7,7 @@
 #include <M5Unified.h>
 #include <LGFX_Fonts.hpp>
 #include "mpy_lgfx_lvgl_font.hpp"
+#include "mpy_default_font.hpp"
 #include "lgfx/utility/lgfx_tjpgd.h"
 #include "lgfx/v1/LGFXBase.hpp"
 
@@ -160,8 +161,8 @@ static void m5widgets_label_draw_helper(const widgets_label_obj_t *self) {
 
 static void m5widgets_label_font_init_helper(widgets_label_obj_t *self, mp_obj_t font) {
     if (font == mp_const_none) {
-        // set default font to Montserrat 12, keep same style with UIFlow website UI design.
-        self->font = &m5gfx::fonts::lvFontMontserrat12;
+        self->font = m5_default_font();
+        return;
     }
 
     if (mp_obj_is_str(font)) {
@@ -431,8 +432,8 @@ static void m5widgets_title_draw_helper(widgets_title_obj_t *self) {
 
 static void m5widgets_title_font_init_helper(widgets_title_obj_t *self, mp_obj_t font) {
     if (font == mp_const_none) {
-        // set default font to Montserrat 12, keep same style with UIFlow website UI design.
-        self->font = &m5gfx::fonts::lvFontMontserrat12;
+        self->font = m5_default_font();
+        return;
     }
 
     if (mp_obj_is_str(font)) {

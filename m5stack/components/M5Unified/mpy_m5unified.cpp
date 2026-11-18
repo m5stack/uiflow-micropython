@@ -20,6 +20,7 @@
 #include <M5Unified.hpp>
 #include <LGFX_Fonts.hpp>
 #include "mpy_lgfx_lvgl_font.hpp"
+#include "mpy_default_font.hpp"
 #include <M5AtomDisplay.h>
 #include <M5ModuleDisplay.h>
 #if CONFIG_IDF_TARGET_ESP32
@@ -680,8 +681,7 @@ mp_obj_t m5_begin(size_t n_args, const mp_obj_t *args) {
     M5.Display.unloadFont();
     M5.Display.setCursor(0, 0);
     #else
-    // Set the default font to Montserrat 12, keeping the UIFlow website style.
-    M5.Display.setFont(&m5gfx::fonts::lvFontMontserrat12);
+    M5.Display.setFont(m5_default_font());
     #endif
 
     // get UTC time and sync to RTC IC

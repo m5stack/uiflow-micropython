@@ -20,7 +20,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/controllers/unit_c6l.rst:2 c0ef26c1f26a4ab7b576249e9259f62d
-msgid "UnitC6L"
-msgstr "UnitC6L"
+#: ../../source/controllers/unit_c6l.rst:2
+msgid "Unit C6L"
+msgstr "Unit C6L"
 
+#: ../../source/controllers/unit_c6l.rst:5
+msgid "Monochrome Text"
+msgstr "单色屏文字显示"
+
+#: ../../source/controllers/unit_c6l.rst:7
+msgid "Unit C6L has a 64 × 48 monochrome OLED. On this board, ``M5.begin()`` sets the display font to ``DejaVu9``. When you omit ``font``, ``Widgets.Label`` and ``Widgets.Title`` use the same bitmap font as ``Widgets.FONTS.Montserrat12``, which is an alias for ``DejaVu9`` on Unit C6L."
+msgstr "Unit C6L 配备 64 × 48 单色 OLED 屏。调用 ``M5.begin()`` 后，显示屏默认使用 ``DejaVu9``。创建 ``Widgets.Label`` 或 ``Widgets.Title`` 时，省略 ``font`` 参数与指定 ``Widgets.FONTS.Montserrat12`` 效果相同。在这款设备上，该名称指向 ``DejaVu9`` 点阵字体。"
+
+#: ../../source/controllers/unit_c6l.rst:12
+msgid "For sharp text, use black and white with an integer scale factor. Gray text and antialiased fonts can produce a dotted pattern on this display."
+msgstr "建议使用黑白配色并按整数倍缩放，让文字边缘更清晰。灰色文字和抗锯齿字体在单色屏上可能呈现点状纹理。"
