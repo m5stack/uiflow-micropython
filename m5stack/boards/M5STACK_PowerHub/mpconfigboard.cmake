@@ -29,7 +29,7 @@ set(SDKCONFIG_DEFAULTS
     boards/sdkconfig.base
     boards/sdkconfig.ble
     boards/sdkconfig.240mhz
-    boards/sdkconfig.flash_8mb
+    boards/sdkconfig.flash_16mb
     boards/sdkconfig.flash_qio
     boards/sdkconfig.freertos
     boards/sdkconfig.spiram

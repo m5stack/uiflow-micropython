@@ -28,7 +28,7 @@ set(FONT_ALIBABASANS_KR24 1)
 set(SDKCONFIG_DEFAULTS
     ./boards/sdkconfig.base
     ${SDKCONFIG_IDF_VERSION_SPECIFIC}
-    ./boards/sdkconfig.flash_8mb
+    ./boards/sdkconfig.flash_16mb
     ./boards/sdkconfig.c6
     ./boards/sdkconfig.ble
     ./boards/sdkconfig.usb
