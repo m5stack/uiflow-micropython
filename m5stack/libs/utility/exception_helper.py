@@ -20,10 +20,13 @@ def print_error_msg(e: Exception, lcd=M5.Lcd) -> None:
     else:
         # print error message to lcd
         lcd.setCursor(0, 0)
-        if board_id != M5.BOARD.M5PaperColor:
-            lcd.setTextColor(0xFF0000, 0x000000)
-        else:
+        if board_id == M5.BOARD.M5PaperColor:
             lcd.setTextColor(0x000000, 0xFFFFFF)
+        elif board_id == M5.BOARD.M5UnitC6L and lcd is M5.Lcd:
+            # White keeps every glyph pixel lit on the dithered monochrome OLED.
+            lcd.setTextColor(0xFFFFFF, 0x000000)
+        else:
+            lcd.setTextColor(0xFF0000, 0x000000)
         if board_id == M5.BOARD.M5StopWatch:
             lcd.setFont(lcd.FONTS.Montserrat16)
             lcd.clear()
