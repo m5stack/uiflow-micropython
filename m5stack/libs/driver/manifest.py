@@ -36,8 +36,6 @@ package(
         "mfrc522/firmware.py",
         "mfrc522/reg.py",
         "modbus/master/__init__.py",
-        "modbus/master/uConst.py",
-        "modbus/master/uFunctions.py",
         "modbus/master/uSerial.py",
         "neopixel/__init__.py",
         "neopixel/m5led.py",
