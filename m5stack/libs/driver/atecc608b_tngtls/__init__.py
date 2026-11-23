@@ -4,6 +4,11 @@
 #
 # SPDX-License-Identifier: MIT
 
+# M5Stack modification notice:
+# 2024-09-13 (UiFlow2 commit date): Added M5Stack attribution to the
+# notice-only UiFlow2 package module.
+# See README.md for source commits, date details and licensing information.
+
 # Copyright (c) 2018 Arduino SA. All rights reserved.
 #
 # This library is free software; you can redistribute it and/or

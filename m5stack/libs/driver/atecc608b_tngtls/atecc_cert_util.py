@@ -4,6 +4,11 @@
 #
 # SPDX-License-Identifier: MIT
 
+# M5Stack modification notice:
+# 2024-09-13 (UiFlow2 commit date): Adapted local module imports and
+# binascii use, called serial_number() and added type hints/documentation.
+# See README.md for source commits, date details and licensing information.
+
 # Copyright (c) 2018 Arduino SA. All rights reserved.
 #
 # This library is free software; you can redistribute it and/or

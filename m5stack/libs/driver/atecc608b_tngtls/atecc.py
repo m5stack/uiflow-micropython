@@ -4,6 +4,13 @@
 #
 # SPDX-License-Identifier: MIT
 
+# M5Stack modification notice:
+# 2024-09-13 (UiFlow2 commit date): Adapted the CircuitPython driver to
+# MicroPython I2C and binascii, address 0x35, serial_number() and type hints.
+# 2025-06-26: Updated _send_command data default/type annotation and
+# reformatted the equivalent CRC byte-order expression.
+# See README.md for source commits, date details and licensing information.
+
 # Copyright (c) 2018 Arduino SA. All rights reserved.
 #
 # This library is free software; you can redistribute it and/or
