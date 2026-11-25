@@ -4,10 +4,10 @@ UART implements the standard UART/USART duplex serial communications protocol. A
 
 ## MicroPython Example
 
-#### Echo
+#### Send a counter and display received data
 
-This example demonstrates how to utilize UART interfaces by echoing back to the
-sender any data received on configured UART.
+The CoreS3 sends a counter value followed by a line feed over UART1 once per
+second. It displays any bytes received on the screen.
 
 ```python
 import os, sys, io
@@ -34,7 +34,7 @@ def setup():
 def loop():
     global label0, uart1, i
     M5.update()
-    uart1.write(i)
+    uart1.write(f"{i}\n".encode())
     if uart1.any():
         label0.setText(str(uart1.read()))
     i = (i if isinstance(i, (int, float)) else 0) + 1
@@ -54,6 +54,9 @@ if __name__ == "__main__":
             print("please update to latest firmware")
 ```
 
+Connect G9 (TX) to G10 (RX) for a loopback test. The screen shows the
+transmitted values as bytes, starting with `b'0\n'`.
+
 ## **API**
 
 #### class UART
@@ -65,7 +68,7 @@ if __name__ == "__main__":
     For more parameters, please refer to init.
 
 ```python
-from hadrware import UART
+from hardware import UART
 
 uart1 = UART(1, baudrate=115200, bits=8, parity=None, stop=1, tx=9, rx=10)
 ```

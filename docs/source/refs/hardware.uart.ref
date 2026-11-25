@@ -17,8 +17,6 @@
 .. |flush.png| image:: https://static-cdn.m5stack.com/mpy_docs/hardware/uart/flush.png
 .. |sendbreak.png| image:: https://static-cdn.m5stack.com/mpy_docs/hardware/uart/sendbreak.png
 
-.. |cores3_echo_exmaple.png| image:: https://static-cdn.m5stack.com/mpy_docs/hardware/uart/example_echo.png
-
 .. |cores3_echo_exmaple.m5f2| raw:: html
 
     <a

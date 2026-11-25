@@ -15,7 +15,7 @@ Micropython Example:
 import os, sys, io
 import M5
 from M5 import *
-from hardware import *
+from hardware import ADC, Pin
 
 title0 = None
 label0 = None

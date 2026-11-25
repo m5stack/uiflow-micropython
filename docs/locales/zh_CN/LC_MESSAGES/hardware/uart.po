@@ -38,23 +38,21 @@ msgstr ""
 msgid "UiFlow2 Example"
 msgstr "UiFlow2 应用示例"
 
-#: ../../en/hardware/uart.rst:12 ../../en/hardware/uart.rst:33
-#: 2c74db7904234f789ebeba89040d766b 69328d153f534ac49f130af1f5476876
-msgid "Echo"
-msgstr "回声"
+#: ../../source/hardware/uart.rst:12 ../../source/hardware/uart.rst:30
+msgid "Send a counter and display received data"
+msgstr "发送计数值并显示收到的数据"
 
-#: ../../en/hardware/uart.rst:14 aabcb4827d12466e9994414244ccb8dc
+#: ../../source/hardware/uart.rst:14
 msgid "Open the |cores3_echo_exmaple.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |cores3_echo_exmaple.m5f2| 项目。"
 
-#: ../../en/hardware/uart.rst:16 ../../en/hardware/uart.rst:35
-#: 09558c3828a1440684d391611c200ef7 3c788fd9713641c981222ee9ea73ec63
+#: ../../source/hardware/uart.rst:16 ../../source/hardware/uart.rst:32
 msgid ""
-"This example demonstrates how to utilize UART interfaces by echoing back "
-"to the sender any data received on configured UART."
-msgstr "此示例演示了如何利用 UART 接口，通过将配置的 UART 上接收到的任何数据回传给发送方。"
+"The CoreS3 sends a counter value followed by a line feed over UART1 once "
+"per second. It displays any bytes received on the screen."
+msgstr "CoreS3 每秒通过 UART1 发送一次计数值，末尾加一个换行符。屏幕上会显示收到的字节。"
 
-#: ../../en/hardware/uart.rst:19 ../../en/hardware/uart.rst:61
+#: ../../en/hardware/uart.rst:61
 #: ../../en/hardware/uart.rst:135 ../../en/hardware/uart.rst:154
 #: ../../en/hardware/uart.rst:181 ../../en/hardware/uart.rst:201
 #: ../../en/hardware/uart.rst:225 ../../en/hardware/uart.rst:245
@@ -65,25 +63,19 @@ msgstr "此示例演示了如何利用 UART 接口，通过将配置的 UART 上
 msgid "UiFlow2 Code Block:"
 msgstr "UiFlow2 代码块："
 
-#: ../../en/hardware/uart.rst:21 9359e70602da4d51acb3e96240c9e484
-msgid "|cores3_echo_exmaple.png|"
-msgstr ""
+#: ../../source/hardware/uart.rst:19
+msgid ""
+"Join the counter with the line feed character (``chr(10)``), then encode "
+"the result as bytes and pass it to the UART write block."
+msgstr "将计数值与换行符（``chr(10)``）拼接成字符串，编码为字节后传给 UART 写入积木。"
 
-#: ../../en/refs/hardware.uart.ref:20 dfc9652fea594f8b9164f84b0bf04d58
-msgid "cores3_echo_exmaple.png"
-msgstr ""
+#: ../../source/hardware/uart.rst:22 ../../source/hardware/uart.rst:41
+msgid ""
+"Connect G9 (TX) to G10 (RX) for a loopback test. The screen shows the "
+"transmitted values as bytes, starting with ``b'0\\n'``."
+msgstr "将 G9（TX）与 G10（RX）连接进行回环测试。屏幕会以字节形式显示发送的计数值，从 ``b'0\\n'`` 开始。"
 
-#: ../../en/hardware/uart.rst:23 ../../en/hardware/uart.rst:44
-#: 80938af2d29a478c9445e32a02e98199 f8aa583af1834a76bfb01250d9acb73f
-msgid "Example output:"
-msgstr "示例输出："
-
-#: ../../en/hardware/uart.rst:25 ../../en/hardware/uart.rst:46
-#: 70d9f18b13b548b4bc9380c02f21b8d8 afd166f3f16d4604a705d212dde7bf7e
-msgid "None"
-msgstr ""
-
-#: ../../en/hardware/uart.rst:30 e76a3954646b47f2ab1e1ff7ce7f643c
+#: ../../source/hardware/uart.rst:27
 msgid "MicroPython Example"
 msgstr "MicroPython 应用示例"
 

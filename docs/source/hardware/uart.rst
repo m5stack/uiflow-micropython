@@ -8,32 +8,29 @@ UART implements the standard UART/USART duplex serial communications protocol. A
 UiFlow2 Example
 ---------------
 
-Echo
-^^^^
+Send a counter and display received data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Open the |cores3_echo_exmaple.m5f2| project in UiFlow2.
 
-This example demonstrates how to utilize UART interfaces by echoing back to the
-sender any data received on configured UART.
+The CoreS3 sends a counter value followed by a line feed over UART1 once per
+second. It displays any bytes received on the screen.
 
-UiFlow2 Code Block:
+Join the counter with the line feed character (``chr(10)``), then encode the
+result as bytes and pass it to the UART write block.
 
-    |cores3_echo_exmaple.png|
-
-Example output:
-
-    None
-
+Connect G9 (TX) to G10 (RX) for a loopback test. The screen shows the
+transmitted values as bytes, starting with ``b'0\n'``.
 
 
 MicroPython Example
 -------------------
 
-Echo
-^^^^
+Send a counter and display received data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This example demonstrates how to utilize UART interfaces by echoing back to the
-sender any data received on configured UART.
+The CoreS3 sends a counter value followed by a line feed over UART1 once per
+second. It displays any bytes received on the screen.
 
 MicroPython Code Block:
 
@@ -41,9 +38,8 @@ MicroPython Code Block:
         :language: python
         :linenos:
 
-Example output:
-
-    None
+Connect G9 (TX) to G10 (RX) for a loopback test. The screen shows the
+transmitted values as bytes, starting with ``b'0\n'``.
 
 
 **API**
@@ -68,7 +64,7 @@ class UART
 
         .. code-block:: python
 
-            from hadrware import UART
+            from hardware import UART
 
             uart1 = UART(1, baudrate=115200, bits=8, parity=None, stop=1, tx=9, rx=10)
 

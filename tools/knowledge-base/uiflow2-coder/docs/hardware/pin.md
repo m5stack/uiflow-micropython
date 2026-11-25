@@ -8,7 +8,7 @@ Micropython Example:
 import os, sys, io
 import M5
 from M5 import *
-from hardware import *
+from hardware import Pin
 import time
 
 title0 = None
