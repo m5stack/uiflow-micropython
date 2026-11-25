@@ -243,7 +243,7 @@ def _prepare_board(board_id):
 def _connect_network_only(board_id, net_mode, ssid, pswd):
     startup = Startup(network_type=net_mode)
     lan_if = None
-    if board_id == M5.BOARD.M5Unit_PoEP4:
+    if board_id in (M5.BOARD.M5Unit_PoEP4, M5.BOARD.M5Unit_PoEP4X):
         from driver.ip101gri import IP101GRI
 
         lan_if = IP101GRI(mdc_pin=31, mdio_pin=52, power_pin=51)
@@ -484,7 +484,7 @@ def startup(boot_opt, timeout: int = 60) -> None:
 
             chain_captain = ChainCaptain_Startup()
             chain_captain.startup(ssid, pswd, timeout=timeout)
-        elif board_id == M5.BOARD.M5Unit_PoEP4:
+        elif board_id in (M5.BOARD.M5Unit_PoEP4, M5.BOARD.M5Unit_PoEP4X):
             from .unit_poep4 import Unit_PoEP4_Startup
 
             unit_poep4 = Unit_PoEP4_Startup()

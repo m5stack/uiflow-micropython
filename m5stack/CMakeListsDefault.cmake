@@ -196,7 +196,8 @@ if (M5_CAMERA_MODULE_ENABLE)
     )
 endif()
 
-if (BOARD_TYPE STREQUAL "unit_poep4")
+if (BOARD_TYPE STREQUAL "unit_poep4" OR
+    BOARD_TYPE STREQUAL "unit_poep4x")
     set(MICROPY_SOURCE_LT6911
         ${PROJECT_DIR}/cmodules/lt6911/lt6911.c
     )
@@ -266,7 +267,8 @@ if(NOT IDF_TARGET STREQUAL "esp32c61")
     list(APPEND IDF_COMPONENTS esp_dmx)
 endif()
 
-if (BOARD_TYPE STREQUAL "unit_poep4")
+if (BOARD_TYPE STREQUAL "unit_poep4" OR
+    BOARD_TYPE STREQUAL "unit_poep4x")
     list(APPEND IDF_COMPONENTS
         esp_driver_cam
         esp_driver_isp

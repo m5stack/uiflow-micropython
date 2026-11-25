@@ -71,6 +71,7 @@ static const mp_rom_map_elem_t m5_board_member_table[] = {
     { MP_ROM_QSTR(MP_QSTR_M5StampP4X),      MP_ROM_INT(156) },
     { MP_ROM_QSTR(MP_QSTR_M5StampC6),       MP_ROM_INT(154) },
     { MP_ROM_QSTR(MP_QSTR_M5StampS3Mini),   MP_ROM_INT(155) },
+    { MP_ROM_QSTR(MP_QSTR_M5Unit_PoEP4X),   MP_ROM_INT(158) },
     // external displays
     { MP_ROM_QSTR(MP_QSTR_M5ATOMDisplay),   MP_ROM_INT(192) },
     { MP_ROM_QSTR(MP_QSTR_M5UnitLCD),       MP_ROM_INT(193) },

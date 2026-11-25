@@ -26,7 +26,8 @@ if (BOARD_TYPE STREQUAL "atoms3r_cam" OR BOARD_TYPE STREQUAL "stamps3bat")
     include(${CMAKE_CURRENT_LIST_DIR}/omv/omv_atoms3r_cam.cmake)
 endif()
 
-if (BOARD_TYPE STREQUAL "unit_poep4")
+if (BOARD_TYPE STREQUAL "unit_poep4" OR
+    BOARD_TYPE STREQUAL "unit_poep4x")
     include(${CMAKE_CURRENT_LIST_DIR}/lt6911/micropython.cmake)
 endif()
 

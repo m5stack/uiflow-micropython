@@ -59,6 +59,7 @@ boards := \
 	M5STACK_StickS3:sticks3          \
 	M5STACK_StopWatch:stopwatch      \
 	M5STACK_Unit_PoEP4:unit_poep4    \
+	M5STACK_Unit_PoEP4X:unit_poep4x  \
 	M5STACK_StampS3Bat:stamps3bat    \
 	M5STACK_StampP4:stampp4          \
 	M5STACK_StampP4X:stampp4x        \
@@ -121,6 +122,7 @@ BOARD_TYPE_DEF := \
 	sticks3     \
 	stopwatch   \
 	unit_poep4  \
+	unit_poep4x \
 	stamps3bat  \
 	stampp4     \
 	chaincaptain\
@@ -263,7 +265,11 @@ monitor:
 # fixed size 0x6000
 nvs:
 	@mkdir -p $(BUILD)
+ifeq ($(BOARD),M5STACK_Unit_PoEP4X)
+	@sed 's/^net_mode,data,string,.*/net_mode,data,string,ETH/' partition_nvs.csv > $(BUILD)/partition_nvs.csv
+else
 	@cp partition_nvs.csv $(BUILD)/partition_nvs.csv
+endif
 	@$(PYTHON) ./../tools/nvs_partition_gen.py generate $(BUILD)/partition_nvs.csv $(BUILD)/nvs.bin 0x6000
 
 # Build the system and user filesystem firmware

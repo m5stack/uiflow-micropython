@@ -1,0 +1,16 @@
+{
+    "deploy": [
+        "../deploy.md"
+    ],
+    "docs": "",
+    "features": [
+        "Ethernet",
+        "External Flash"
+    ],
+    "images": [],
+    "mcu": "esp32p4",
+    "product": "M5Stack Unit PoE-P4X",
+    "thumbnail": "",
+    "url": "https://m5stack.com/",
+    "vendor": "M5Stack"
+}

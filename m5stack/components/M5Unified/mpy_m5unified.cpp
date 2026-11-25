@@ -516,7 +516,7 @@ mp_obj_t m5_add_display(mp_obj_t i2c_bus_in, mp_obj_t addr_in, mp_obj_t dict) {
             else if (strcmp(key_str, "unit_poep4_hdmi") == 0) {
                 M5UnitPoEP4HDMI::config_t cfg;
                 m5_config_helper_unit_poep4_hdmi(value, cfg);
-                if (board == m5::board_t::board_M5UnitPoEP4) {
+                if (board == m5::board_t::board_M5UnitPoEP4 || board == m5::board_t::board_M5UnitPoEP4X) {
                     int index = M5.getDisplayIndex(lgfx::board_t::board_M5UnitPoEP4HDMI);
                     if (index >= 0) {
                         mp_printf(&mp_plat_print, "unit_poep4_hdmi already added; reuse display %d\n", index);

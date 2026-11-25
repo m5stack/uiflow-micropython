@@ -19,6 +19,7 @@ class Speaker2Hat:
             M5.BOARD.M5StickCPlus2: (2, 26, 25, 0),
             M5.BOARD.M5StickS3: (2, 0, 1, 8),
             M5.BOARD.M5Unit_PoEP4: (2, 21, 20, 19),
+            M5.BOARD.M5Unit_PoEP4X: (2, 21, 20, 19),
             M5.BOARD.ArduinoNessoN1: (0, 7, 2, 6),
         }
         if M5.getBoard() in _pin_map:
