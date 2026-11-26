@@ -259,14 +259,20 @@ msgstr ""
 #: ../../source/system/time.rst:119
 msgid ""
 "Convert a UTC date and time to an integer number of seconds since "
-"1970-01-01 00:00:00 UTC. Pass the 8-item tuple returned by "
-":func:`gmtime`. A 9-item tuple is also accepted. Only the first six "
-"fields are used, in the order ``(year, month, mday, hour, minute, "
-"second)``."
+"1970-01-01 00:00:00 UTC."
+msgstr "将 UTC 日期和时间转换为自 1970 年 1 月 1 日 00:00:00 UTC 起的整数秒数。"
+
+#: ../../source/system/time.rst:122
+msgid ""
+"Pass a tuple with at least six items. The function uses only the first "
+"six fields, in the order ``(year, month, mday, hour, minute, second)``."
+" You can pass the 8-item tuple returned by :func:`gmtime` or a 9-item "
+"tuple. Additional fields such as ``weekday`` and ``yearday`` are "
+"ignored."
 msgstr ""
-"将 UTC 日期和时间转换为自 1970 年 1 月 1 日 00:00:00 UTC 起的整数秒数。请传入 :func:`gmtime` 返回的"
-" 8 元组。也可传入 9 元组。函数只使用前 6 项，顺序为 ``(year, month, mday, hour, minute, "
-"second)``。"
+"传入至少包含 6 项的元组。函数只使用前 6 项，顺序为 ``(year, month, mday, hour, minute, "
+"second)``。可以传入 :func:`gmtime` 返回的 8 元组，也可以传入 9 元组。函数会忽略 "
+"``weekday``、``yearday`` 等后续字段。"
 
 #: ../../source/system/time.rst:126
 msgid ""

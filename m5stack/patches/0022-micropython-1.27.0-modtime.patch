@@ -66,7 +66,29 @@ Index: micropython/extmod/modtime.c
      }
      mp_obj_t tuple[8] = {
          mp_obj_new_int(tm.tm_year),
-@@ -200,7 +236,7 @@ static const mp_rom_map_elem_t mp_module
+@@ -77,17 +113,15 @@
+ MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(mp_time_localtime_obj, 0, 1, time_localtime);
+
+ // mktime()
+-// This is the inverse function of localtime. Its argument is a full 8-tuple
+-// which expresses a time as per localtime. It returns an integer which is
+-// the number of seconds since the Epoch (eg 1st Jan 1970, or 1st Jan 2000).
++// Convert the first six date and time fields to seconds since the Epoch.
+ static mp_obj_t time_mktime(mp_obj_t tuple) {
+     size_t len;
+     mp_obj_t *elem;
+     mp_obj_get_array(tuple, &len, &elem);
+
+-    // localtime generates a tuple of len 8. CPython uses 9, so we accept both.
+-    if (len < 8 || len > 9) {
+-        mp_raise_TypeError(MP_ERROR_TEXT("mktime needs a tuple of length 8 or 9"));
++    // The UiFlow2 timestamp block supplies six fields.
++    if (len < 6) {
++        mp_raise_TypeError(MP_ERROR_TEXT("mktime needs a tuple of at least 6 items"));
+     }
+
+     return timeutils_obj_from_timestamp(timeutils_mktime(mp_obj_get_int(elem[0]),
+@@ -200,7 +234,7 @@ static const mp_rom_map_elem_t mp_module
      { MP_ROM_QSTR(MP_QSTR___name__), MP_ROM_QSTR(MP_QSTR_time) },
  
      #if MICROPY_PY_TIME_GMTIME_LOCALTIME_MKTIME

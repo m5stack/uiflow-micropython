@@ -114,12 +114,21 @@ Functions
 
         |localtime.png|
 
-.. function:: mktime(t)
+.. function:: mktime(tuple) -> int
 
     Convert a UTC date and time to an integer number of seconds since
-    1970-01-01 00:00:00 UTC. Pass the 8-item tuple returned by :func:`gmtime`.
-    A 9-item tuple is also accepted. Only the first six fields are used,
-    in the order ``(year, month, mday, hour, minute, second)``.
+    1970-01-01 00:00:00 UTC.
+
+    Pass a tuple with at least six items. The function uses only the first
+    six fields, in the order ``(year, month, mday, hour, minute, second)``.
+    You can pass the 8-item tuple returned by :func:`gmtime` or a 9-item
+    tuple. Additional fields such as ``weekday`` and ``yearday`` are ignored.
+
+    .. code-block:: python
+
+        import time
+
+        print(time.mktime((2026, 11, 26, 14, 24, 8)))
 
     .. note::
 
