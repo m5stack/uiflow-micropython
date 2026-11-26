@@ -166,9 +166,19 @@ msgstr ""
 msgid "snapshot.png"
 msgstr ""
 
-#: ../../en/advanced/camera.rst:80 38ad84926b8e476e80e5fc90bb92d148
-msgid "Turns horizontal mirror mode on (True) or off (False). Defaults to on."
-msgstr "开启或关闭水平镜像模式（True 表示开启，False 表示关闭）。默认为开启。"
+#: ../../source/advanced/camera.rst:80
+msgid "Turns horizontal mirror mode on (True) or off (False)."
+msgstr "开启（True）或关闭（False）水平镜像。"
+
+#: ../../source/advanced/camera.rst:84
+msgid ""
+"On CoreS3, ``camera.init()`` enables horizontal mirroring by default. To "
+"compare the two views, capture a frame after "
+"``camera.set_hmirror(False)`` and another after "
+"``camera.set_hmirror(True)``."
+msgstr ""
+"在 CoreS3 上， ``camera.init()`` 默认开启水平镜像。要对比两种画面，请分别在调用 "
+"``camera.set_hmirror(False)`` 和 ``camera.set_hmirror(True)`` 后各取一帧。"
 
 #: ../../en/advanced/camera.rst:84 123c2c4eb6ae40e1b5a21673503873fd
 msgid "|set_hmirror.png|"
@@ -213,4 +223,3 @@ msgstr ""
 #: ../../en/refs/advanced.camera.ref:3 e8d3431a403046deaaf9d06daa8e3173
 msgid "get_vflip.png"
 msgstr ""
-

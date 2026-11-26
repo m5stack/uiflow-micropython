@@ -77,7 +77,13 @@ Functions
 
 .. function:: camera.set_hmirror(enable)
 
-    Turns horizontal mirror mode on (True) or off (False). Defaults to on.
+    Turns horizontal mirror mode on (True) or off (False).
+
+    .. note::
+
+        On CoreS3, ``camera.init()`` enables horizontal mirroring by default.
+        To compare the two views, capture a frame after ``camera.set_hmirror(False)``
+        and another after ``camera.set_hmirror(True)``.
 
     UiFlow2
 
