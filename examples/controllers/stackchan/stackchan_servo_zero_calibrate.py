@@ -35,9 +35,15 @@ def button_save_short_clicked_event(event_struct):
         x_angle, \
         y_angle, \
         last_time
-    stackchan.set_servo_zero()
-    label_tip.set_text(str("Tip: Calibration success"))
-    Speaker.tone(1000, 100)
+    try:
+        saved = stackchan.set_servo_zero()
+    except OSError:
+        saved = False
+    if saved:
+        label_tip.set_text("Calibration saved")
+        Speaker.tone(1000, 100)
+    else:
+        label_tip.set_text("Save failed. Try again.")
     last_time = time.ticks_ms()
 
 

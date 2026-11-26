@@ -54,7 +54,8 @@ peripherals are available in addition to the robot-specific hardware:
 * `Power <../system/power.html>`_: AXP2101 battery, charging, and output power
   management.
 * microSD card access through ``hardware.SDCard``.
-* Both head servos support angle control, torque control and zero calibration.
+* Both :ref:`built-in servos <stackchan-servos>` support angle control,
+  torque control and zero calibration.
   Only the X axis supports PWM via ``set_servo_x_pwm()``.
 * Two RGB strips with 12 LEDs in total, INA226 battery voltage/current/power
   monitoring, and M5IOE1 I/O expansion.
@@ -107,20 +108,70 @@ it again after startup. StackChan does not handle hot swaps automatically.
     Formatting erases all data on the card. Back up your files first.
     If formatting is necessary, use a computer to create a FAT filesystem.
 
+.. _stackchan-servos:
+
+Built-in servos
+---------------
+
+Use :class:`hardware.stackchan.StackChan` to control the two built-in servos.
+``SERVO_ID_X`` (``1``) turns the head horizontally. ``SERVO_ID_Y`` (``2``)
+tilts the head vertically.
+
+#. **Power on.** ``StackChan()`` initializes with the servo rail off. Call
+   :meth:`~hardware.stackchan.StackChan.set_servo_power` before reading or
+   controlling the servos.
+#. **Save the zero.** Run the :ref:`stackchan-servo-zero-calibration` example to
+   establish 0° on both axes. The example keeps servo power on and releases
+   torque so you can position the head by hand.
+#. **Move to a target angle.** Use :meth:`~hardware.stackchan.StackChan.set_servo_angle`
+   to send an angle in degrees relative to the saved zero. Read back the
+   actual angle after the motion.
+
+The following MicroPython example assumes you have saved the zero reference.
+It moves both axes, prints the measured angles in degrees, and powers the
+servos off when finished.
+
+.. code-block:: python
+
+    import time
+
+    import M5
+    from hardware.stackchan import SERVO_ID_X, SERVO_ID_Y, StackChan
+
+    M5.begin()
+    sc = StackChan()
+    sc.set_servo_power(True)
+    try:
+        for servo_id, target in ((SERVO_ID_X, 20), (SERVO_ID_Y, 45)):
+            if not sc.set_servo_angle(servo_id, target, time_ms=500):
+                raise OSError("Could not move servo %d" % servo_id)
+        time.sleep_ms(600)
+        print("X:", sc.get_servo_angle(SERVO_ID_X))
+        print("Y:", sc.get_servo_angle(SERVO_ID_Y))
+    finally:
+        sc.set_servo_power(False)
+
+For continuous rotation, use :meth:`~hardware.stackchan.StackChan.set_servo_x_pwm`
+on the X axis. The :ref:`stackchan-servo-control` example shows both control modes.
+
 UiFlow2 Example
 ---------------
+
+.. _stackchan-servo-zero-calibration:
 
 Servo zero calibration
 ^^^^^^^^^^^^^^^^^^^^^^
 
 .. NOTE::
-   Mechanical assembly varies between units. After flashing new firmware, calibrate the servo zero reference manually.
+   Calibrate before the first use and after erasing the saved servo zero.
 
 Open the |stackchan_servo_zero_calibrate.m5f2| project in UiFlow2.
 
 #. Run the program.
 #. Move the head by hand: on **X**, align the display with the base orientation; on **Y**, set the display perpendicular to the base.
-#. Tap **Save** button.
+#. Tap **Save**. The example displays **Calibration saved** and plays a
+   tone on success. If it shows **Save failed. Try again.**, check the
+   servo power and both angle readings before retrying.
 
 UiFlow2 Code Block:
 
@@ -147,6 +198,8 @@ UiFlow2 Code Block:
 Example output:
 
     None
+
+.. _stackchan-servo-control:
 
 Servo control
 ^^^^^^^^^^^^^
@@ -178,12 +231,14 @@ Example output:
 
     None
 
-Servo power info
-^^^^^^^^^^^^^^^^
+.. _servo-power-info:
+
+Battery monitoring
+^^^^^^^^^^^^^^^^^^
 
 Open the |stackchan_servo_power_example.m5f2| project in UiFlow2.
 
-This example demonstrates read and display servo power information.
+This example displays readings from the INA226 battery monitor.
 
 UiFlow2 Code Block:
 
@@ -248,11 +303,13 @@ Servo zero calibration
 ^^^^^^^^^^^^^^^^^^^^^^
 
 .. NOTE::
-   Mechanical assembly varies between units. After flashing new firmware, calibrate the servo zero reference manually.
+   Calibrate before the first use and after erasing the saved servo zero.
 
 #. Run the program.
 #. Move the head by hand: on **X**, align the display with the base orientation; on **Y**, set the display perpendicular to the base.
-#. Tap **Save** button.
+#. Tap **Save**. The example displays **Calibration saved** and plays a
+   tone on success. If it shows **Save failed. Try again.**, check the
+   servo power and both angle readings before retrying.
 
 MicroPython Code Block:
 
@@ -312,10 +369,10 @@ Example output:
 
     None
 
-Servo power info
-^^^^^^^^^^^^^^^^
+Battery monitoring
+^^^^^^^^^^^^^^^^^^
 
-This example demonstrates read and display servo power information.
+This example displays readings from the INA226 battery monitor.
 
 MicroPython Code Block:
 
@@ -379,18 +436,21 @@ Example output:
 StackChan
 ^^^^^^^^^
 
-.. class:: hardware.stackchan.StackChan
+.. class:: hardware.stackchan.StackChan(i2c=1, uart=1)
 
     The StackChan driver controls the SCS servos over UART, RGB LEDs and servo power through the M5IOE1, the Si12T touch sensor, the INA226 battery monitor and the onboard ST25R3916 NFC reader.
 
-    The class is a **singleton**; always construct with the same ``i2c`` and ``uart`` ids.
+    The class is a **singleton**. Reuse the same ``i2c`` and ``uart`` IDs.
+    Constructing it again with those IDs turns servo power off.
 
     :param int i2c: ``I2C`` peripheral id.
     :param int uart: ``UART`` id for the 1 Mbaud servo bus.
 
     After initialization, ``sc.nfc`` is a ``driver.nfc.NFCReader`` instance. Call ``sc.nfc.detect()`` to detect a tag. See `onboard NFC <../hardware/nfc.html>`__ for an example. Use ``sc.touch``, ``sc.i2c`` and ``sc.servo`` to access the touch sensor, the I2C bus and the low-level servo driver (``Scscl``).
 
-    Module constants include ``SERVO_ID_X`` (``1``), ``SERVO_ID_Y`` (``2``) and related limits—also available as class attributes on ``StackChan``.
+    ``SERVO_ID_X`` (``1``) and ``SERVO_ID_Y`` (``2``) are available on both
+    ``hardware.stackchan`` and ``StackChan``. Import limits such as
+    ``SERVO_PWM_USER_MAX`` from the module.
 
     UiFlow2 Code Block:
 
@@ -404,9 +464,15 @@ StackChan
 
             sc = StackChan(i2c=1, uart=1)
 
-    .. method:: set_servo_zero()
+    .. method:: set_servo_zero(reset=False)
 
-        Save logical **zero** for both axes into NVS (namespace ``servo``, keys ``zero_pos_1`` / ``zero_pos_2``).
+        Save the zero references for both axes to NVS and apply them immediately.
+
+        :param bool reset: ``False`` saves the current position of each servo as
+            its zero. ``True`` restores the driver's defaults.
+        :returns: ``True`` if both zeros were saved, or ``False`` if a servo's
+            position could not be read or was outside the valid range.
+        :raises OSError: If writing the zero references to NVS fails.
 
         UiFlow2 Code Block:
 
@@ -416,15 +482,17 @@ StackChan
 
             .. code-block:: python
 
-                sc.set_servo_zero()
+                if not sc.set_servo_zero():
+                    print("Check both servo positions")
 
     .. method:: set_servo_power(enable=True, settle_ms=None)
 
         Switch the shared power supply for both servos on or off through the I/O expander.
 
-        :param bool enable: Power on or off.
-        :param int settle_ms: Wait time after switching power, in milliseconds. With ``None``,
-            the wait is 1000 ms at power-on and 200 ms at power-off.
+        :param bool enable: ``True`` powers both servos on. ``False`` powers them off.
+        :param int settle_ms: Wait time after switching power, in milliseconds.
+            With ``None``, the wait is 1000 ms at power-on and 200 ms at power-off.
+        :returns: ``None``.
 
         UiFlow2 Code Block:
 
@@ -438,10 +506,14 @@ StackChan
 
     .. method:: set_servo_torque(servo_id, enable=True)
 
-        Enable or disable torque on one servo.
+        Enable or release torque on one servo while the servo rail is on.
 
         :param int servo_id: ``SERVO_ID_X`` or ``SERVO_ID_Y``.
-        :param bool enable: Torque on or off.
+        :param bool enable: ``True`` lets the servo hold and move to its target.
+            ``False`` releases it for manual positioning.
+        :returns: ``True`` if the servo acknowledged the command, or ``False``
+            if the command failed.
+        :raises ValueError: If ``servo_id`` is neither ``SERVO_ID_X`` nor ``SERVO_ID_Y``.
 
         UiFlow2 Code Block:
 
@@ -455,12 +527,34 @@ StackChan
 
     .. method:: set_servo_angle(servo_id, angle_deg, time_ms=10, speed=0)
 
-        Move the given servo to ``angle_deg`` (degrees). Use about **-135°~135°** for the X axis (``SERVO_ID_X`` / pan) and **0°~90°** for the Y axis (``SERVO_ID_Y`` / tilt).
+        Command a target angle relative to the saved zero. An X-axis angle
+        command switches the X servo into position mode.
+
+        .. note::
+
+            A position command enables servo torque. This method returns when the
+            servo acknowledges the command. After reaching the target, the servo
+            keeps torque enabled to hold that position. To move the head by hand
+            again, wait for the move to finish, then call
+            ``set_servo_torque(servo_id, False)``.
 
         :param int servo_id: ``SERVO_ID_X`` or ``SERVO_ID_Y``.
-        :param float angle_deg: Target angle in degrees (**-135~135** for X, **0~90** for Y).
-        :param int time_ms: Move time (ms) passed to the controller; ``0`` means the time parameter does not take effect.
-        :param int speed: User speed **0~100** (mapped to the bus); ``0`` means the speed parameter does not take effect.
+        :param float angle_deg: Target angle in degrees. Use about -135° to
+            135° for X and 5° to 85° for Y.
+        :param int time_ms: Move time in milliseconds. Set to ``0`` when
+            controlling the move with ``speed``.
+        :param int speed: User speed setting from ``0`` to ``100``. Set to ``0``
+            when controlling the move with ``time_ms``.
+        :returns: ``True`` if the servo acknowledged the position command, or
+            ``False`` if mode switching or communication failed.
+        :raises ValueError: If ``servo_id`` is neither ``SERVO_ID_X`` nor ``SERVO_ID_Y``.
+
+        An acknowledgement can include a status code. Check ``sc.servo.error``
+        immediately after the command for that code. Use ``get_servo_angle()``
+        to check the actual position after the move.
+
+        See the `StackChan product guide <https://docs.m5stack.com/en/StackChan>`__
+        for mechanical precautions.
 
         UiFlow2 Code Block:
 
@@ -477,10 +571,10 @@ StackChan
 
     .. method:: get_servo_angle(servo_id)
 
-        Read the servo angle in degrees.
+        Read the actual angle of one servo relative to its saved zero.
 
         :param int servo_id: ``SERVO_ID_X`` or ``SERVO_ID_Y``.
-        :returns: Angle in degrees, or ``None`` if the read failed.
+        :returns: Angle in degrees as a ``float``, or ``None`` if unavailable.
 
         UiFlow2 Code Block:
 
@@ -494,9 +588,11 @@ StackChan
 
     .. method:: set_servo_x_pwm(pwm_out)
 
-        Run the **X** servo in PWM mode for continuous rotation. User range is **-100~100**; the sign selects rotation direction, and the magnitude sets drive strength.
+        Switch the X servo to PWM mode for continuous rotation.
 
-        :param int pwm_out: The driver clamps the value to the range -100 to 100. The sign selects the direction. Use ``0`` to stop output.
+        :param int pwm_out: Drive level clamped to ``-100`` to ``100``. Positive and
+            negative values rotate in opposite directions. ``0`` stops PWM output.
+        :returns: ``True`` on success, or ``False`` if mode switching or writing the drive level fails.
 
         UiFlow2 Code Block:
 
@@ -506,7 +602,11 @@ StackChan
 
             .. code-block:: python
 
-                sc.set_servo_x_pwm(50)
+                import time
+
+                sc.set_servo_x_pwm(30)
+                time.sleep_ms(500)
+                sc.set_servo_x_pwm(0)
 
     .. method:: set_rgb_color(*args)
 

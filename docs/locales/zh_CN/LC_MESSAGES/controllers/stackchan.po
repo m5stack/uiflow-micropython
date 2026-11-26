@@ -167,12 +167,6 @@ msgstr "`电源 <../system/power.html>`_：AXP2101 电池、充电和输出电�
 msgid "microSD card access through ``hardware.SDCard``."
 msgstr "通过 ``hardware.SDCard`` 访问 microSD 卡。"
 
-#: ../../source/controllers/stackchan.rst:57
-msgid ""
-"Both head servos support angle control, torque control and zero "
-"calibration. Only the X axis supports PWM via ``set_servo_x_pwm()``."
-msgstr "头部两个舵机均支持角度控制、力矩控制和零点校准。只有 X 轴支持通过 ``set_servo_x_pwm()`` 进行 PWM 控制。"
-
 #: ../../source/controllers/stackchan.rst:59
 msgid ""
 "Two RGB strips with 12 LEDs in total, INA226 battery voltage/current/power "
@@ -255,14 +249,6 @@ msgstr "UiFlow2 应用示例"
 msgid "Servo zero calibration"
 msgstr "舵机零点校准"
 
-#: ../../source/controllers/stackchan.rst:117
-#: ../../source/controllers/stackchan.rst:251
-msgid ""
-"Mechanical assembly varies between units. After flashing new firmware, "
-"calibrate the servo zero reference manually."
-msgstr ""
-"不同设备之间的机械装配会有差异。刷入新固件后，需要手动校准舵机零点参考。"
-
 #: ../../source/controllers/stackchan.rst:119
 msgid "Open the |stackchan_servo_zero_calibrate.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_servo_zero_calibrate.m5f2| 项目。"
@@ -280,11 +266,6 @@ msgid ""
 msgstr ""
 "手动转动头部：在 **X** 方向上，使显示屏与底座朝向一致；在 **Y** 方向上，使显"
 "示屏与底座垂直。"
-
-#: ../../source/controllers/stackchan.rst:123
-#: ../../source/controllers/stackchan.rst:255
-msgid "Tap **Save** button."
-msgstr "点击 **Save** 按钮。"
 
 #: ../../source/controllers/stackchan.rst:125
 #: ../../source/controllers/stackchan.rst:143
@@ -440,19 +421,9 @@ msgstr ""
 msgid "stackchan_face_tracking_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:182
-#: ../../source/controllers/stackchan.rst:316
-msgid "Servo power info"
-msgstr "舵机电源信息"
-
 #: ../../source/controllers/stackchan.rst:184
 msgid "Open the |stackchan_servo_power_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_servo_power_example.m5f2| 项目。"
-
-#: ../../source/controllers/stackchan.rst:186
-#: ../../source/controllers/stackchan.rst:318
-msgid "This example demonstrates read and display servo power information."
-msgstr "此示例演示读取并显示舵机电源信息。"
 
 #: ../../source/controllers/stackchan.rst:190
 msgid "|stackchan_servo_power_example.png|"
@@ -578,12 +549,6 @@ msgstr ""
 "StackChan 驱动通过 UART 控制 SCS 舵机，通过 M5IOE1 控制 RGB 灯和舵机供电，还支持 Si12T "
 "触摸传感器、INA226 电池监测芯片和板载 ST25R3916 NFC 读卡器。"
 
-#: ../../source/controllers/stackchan.rst:386
-msgid ""
-"The class is a **singleton**; always construct with the same ``i2c`` and "
-"``uart`` ids."
-msgstr "该类是**单例**；请始终使用相同的 ``i2c`` 和 ``uart`` id 进行构造。"
-
 #: ../../source/controllers/stackchan.rst:0
 msgid "Parameters"
 msgstr "参数"
@@ -608,14 +573,6 @@ msgstr ""
 "可检测标签。用法示例见 `板载 NFC <../hardware/nfc.html>`__。还可以通过 "
 "``sc.touch``、``sc.i2c`` 和 ``sc.servo`` 访问触摸传感器、I2C 总线和底层舵机驱动（``Scscl``）。"
 
-#: ../../source/controllers/stackchan.rst:393
-msgid ""
-"Module constants include ``SERVO_ID_X`` (``1``), ``SERVO_ID_Y`` (``2``) and "
-"related limits—also available as class attributes on ``StackChan``."
-msgstr ""
-"模块常量包括 ``SERVO_ID_X``（``1``）、``SERVO_ID_Y``（``2``）及相关限制值；这"
-"些也可作为 ``StackChan`` 的类属性使用。"
-
 #: ../../source/controllers/stackchan.rst:397
 msgid "|stackchan_api_init.png|"
 msgstr ""
@@ -623,14 +580,6 @@ msgstr ""
 #: ../../source/refs/controllers.stackchan.ref:19
 msgid "stackchan_api_init.png"
 msgstr ""
-
-#: ../../source/controllers/stackchan.rst:409
-msgid ""
-"Save logical **zero** for both axes into NVS (namespace ``servo``, keys "
-"``zero_pos_1`` / ``zero_pos_2``)."
-msgstr ""
-"将两个轴的逻辑**零点**保存到 NVS 中（命名空间 ``servo``，键名 "
-"``zero_pos_1`` / ``zero_pos_2``）。"
 
 #: ../../source/controllers/stackchan.rst:413
 msgid "|stackchan_api_set_servo_zero.png|"
@@ -646,10 +595,6 @@ msgid ""
 "expander."
 msgstr "通过 I/O 扩展器接通或切断两个舵机的共用电源。"
 
-#: ../../source/controllers/stackchan.rst:425
-msgid "Power on or off."
-msgstr "打开或关闭电源。"
-
 #: ../../source/controllers/stackchan.rst:426
 msgid ""
 "Wait time after switching power, in milliseconds. With ``None``, the wait"
@@ -664,19 +609,11 @@ msgstr ""
 msgid "stackchan_api_set_servo_power.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:441
-msgid "Enable or disable torque on one servo."
-msgstr "启用或禁用单个舵机的力矩。"
-
 #: ../../source/controllers/stackchan.rst:443
 #: ../../source/controllers/stackchan.rst:460
 #: ../../source/controllers/stackchan.rst:482
 msgid "``SERVO_ID_X`` or ``SERVO_ID_Y``."
 msgstr "``SERVO_ID_X`` 或 ``SERVO_ID_Y``。"
-
-#: ../../source/controllers/stackchan.rst:444
-msgid "Torque on or off."
-msgstr "开启或关闭力矩。"
 
 #: ../../source/controllers/stackchan.rst:448
 msgid "|stackchan_api_set_servo_torque.png|"
@@ -685,31 +622,6 @@ msgstr ""
 #: ../../source/refs/controllers.stackchan.ref:30
 msgid "stackchan_api_set_servo_torque.png"
 msgstr ""
-
-#: ../../source/controllers/stackchan.rst:458
-msgid ""
-"Move the given servo to ``angle_deg`` (degrees). Use about **-135°~135°** "
-"for the X axis (``SERVO_ID_X`` / pan) and **0°~90°** for the Y axis "
-"(``SERVO_ID_Y`` / tilt)."
-msgstr ""
-"将指定舵机移动到 ``angle_deg``（度）。X 轴（``SERVO_ID_X`` / 平移）建议范围约"
-"为 **-135°~135°**，Y 轴（``SERVO_ID_Y`` / 俯仰）建议范围为 **0°~90°**。"
-
-#: ../../source/controllers/stackchan.rst:461
-msgid "Target angle in degrees (**-135~135** for X, **0~90** for Y)."
-msgstr "目标角度（X 为 **-135~135**，Y 为 **0~90**）。"
-
-#: ../../source/controllers/stackchan.rst:462
-msgid ""
-"Move time (ms) passed to the controller; ``0`` means the time parameter does "
-"not take effect."
-msgstr "传递给控制器的运动时间（毫秒）；``0`` 表示时间参数不生效。"
-
-#: ../../source/controllers/stackchan.rst:463
-msgid ""
-"User speed **0~100** (mapped to the bus); ``0`` means the speed parameter "
-"does not take effect."
-msgstr "用户速度 0~100（映射到总线）；``0`` 表示速度参数不生效。"
 
 #: ../../source/controllers/stackchan.rst:467
 msgid "|stackchan_api_set_servo_angle_time.png|"
@@ -727,17 +639,9 @@ msgstr ""
 msgid "stackchan_api_set_servo_angle_speed.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:480
-msgid "Read the servo angle in degrees."
-msgstr "读取舵机角度（单位：度）。"
-
 #: ../../source/controllers/stackchan.rst:0
 msgid "Returns"
 msgstr "返回值"
-
-#: ../../source/controllers/stackchan.rst:483
-msgid "Angle in degrees, or ``None`` if the read failed."
-msgstr "舵机角度，单位为度。读取失败时返回 ``None``。"
 
 #: ../../source/controllers/stackchan.rst:487
 msgid "|stackchan_api_get_servo_angle.png|"
@@ -746,21 +650,6 @@ msgstr ""
 #: ../../source/refs/controllers.stackchan.ref:33
 msgid "stackchan_api_get_servo_angle.png"
 msgstr ""
-
-#: ../../source/controllers/stackchan.rst:497
-msgid ""
-"Run the **X** servo in PWM mode for continuous rotation. User range is "
-"**-100~100**; the sign selects rotation direction, and the magnitude sets "
-"drive strength."
-msgstr ""
-"以 PWM 模式驱动 **X** 轴舵机进行连续转动。用户范围为 **-100~100**；符号表示旋"
-"转方向，绝对值表示驱动力大小。"
-
-#: ../../source/controllers/stackchan.rst:499
-msgid ""
-"The driver clamps the value to the range -100 to 100. The sign selects "
-"the direction. Use ``0`` to stop output."
-msgstr "驱动将输入值限制在 -100 到 100 之间。正负号决定旋转方向。传入 ``0`` 可停止输出。"
 
 #: ../../source/controllers/stackchan.rst:503
 msgid "|stackchan_api_set_servo_x_pwm.png|"
@@ -935,6 +824,238 @@ msgstr ""
 #: ../../source/refs/controllers.stackchan.ref:22
 msgid "stackchan_api_get_battery_power.png"
 msgstr ""
+
+#: ../../source/controllers/stackchan.rst:57
+msgid ""
+"Both :ref:`built-in servos <stackchan-servos>` support angle control, "
+"torque control and zero calibration. Only the X axis supports PWM via "
+"``set_servo_x_pwm()``."
+msgstr ""
+"两个 :ref:`内置舵机 <stackchan-servos>` 均支持角度控制、扭矩控制和零点校准。只有 X 轴支持通过 "
+"``set_servo_x_pwm()`` 控制 PWM 输出。"
+
+#: ../../source/controllers/stackchan.rst:114
+msgid "Built-in servos"
+msgstr "板载舵机"
+
+#: ../../source/controllers/stackchan.rst:116
+msgid ""
+"Use :class:`hardware.stackchan.StackChan` to control the two built-in "
+"servos. ``SERVO_ID_X`` (``1``) turns the head horizontally. "
+"``SERVO_ID_Y`` (``2``) tilts the head vertically."
+msgstr ""
+"使用 :class:`hardware.stackchan.StackChan` 控制两个板载舵机。 ``SERVO_ID_X`` "
+"（``1``）控制头部水平转动， ``SERVO_ID_Y`` （``2``）控制头部俯仰。"
+
+#: ../../source/controllers/stackchan.rst:120
+msgid ""
+"**Power on.** ``StackChan()`` initializes with the servo rail off. Call"
+" :meth:`~hardware.stackchan.StackChan.set_servo_power` before reading "
+"or controlling the servos."
+msgstr ""
+"**开启供电。** ``StackChan()`` 初始化后，舵机供电处于关闭状态。读取或控制舵机前，调用 "
+":meth:`~hardware.stackchan.StackChan.set_servo_power` 开启供电。"
+
+#: ../../source/controllers/stackchan.rst:123
+msgid ""
+"**Save the zero.** Run the :ref:`stackchan-servo-zero-calibration` "
+"example to establish 0° on both axes. The example keeps servo power on "
+"and releases torque so you can position the head by hand."
+msgstr ""
+"**保存零点。** 运行 :ref:`stackchan-servo-zero-calibration` 示例，为两个轴设定 0° "
+"位置。示例会保持舵机供电并释放力矩，以便手动调整头部姿态。"
+
+#: ../../source/controllers/stackchan.rst:131
+msgid ""
+"The following MicroPython example assumes you have saved the zero "
+"reference. It moves both axes, prints the measured angles in degrees, "
+"and powers the servos off when finished."
+msgstr "运行以下 MicroPython 示例前，请先保存零点。程序控制双轴转动，打印实测角度（单位为度），并在结束时关闭舵机供电。"
+
+#: ../../source/controllers/stackchan.rst:157
+msgid ""
+"For continuous rotation, use "
+":meth:`~hardware.stackchan.StackChan.set_servo_x_pwm` on the X axis. "
+"The :ref:`stackchan-servo-control` example shows both control modes."
+msgstr ""
+"要让 X 轴连续旋转，调用 :meth:`~hardware.stackchan.StackChan.set_servo_x_pwm` 。 "
+":ref:`stackchan-servo-control` 示例演示了两种控制模式。"
+
+#: ../../source/controllers/stackchan.rst:169
+msgid "Calibrate before the first use and after erasing the saved servo zero."
+msgstr "首次使用前或清除已保存的舵机零点后，请先校准。"
+
+#: ../../source/controllers/stackchan.rst:238
+msgid "Battery monitoring"
+msgstr "电池监测"
+
+#: ../../source/controllers/stackchan.rst:242
+msgid "This example displays readings from the INA226 battery monitor."
+msgstr "此示例显示 INA226 电池监测芯片的读数。"
+
+#: ../../source/controllers/stackchan.rst:442
+msgid ""
+"The class is a **singleton**. Reuse the same ``i2c`` and ``uart`` IDs. "
+"Constructing it again with those IDs turns servo power off."
+msgstr "该类为 **单例**。请使用相同的 ``i2c`` 和 ``uart`` 编号。再次用这两个编号构造对象时，会关闭舵机供电。"
+
+#: ../../source/controllers/stackchan.rst:466
+msgid ""
+"Save the zero references for both axes to NVS and apply them "
+"immediately."
+msgstr "将两个轴的零点保存到 NVS，并立即应用。"
+
+#: ../../source/controllers/stackchan.rst:468
+msgid ""
+"``False`` saves the current position of each servo as its zero. "
+"``True`` restores the driver's defaults."
+msgstr "``False`` 将各舵机的当前位置保存为零点。 ``True`` 恢复驱动的默认零点。"
+
+#: ../../source/controllers/stackchan.rst:487
+msgid "``True`` powers both servos on. ``False`` powers them off."
+msgstr "``True`` 为两个舵机上电， ``False`` 关闭供电。"
+
+#: ../../source/controllers/stackchan.rst:490
+msgid "``None``."
+msgstr "``None``。"
+
+#: ../../source/controllers/stackchan.rst:504
+msgid "Enable or release torque on one servo while the servo rail is on."
+msgstr "在舵机供电开启时，开启或释放指定舵机的力矩。"
+
+#: ../../source/controllers/stackchan.rst:507
+msgid ""
+"``True`` lets the servo hold and move to its target. ``False`` releases"
+" it for manual positioning."
+msgstr "``True`` 使舵机转到并保持目标位置。 ``False`` 释放力矩，便于手动调整位置。"
+
+#: ../../source/controllers/stackchan.rst:509
+msgid ""
+"``True`` if the servo acknowledged the command, or ``False`` if the "
+"command failed."
+msgstr "舵机确认命令时返回 ``True``，命令失败时返回 ``False``。"
+
+#: ../../source/controllers/stackchan.rst:524
+msgid ""
+"Command a target angle relative to the saved zero. An X-axis angle "
+"command switches the X servo into position mode."
+msgstr "发送相对于已保存零点的目标角度。向 X 轴发送目标角度时，该轴会切换到位置模式。"
+
+#: ../../source/controllers/stackchan.rst:528
+msgid ""
+"Target angle in degrees. Use about -135° to 135° for X and 5° to 85° "
+"for Y."
+msgstr "目标角度，单位为度。X 轴建议约为 -135° 至 135°，Y 轴建议为 5° 至 85°。"
+
+#: ../../source/controllers/stackchan.rst:530
+msgid ""
+"Move time in milliseconds. Set to ``0`` when controlling the move with "
+"``speed``."
+msgstr "转动时间，单位为毫秒。通过 ``speed`` 控制转动时，设为 ``0``。"
+
+#: ../../source/controllers/stackchan.rst:532
+msgid ""
+"User speed setting from ``0`` to ``100``. Set to ``0`` when controlling"
+" the move with ``time_ms``."
+msgstr "速度设定值，范围为 ``0`` 至 ``100``。通过 ``time_ms`` 控制转动时，设为 ``0``。"
+
+#: ../../source/controllers/stackchan.rst:535
+msgid "If ``servo_id`` is neither ``SERVO_ID_X`` nor ``SERVO_ID_Y``."
+msgstr "传入 X、Y 两轴之外的 ``servo_id`` 时抛出。"
+
+#: ../../source/controllers/stackchan.rst:537
+msgid ""
+"See the `StackChan product guide "
+"<https://docs.m5stack.com/en/StackChan>`__ for mechanical precautions."
+msgstr "机械使用注意事项见 `StackChan 产品指南 <https://docs.m5stack.com/zh_CN/StackChan>`__。"
+
+#: ../../source/controllers/stackchan.rst:555
+msgid "Read the actual angle of one servo relative to its saved zero."
+msgstr "读取单个舵机相对于其零点的实际角度。"
+
+#: ../../source/controllers/stackchan.rst:558
+msgid "Angle in degrees as a ``float``, or ``None`` if unavailable."
+msgstr "以 ``float`` 返回角度（单位为度）。无法获取角度时返回 ``None``。"
+
+#: ../../source/controllers/stackchan.rst:572
+msgid "Switch the X servo to PWM mode for continuous rotation."
+msgstr "将 X 轴切换为 PWM 模式，以连续旋转。"
+
+#: ../../source/controllers/stackchan.rst:574
+msgid ""
+"Drive level clamped to ``-100`` to ``100``. Positive and negative "
+"values rotate in opposite directions. ``0`` stops PWM output."
+msgstr "驱动强度，超出 ``-100`` 至 ``100`` 时取端点值。正值和负值对应相反转向， ``0`` 停止 PWM 输出。"
+
+#: ../../source/controllers/stackchan.rst:576
+msgid ""
+"``True`` on success, or ``False`` if mode switching or writing the "
+"drive level fails."
+msgstr "成功时返回 ``True``。切换模式或写入驱动强度失败时返回 ``False``。"
+
+#: ../../source/controllers/stackchan.rst:126
+msgid ""
+"**Move to a target angle.** Use "
+":meth:`~hardware.stackchan.StackChan.set_servo_angle` to send an angle "
+"in degrees relative to the saved zero. Read back the actual angle after"
+" the motion."
+msgstr ""
+"**转到目标角度。** 用 :meth:`~hardware.stackchan.StackChan.set_servo_angle` "
+"发送相对于已保存零点的目标角度（单位为度）。动作结束后读取实际角度。"
+
+#: ../../source/controllers/stackchan.rst:526
+msgid ""
+"A position command enables servo torque. This method returns when the "
+"servo acknowledges the command. After reaching the target, the servo "
+"keeps torque enabled to hold that position. To move the head by hand "
+"again, wait for the move to finish, then call "
+"``set_servo_torque(servo_id, False)``."
+msgstr ""
+"发送目标位置会启用舵机力矩。此方法在舵机确认命令后返回。舵机到位后会保持力矩以维持目标位置。若要再次手动转动头部，请等动作结束后调用 "
+"``set_servo_torque(servo_id, False)``。"
+
+#: ../../source/controllers/stackchan.rst:172
+msgid ""
+"Tap **Save**. The example displays **Calibration saved** and plays a "
+"tone on success. If it shows **Save failed. Try again.**, check the "
+"servo power and both angle readings before retrying."
+msgstr ""
+"点击 **Save**。保存成功时，示例显示 **Calibration saved** 并播放提示音。如果显示 **Save failed."
+" Try again.**，请检查舵机供电和两个轴的角度读数，然后重试。"
+
+#: ../../source/controllers/stackchan.rst:451
+msgid ""
+"``SERVO_ID_X`` (``1``) and ``SERVO_ID_Y`` (``2``) are available on both"
+" ``hardware.stackchan`` and ``StackChan``. Import limits such as "
+"``SERVO_PWM_USER_MAX`` from the module."
+msgstr ""
+"模块 ``hardware.stackchan`` 和类 ``StackChan`` 均提供 ``SERVO_ID_X`` （``1``）和 "
+"``SERVO_ID_Y`` （``2``）。请从模块导入 ``SERVO_PWM_USER_MAX`` 等限值常量。"
+
+#: ../../source/controllers/stackchan.rst:473
+msgid ""
+"``True`` if both zeros were saved, or ``False`` if a servo's position "
+"could not be read or was outside the valid range."
+msgstr "两个零点均保存成功时返回 ``True``。任一舵机的位置读取失败或超出有效范围时返回 ``False``。"
+
+#: ../../source/controllers/stackchan.rst:475
+msgid "If writing the zero references to NVS fails."
+msgstr "向 NVS 写入零点失败时抛出。"
+
+#: ../../source/controllers/stackchan.rst:548
+msgid ""
+"``True`` if the servo acknowledged the position command, or ``False`` "
+"if mode switching or communication failed."
+msgstr "收到舵机对位置命令的应答时返回 ``True``，模式切换或通信失败时返回 ``False``。"
+
+#: ../../source/controllers/stackchan.rst:552
+msgid ""
+"An acknowledgement can include a status code. Check ``sc.servo.error`` "
+"immediately after the command for that code. Use ``get_servo_angle()`` "
+"to check the actual position after the move."
+msgstr ""
+"应答帧可能包含状态码。发送命令后立即读取 ``sc.servo.error`` 可查看该状态码。动作结束后，调用 "
+"``get_servo_angle()`` 核对实际位置。"
 
 #~ msgid ""
 #~ "StackChan supports the following built-in functions and board peripherals:"
