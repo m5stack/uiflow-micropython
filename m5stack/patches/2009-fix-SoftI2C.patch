@@ -316,7 +316,7 @@
 +  virtual bool begin(i2c_port_t port_num, int pin_sda, int pin_scl);
  
      /// begin I2C peripheral. (No communication is performed.)
-     /// @return success(true) or failed(false).
+     /// @return success(true) or failed(false). false without doing anything when !isEnabled().
 -    bool begin(void);
 +  virtual bool begin(void);
  
