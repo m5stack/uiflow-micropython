@@ -250,13 +250,12 @@ find qrcode
 
                 img.draw_string(10, 10, "Hello", color=(255,255,0), scale=2)
 
-    .. method:: find_qrcodes()
+    .. method:: find_qrcodes() -> list | None
 
-        Finds all QR codes returns a list of ``image.qrcode`` objects.  
-        Please see the image.qrcode object for more details.
+        Scan the RGB565 image for QR codes.
 
-        :returns qrcodes: list of detected QR codes.
-        :return type: List[image.qrcode]
+        :returns: A list of :ref:`QR code results <image-qrcode-result>`. The list is empty when no QR codes are detected.
+                  Returns ``None`` if the decoder cannot be initialized.
 
         UiFlow2 Code Block:
 
@@ -268,16 +267,26 @@ find qrcode
 
                 qrcodes = img.find_qrcodes()
 
-.. class:: image.qrcode
+.. _image-qrcode-result:
 
-    Please call ``Image.find_qrcodes()`` to create this object.
+QR code results
+---------------
 
-    .. method:: corners()
+Each result from :meth:`image.Image.find_qrcodes` has the runtime type
+``qrcode``. The ``image`` module does not export a constructor for it.
+Use the methods below on a result from the list.
 
-        Get the 4 corners of the QR code in clockwise order starting from the top-left.
+.. code-block:: python
 
-        :returns corners: list of 4 (x, y) tuples.
-        :return type: List[Tuple[int, int]]
+    for q in img.find_qrcodes() or ():
+        print(q.payload(), q.corners())
+
+.. class:: qrcode
+    :no-index:
+
+    .. method:: corners() -> tuple[tuple[int, int], ...]
+
+        Return a tuple of four ``(x, y)`` coordinates in clockwise order, starting at the top-left corner.
 
         UiFlow2 Code Block:
 
@@ -412,7 +421,7 @@ find qrcode
 
         Get the QR code ECC (error correction) level.
 
-        ECC levels: L, M, Q, H. Higher levels allow more damage tolerance but reduce data capacity.
+        The values are ``0`` for M, ``1`` for L, ``2`` for H, and ``3`` for Q.
 
         :returns ecc: ECC level (0~3).
         :return type: int
@@ -464,6 +473,27 @@ find qrcode
             .. code-block:: python
 
                 q.eci()
+
+    .. method:: data_type() -> int
+
+        Return the QR code's data encoding mode. The mode values are
+        ``1`` for numeric, ``2`` for alphanumeric, ``4`` for byte, and ``8`` for Kanji.
+
+    .. method:: is_numeric() -> bool
+
+        Return ``True`` if the QR code uses numeric mode.
+
+    .. method:: is_alphanumeric() -> bool
+
+        Return ``True`` if the QR code uses alphanumeric mode.
+
+    .. method:: is_binary() -> bool
+
+        Return ``True`` if the QR code uses byte mode.
+
+    .. method:: is_kanji() -> bool
+
+        Return ``True`` if the QR code uses Kanji mode.
 
 Constants
 ---------

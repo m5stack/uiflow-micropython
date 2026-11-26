@@ -37,38 +37,44 @@ qrcode detect
 Methods
 -------
 
-.. method:: find_qrcodes(img: image.Image) -> image.qrcode
+.. function:: find_qrcodes(img: image.Image) -> qrcode | None
 
-    QR code recognition 
+    Decode a QR code in the image.
 
-    - ``img`` Image to be recognized 
-
-    Returns ``image.qrcode`` instance 
+    :param img: The RGB565 image to scan.
+    :returns: One :class:`code_scanner.qrcode` result, or ``None`` when no code is detected.
 
     UIFlow2.0
 
         |find_qrcodes.png|
 
 
-class image.QRCode  
-------------------------------
-``QRCode`` The QRCode object is returned by `code_scanner.find_qrcodes(img: image.Image)`.
+qrcode
+------
 
-.. method:: payload() -> str
+.. class:: qrcode
 
-    Return the payload string of the QR code
+    The result of :func:`find_qrcodes`, containing the decoded text and symbol type name.
 
-    UIFlow2.0
+    .. method:: payload() -> str
 
-        |payload.png|
+        Return the payload string of the QR code
 
-.. method:: type_name() -> str
+        UIFlow2.0
 
-    Return the type of the QR code  
+            |payload.png|
 
-    UIFlow2.0
+    .. method:: type_name() -> str
 
-        |type_name.png|
+        Return the type of the QR code
+
+        UIFlow2.0
+
+            |type_name.png|
+
+.. seealso::
+
+    For QR code corners and bounding boxes, see :ref:`image-qrcode-result`.
 
 
 

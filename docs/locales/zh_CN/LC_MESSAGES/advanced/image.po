@@ -116,9 +116,9 @@ msgstr "API应用"
 msgid "The image.Image object is returned by `camera.snapshot()`."
 msgstr "``image.Image`` 对象由 `camera.snapshot()` 返回."
 
-#: ../../en/advanced/image.rst:68 0278e0c555434a69bdbf363b3ce3c3bb
+#: ../../source/advanced/image.rst:68
 msgid "Returns the image width in pixels."
-msgstr "返回图像的宽度（以像素为单位）。"
+msgstr "返回值"
 
 #: ../../en/advanced/image.rst 589332a44e9a48dcbffeb253bb16d711
 msgid "returns width"
@@ -168,9 +168,9 @@ msgstr ""
 msgid "MicroPython Code Block:"
 msgstr "MicroPython 代码块："
 
-#: ../../en/advanced/image.rst:85 a5cc488a444a49d5be4fabfc59f93506
+#: ../../source/advanced/image.rst:85
 msgid "Returns the image height in pixels."
-msgstr "返回图像的高度（以像素为单位）。"
+msgstr "返回值"
 
 #: ../../en/advanced/image.rst 1e9c3c0faaeb4f49b869d78b6492a082
 msgid "returns height"
@@ -188,18 +188,16 @@ msgstr ""
 msgid "height.png"
 msgstr ""
 
-#: ../../en/advanced/image.rst:102 b722b7ed4b814452b8a2aeb25bb1ae8d
+#: ../../source/advanced/image.rst:102
 msgid "Returns the image format."
-msgstr "返回图像的格式"
+msgstr "返回值"
 
-#: ../../en/advanced/image.rst:104 68eb35d1f5804d82a9b30ae5b2650044
+#: ../../source/advanced/image.rst:104
 msgid ""
 "Returns image.GRAYSCALE for grayscale images, image.RGB565 for RGB565 "
 "images, image.BAYER for bayer pattern images, and image.JPEG for JPEG "
 "images."
-msgstr ""
-"返回值为 image.GRAYSCALE（灰度图）、image.RGB565（RGB565 图）、image.BAYER（Bayer 图像）、或 "
-"image.JPEG（JPEG 图像）。"
+msgstr "返回值"
 
 #: ../../en/advanced/image.rst 61294bf986c441079aa97f799c9b7252
 msgid "returns format"
@@ -217,9 +215,9 @@ msgstr ""
 msgid "format.png"
 msgstr ""
 
-#: ../../en/advanced/image.rst:121 083884928c4b4542ad1db5690dbde955
+#: ../../source/advanced/image.rst:121
 msgid "Returns the image size in bytes."
-msgstr "返回图像的大小（以字节为单位）。"
+msgstr "返回值"
 
 #: ../../en/advanced/image.rst 2525b6f7bb80474ba54f5063efc40abc
 msgid "returns size"
@@ -237,11 +235,11 @@ msgstr ""
 msgid "size.png"
 msgstr ""
 
-#: ../../en/advanced/image.rst:138 18e34b54e689444da7f03beed0c01d6c
+#: ../../source/advanced/image.rst:138
 msgid ""
-"Returns a bytearray object that points to the image data for byte-level "
-"read/write access."
-msgstr "返回一个 bytearray 对象，该对象指向图像数据，允许进行字节级别的读写访问。"
+"Returns a bytearray object that points to the image data for byte-level"
+" read/write access."
+msgstr "返回值"
 
 #: ../../en/advanced/image.rst 00e6ef5a3b624f1e9d4dbda20df9e3b1
 msgid "returns data"
@@ -424,23 +422,9 @@ msgstr ""
 msgid "draw_string.png"
 msgstr ""
 
-#: ../../en/advanced/image.rst:255 da9442f4b3014fb394b1cf67272e4a85
-msgid ""
-"Finds all QR codes returns a list of ``image.qrcode`` objects. Please see"
-" the image.qrcode object for more details."
-msgstr "查找所有二维码，并返回一个包含 ``image.qrcode`` 对象的列表。更多详情请参见 image.qrcode 对象。"
-
-#: ../../en/advanced/image.rst 589332a44e9a48dcbffeb253bb16d711
-msgid "returns qrcodes"
-msgstr "返回 qrcodes。"
-
-#: ../../en/advanced/image.rst:258 af8f20fd84d84dd1b26621906a5384a0
-msgid "list of detected QR codes."
-msgstr "检测到的二维码列表。"
-
-#: ../../en/advanced/image.rst:259 b099bf33fef44883a4d55f3c272cf00d
-msgid "List[image.qrcode]"
-msgstr "List[image.qrcode]"
+#: ../../en/advanced/image.rst
+msgid "Scan the RGB565 image for QR codes."
+msgstr "在 RGB565 图像中识别二维码。"
 
 #: ../../en/advanced/image.rst:263 752391eef0ff482cae40f1d83d53e141
 msgid "|find_qrcodes.png|"
@@ -450,27 +434,10 @@ msgstr ""
 msgid "find_qrcodes.png"
 msgstr ""
 
-#: ../../en/advanced/image.rst:273 fd3f6b1060814bf98c6ae7d332dec9d7
-msgid "Please call ``Image.find_qrcodes()`` to create this object."
-msgstr "请调用 Image.find_qrcodes() 来创建该对象。"
-
-#: ../../en/advanced/image.rst:277 45499c7fb4e141b1968a03e67b8e8eec
+#: ../../en/advanced/image.rst
 msgid ""
-"Get the 4 corners of the QR code in clockwise order starting from the "
-"top-left."
-msgstr "按顺时针顺序获取二维码的四个角点，从左上角开始。"
-
-#: ../../en/advanced/image.rst 61294bf986c441079aa97f799c9b7252
-msgid "returns corners"
-msgstr "returns corners"
-
-#: ../../en/advanced/image.rst:279 98cc911926ef44298fdd75859c0d274f
-msgid "list of 4 (x, y) tuples."
-msgstr "包含 4 个 (x, y) 元组的列表。"
-
-#: ../../en/advanced/image.rst:280 60ba9068176d43389ea1f2714da0e7f9
-msgid "List[Tuple[int, int]]"
-msgstr "List[Tuple[int, int]]"
+"Return a tuple of four ``(x, y)`` coordinates in clockwise order, starting at the top-left corner."
+msgstr "从左上角开始，按顺时针顺序返回 4 个 ``(x, y)`` 坐标组成的元组。"
 
 #: ../../en/advanced/image.rst:284 d1155712ca4f4fd1b8b42b5df24dfabb
 msgid "|corners.png|"
@@ -632,11 +599,9 @@ msgstr ""
 msgid "Get the QR code ECC (error correction) level."
 msgstr "获取二维码的 ECC（纠错）等级。"
 
-#: ../../en/advanced/image.rst:415 6feaa2d2915f43298338390e1cfea321
-msgid ""
-"ECC levels: L, M, Q, H. Higher levels allow more damage tolerance but "
-"reduce data capacity."
-msgstr "ECC 等级：L、M、Q、H。等级越高，二维码对损坏的容忍度越高，但可存储的数据量会减少。"
+#: ../../en/advanced/image.rst
+msgid "The values are ``0`` for M, ``1`` for L, ``2`` for H, and ``3`` for Q."
+msgstr "``0`` 表示 M 级，``1`` 表示 L 级，``2`` 表示 H 级，``3`` 表示 Q 级。"
 
 #: ../../en/advanced/image.rst 7827bfae4b8244909ce80eb2ba1927e0
 msgid "returns ecc"
@@ -704,6 +669,28 @@ msgstr ""
 msgid "eci.png"
 msgstr ""
 
+#: ../../en/advanced/image.rst
+msgid ""
+"Return the QR code's data encoding mode. The mode values are "
+"``1`` for numeric, ``2`` for alphanumeric, ``4`` for byte, and ``8`` for Kanji."
+msgstr "返回二维码的数据编码模式。``1`` 表示数字，``2`` 表示字母数字，``4`` 表示字节，``8`` 表示汉字。"
+
+#: ../../en/advanced/image.rst
+msgid "Return ``True`` if the QR code uses numeric mode."
+msgstr "二维码采用数字模式时返回 ``True``。"
+
+#: ../../en/advanced/image.rst
+msgid "Return ``True`` if the QR code uses alphanumeric mode."
+msgstr "二维码采用字母数字模式时返回 ``True``。"
+
+#: ../../en/advanced/image.rst
+msgid "Return ``True`` if the QR code uses byte mode."
+msgstr "二维码采用字节模式时返回 ``True``。"
+
+#: ../../en/advanced/image.rst
+msgid "Return ``True`` if the QR code uses Kanji mode."
+msgstr "二维码采用汉字模式时返回 ``True``。"
+
 #: ../../en/advanced/image.rst:469 7214528470814e45817349ecfded2e21
 msgid "Constants"
 msgstr "常量"
@@ -746,3 +733,28 @@ msgstr ""
 msgid "format_option.png"
 msgstr ""
 
+#: ../../source/advanced/image.rst
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../source/advanced/image.rst:257
+msgid ""
+"A list of :ref:`QR code results <image-qrcode-result>`. The list is "
+"empty when no QR codes are detected. Returns ``None`` if the decoder "
+"cannot be initialized."
+msgstr ""
+"返回 :ref:`二维码识别结果 <image-qrcode-result>` 列表。未检测到二维码时返回空列表。解码器无法初始化时返回 "
+"``None``。"
+
+#: ../../source/advanced/image.rst:273
+msgid "QR code results"
+msgstr "二维码识别结果"
+
+#: ../../source/advanced/image.rst:275
+msgid ""
+"Each result from :meth:`image.Image.find_qrcodes` has the runtime type "
+"``qrcode``. The ``image`` module does not export a constructor for it. "
+"Use the methods below on a result from the list."
+msgstr ""
+":meth:`image.Image.find_qrcodes` 返回的列表中，每个结果的运行时类型名为 ``qrcode``。模块 "
+"``image`` 未导出该类型的构造函数。请对列表中的结果对象调用以下方法。"

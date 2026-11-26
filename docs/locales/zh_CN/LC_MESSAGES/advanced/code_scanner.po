@@ -61,17 +61,17 @@ msgstr ""
 msgid "Methods"
 msgstr ""
 
-#: ../../en/advanced/code_scanner.rst:43 7edc9f4c822a472c95bf8a9b66cef191
-msgid "QR code recognition"
-msgstr "二维码识别"
+#: ../../en/advanced/code_scanner.rst
+msgid "Decode a QR code in the image."
+msgstr "解码图像中的二维码。"
 
-#: ../../en/advanced/code_scanner.rst:45 10a94eb40c214be7b70703c2d83e7e3f
-msgid "``img`` Image to be recognized"
-msgstr "``img`` 需要识别的图像"
+#: ../../en/advanced/code_scanner.rst
+msgid "The RGB565 image to scan."
+msgstr "待扫描的 RGB565 图像。"
 
-#: ../../en/advanced/code_scanner.rst:47 e8fb96aa3b784485b390844be13eb9db
-msgid "Returns ``image.qrcode`` instance"
-msgstr "返回 ``image.qrcode`` 对象"
+#: ../../en/advanced/code_scanner.rst
+msgid "One :class:`code_scanner.qrcode` result, or ``None`` when no code is detected."
+msgstr "返回一个 :class:`code_scanner.qrcode` 对象。未检测到二维码时返回 ``None``。"
 
 #: ../../en/advanced/code_scanner.rst:49 ../../en/advanced/code_scanner.rst:62
 #: ../../en/advanced/code_scanner.rst:70 4c6bbb555dfe4cbdaee5961c9252ca1f
@@ -87,15 +87,9 @@ msgstr ""
 msgid "find_qrcodes.png"
 msgstr ""
 
-#: ../../en/advanced/code_scanner.rst:55 6f932bda24b34255ae75906c331ac339
-msgid "class image.QRCode"
-msgstr "class image.QRCode"
-
-#: ../../en/advanced/code_scanner.rst:56 2b3082621de340b492b6dd2acb9273b7
-msgid ""
-"``QRCode`` The QRCode object is returned by "
-"`code_scanner.find_qrcodes(img: image.Image)`."
-msgstr "``QRCode`` QRCode 对象由 `code_scanner.find_qrcodes(img: image.Image)` 返回。"
+#: ../../en/advanced/code_scanner.rst
+msgid "The result of :func:`find_qrcodes`, containing the decoded text and symbol type name."
+msgstr "由 :func:`find_qrcodes` 返回，包含解码后的内容和码制名称。"
 
 #: ../../en/advanced/code_scanner.rst:60 a4453f0635404331ad6b5ebc468f5404
 msgid "Return the payload string of the QR code"
@@ -121,3 +115,14 @@ msgstr ""
 msgid "type_name.png"
 msgstr ""
 
+#: ../../en/advanced/code_scanner.rst
+msgid "For QR code corners and bounding boxes, see :ref:`image-qrcode-result`."
+msgstr "如需获取二维码的角点和边界框，请参见 :ref:`image-qrcode-result`。"
+
+#: ../../source/advanced/code_scanner.rst
+msgid "Parameters"
+msgstr "参数"
+
+#: ../../source/advanced/code_scanner.rst
+msgid "Returns"
+msgstr "返回值"
