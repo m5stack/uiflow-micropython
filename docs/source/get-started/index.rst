@@ -3,6 +3,11 @@ Get Started
 
 .. include:: ../refs/controllers.ref
 
+.. toctree::
+    :maxdepth: 1
+
+    startup
+
 Currently UIFLOW2 supports the following boards:
 
 

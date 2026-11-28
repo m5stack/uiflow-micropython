@@ -2006,3 +2006,79 @@ msgstr "水平缩放比例（默认为 1.0）"
 #: ../../source/hardware/display.rst
 msgid "vertical scale factor (default 0.0)"
 msgstr "垂直缩放比例（默认为 0.0）"
+
+#: ../../en/hardware/display.rst:252
+msgid "Built-in Fonts"
+msgstr "内置字体"
+
+#: ../../en/hardware/display.rst:254
+msgid "The table lists the font names available through ``M5.Lcd.FONTS`` in the default UiFlow2 firmware. A size of 18 corresponds to ``Montserrat18``. The same font objects are available through ``M5.Display.FONTS``."
+msgstr "下表列出 UiFlow2 默认固件通过 ``M5.Lcd.FONTS`` 提供的字体。字号 18 对应 ``Montserrat18``。``M5.Display.FONTS`` 提供相同的字体对象。"
+
+#: ../../en/hardware/display.rst:262
+msgid "Firmware targets"
+msgstr "固件板型"
+
+#: ../../en/hardware/display.rst:263
+msgid "``Montserrat`` sizes"
+msgstr "``Montserrat`` 字号"
+
+#: ../../en/hardware/display.rst:264
+msgid "CJK fonts"
+msgstr "中日韩字体"
+
+#: ../../en/hardware/display.rst:286
+msgid "The Alibaba fonts are ``AlibabaPuHuiTiCN24`` for Chinese, ``AlibabaSansJA24`` for Japanese, and ``AlibabaSansKR24`` for Korean. Their compatibility names are ``EFontCN24``, ``EFontJA24``, and ``EFontKR24``, respectively. Each name is available when its font is included in the firmware."
+msgstr "Alibaba 系列字体分别用 ``AlibabaPuHuiTiCN24`` 显示中文、``AlibabaSansJA24`` 显示日文、``AlibabaSansKR24`` 显示韩文，对应的兼容名称为 ``EFontCN24``、``EFontJA24`` 和 ``EFontKR24``。固件包含对应字体时才提供这些名称。"
+
+#: ../../en/hardware/display.rst:291
+msgid "Most builds provide these compatibility aliases for the Latin fonts."
+msgstr "大多数固件为拉丁字体提供以下兼容别名。"
+
+#: ../../en/hardware/display.rst:296
+msgid "Compatibility names"
+msgstr "兼容名称"
+
+#: ../../en/hardware/display.rst:297
+msgid "Font used when the name is available"
+msgstr "名称可用时实际使用的字体"
+
+#: ../../en/hardware/display.rst:313
+msgid "Unit C6L includes the original ASCII7, DejaVu, and EFont glyphs. Its ``Montserrat12``, ``14``, ``16``/``18``/``20``, ``22``/``24``/``30``, ``36``/``40``, ``44``, and ``48`` names refer to ``DejaVu9``, ``12``, ``18``, ``24``, ``40``, ``56``, and ``72``, respectively. Its Alibaba names refer to the corresponding EFont glyphs."
+msgstr "Unit C6L 内置原版 ASCII7、DejaVu 和 EFont 字形。``Montserrat12``、``14``、``16``/``18``/``20``、``22``/``24``/``30``、``36``/``40``、``44``、``48`` 分别映射到 ``DejaVu9``、``12``、``18``、``24``、``40``、``56``、``72``。Alibaba 字体名称对应同语言的 EFont 字形。"
+
+#: ../../en/hardware/display.rst:319
+msgid "To check the font names on your installed firmware, run ``print(dir(M5.Lcd.FONTS))`` after importing ``M5``."
+msgstr "在设备上导入 ``M5`` 后执行 ``print(dir(M5.Lcd.FONTS))``，可查看当前固件的可用字体。"
+
+#: ../../en/hardware/display.rst:553
+msgid "a built-in font object or a path to a ``.bin`` or ``.vlw`` font file. See :ref:`display-font-availability` for firmware support."
+msgstr "内置字体对象，或 ``.bin``、``.vlw`` 字体文件路径。各固件的支持情况见 :ref:`display-font-availability`。"
+
+#: ../../en/hardware/display.rst:568
+msgid "Draw a string at the specified pixel coordinates using the current text color, text size, and the current or supplied font."
+msgstr "在指定像素坐标绘制字符串，使用当前文字颜色、文字大小，以及当前字体或传入的字体。"
+
+#: ../../en/hardware/display.rst:571
+msgid "text to draw (required)."
+msgstr "要绘制的文字，必填。"
+
+#: ../../en/hardware/display.rst:572
+msgid "horizontal coordinate (required)."
+msgstr "水平坐标，必填。"
+
+#: ../../en/hardware/display.rst:573
+msgid "vertical coordinate (required)."
+msgstr "垂直坐标，必填。"
+
+#: ../../en/hardware/display.rst:574
+msgid "optional built-in font object from ``M5.Lcd.FONTS``. ``None`` uses the current font. A supplied font becomes the current font for subsequent drawing operations."
+msgstr "可选的 ``M5.Lcd.FONTS`` 内置字体对象。``None`` 使用当前字体。传入的字体会成为后续绘制使用的当前字体。"
+
+#: ../../en/hardware/display.rst:577
+msgid "``None``. The Python wrapper does not return the drawn width."
+msgstr "返回 ``None``。使用 ``textWidth()`` 可获取文字宽度。"
+
+#: ../../en/hardware/display.rst:579
+msgid "Set the text colors with ``M5.Lcd.setTextColor()``. To use a font file, load it with ``setFont()`` first and omit the ``font`` argument. To measure a string, use ``textWidth()``."
+msgstr "用 ``M5.Lcd.setTextColor()`` 设置文字颜色。使用字体文件时，先调用 ``setFont()`` 加载，再省略 ``font`` 参数。用 ``textWidth()`` 测量文字宽度。"

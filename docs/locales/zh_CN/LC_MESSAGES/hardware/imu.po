@@ -171,22 +171,6 @@ msgstr ""
 msgid "Coordinate Axes"
 msgstr "坐标轴"
 
-#: ../../source/hardware/imu.rst:64
-msgid ""
-"M5Unified aligns the sensor axes so that ``getAccel()``, ``getGyro()``, "
-"and ``getMag()`` use the same right-handed coordinate system. Positive "
-"angular velocity follows the right-hand rule around each axis."
-msgstr ""
-"M5Unified 会校正传感器的轴向，使 ``getAccel()``、``getGyro()`` 和 ``getMag()`` "
-"使用同一套右手坐标系。各轴的角速度正方向遵循右手定则。"
-
-#: ../../source/hardware/imu.rst:68
-msgid ""
-"On controllers with a built-in display, use the display in its default "
-"orientation as a reference. Changing the display rotation in software "
-"leaves the IMU axes fixed relative to the hardware."
-msgstr "对于带内置显示屏的主机，以屏幕的默认朝向为参照。IMU 的坐标轴固定在硬件上，在软件中旋转显示画面不会改变 IMU 读数。"
-
 #: ../../source/hardware/imu.rst:72
 msgid "**+X** points toward the right edge of the display."
 msgstr "**+X** 指向显示屏右侧。"
@@ -417,6 +401,36 @@ msgstr "未检测到 IMU。"
 msgid "The IMU model is unknown."
 msgstr "未识别出 IMU 型号。"
 
+#: ../../source/hardware/imu.rst:66
+msgid ""
+"M5Unified aligns the sensor axes so that ``getAccel()``, ``getGyro()``,"
+" and ``getMag()`` use the same right-handed coordinate system. Positive"
+" angular velocity follows the right-hand rule around each axis. Point "
+"your right thumb along the positive axis. Your fingers curl in the "
+"direction of positive rotation."
+msgstr ""
+"M5Unified 对传感器的轴向进行映射，使 ``getAccel()``、``getGyro()`` 和 ``getMag()`` "
+"使用同一套右手坐标系。角速度的正方向遵循右手定则。右手拇指指向坐标轴正方向时，四指弯曲的方向就是旋转的正方向。"
+
+#: ../../source/hardware/imu.rst:72
+msgid ""
+"On controllers with a built-in display, use the display in its default "
+"orientation as a reference. Changing the display rotation in software "
+"leaves the IMU axes fixed relative to the hardware. For CoreS3, face "
+"the display with the camera edge at the bottom."
+msgstr ""
+"对于内置显示屏的主机，以屏幕的默认朝向为准。用软件旋转画面不会改变 IMU 相对于设备的轴向。以 CoreS3 "
+"为例，正对屏幕并让摄像头所在的一边朝下。"
+
+#: ../../source/hardware/imu.rst:182
+msgid ""
+"The scale depends on the sensor. For the BMM150, the driver applies the"
+" offsets and scales the readings by ``10 × 4912 / 32760``. Use a "
+"calibrated conversion for values in µT."
+msgstr ""
+"磁场读数的比例取决于传感器。对于 BMM150，驱动会先校正偏移量，再将读数乘以 ``10 × 4912 / 32760``。如需以 µT "
+"为单位的数值，请先校准再换算。"
+
 #~ msgid "``None`` means the controller does not provide that built-in sensor."
 #~ msgstr "``None`` 表示该控制器不提供对应的内置传感器。"
 
@@ -471,4 +485,3 @@ msgstr "未识别出 IMU 型号。"
 
 #~ msgid "Not verified"
 #~ msgstr "未验证"
-

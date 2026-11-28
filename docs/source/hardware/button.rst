@@ -146,6 +146,13 @@ Button Names
   ``isReleased()`` and ``isHolding()`` cannot tell you whether the key is
   still down.
 * ``BtnEXT`` is the extra button on the top of CoreInk.
+* StickS3 maps the front button ``BtnA`` to GPIO11 and the side button
+  ``BtnB`` to GPIO12. See the
+  `StickS3 pin map <https://docs.m5stack.com/en/core/StickS3>`_.
+* Cardputer and Cardputer Adv map ``BtnA`` to the GPIO0 button. The matrix
+  keyboard is available through ``MatrixKeyboard``. See the
+  `Cardputer pin map <https://docs.m5stack.com/en/core/Cardputer>`_ and
+  `Cardputer Adv pin map <https://docs.m5stack.com/en/core/Cardputer-Adv>`_.
 
 
 Button Events

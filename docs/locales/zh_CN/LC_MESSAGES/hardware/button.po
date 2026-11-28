@@ -628,3 +628,25 @@ msgstr "按下事件。"
 #: ../../source/hardware/button.rst:412
 msgid "Release event."
 msgstr "松开事件。"
+
+#: ../../source/hardware/button.rst:149
+msgid ""
+"StickS3 maps the front button ``BtnA`` to GPIO11 and the side button "
+"``BtnB`` to GPIO12. See the `StickS3 pin map "
+"<https://docs.m5stack.com/en/core/StickS3>`_."
+msgstr ""
+"StickS3 正面按键 ``BtnA`` 对应 GPIO11，侧面按键 ``BtnB`` 对应 GPIO12。`StickS3 引脚图 "
+"<https://docs.m5stack.com/en/core/StickS3>`_。"
+
+#: ../../source/hardware/button.rst:152
+msgid ""
+"Cardputer and Cardputer Adv map ``BtnA`` to the GPIO0 button. The "
+"matrix keyboard is available through ``MatrixKeyboard``. See the "
+"`Cardputer pin map <https://docs.m5stack.com/en/core/Cardputer>`_ and "
+"`Cardputer Adv pin map <https://docs.m5stack.com/en/core/Cardputer-"
+"Adv>`_."
+msgstr ""
+"Cardputer 和 Cardputer Adv 的 ``BtnA`` 对应 GPIO0 按键。矩阵键盘通过 "
+"``MatrixKeyboard`` 读取。`Cardputer 引脚图 "
+"<https://docs.m5stack.com/en/core/Cardputer>`_ 和 `Cardputer Adv 引脚图 "
+"<https://docs.m5stack.com/en/core/Cardputer-Adv>`_。"

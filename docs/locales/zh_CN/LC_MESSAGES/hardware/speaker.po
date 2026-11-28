@@ -884,3 +884,28 @@ msgstr ""
 #: ../../source/refs/hardware.speaker.ref:43
 msgid "playWavFile.png"
 msgstr ""
+
+#: ../../source/hardware/speaker.rst:112
+msgid "PCM Playback"
+msgstr "PCM 播放"
+
+#: ../../source/hardware/speaker.rst:114
+msgid ""
+"Use ``M5.Speaker.tone()`` to generate a single tone, "
+"``M5.Speaker.playWav()`` to play a complete WAV file buffered in "
+"memory, or ``M5.Speaker.playRaw()`` to play PCM samples without a file "
+"header. ``M5.Speaker.playWavFile()`` takes the path to a WAV file on "
+"the device."
+msgstr ""
+"``M5.Speaker.tone()`` 生成单音，``M5.Speaker.playWav()`` 播放内存中完整的 WAV "
+"文件，``M5.Speaker.playRaw()`` 播放无文件头的 PCM 样本。``M5.Speaker.playWavFile()``"
+" 接收设备上的 WAV 文件路径。"
+
+#: ../../source/hardware/speaker.rst:119
+msgid ""
+"Use a board with PCM playback, such as CoreS3, Core2, Cardputer, "
+"Cardputer Adv, or StickS3. See :meth:`Speaker.playRaw` for a 440 Hz "
+"example using a signed 16-bit buffer."
+msgstr ""
+"请使用支持 PCM 播放的主机，例如 CoreS3、Core2、Cardputer、Cardputer Adv 或 StickS3。 "
+":meth:`Speaker.playRaw` 的示例展示了如何用 16 位有符号采样数据播放 440 Hz 的音调。"

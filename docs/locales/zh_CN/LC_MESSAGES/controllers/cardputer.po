@@ -188,3 +188,13 @@ msgid ""
 msgstr ""
 "使用 ``hardware.MatrixKeyboard`` 读取内置键盘。在每次循环中，先调用 ``tick()`` "
 "扫描键盘，再读取按键码。两款机型的按键码和组合键序列见 :ref:`cardputer-adv-key-codes`。"
+
+#: ../../source/controllers/cardputer.rst:12
+msgid ""
+"The current launcher contains ``SETTING``, ``DEVELOP``, and ``EZDATA``."
+" The ``APP.RUN`` and ``APP.LIST`` sections below describe earlier "
+"firmware. For automatic program execution and the serial prompt, see "
+":ref:`startup-repl`."
+msgstr ""
+"当前启动器包含 ``SETTING``、``DEVELOP`` 和 ``EZDATA``。下方的 ``APP.RUN`` 和 "
+"``APP.LIST`` 对应早期固件。程序自动运行及串口提示符见 :ref:`startup-repl`。"

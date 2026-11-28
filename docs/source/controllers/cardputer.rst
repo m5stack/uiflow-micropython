@@ -9,6 +9,10 @@ Cardputer
 Startup UI
 **********
 
+The current launcher contains ``SETTING``, ``DEVELOP``, and ``EZDATA``.
+The ``APP.RUN`` and ``APP.LIST`` sections below describe earlier firmware.
+For automatic program execution and the serial prompt, see :ref:`startup-repl`.
+
 Launcher
 ********
 

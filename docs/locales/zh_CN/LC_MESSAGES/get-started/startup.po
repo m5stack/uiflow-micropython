@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UIFlow2 Programming Guide\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ../../en/get-started/startup.rst:4
+msgid "Startup, Boot Options, and REPL"
+msgstr "启动、启动选项和 REPL"
+
+#: ../../en/get-started/startup.rst:6
+msgid "The default UiFlow2 ``boot.py`` reads ``boot_option`` from the saved device settings. The option controls the launcher, network setup, and automatic execution of ``/flash/main.py``."
+msgstr "UiFlow2 默认的 ``boot.py`` 从设备保存的设置读取 ``boot_option``。此选项控制启动界面、联网流程和 ``/flash/main.py`` 的自动运行。"
+
+#: ../../en/get-started/startup.rst:11
+msgid "Boot Options"
+msgstr "启动选项"
+
+#: ../../en/get-started/startup.rst:17
+msgid "What happens on startup"
+msgstr "开机行为"
+
+#: ../../en/get-started/startup.rst:20
+msgid "Start the saved program directly."
+msgstr "直接启动保存的程序。"
+
+#: ../../en/get-started/startup.rst:21
+msgid "Runs automatically if present."
+msgstr "文件存在时自动运行。"
+
+#: ../../en/get-started/startup.rst:22
+msgid "``1`` (default on an unconfigured device)"
+msgstr "``1`` （设备未配置时的默认值）"
+
+#: ../../en/get-started/startup.rst:23
+msgid "Start the board's menu or headless startup flow and handle network setup."
+msgstr "进入板卡的启动菜单或无屏启动流程，并处理网络连接。"
+
+#: ../../en/get-started/startup.rst:24
+msgid "Runs when launched by the user on boards with an application launcher."
+msgstr "在带应用启动器的板卡上由用户手动启动。"
+
+#: ../../en/get-started/startup.rst:26
+msgid "Attempt the configured network connection without opening the menu."
+msgstr "尝试使用已保存的配置联网，跳过启动菜单。"
+
+#: ../../en/get-started/startup.rst:27
+msgid "Runs automatically after the startup script finishes."
+msgstr "启动脚本执行结束后自动运行。"
+
+#: ../../en/get-started/startup.rst:29
+msgid "In the UiFlow2 Web IDE, **Run** executes the current program for that session. **Download** saves the program to ``main.py`` and configures option ``2`` for subsequent boots."
+msgstr "UiFlow2 网页中的 **Run** 在本次会话中执行当前程序。**Download** 将程序保存为 ``main.py``，并将后续启动选项设为 ``2``。"
+
+#: ../../en/get-started/startup.rst:34
+msgid "Application Launchers"
+msgstr "应用启动器"
+
+#: ../../en/get-started/startup.rst:36
+msgid "The available menu items depend on the board and firmware version."
+msgstr "可用的菜单项取决于板型和固件版本。"
+
+#: ../../en/get-started/startup.rst:42
+#: ../../en/get-started/startup.rst:76
+msgid "Board or family"
+msgstr "板卡或系列"
+
+#: ../../en/get-started/startup.rst:43
+msgid "Application launcher with option ``1``"
+msgstr "使用选项 ``1`` 时的应用启动器"
+
+#: ../../en/get-started/startup.rst:45
+msgid "``APP.RUN`` opens the saved ``main.py``. ``APP.LIST`` browses saved programs in ``/flash/apps``."
+msgstr "``APP.RUN`` 打开已保存的 ``main.py``。``APP.LIST`` 浏览 ``/flash/apps`` 中的程序。"
+
+#: ../../en/get-started/startup.rst:47
+msgid "Paper and PaperS3"
+msgstr "Paper 和 PaperS3"
+
+#: ../../en/get-started/startup.rst:48
+msgid "``APP.LIST`` provides the saved program list."
+msgstr "``APP.LIST`` 提供已保存的程序列表。"
+
+#: ../../en/get-started/startup.rst:49
+msgid "Cardputer and Cardputer Adv"
+msgstr "Cardputer 和 Cardputer Adv"
+
+#: ../../en/get-started/startup.rst:50
+msgid "The current launcher has ``SETTING``, ``DEVELOP``, and ``EZDATA``. Use UiFlow2 **Run** or **Download** for your program. The earlier Cardputer launcher offered ``APP.RUN`` and ``APP.LIST``."
+msgstr "当前启动器包含 ``SETTING``、``DEVELOP`` 和 ``EZDATA``。使用 UiFlow2 网页中的 **Run** 或 **Download** 运行自己的程序。早期 Cardputer 启动器提供 ``APP.RUN`` 和 ``APP.LIST``。"
+
+#: ../../en/get-started/startup.rst:53
+msgid "Atom and Stamp families"
+msgstr "Atom 和 Stamp 系列"
+
+#: ../../en/get-started/startup.rst:54
+msgid "AtomS3 and AtomS3R have a small startup UI. Screenless Atom and Stamp models use a headless startup flow."
+msgstr "AtomS3 和 AtomS3R 有小屏启动界面。无屏的 Atom 和 Stamp 型号走无屏启动流程。"
+
+#: ../../en/get-started/startup.rst:57
+msgid "In the CoreS3 launcher, **Run Once** executes the selected program for the current session. **Always Run** from ``APP.LIST`` copies the selected program to ``main.py`` and sets option ``2``. **Always Run** from ``APP.RUN`` keeps the current ``main.py`` and sets option ``2``."
+msgstr "在 CoreS3 的启动器中，**Run Once** 运行选中的程序一次。``APP.LIST`` 中的 **Always Run** 将选中程序复制为 ``main.py``，并将启动选项设为 ``2``。``APP.RUN`` 中的 **Always Run** 保留当前 ``main.py``，并将启动选项设为 ``2``。"
+
+#: ../../en/get-started/startup.rst:63
+msgid "Serial REPL"
+msgstr "串口 REPL"
+
+#: ../../en/get-started/startup.rst:65
+msgid "Connect your device with a USB data cable and open its serial port in a terminal or with ``mpremote connect PORT repl``. Close the UiFlow2 serial connection first if it is using that port."
+msgstr "用 USB 数据线连接设备，在串口终端中打开设备端口，也可执行 ``mpremote connect PORT repl``。如果 UiFlow2 网页占用了该端口，先断开网页的串口连接。"
+
+#: ../../en/get-started/startup.rst:68
+msgid "Press ``Ctrl+C`` to interrupt the running program and show the MicroPython ``>>>`` prompt. Press ``Ctrl+D`` at the prompt to soft-reset and apply the saved boot option again."
+msgstr "按 ``Ctrl+C`` 中断当前程序，进入 MicroPython 的 ``>>>`` 提示符。此时按 ``Ctrl+D`` 会软重启，再次应用已保存的启动选项。"
+
+#: ../../en/get-started/startup.rst:77
+msgid "Serial connection"
+msgstr "串口连接方式"
+
+#: ../../en/get-started/startup.rst:78
+msgid "Basic, Fire, Core2, StickC series"
+msgstr "Basic、Fire、Core2 和 StickC 系列"
+
+#: ../../en/get-started/startup.rst:79
+msgid "Open the USB-to-UART serial port at 115200 baud, 8 data bits, no parity, and one stop bit."
+msgstr "打开 USB 转 UART 对应的串口，使用 115200 波特率、8 数据位、无校验、1 停止位。"
+
+#: ../../en/get-started/startup.rst:82
+msgid "Open the USB serial port exposed by the running UiFlow2 firmware. The port can have a different name in download mode."
+msgstr "打开 UiFlow2 固件运行时提供的 USB 串口。进入下载模式后，端口名称可能变化。"
+
+#: ../../en/get-started/startup.rst:84
+msgid "Other boards and modules"
+msgstr "其他板卡和模块"
+
+#: ../../en/get-started/startup.rst:85
+msgid "Use the USB data port or UART connection identified in the board guide. A carrier may provide the serial connector for a module."
+msgstr "使用对应板卡指南中的 USB 数据口或 UART。部分模块通过载板引出串口。"
+
+#: ../../en/get-started/startup.rst:89
+msgid "Returning to the Startup Menu"
+msgstr "返回启动菜单"
+
+#: ../../en/get-started/startup.rst:91
+msgid "The following inputs select option ``1`` during boot and keep the saved ``main.py`` available. Hold the input as the device starts."
+msgstr "在开机时持续按住下表中的输入，可切换到启动选项 ``1``，已保存的 ``main.py`` 可继续使用。"
+
+#: ../../en/get-started/startup.rst:97
+msgid "Board"
+msgstr "板卡"
+
+#: ../../en/get-started/startup.rst:98
+msgid "Startup input"
+msgstr "开机时的输入"
+
+#: ../../en/get-started/startup.rst:100
+msgid "The top-left key labeled ``ESC`` on the keyboard."
+msgstr "键盘左上角标有 ``ESC`` 的按键。"
+
+#: ../../en/get-started/startup.rst:104
+msgid "``BtnA`` or ``BtnB``."
+msgstr "``BtnA`` 或 ``BtnB``。"
+
+#: ../../en/get-started/startup.rst:106
+msgid "Touch the screen."
+msgstr "触摸屏幕。"
+
+#: ../../en/get-started/startup.rst:108
+msgid "``BtnA``, ``BtnB``, or ``BtnC``."
+msgstr "``BtnA``、``BtnB`` 或 ``BtnC``。"
+
+#: ../../en/get-started/startup.rst:110
+msgid "See the board guides for individual controls and connectors. :doc:`../controllers/cardputer-adv` · :doc:`../controllers/sticks3` · :doc:`../controllers/stackchan` · :doc:`../controllers/stopwatch` · :doc:`../controllers/corematrix`"
+msgstr "按键和接口详情见各板卡指南。:doc:`../controllers/cardputer-adv` · :doc:`../controllers/sticks3` · :doc:`../controllers/stackchan` · :doc:`../controllers/stopwatch` · :doc:`../controllers/corematrix`"

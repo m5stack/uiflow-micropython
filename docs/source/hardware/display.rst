@@ -246,6 +246,81 @@ when the target device has no PSRAM. Direct drawing remains appropriate for a si
 small update that does not expose intermediate frame states. For multi-step graphics,
 sprites, gauges, or animation frames, prefer the canvas-and-single-``push()`` pattern.
 
+.. _display-font-availability:
+
+Built-in Fonts
+--------------
+
+The table lists the font names available through ``M5.Lcd.FONTS`` in the
+default UiFlow2 firmware. A size of 18 corresponds to ``Montserrat18``.
+The same font objects are available through ``M5.Display.FONTS``.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 65 22 13
+
+    * - Firmware targets
+      - ``Montserrat`` sizes
+      - CJK fonts
+    * - AirQ, Atom EchoS3R, AtomS3, AtomS3 Lite, AtomS3R, AtomS3R-CAM, AtomS3U,
+        Basic, Capsule, Cardputer, Cardputer Adv, ChainCaptain, Core2, CoreS3, Dial,
+        DinMeter, DualKey, Fire, Paper, PaperColor, PaperDIY, PaperS3, PowerHub,
+        StackChan, StamPLC, StampP4, StampP4X, StamP4X Hub, StampS3, StampS3Bat,
+        StampS3Mini, Station, StickC Plus2, StickS3, StopWatch, Tough, ToughC5,
+        Nesso N1
+      - 12, 14, 16, 18, 24, 40, 44, 48
+      - Alibaba
+    * - Atom Echo, Atom Lite, Atom Matrix, AtomU, Basic (4 MB), CoreInk, CoreMatrix,
+        NanoC6, Stamp PICO, StampC5, StampC6, StickC, StickC Plus
+      - 12, 14, 16, 18, 24, 40, 44, 48
+      - —
+    * - CoreP4X, Tab5, Tab5X, Unit PoEP4, Unit PoEP4X
+      - 12, 14, 16, 18, 20, 22, 24, 30, 36, 40, 44, 48
+      - Alibaba
+    * - PaperMono
+      - 12, 14, 16, 18, 20, 24, 36, 40, 44, 48
+      - Alibaba
+    * - Unit C6L
+      - 12, 14, 16, 18, 24, 40, 44, 48
+      - EFont
+
+The Alibaba fonts are ``AlibabaPuHuiTiCN24`` for Chinese, ``AlibabaSansJA24``
+for Japanese, and ``AlibabaSansKR24`` for Korean. Their compatibility names
+are ``EFontCN24``, ``EFontJA24``, and ``EFontKR24``, respectively. Each name
+is available when its font is included in the firmware.
+
+Most builds provide these compatibility aliases for the Latin fonts.
+
+.. list-table::
+    :header-rows: 1
+
+    * - Compatibility names
+      - Font used when the name is available
+    * - ``ASCII7``, ``DejaVu9``
+      - ``Montserrat12``
+    * - ``DejaVu12``
+      - ``Montserrat14``
+    * - ``DejaVu18``
+      - ``Montserrat18``
+    * - ``DejaVu24``
+      - ``Montserrat24``
+    * - ``DejaVu40``
+      - ``Montserrat40``
+    * - ``DejaVu56``
+      - ``Montserrat44``
+    * - ``DejaVu72``
+      - ``Montserrat48``
+
+Unit C6L includes the original ASCII7, DejaVu, and EFont glyphs. Its
+``Montserrat12``, ``14``, ``16``/``18``/``20``, ``22``/``24``/``30``,
+``36``/``40``, ``44``, and ``48`` names refer to ``DejaVu9``, ``12``, ``18``,
+``24``, ``40``, ``56``, and ``72``, respectively. Its Alibaba names refer to
+the corresponding EFont glyphs.
+
+To check the font names on your installed firmware, run
+``print(dir(M5.Lcd.FONTS))`` after importing ``M5``.
+
+
 **API**
 -------
 
@@ -476,53 +551,8 @@ in the Canvas examples are separate drawing targets.
 
         Set the font for the display.
 
-        :param font: support built-in font and font file(e.g., .bin(lvgl binary font format) or .vlw(Processing font format)). The following built-in fonts are available:
-
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | Font Name                           | Status          | Alternatives                        | Unsupported Devices                                          |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.ASCII7                 | |N| Deprecated  | M5.Lcd.FONTS.Montserrat12           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu9                | |N| Deprecated  | M5.Lcd.FONTS.Montserrat12           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu12               | |N| Deprecated  | M5.Lcd.FONTS.Montserrat14           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu18               | |N| Deprecated  | M5.Lcd.FONTS.Montserrat18           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu24               | |N| Deprecated  | M5.Lcd.FONTS.Montserrat24           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu40               | |N| Deprecated  | M5.Lcd.FONTS.Montserrat40           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu56               | |N| Deprecated  | M5.Lcd.FONTS.Montserrat44           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.DejaVu72               | |N| Deprecated  | M5.Lcd.FONTS.Montserrat48           |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.EFontCN24              | |N| Deprecated  | M5.Lcd.FONTS.AlibabaPuHuiTiCN24     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.EFontJA24              | |N| Deprecated  | M5.Lcd.FONTS.AlibabaSansJA24        |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.EFontKR24              | |N| Deprecated  | M5.Lcd.FONTS.AlibabaSansKR24        |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat12           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat14           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat16           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat18           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat24           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat40           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.Montserrat48           | |S| Recommended |                                     |                                                              |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
-            | M5.Lcd.FONTS.AlibabaPuHuiTiCN24     | |S| Recommended |                                     | M5STACK_StickC_PLUS, M5STACK_CoreInk, M5STACK_StickC,        |
-            +-------------------------------------+-----------------+-------------------------------------+                                                              +
-            | M5.Lcd.FONTS.AlibabaSansJA24        | |S| Recommended |                                     | M5STACK_Atom_Lite, M5STACK_Stamp_PICO, M5STACK_Atom_Matrix,  |
-            +-------------------------------------+-----------------+-------------------------------------+                                                              +
-            | M5.Lcd.FONTS.AlibabaSansKR24        | |S| Recommended |                                     | M5STACK_AtomU, M5STACK_Atom_Echo, M5STACK_NanoC6             |
-            +-------------------------------------+-----------------+-------------------------------------+--------------------------------------------------------------+
+        :param font: a built-in font object or a path to a ``.bin`` or ``.vlw`` font file.
+            See :ref:`display-font-availability` for firmware support.
 
         UiFlow2 Code Block:
 
@@ -532,7 +562,7 @@ in the Canvas examples are separate drawing targets.
 
             .. code-block:: python
 
-                M5.Lcd.setFont(M5.Lcd.FONTS.DejaVu18)
+                M5.Lcd.setFont(M5.Lcd.FONTS.Montserrat18)
 
     .. method:: drawString(text, x, y, font=None)
 
@@ -547,7 +577,8 @@ in the Canvas examples are separate drawing targets.
             current font for subsequent drawing operations.
         :returns: ``None``. The Python wrapper does not return the drawn width.
 
-        To use a font file, load it with ``setFont()`` first and omit the
+        Set the text colors with ``M5.Lcd.setTextColor()``. To use a font
+        file, load it with ``setFont()`` first and omit the
         ``font`` argument. To measure a string, use ``textWidth()``.
 
         MicroPython Code Block:

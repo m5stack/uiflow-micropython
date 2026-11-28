@@ -58,16 +58,21 @@ fallback, and SH200Q at 0x6C. Magnetometers are BMM150 at 0x10 and AK8963 at
 0x0C. On the AtomS3R series, BMM150 is connected through the BMI270 auxiliary
 bus.
 
+.. _imu-axis-directions:
+
 Coordinate Axes
 ---------------
 
 M5Unified aligns the sensor axes so that ``getAccel()``, ``getGyro()``, and
 ``getMag()`` use the same right-handed coordinate system. Positive angular
-velocity follows the right-hand rule around each axis.
+velocity follows the right-hand rule around each axis. Point your right
+thumb along the positive axis. Your fingers curl in the direction of
+positive rotation.
 
 On controllers with a built-in display, use the display in its default
 orientation as a reference. Changing the display rotation in software leaves
-the IMU axes fixed relative to the hardware.
+the IMU axes fixed relative to the hardware. For CoreS3, face the display
+with the camera edge at the bottom.
 
 * **+X** points toward the right edge of the display.
 * **+Y** points toward the top edge of the display.
@@ -173,6 +178,10 @@ Methods
 .. method:: IMU.getMag() -> tuple[float, float, float]
 
     Get the tuple of x, y, and z values of the magnetometer.
+
+    The scale depends on the sensor. For the BMM150, the driver applies
+    the offsets and scales the readings by ``10 × 4912 / 32760``. Use a
+    calibrated conversion for values in µT.
 
     Check the Magnetometer column in the support table above. On controllers
     without a magnetometer, the returned values do not represent a magnetic

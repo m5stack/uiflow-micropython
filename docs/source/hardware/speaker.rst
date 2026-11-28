@@ -106,6 +106,21 @@ UIFLOW2 Example:
 
     :download:`poweron_2_5s.wav <../../../examples/hardware/speaker/poweron_2_5s.wav>`
 
+.. _speaker-pcm-playback:
+
+PCM Playback
+------------
+
+Use ``M5.Speaker.tone()`` to generate a single tone, ``M5.Speaker.playWav()``
+to play a complete WAV file buffered in memory, or ``M5.Speaker.playRaw()``
+to play PCM samples without a file header. ``M5.Speaker.playWavFile()``
+takes the path to a WAV file on the device.
+
+Use a board with PCM playback, such as CoreS3, Core2, Cardputer,
+Cardputer Adv, or StickS3. See :meth:`Speaker.playRaw` for a 440 Hz
+example using a signed 16-bit buffer.
+
+
 class Speaker
 -------------
 
