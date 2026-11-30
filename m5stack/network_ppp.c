@@ -66,21 +66,21 @@ typedef struct esp_ppp_netif_glue_t {
 
 typedef struct _ppp_if_obj_t {
     base_if_obj_t base;
-    // mp_obj_base_t base;
     bool active;
-    bool connected;
+    volatile bool connected;
     volatile bool clean_close;
     mp_obj_t stream;
     volatile TaskHandle_t client_task_handle;
-    esp_ppp_netif_glue_t *netif_glue;
+    esp_ppp_netif_glue_t netif_glue;
+    esp_event_handler_instance_t status_handler;
     bool deinited;
 } ppp_if_obj_t;
 
-const mp_obj_type_t esp_network_ppp_lwip_type;
-
-void on_ppp_changed(void *arg, esp_event_base_t event_base, int32_t event_id, void *event_data) {
+static void on_ppp_changed(void *arg, esp_event_base_t event_base, int32_t event_id, void *event_data) {
     ppp_if_obj_t *self = (ppp_if_obj_t *)arg;
-    // esp_netif_t *netif = (esp_netif_t *)event_data;
+    if (event_data == NULL || *(esp_netif_t **)event_data != self->base.netif) {
+        return;
+    }
 
     ESP_LOGI(TAG, "PPP state changed event %" PRId32, event_id);
     switch (event_id) {
@@ -155,7 +155,10 @@ static esp_err_t esp_ppp_post_attach(esp_netif_t *esp_netif, void *args) {
         .handle = netif_glue,
         .transmit = esp_ppp_transmit,
     };
-    ESP_ERROR_CHECK(esp_netif_set_driver_config(esp_netif, &driver_ifconfig));
+    esp_err_t err = esp_netif_set_driver_config(esp_netif, &driver_ifconfig);
+    if (err != ESP_OK) {
+        return err;
+    }
 
     // check if PPP error events are enabled, if not, do enable the error occurred/state changed
     // to notify the modem layer when switching modes
@@ -163,37 +166,28 @@ static esp_err_t esp_ppp_post_attach(esp_netif_t *esp_netif, void *args) {
     ppp_config.ppp_phase_event_enabled = true;    // assuming phase enabled, as earlier IDFs
     ppp_config.ppp_error_event_enabled = false;   // don't provide cfg getters so we enable both events
     #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(4, 4, 0)
-    esp_netif_ppp_get_params(esp_netif, &ppp_config);
+    err = esp_netif_ppp_get_params(esp_netif, &ppp_config);
+    if (err != ESP_OK) {
+        return err;
+    }
     #endif // ESP-IDF >= v4.4
     if (!ppp_config.ppp_error_event_enabled) {
         ppp_config.ppp_error_event_enabled = true;
-        esp_netif_ppp_set_params(esp_netif, &ppp_config);
+        return esp_netif_ppp_set_params(esp_netif, &ppp_config);
     }
 
     return ESP_OK;
 }
 
-esp_ppp_netif_glue_t *esp_ppp_new_netif_glue(ppp_if_obj_t *self) {
-    ESP_LOGI(TAG, "create netif glue");
-    esp_ppp_netif_glue_t *netif_glue = m_malloc0(sizeof(esp_ppp_netif_glue_t));
-    if (!netif_glue) {
-        ESP_LOGE(TAG, "create netif glue failed");
-        return NULL;
-    }
-    netif_glue->stream = self->stream;
-    netif_glue->base.post_attach = esp_ppp_post_attach;
-    ESP_ERROR_CHECK(esp_event_handler_register(NETIF_PPP_STATUS, ESP_EVENT_ANY_ID, &on_ppp_changed, self));
-    // ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, ESP_EVENT_ANY_ID, on_modem_event, self));
-    // ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_PPP_GOT_IP, esp_netif_action_connected, ppp_netif));
-    // ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_PPP_LOST_IP, esp_netif_action_disconnected, ppp_netif));
-    return netif_glue;
-}
-
-
-static mp_obj_t ppp_make_new(mp_obj_t stream) {
+static mp_obj_t ppp_make_new(const mp_obj_type_t *type, size_t n_args, size_t n_kw, const mp_obj_t *args) {
+    mp_arg_check_num(n_args, n_kw, 1, 1, false);
+    mp_obj_t stream = args[0];
     mp_get_stream_raise(stream, MP_STREAM_OP_READ | MP_STREAM_OP_WRITE);
 
-    ppp_if_obj_t *self = mp_obj_malloc_with_finaliser(ppp_if_obj_t, &esp_network_ppp_lwip_type);
+    ppp_if_obj_t *self = mp_obj_malloc_with_finaliser(ppp_if_obj_t, type);
+    // Keep the finaliser inert until both the interface and handler are ready.
+    self->deinited = true;
+    self->status_handler = NULL;
     self->stream = stream;
     self->active = false;
     self->connected = false;
@@ -202,15 +196,29 @@ static mp_obj_t ppp_make_new(mp_obj_t stream) {
 
     esp_netif_config_t cfg = ESP_NETIF_DEFAULT_PPP();
     self->base.netif = esp_netif_new(&cfg);
-    self->netif_glue = esp_ppp_new_netif_glue(self);
-    if (esp_netif_attach(self->base.netif, self->netif_glue) != ESP_OK) {
-        mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("esp_netif_attach failed"));
+    if (self->base.netif == NULL) {
+        mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("esp_netif_new failed"));
+    }
+
+    // The adapter has the same lifetime as the PPP object.
+    self->netif_glue = (esp_ppp_netif_glue_t) {
+        .base = { .post_attach = esp_ppp_post_attach },
+        .stream = stream,
+    };
+    esp_err_t err = esp_netif_attach(self->base.netif, &self->netif_glue);
+    if (err == ESP_OK) {
+        err = esp_event_handler_instance_register(NETIF_PPP_STATUS, ESP_EVENT_ANY_ID,
+            on_ppp_changed, self, &self->status_handler);
+    }
+    if (err != ESP_OK) {
+        esp_netif_destroy(self->base.netif);
+        self->base.netif = NULL;
+        check_esp_err(err);
     }
     self->deinited = false;
 
     return MP_OBJ_FROM_PTR(self);
 }
-MP_DEFINE_CONST_FUN_OBJ_1(esp_network_ppp_make_new_obj, ppp_make_new);
 
 static void pppos_client_task(void *self_in) {
     ppp_if_obj_t *self = (ppp_if_obj_t *)self_in;
@@ -236,6 +244,9 @@ static mp_obj_t ppp_active(size_t n_args, const mp_obj_t *args) {
 
     if (n_args > 1) {
         if (mp_obj_is_true(args[1])) {
+            if (self->deinited) {
+                mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("PPP deinitialized"));
+            }
             if (self->active) {
                 return mp_const_true;
             }
@@ -326,10 +337,17 @@ static mp_obj_t ppp_delete(mp_obj_t self_in) {
     if (self->deinited) {
         return mp_const_none;
     }
-    mp_obj_t args[] = {self, mp_const_false};
+    mp_obj_t args[] = {self_in, mp_const_false};
     ppp_active(2, args);
+    // The close handshake still needs PPP status events until the worker stops.
+    esp_err_t err = esp_event_handler_instance_unregister(NETIF_PPP_STATUS, ESP_EVENT_ANY_ID,
+        self->status_handler);
+    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
+        check_esp_err(err);
+    }
+    self->status_handler = NULL;
     esp_netif_destroy(self->base.netif);
-    m_free(self->netif_glue);
+    self->base.netif = NULL;
     self->deinited = true;
     return mp_const_none;
 }
@@ -404,6 +422,7 @@ MP_DEFINE_CONST_OBJ_TYPE(
     esp_network_ppp_lwip_type,
     MP_QSTR_PPP,
     MP_TYPE_FLAG_NONE,
+    make_new, ppp_make_new,
     locals_dict, &ppp_if_locals_dict
     );
 
