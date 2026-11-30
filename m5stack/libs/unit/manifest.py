@@ -79,6 +79,7 @@ package(
         "laser_rx.py",
         "laser_tx.py",
         "lcd.py",
+        "lcd_plus.py",
         "light.py",
         "limit.py",
         "lora_e220_433.py",

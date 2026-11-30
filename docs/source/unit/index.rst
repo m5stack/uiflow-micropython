@@ -79,6 +79,7 @@ For compatible firmware and host interfaces, see
     laser_rx.rst
     laser_tx.rst
     lcd.rst
+    lcd_plus.rst
     light.rst
     limit.rst
     lora_e220.rst

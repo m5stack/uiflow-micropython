@@ -81,6 +81,7 @@ _attrs = {
     "KMeterUnit": "kmeter",
     "LaserRXUnit": "laser_rx",
     "LaserTXUnit": "laser_tx",
+    "LCDPlusUnit": "lcd_plus",
     "LCDUnit": "lcd",
     "LightUnit": "light",
     "LIMITUnit": "limit",
