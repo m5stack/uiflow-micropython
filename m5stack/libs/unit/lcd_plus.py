@@ -67,6 +67,76 @@ class LCDPlusUnit:
         """
         return self._display
 
+    def get_encoder_position(self) -> int:
+        """Get the current rotary encoder position.
+
+        :returns: Signed 32-bit count from -2147483648 to 2147483647. Each
+            detent changes the position by two counts.
+        :rtype: int
+        :raises OSError: The position could not be read.
+        """
+        return self.read_encoder_state()["position"]
+
+    def set_encoder_position(self, position: int) -> None:
+        """Set the position and clear the event queue, overflow and pending click.
+
+        :param int position: Signed 32-bit position in encoder edges, from
+            -2147483648 to 2147483647. Each detent corresponds to two edges.
+        :returns: None.
+        :raises TypeError: The position is not an integer.
+        :raises ValueError: The position is outside the supported range.
+        :raises OSError: The command could not be sent.
+        """
+        self._check_int(position, "position", -2147483648, 2147483647)
+        self._write(struct.pack(">Bi", _SET_ENCODER_POSITION, position))
+
+    def read_event(self) -> dict | None:
+        """Read and remove the next encoder or button event.
+
+        Call from a single application loop. Successive calls return events
+        in the order the Unit recorded them.
+
+        :returns: ``None`` when no event is waiting. Otherwise, a dictionary
+            with ``type`` (an ``EVENT_*`` constant), ``delta`` (signed count
+            change, 0 for a button event), and ``position`` (signed 32-bit
+            count when the event occurred).
+        :rtype: dict or None
+        :raises OSError: The event could not be read or acknowledged.
+        """
+        event = self.peek_event()
+        if event is None:
+            return None
+        self.acknowledge_event(event.pop("sequence"))
+        del event["flags"]
+        return event
+
+    def get_long_press_ms(self) -> int:
+        """Get the configured long-press threshold.
+
+        :returns: Threshold in milliseconds, from 500 to 5000. The startup
+            value is 500 ms.
+        :rtype: int
+        :raises OSError: The configuration could not be read.
+        """
+        return struct.unpack(">H", self._read(_READ_BUTTON_CONFIG, 2))[0]
+
+    def set_long_press_ms(self, ms: int) -> None:
+        """Set and verify the long-press threshold for subsequent presses.
+
+        The setting lasts until the Unit is reset. A press in progress uses the
+        threshold captured when it began.
+
+        :param int ms: Threshold in milliseconds, from 500 to 5000.
+        :returns: None.
+        :raises TypeError: The threshold is not an integer.
+        :raises ValueError: The threshold is outside the supported range.
+        :raises OSError: The new threshold could not be written or verified.
+        """
+        self._check_int(ms, "ms", 500, 5000)
+        self._write(struct.pack(">BH", _SET_BUTTON_CONFIG, ms))
+        if self.get_long_press_ms() != ms:
+            raise OSError("LCD Plus long-press threshold verification failed")
+
     def read_encoder_state(self) -> dict:
         """Read a snapshot of the encoder state.
 
@@ -126,46 +196,6 @@ class LCDPlusUnit:
         """
         self._check_int(sequence, "sequence", 0, 65535)
         self._write(struct.pack(">BH", _ACKNOWLEDGE_EVENT, sequence))
-
-    def set_encoder_position(self, position: int) -> None:
-        """Set the position and clear the event queue, overflow and pending click.
-
-        :param int position: Signed 32-bit position in encoder edges, from
-            -2147483648 to 2147483647. Each detent corresponds to two edges.
-        :returns: None.
-        :raises TypeError: The position is not an integer.
-        :raises ValueError: The position is outside the supported range.
-        :raises OSError: The command could not be sent.
-        """
-        self._check_int(position, "position", -2147483648, 2147483647)
-        self._write(struct.pack(">Bi", _SET_ENCODER_POSITION, position))
-
-    def get_long_press_ms(self) -> int:
-        """Get the configured long-press threshold.
-
-        :returns: Threshold in milliseconds, from 500 to 5000. The startup
-            value is 500 ms.
-        :rtype: int
-        :raises OSError: The configuration could not be read.
-        """
-        return struct.unpack(">H", self._read(_READ_BUTTON_CONFIG, 2))[0]
-
-    def set_long_press_ms(self, ms: int) -> None:
-        """Set and verify the long-press threshold for subsequent presses.
-
-        The setting lasts until the Unit is reset. A press in progress uses the
-        threshold captured when it began.
-
-        :param int ms: Threshold in milliseconds, from 500 to 5000.
-        :returns: None.
-        :raises TypeError: The threshold is not an integer.
-        :raises ValueError: The threshold is outside the supported range.
-        :raises OSError: The new threshold could not be written or verified.
-        """
-        self._check_int(ms, "ms", 500, 5000)
-        self._write(struct.pack(">BH", _SET_BUTTON_CONFIG, ms))
-        if self.get_long_press_ms() != ms:
-            raise OSError("LCD Plus long-press threshold verification failed")
 
     @staticmethod
     def _check_int(value, name, minimum, maximum):

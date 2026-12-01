@@ -99,10 +99,16 @@ class LCDPlusUnitTests(unittest.TestCase):
         )
         self.assertEqual(self.i2c.calls, [("read", 0x3E, 0xB0, 8)])
 
+    def test_get_encoder_position_reads_one_signed_count(self):
+        self.i2c.response = b"\x87\x40\xff\xff\xff\xfe\xff\xff"
+        self.assertEqual(self.lcd.get_encoder_position(), -2)
+        self.assertEqual(self.i2c.calls, [("read", 0x3E, 0xB0, 8)])
+
     def test_empty_event_is_identified_by_type(self):
         self.i2c.response = b"\x00\x00\xff\xff\x00\x00\x00\x00\x00\x08"
         self.assertIsNone(self.lcd.peek_event())
-        self.assertEqual(self.i2c.calls, [("read", 0x3E, 0xB1, 10)])
+        self.assertIsNone(self.lcd.read_event())
+        self.assertEqual(self.i2c.calls, [("read", 0x3E, 0xB1, 10)] * 2)
 
     def test_peek_and_explicit_ack_at_sequence_wrap(self):
         self.i2c.response = b"\x01\x04\xff\xff\xff\xff\xff\xff\xff\xf6"
@@ -124,6 +130,36 @@ class LCDPlusUnitTests(unittest.TestCase):
         self.assertEqual((event["type"], event["sequence"]), (LCDPlusUnit.EVENT_PRESS, 0))
         self.assertIsNone(self.lcd.acknowledge_event(event["sequence"]))
         self.assertEqual(self.i2c.calls[-1], ("write", 0x3E, b"\xb2\x00\x00"))
+
+    def test_read_event_returns_action_and_acknowledges_sequence(self):
+        self.i2c.response = b"\x01\x04\xff\xff\xff\xff\xff\xff\xff\xf6"
+        self.assertEqual(
+            self.lcd.read_event(),
+            {"type": LCDPlusUnit.EVENT_ROTATE, "delta": -1, "position": -10},
+        )
+        self.i2c.response = b"\x06\x04\x00\x00\x00\x00\xff\xff\xff\xf6"
+        self.assertEqual(
+            self.lcd.read_event(),
+            {"type": LCDPlusUnit.EVENT_DOUBLE_CLICK, "delta": 0, "position": -10},
+        )
+        self.assertEqual(
+            self.i2c.calls,
+            [
+                ("read", 0x3E, 0xB1, 10),
+                ("write", 0x3E, b"\xb2\xff\xff"),
+                ("read", 0x3E, 0xB1, 10),
+                ("write", 0x3E, b"\xb2\x00\x00"),
+            ],
+        )
+
+    def test_read_event_raises_if_acknowledgment_is_incomplete(self):
+        self.i2c.response = b"\x04\x04\x00\x09\x00\x00\x00\x00\x00\x00"
+        self.i2c.write_count = 2
+        with self.assertRaisesRegex(OSError, "incomplete"):
+            self.lcd.read_event()
+        self.assertEqual(
+            self.i2c.calls, [("read", 0x3E, 0xB1, 10), ("write", 0x3E, b"\xb2\x00\x09")]
+        )
 
     def test_signed_position_boundary_frames(self):
         self.assertIsNone(self.lcd.set_encoder_position(-2147483648))
@@ -169,7 +205,7 @@ class LCDPlusUnitTests(unittest.TestCase):
     def test_read_failure_never_sends_ack(self):
         self.i2c.response = b"\x01"
         with self.assertRaisesRegex(OSError, "incomplete"):
-            self.lcd.peek_event()
+            self.lcd.read_event()
         self.i2c.response = OSError("I2C timeout")
         with self.assertRaisesRegex(OSError, "I2C timeout"):
             self.lcd.read_encoder_state()

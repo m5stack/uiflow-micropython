@@ -423,7 +423,6 @@ mp_obj_t m5_add_display(mp_obj_t i2c_bus_in, mp_obj_t addr_in, mp_obj_t dict) {
                 M5UnitLCD dsp(cfg);
                 if (dsp.init()) {
                     M5.addDisplay(dsp);
-                    mp_printf(&mp_plat_print, "unit_lcd added\n");
                 } else {
                     mp_raise_msg_varg(&mp_type_OSError, MP_ERROR_TEXT("LCD Unit init failed"));
                 }
