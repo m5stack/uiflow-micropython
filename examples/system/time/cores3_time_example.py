@@ -19,9 +19,9 @@ def setup():
 
     M5.begin()
     Widgets.fillScreen(0x222222)
-    label0 = Widgets.Label("GMT-0 time:", 2, 20, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
+    label0 = Widgets.Label("UTC", 2, 20, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
     label1 = Widgets.Label("label1", 2, 60, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
-    label2 = Widgets.Label("GMT-2 time:", 2, 100, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
+    label2 = Widgets.Label("UTC-08:00", 2, 100, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
     label3 = Widgets.Label("label3", 2, 140, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
 
     time.timezone("GMT0")

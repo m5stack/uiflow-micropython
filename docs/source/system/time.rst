@@ -23,7 +23,8 @@ by following means:
 
 * By a backup battery (which may be an additional, optional component for
   a particular board).
-* Using networked time protocol (requires setup by a port/user).
+* Using a networked time protocol, for example :doc:`ntptime` (requires a
+  network connection).
 * Set manually by a user on each power-up (many boards then maintain
   RTC time across hard resets, though some may require setting it again
   in such case).
@@ -31,6 +32,9 @@ by following means:
 If actual calendar time is not maintained with a system/MicroPython RTC,
 functions below which require reference to current absolute time may
 behave not as expected.
+
+The CoreS3 example displays UTC first and then UTC-08:00. It leaves the
+current session at UTC-08:00 without changing the saved time zone.
 
 Micropython Example:
 
@@ -42,6 +46,9 @@ UIFLOW2 Example:
 
     |example.png|
 
+    Download :download:`cores3_time_example.m5f2 <../../../examples/system/time/cores3_time_example.m5f2>`
+    to use the project that matches the code above.
+
 .. only:: builder_html
 
     |cores3_time_example.m5f2|
@@ -51,18 +58,26 @@ Functions
 
 .. function:: timezone([tz])
 
-    With no argument, or with ``tz=None``, return the current ``TZ`` string.
-    Return ``None`` if no time zone has been configured in the current runtime.
-    A time zone restored from saved settings also counts as configured.
+    With no argument or with ``tz=None``, return the current time zone.
+    UiFlow2 restores the saved zone at startup and uses ``"GMT+8"`` if
+    there is no saved value. Before any zone has been set, the function
+    returns ``None``.
 
     UIFLOW2:
 
         |timezone.png|
 
-    Pass in a time zone string to set the time zone. The value of ``tz`` can be
-    found at this `link <tz_database_>`_.
-    Setting the time zone returns ``None`` and saves the setting for later boots.
-    Passing ``None`` only reads the setting; it does not clear it.
+    Pass a fixed-offset time zone string to set the zone. ``"GMT+8"`` means
+    UTC+08:00 and ``"GMT-5"`` means UTC-05:00; an optional minute part is
+    accepted, for example ``"GMT+5:30"``. Only fixed offsets are supported:
+    IANA zone names such as ``"Asia/Shanghai"`` are not interpreted by the
+    firmware.
+
+    Setting a zone returns ``None``. It changes local time for the current
+    session only. To save a zone for later boots, use :meth:`RTC.timezone`
+    as described in :doc:`../hardware/rtc`.
+
+    Passing ``None`` reads the current setting and leaves it unchanged.
 
     UIFLOW2:
 
@@ -99,11 +114,19 @@ Functions
 
         |localtime.png|
 
-.. function:: mktime()
+.. function:: mktime(t)
 
-    This is inverse function of localtime. It's argument is a full 8-tuple
-    which expresses a time as per localtime. It returns an integer which is
-    the number of seconds since Jan 1, 1970.
+    Convert a UTC date and time to an integer number of seconds since
+    1970-01-01 00:00:00 UTC. Pass the 8-item tuple returned by :func:`gmtime`.
+    A 9-item tuple is also accepted. Only the first six fields are used,
+    in the order ``(year, month, mday, hour, minute, second)``.
+
+    .. note::
+
+        This firmware interprets the fields as UTC even when you pass
+        the result of :func:`localtime`. For example, at UTC+08:00,
+        ``mktime(localtime(t))`` gives ``t + 28800`` for a timestamp ``t`` in
+        whole seconds. Use ``mktime(gmtime(t))`` to recover ``t``.
 
     UIFLOW2:
 

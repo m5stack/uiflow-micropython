@@ -1,0 +1,155 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016 - 2026 M5Stack Technology Co., Ltd
+# This file is distributed under the same license as the UIFlow2 Programming
+# Guide package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: UIFlow2 Programming Guide \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 17:30+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../source/system/ntptime.rst:2
+msgid ":mod:`ntptime` -- NTP time synchronization"
+msgstr ":mod:`ntptime` —— NTP 时间同步"
+
+#: ../../source/system/ntptime.rst:9
+msgid ""
+"The ``ntptime`` module gets UTC time from an NTP server over UDP. "
+"Standard UiFlow2 firmware includes the module from ``micropython-lib``."
+msgstr ""
+"``ntptime`` 模块通过 UDP 向 NTP 服务器查询 UTC 时间。标准 UiFlow2 固件内置了 ``micropython-"
+"lib`` 提供的此模块。"
+
+#: ../../source/system/ntptime.rst:14
+msgid ""
+"The standard CoreP4X image uses a separate manifest that omits "
+"``ntptime``. On this image, ``import ntptime`` raises ``ImportError`` "
+"unless you install the module separately."
+msgstr ""
+"CoreP4X 的标准固件使用独立的模块清单，未内置 ``ntptime``。如果没有另外安装该模块，执行 ``import ntptime`` "
+"会抛出 ``ImportError``。"
+
+#: ../../source/system/ntptime.rst:18
+msgid ""
+"Connect to a network before calling :func:`ntptime.settime`. It sets the "
+"RTC to UTC. Use :func:`time.timezone` to select a local offset for the "
+"current session or :meth:`RTC.timezone` to save it across restarts. Read "
+"local time with :func:`time.localtime`."
+msgstr ""
+"请先连接网络，再调用 :func:`ntptime.settime` 将 RTC 设为 UTC 时间。使用 "
+":func:`time.timezone` 设置当前运行期间的本地时区偏移，使用 :meth:`RTC.timezone` "
+"保存设置以便重启后恢复。调用 :func:`time.localtime` 读取本地时间。"
+
+#: ../../source/system/ntptime.rst:24
+msgid "Configuration"
+msgstr "配置"
+
+#: ../../source/system/ntptime.rst:26
+msgid "Set ``host`` and ``timeout`` on the module before making a query."
+msgstr "查询前，直接设置模块的 ``host`` 和 ``timeout`` 属性。"
+
+#: ../../source/system/ntptime.rst:35
+msgid ""
+"The timeout applies to UDP socket operations. Wi-Fi connection and DNS "
+"lookup are separate steps with their own timing."
+msgstr "该超时只适用于 UDP 套接字操作。连接 Wi-Fi 和 DNS 解析的耗时不计入此超时。"
+
+#: ../../source/system/ntptime.rst:40
+msgid ""
+"Use a trusted time server. The module reads the transmit timestamp "
+"without fully validating the reply. A malformed reply can set the clock "
+"to an incorrect date even when no exception is raised."
+msgstr "请选择可信的时间服务器。模块读取服务器发送时间戳时不会完整校验响应。即使没有抛出异常，格式错误的响应也可能使设备时间出错。"
+
+#: ../../source/system/ntptime.rst:45
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
+
+#: ../../source/system/ntptime.rst:47
+msgid ""
+"Replace the Wi-Fi credentials with your own. The example reuses an "
+"existing connection. When offline, it checks ``wlan.status()``. If the "
+"status is ``network.STAT_CONNECTING``, it waits without calling "
+"``connect()`` again. For any other offline status it calls ``connect()`` "
+"once. It waits up to 15 seconds for Wi-Fi before skipping this sync "
+"attempt."
+msgstr ""
+"请将示例中的 Wi-Fi 名称和密码替换为自己的配置。示例会复用已有连接。未联网时，若 ``wlan.status()`` 返回 "
+"``network.STAT_CONNECTING``，示例会等待连接完成，不重复调用 "
+"``connect()``。在其他未联网状态下，示例会调用一次 ``connect()``。等待 Wi-Fi 的时间上限为 15 "
+"秒，超时就跳过本次校时。"
+
+#: ../../source/system/ntptime.rst:94
+msgid ""
+"By default the Wi-Fi driver keeps trying to reconnect in the background. "
+"The 15-second limit only ends the wait in this example. It leaves the "
+"interface active and preserves the configured retry count. If Wi-Fi "
+"connects later, call ``sync_clock()`` again to synchronize the clock."
+msgstr ""
+"默认情况下，Wi-Fi 驱动会在后台持续尝试重连。15 秒超时只会结束示例中的等待，Wi-Fi "
+"接口仍保持启用，重连次数设置也保持不变。稍后连上网络时不会自动校时，需要再次调用 ``sync_clock()``。"
+
+#: ../../source/system/ntptime.rst:100
+msgid "API"
+msgstr "API 参考"
+
+#: ../../source/system/ntptime.rst:104
+msgid ""
+"Query the NTP server and return the current UTC time as an integer number"
+" of seconds since the MicroPython epoch (1970-01-01 on ESP32)."
+msgstr ""
+"查询 NTP 服务器，并以自 MicroPython 时间纪元（ESP32 上为 1970-01-01）起的整数秒数返回当前 UTC 时间。"
+
+#: ../../source/system/ntptime.rst
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../source/system/ntptime.rst:107
+msgid "Seconds since the Epoch."
+msgstr "自时间纪元起的秒数。"
+
+#: ../../source/system/ntptime.rst
+msgid "Return type"
+msgstr "返回类型"
+
+#: ../../source/system/ntptime.rst
+msgid "Raises"
+msgstr "异常"
+
+#: ../../source/system/ntptime.rst:109 ../../source/system/ntptime.rst:119
+msgid "If DNS lookup or a UDP socket operation fails or times out."
+msgstr "DNS 解析失败、UDP 套接字操作失败或超时。"
+
+#: ../../source/system/ntptime.rst:110 ../../source/system/ntptime.rst:120
+msgid "If the reply is too short to unpack the transmit timestamp."
+msgstr "响应过短，无法解析服务器发送时间戳。"
+
+#: ../../source/system/ntptime.rst:114
+msgid ""
+"Query the server and write UTC time to ``machine.RTC()``. The configured "
+"local offset does not affect the value written to the clock."
+msgstr "查询服务器并将 UTC 时间写入 ``machine.RTC()``。本地时区偏移不影响写入时钟的值。"
+
+#: ../../source/system/ntptime.rst:117
+msgid "``None``."
+msgstr "``None``。"
+
+#: ../../source/system/ntptime.rst:125
+msgid "NTP server host name. The default is ``\"pool.ntp.org\"``."
+msgstr "NTP 服务器的主机名，默认为 ``\"pool.ntp.org\"``。"
+
+#: ../../source/system/ntptime.rst:130
+msgid "UDP socket timeout in seconds. The default is ``1`` second."
+msgstr "UDP 套接字的超时时间，单位为秒，默认为 ``1`` 秒。"

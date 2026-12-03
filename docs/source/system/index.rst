@@ -11,6 +11,7 @@ System
     m5ble.rst
     power.rst
     time.rst
+    ntptime.rst
     m5espnow.rst
     wlan.sta.rst
     wlan.ap.rst

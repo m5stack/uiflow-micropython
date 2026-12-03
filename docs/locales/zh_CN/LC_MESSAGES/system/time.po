@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-07 10:35+0800\n"
+"POT-Creation-Date: 2026-12-03 17:30+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,17 +20,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/system/time.rst:2 302a4fe316fd4d28bb72dc8c7928571f
+#: ../../source/system/time.rst:2
 msgid ":mod:`time` -- time related functions"
 msgstr ":mod:`time` —— 与时间相关的函数"
 
-#: ../../source/system/time.rst:9 ba802123713345ad8f4f0b4697b2dd67
+#: ../../source/system/time.rst:9
 msgid ""
 "The ``time`` module provides functions for getting the current time and "
 "date, measuring time intervals, and for delays."
 msgstr "``time`` 模块提供获取当前时间和日期、测量时间间隔以及执行延时的函数。"
 
-#: ../../source/system/time.rst:12 19de9f59d7f84e8499215c1aa4a89209
+#: ../../source/system/time.rst:12
 msgid ""
 "**Time Epoch**: It is January 1, 1970, 00:00:00 (UTC) on all platforms. "
 "Epoch year may be determined with ``gmtime(0)[0]``."
@@ -38,7 +38,7 @@ msgstr ""
 "**时间纪元（Time Epoch）**：在所有平台上都是 1970 年 1 月 1 日 00:00:00（UTC）。可以通过 "
 "``gmtime(0)[0]`` 获取纪元年份。"
 
-#: ../../source/system/time.rst:15 c4ee60460c724ceb94c53b164a898297
+#: ../../source/system/time.rst:15
 msgid ""
 "**Maintaining actual calendar date/time**: This requires a Real Time "
 "Clock (RTC). On systems with underlying OS (including some RTOS), an RTC "
@@ -54,108 +54,141 @@ msgstr ""
 " API 查询日期/时间。而在裸机端口上，系统时间依赖 ``machine.RTC()`` 对象。可以使用 "
 "``machine.RTC().datetime(tuple)`` 函数设置当前日历时间，并通过以下方式进行维持："
 
-#: ../../source/system/time.rst:24 5fe68046c1f448128ecd226c3237526c
+#: ../../source/system/time.rst:24
 msgid ""
 "By a backup battery (which may be an additional, optional component for a"
 " particular board)."
 msgstr "通过后备电池供电（对于某些开发板，这可能是一个额外的可选组件）。"
 
-#: ../../source/system/time.rst:26 ef9c9f9cf2fa42009d3e26fbb095f8e6
-msgid "Using networked time protocol (requires setup by a port/user)."
-msgstr "使用网络时间协议进行同步（需要由端口或用户进行配置）。"
+#: ../../source/system/time.rst:26
+msgid ""
+"Using a networked time protocol, for example :doc:`ntptime` (requires a "
+"network connection)."
+msgstr "使用网络时间协议进行同步，例如 :doc:`ntptime`，使用时需要网络连接。"
 
-#: ../../source/system/time.rst:27 8cb2a74ca9c2429aa78f939de00b04bc
+#: ../../source/system/time.rst:28
 msgid ""
 "Set manually by a user on each power-up (many boards then maintain RTC "
 "time across hard resets, though some may require setting it again in such"
 " case)."
 msgstr "由用户在每次上电时手动设置（许多开发板在硬复位后会保持 RTC 时间，尽管有些板子在这种情况下可能需要重新设置）。"
 
-#: ../../source/system/time.rst:31 adc0910ab665420083daa39f588df0ce
+#: ../../source/system/time.rst:32
 msgid ""
 "If actual calendar time is not maintained with a system/MicroPython RTC, "
 "functions below which require reference to current absolute time may "
 "behave not as expected."
 msgstr "如果系统或 MicroPython 的 RTC 未维护实际日历时间，下面那些需要参考当前绝对时间的函数可能不会按照预期工作。"
 
-#: ../../source/system/time.rst:35 8983e02282a84a5a9c3a06496fc51a43
+#: ../../source/system/time.rst:36
+msgid ""
+"The CoreS3 example displays UTC first and then UTC-08:00. It leaves the "
+"current session at UTC-08:00 without changing the saved time zone."
+msgstr "CoreS3 示例依次显示 UTC 时间和 UTC-08:00 的本地时间。运行后当前时区为 UTC-08:00，已保存的时区不变。"
+
+#: ../../source/system/time.rst:39
 msgid "Micropython Example:"
 msgstr "MicroPython 示例："
 
-#: ../../source/system/time.rst:41 eadbf23420e14d4d9c4b9669e86dea8e
+#: ../../source/system/time.rst:45
 msgid "UIFLOW2 Example:"
 msgstr "UiFlow2 示例："
 
-#: ../../source/system/time.rst:43 6b793b16d2554a44acd632df3dcdc4c4
+#: ../../source/system/time.rst:47
 msgid "|example.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:35 656128fc281446cbaacc5f76390412fb
+#: ../../source/refs/system.time.ref:33
 msgid "example.png"
 msgstr ""
 
-#: ../../source/system/time.rst:47 f2d4919638d74b77a91ad17bc962e3dc
+#: ../../source/system/time.rst:49
+msgid ""
+"Download :download:`cores3_time_example.m5f2 "
+"<../../../examples/system/time/cores3_time_example.m5f2>` to use the "
+"project that matches the code above."
+msgstr ""
+"下载与上述代码对应的图形化工程 :download:`cores3_time_example.m5f2 "
+"<../../../examples/system/time/cores3_time_example.m5f2>`。"
+
+#: ../../source/system/time.rst:54
 msgid "|cores3_time_example.m5f2|"
 msgstr ""
 
-#: ../../source/system/time.rst:50 afb8a4d5e99a4389b4232de8a2b332f6
+#: ../../source/system/time.rst:57
 msgid "Functions"
 msgstr "Functions"
 
-#: ../../source/system/time.rst:54 bd4e33ddb8fa4837b8b92ec49f8201c1
+#: ../../source/system/time.rst:61
 msgid ""
-"When no parameters are passed in, get the current time zone and return "
-"the string of the time zone."
-msgstr "当不传入任何参数时，获取当前时区并返回表示该时区的字符串。"
+"With no argument or with ``tz=None``, return the current time zone. "
+"UiFlow2 restores the saved zone at startup and uses ``\"GMT+8\"`` if "
+"there is no saved value. Before any zone has been set, the function "
+"returns ``None``."
+msgstr ""
+"不传参数或传入 ``tz=None`` 时，返回当前时区。UiFlow2 启动时会恢复已保存的时区，没有保存值时使用 "
+"``\"GMT+8\"``。若当前运行环境尚未设置时区，函数返回 ``None``。"
 
-#: ../../source/system/time.rst:57 ../../source/system/time.rst:64
-#: ../../source/system/time.rst:93 ../../source/system/time.rst:105
-#: ../../source/system/time.rst:118 ../../source/system/time.rst:132
-#: ../../source/system/time.rst:144 ../../source/system/time.rst:170
-#: ../../source/system/time.rst:178 ../../source/system/time.rst:196
-#: ../../source/system/time.rst:226 ../../source/system/time.rst:299
-#: ../../source/system/time.rst:330 ../../source/system/time.rst:339
-#: 045d8852e61d46db81e6fe5b893d7064 362c76cc801f4d7bba3dc756ed56b020
-#: 4851947b874d4c8ebae289ba93c99604 5210271d4357442595bb830725094bc3
-#: 61ab2065ecca42208070dd11272b1c8a 904d2ddceb1e408d81feb503ff55483f
-#: 9c2964c79fc540b8a5c5916a185cae77 aae178d39ab8421581b9da0d76dea278
-#: cf209a5a05bb4637ae0394e196e43586 cf41e5480d4c471fb24c3f0800c8c2ef
-#: e193361d9ecd45d380a27d67045901e5 efb6ef230f4e44f79643853620fa9b37
-#: f55ae04600864761bd40178354da9e1c fa025f26a25e45cfbdc9a1aabd8eb33b
+#: ../../source/system/time.rst:66 ../../source/system/time.rst:82
+#: ../../source/system/time.rst:111 ../../source/system/time.rst:131
+#: ../../source/system/time.rst:144 ../../source/system/time.rst:158
+#: ../../source/system/time.rst:170 ../../source/system/time.rst:196
+#: ../../source/system/time.rst:204 ../../source/system/time.rst:222
+#: ../../source/system/time.rst:252 ../../source/system/time.rst:325
+#: ../../source/system/time.rst:356 ../../source/system/time.rst:365
 msgid "UIFLOW2:"
 msgstr "UIFLOW2："
 
-#: ../../source/system/time.rst:59 d33f167d1d464997a95cc09bc1bf5d63
+#: ../../source/system/time.rst:68
 msgid "|timezone.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:1 eeba57a11b2840f39b4d8342f204dd39
+#: ../../source/refs/system.time.ref:1
 msgid "timezone.png"
 msgstr ""
 
-#: ../../source/system/time.rst:61 a7e5f39a9f4d41d58cefd4f77e1c2fb2
+#: ../../source/system/time.rst:70
 msgid ""
-"Pass in a time zone string to set the time zone. The value of ``tz`` can "
-"be found at this `link <tz_database_>`_."
-msgstr "传入一个时区字符串来设置时区。``tz`` 的可选值可以在此 `链接 <tz_database_>`_ 中找到。"
+"Pass a fixed-offset time zone string to set the zone. ``\"GMT+8\"`` means"
+" UTC+08:00 and ``\"GMT-5\"`` means UTC-05:00; an optional minute part is "
+"accepted, for example ``\"GMT+5:30\"``. Only fixed offsets are supported:"
+" IANA zone names such as ``\"Asia/Shanghai\"`` are not interpreted by the"
+" firmware."
+msgstr ""
+"传入固定偏移的时区字符串来设置时区。``\"GMT+8\"`` 表示 UTC+08:00，``\"GMT-5\"`` 表示 "
+"UTC-05:00；也可以带分钟部分，例如 ``\"GMT+5:30\"``。仅支持固定偏移：固件不会解析 "
+"``\"Asia/Shanghai\"`` 这类 IANA 时区名称。"
 
-#: ../../source/system/time.rst:66 defde03424434e789f8e0113d9f22d02
+#: ../../source/system/time.rst:76
+msgid ""
+"Setting a zone returns ``None``. It changes local time for the current "
+"session only. To save a zone for later boots, use :meth:`RTC.timezone` as"
+" described in :doc:`../hardware/rtc`."
+msgstr ""
+"设置时区时返回 ``None``，仅改变当前运行期间的本地时间换算。若要在重启后恢复时区，请使用 :meth:`RTC.timezone`，详见 "
+":doc:`../hardware/rtc`。"
+
+#: ../../source/system/time.rst:80
+msgid "Passing ``None`` reads the current setting and leaves it unchanged."
+msgstr "传入 ``None`` 只读取当前设置，不会清除时区。"
+
+#: ../../source/system/time.rst:84
 msgid "|timezone1.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:3 a9eaaf1b0ab94b54bfc31b3104afb0da
+#: ../../source/refs/system.time.ref:3
 msgid "timezone1.png"
 msgstr ""
 
-#: ../../source/system/time.rst:68 2fc853a1288b4183adafb6594b415bb8
+#: ../../source/system/time.rst:86
 msgid "|timezone2.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:5 f86141812a334f5dba09589eb45c242b
+#: ../../source/refs/system.time.ref:5
 msgid "timezone2.png"
 msgstr ""
 
-#: ../../source/system/time.rst:73 09ab24bfdc6542688545eaceec16279c
+#: ../../source/system/time.rst:91
 msgid ""
 "Convert the time *secs* expressed in seconds since the Epoch (see above) "
 "into an 8-tuple which contains: ``(year, month, mday, hour, minute, "
@@ -165,90 +198,104 @@ msgstr ""
 "将自时间纪元（见上文）起的秒数 *secs* 转换为一个包含 8 个元素的元组：``(year, month, mday, hour, "
 "minute, second, weekday, yearday)``。如果未提供 *secs* 或其为 None，则使用 RTC 中的当前时间。"
 
-#: ../../source/system/time.rst:79 90ed0867ccc24df987e04f0f5dbe3166
+#: ../../source/system/time.rst:97
 msgid ""
 "The `gmtime()` function returns a date-time tuple in UTC, and "
 "`localtime()` returns a date-time tuple in local time."
 msgstr "`gmtime()` 函数返回 UTC 的日期时间元组，而 `localtime()` 返回本地时间的日期时间元组。"
 
-#: ../../source/system/time.rst:82 ada70a7df3c247f2ac9fb8ab6f3774a1
+#: ../../source/system/time.rst:100
 msgid "The format of the entries in the 8-tuple are:"
 msgstr "该 8 元组中各项的含义如下："
 
-#: ../../source/system/time.rst:84 39536eff90cb414d814e9c414fd6e218
+#: ../../source/system/time.rst:102
 msgid "year includes the century (for example 2014)."
 msgstr "year 含有世纪信息（例如 2014）。"
 
-#: ../../source/system/time.rst:85 901416316c904ede8e3ef0f47ff720b6
+#: ../../source/system/time.rst:103
 msgid "month   is 1-12"
 msgstr "month 的取值范围为 1–12。"
 
-#: ../../source/system/time.rst:86 94b96b9ccbbb4290869427139d52bd51
+#: ../../source/system/time.rst:104
 msgid "mday    is 1-31"
 msgstr "mday 的取值范围为 1–31。"
 
-#: ../../source/system/time.rst:87 c880ed9ccfa94af68878689ce695e8a9
+#: ../../source/system/time.rst:105
 msgid "hour    is 0-23"
 msgstr "hour 的取值范围为 0–23。"
 
-#: ../../source/system/time.rst:88 dd4209c3ad014e058ef85ba6623add24
+#: ../../source/system/time.rst:106
 msgid "minute  is 0-59"
 msgstr "minute 的取值范围为 0–59。"
 
-#: ../../source/system/time.rst:89 7ae3438e087e4ce3953e481d2a62799e
+#: ../../source/system/time.rst:107
 msgid "second  is 0-59"
 msgstr "second 的取值范围为 0–59。"
 
-#: ../../source/system/time.rst:90 85b8b324ba1f479ebd6c9e04a39b4266
+#: ../../source/system/time.rst:108
 msgid "weekday is 0-6 for Mon-Sun"
 msgstr "weekday 的取值范围为 0–6，分别表示周一到周日。"
 
-#: ../../source/system/time.rst:91 6c1f7dd1225943c7ad76da89067ead8a
+#: ../../source/system/time.rst:109
 msgid "yearday is 1-366"
 msgstr "yearday 的取值范围为 1–366。"
 
-#: ../../source/system/time.rst:95 49f867fee3774a76b2cf4e18e06a2c39
+#: ../../source/system/time.rst:113
 msgid "|gmtime.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:7 8824541973444914aca87624373ce565
+#: ../../source/refs/system.time.ref:7
 msgid "gmtime.png"
 msgstr ""
 
-#: ../../source/system/time.rst:97 3bc6d1a770274ba1b4fa5d24f361cdc3
+#: ../../source/system/time.rst:115
 msgid "|localtime.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:9 28cfeaa68b6d4b938843c7f8268f9ff6
+#: ../../source/refs/system.time.ref:9
 msgid "localtime.png"
 msgstr ""
 
-#: ../../source/system/time.rst:101 736c14122bfe4de4ae4776df8d3a4b4f
+#: ../../source/system/time.rst:119
 msgid ""
-"This is inverse function of localtime. It's argument is a full 8-tuple "
-"which expresses a time as per localtime. It returns an integer which is "
-"the number of seconds since Jan 1, 1970."
+"Convert a UTC date and time to an integer number of seconds since "
+"1970-01-01 00:00:00 UTC. Pass the 8-item tuple returned by "
+":func:`gmtime`. A 9-item tuple is also accepted. Only the first six "
+"fields are used, in the order ``(year, month, mday, hour, minute, "
+"second)``."
 msgstr ""
-"这是 `localtime()` 的反函数。其参数是一个完整的 8 元组，表示一个与 `localtime()` 相同格式的时间。返回值为自 "
-"1970 年 1 月 1 日以来的秒数（整数）。"
+"将 UTC 日期和时间转换为自 1970 年 1 月 1 日 00:00:00 UTC 起的整数秒数。请传入 :func:`gmtime` 返回的"
+" 8 元组。也可传入 9 元组。函数只使用前 6 项，顺序为 ``(year, month, mday, hour, minute, "
+"second)``。"
 
-#: ../../source/system/time.rst:107 be7d7b938deb4c74ac89b376ff98487b
+#: ../../source/system/time.rst:126
+msgid ""
+"This firmware interprets the fields as UTC even when you pass the result "
+"of :func:`localtime`. For example, at UTC+08:00, ``mktime(localtime(t))``"
+" gives ``t + 28800`` for a timestamp ``t`` in whole seconds. Use "
+"``mktime(gmtime(t))`` to recover ``t``."
+msgstr ""
+"本固件始终按 UTC 解释传入的字段，即使传入的是 :func:`localtime` 的结果。例如，时区为 UTC+08:00 "
+"时，对整数秒时间戳 ``t`` 调用 ``mktime(localtime(t))`` 会得到 ``t + 28800``。要还原 "
+"``t``，请使用 ``mktime(gmtime(t))``。"
+
+#: ../../source/system/time.rst:133
 msgid "|mktime.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:11 5fa894135e5a44eab4a9234de8f9ab47
+#: ../../source/refs/system.time.ref:11
 msgid "mktime.png"
 msgstr ""
 
-#: ../../source/system/time.rst:109 7e303a0e8a484a17b9ee4a65008c0387
+#: ../../source/system/time.rst:135
 msgid "|mktime1.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:13 c5ca9e62fe654138ad28fffa366bf2d5
+#: ../../source/refs/system.time.ref:13
 msgid "mktime1.png"
 msgstr ""
 
-#: ../../source/system/time.rst:113 034bc4cdd3514ff48e44c97d2e247d89
+#: ../../source/system/time.rst:139
 msgid ""
 "Sleep for the given number of seconds. Some boards may accept *seconds* "
 "as a floating-point number to sleep for a fractional number of seconds. "
@@ -259,19 +306,19 @@ msgstr ""
 "*seconds*，以便休眠小数秒。需要注意的是，其他开发板可能不接受浮点参数，为了兼容它们，请使用 `sleep_ms()` 和 "
 "`sleep_us()` 函数。"
 
-#: ../../source/system/time.rst:120 2130ece01ecf402681b061431528e53c
+#: ../../source/system/time.rst:146
 msgid "|sleep.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:19 f7f4255e3de649da97ca39e983edbb96
+#: ../../source/refs/system.time.ref:19
 msgid "sleep.png"
 msgstr ""
 
-#: ../../source/system/time.rst:124 5328f96421a44973beff0fc60d2ee089
+#: ../../source/system/time.rst:150
 msgid "Delay for given number of milliseconds, should be positive or 0."
 msgstr "按给定的毫秒数延时，取值应为正数或 0。"
 
-#: ../../source/system/time.rst:126 0e0a9628ec39472cba6b225d76d2e2b4
+#: ../../source/system/time.rst:152
 msgid ""
 "This function will delay for at least the given number of milliseconds, "
 "but may take longer than that if other processing must take place, for "
@@ -282,40 +329,40 @@ msgstr ""
 "该函数至少会延时给定的毫秒数，但如果系统还需要执行其他处理（例如中断处理程序或其他线程），实际延时可能更长。即使传入的 *ms* 为 "
 "0，其他处理仍然可以执行。若需要更精确的延时，请使用 `sleep_us()`。"
 
-#: ../../source/system/time.rst:134 3683d8e8c0774b48bbd14a8c8e9499cb
+#: ../../source/system/time.rst:160
 msgid "|sleep_ms.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:15 0bf8273126e14693881362189700cad1
+#: ../../source/refs/system.time.ref:15
 msgid "sleep_ms.png"
 msgstr ""
 
-#: ../../source/system/time.rst:138 9b03bc3f7ce5451c8534068cb9545563
+#: ../../source/system/time.rst:164
 msgid "Delay for given number of microseconds, should be positive or 0."
 msgstr "按给定的微秒数延时，取值应为正数或 0。"
 
-#: ../../source/system/time.rst:140 0da6fbd4d8b74265bf297539a5d13033
+#: ../../source/system/time.rst:166
 msgid ""
 "This function attempts to provide an accurate delay of at least *us* "
 "microseconds, but it may take longer if the system has other higher "
 "priority processing to perform."
 msgstr "该函数尝试提供至少 *us* 微秒的精确延时，但如果系统还有其他更高优先级的处理需要执行，实际延时可能更长。"
 
-#: ../../source/system/time.rst:146 fc031bb44d334a13b25b1d219842317b
+#: ../../source/system/time.rst:172
 msgid "|sleep_us.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:17 3752c2bdcf8743179d7c43df667d75cb
+#: ../../source/refs/system.time.ref:17
 msgid "sleep_us.png"
 msgstr ""
 
-#: ../../source/system/time.rst:150 05af7541a8e241599cf091577cf9eaef
+#: ../../source/system/time.rst:176
 msgid ""
 "Returns an increasing millisecond counter with an arbitrary reference "
 "point, that wraps around after some value."
 msgstr "返回一个不断递增的毫秒计数器，其参考起点是任意的，并且在达到某个值后会回绕。"
 
-#: ../../source/system/time.rst:153 34d4da2d54b143ea81fe894c216f9555
+#: ../../source/system/time.rst:179
 msgid ""
 "The wrap-around value is not explicitly exposed, but we will refer to it "
 "as *TICKS_MAX* to simplify discussion. Period of the values is "
@@ -336,7 +383,7 @@ msgstr ""
 "种取值。注意只使用非负值。在大多数情况下，你应当将这些函数返回的值视为不透明值。对这些值唯一可用的操作是下面介绍的 `ticks_diff()` "
 "和 `ticks_add()` 函数。"
 
-#: ../../source/system/time.rst:164 36b2604b1ada4b728d2aff1236493e9b
+#: ../../source/system/time.rst:190
 msgid ""
 "Note: Performing standard mathematical operations (+, -) or relational "
 "operators (<, <=, >, >=) directly on these value will lead to invalid "
@@ -347,21 +394,19 @@ msgstr ""
 "注意：直接对这些值执行标准算术运算（+、-）或关系运算符（<、<=、>、>=）会导致错误结果。先做算术运算再将结果作为参数传给 "
 "`ticks_diff()` 或 `ticks_add()` 也会导致这些函数返回错误结果。"
 
-#: ../../source/system/time.rst:172 ../../source/system/time.rst:180
-#: 3def4727973b4ce0be8aa9993b22fa1d 3f54b7ac95454b1e906284cb10d0a07b
+#: ../../source/system/time.rst:198 ../../source/system/time.rst:206
 msgid "|ticks_ms.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:27 1904845689f14e738a98cbb23db9066c
-#: 33a46b5946cf4dfba7adaf3ef0530edb
+#: ../../source/refs/system.time.ref:27
 msgid "ticks_ms.png"
 msgstr ""
 
-#: ../../source/system/time.rst:176 c4238bcbbe284ad9a164dc0b16a29953
+#: ../../source/system/time.rst:202
 msgid "Just like `ticks_ms()` above, but in microseconds."
 msgstr "与上面的 `ticks_ms()` 类似，但单位为微秒。"
 
-#: ../../source/system/time.rst:184 89395322977d4b878478c1b14bf633d5
+#: ../../source/system/time.rst:210
 msgid ""
 "Similar to `ticks_ms()` and `ticks_us()`, but with the highest possible "
 "resolution in the system. This is usually CPU clocks, and that's why the "
@@ -378,19 +423,19 @@ msgstr ""
 "时钟，也可以使用系统中其它可用的高分辨率计时源（例如高精度定时器）。该函数的精确时间单位（分辨率）在 ``time`` "
 "模块层面未做规定，但特定移植版本的文档可能会给出更具体的信息。该函数适用于非常精细的基准测试或非常紧凑的实时循环。请避免在可移植代码中使用它。"
 
-#: ../../source/system/time.rst:194 e2bcfce10f064b2483fefd981588706b
+#: ../../source/system/time.rst:220
 msgid "Availability: Not every port implements this function."
 msgstr "可用性：并非所有移植都实现了该函数。"
 
-#: ../../source/system/time.rst:198 67e24c607f8545f5bf0fcd774ec6a106
+#: ../../source/system/time.rst:224
 msgid "|ticks_cpu.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:23 440257f4770548a285c836f789df26fc
+#: ../../source/refs/system.time.ref:23
 msgid "ticks_cpu.png"
 msgstr ""
 
-#: ../../source/system/time.rst:202 10d6cad6a6c2400e94e997c7badb25b1
+#: ../../source/system/time.rst:228
 msgid ""
 "Offset ticks value by a given number, which can be either positive or "
 "negative. Given a *ticks* value, this function allows to calculate ticks "
@@ -409,19 +454,19 @@ msgstr ""
 "调用）直接返回的结果。然而，*delta* 可以是任意整数或数值表达式。`ticks_add()` "
 "适用于计算事件/任务的截止时间。（注意：你必须使用 `ticks_diff()` 函数来处理这些截止时间。）"
 
-#: ../../source/system/time.rst:212 ca69d3d7bad7423c8bd3b4df7da157aa
+#: ../../source/system/time.rst:238
 msgid "Examples::"
 msgstr "示例："
 
-#: ../../source/system/time.rst:228 f14e0fc453e24016ac596635bf604607
+#: ../../source/system/time.rst:254
 msgid "|ticks_add.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:21 795643079450496f95818b25f5f17a8e
+#: ../../source/refs/system.time.ref:21
 msgid "ticks_add.png"
 msgstr ""
 
-#: ../../source/system/time.rst:232 fa377830dcd84aa39602561cd287c2aa
+#: ../../source/system/time.rst:258
 msgid ""
 "Measure ticks difference between values returned from `ticks_ms()`, "
 "`ticks_us()`, or `ticks_cpu()` functions, as a signed value which may "
@@ -430,7 +475,7 @@ msgstr ""
 "计算由 `ticks_ms()`、`ticks_us()` 或 `ticks_cpu()` "
 "函数返回值之间的差值，并以有符号数形式返回，该值可能会发生回绕。"
 
-#: ../../source/system/time.rst:236 28a03977636c4981b80d4ee3a25cd8b3
+#: ../../source/system/time.rst:262
 msgid ""
 "The argument order is the same as for subtraction operator, "
 "``ticks_diff(ticks1, ticks2)`` has the same meaning as ``ticks1 - "
@@ -463,7 +508,7 @@ msgstr ""
 "*TICKS_PERIOD/2-1* 个 ticks，函数会返回该值。但如果两次调用之间实际经过了 *TICKS_PERIOD/2* 个实时 "
 "ticks，函数则会返回 *-TICKS_PERIOD/2*，即结果会回绕到可能取值的负区间。"
 
-#: ../../source/system/time.rst:256 df472bd7797b4dd8ab53c33f1863f2c6
+#: ../../source/system/time.rst:282
 msgid ""
 "Informal rationale of the constraints above: Suppose you are locked in a "
 "room with no means to monitor passing of time except a standard 12-notch "
@@ -479,25 +524,25 @@ msgstr ""
 "13 小时内都没有再看（例如，你睡了很久），当你再次看表时，可能会误以为只过去了 1 "
 "小时。为了避免这种错误，你应该定期查看钟表。你的应用程序也应该如此。“睡得太久”的比喻可以直接映射到应用行为：不要让应用中的任何单个任务运行得太久。应当将任务拆分成多个步骤，并在其间进行时间记录。"
 
-#: ../../source/system/time.rst:266 3e16dbe1816d43c297c6eb09bd974f40
+#: ../../source/system/time.rst:292
 msgid ""
 "`ticks_diff()` is designed to accommodate various usage patterns, among "
 "them:"
 msgstr "`ticks_diff()` 被设计为可以适配多种使用模式，其中包括："
 
-#: ../../source/system/time.rst:269 049f62ad7fcd4319a236d12b4183ae55
+#: ../../source/system/time.rst:295
 msgid ""
 "Polling with timeout. In this case, the order of events is known, and you"
 " will deal only with positive results of `ticks_diff()`::"
 msgstr "带超时的轮询。在这种情况下，事件的发生顺序是已知的，你只需要处理 `ticks_diff()` 的正结果::"
 
-#: ../../source/system/time.rst:278 b2dc475738564454a522fce6c8aee2bb
+#: ../../source/system/time.rst:304
 msgid ""
 "Scheduling events. In this case, `ticks_diff()` result may be negative if"
 " an event is overdue::"
 msgstr "事件调度。在这种情况下，如果某个事件已经过期，`ticks_diff()` 的结果可能为负数::"
 
-#: ../../source/system/time.rst:295 e6fd9610b90949ec8227e7f696d40ecc
+#: ../../source/system/time.rst:321
 msgid ""
 "Note: Do not pass `time()` values to `ticks_diff()`, you should use "
 "normal mathematical operations on them. But note that `time()` may (and "
@@ -507,15 +552,15 @@ msgstr ""
 "注意：不要将 `time()` 的返回值传给 `ticks_diff()`，你应该对它们使用普通的数学运算。但也要注意，`time()` "
 "也可能（并且将会）溢出。这就是著名的 https://en.wikipedia.org/wiki/Year_2038_problem 。"
 
-#: ../../source/system/time.rst:301 9dc57f41418f44f296d5a01f94504120
+#: ../../source/system/time.rst:327
 msgid "|ticks_diff.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:25 f0c3b3297c5e41e7b793e06ebaeabde8
+#: ../../source/refs/system.time.ref:25
 msgid "ticks_diff.png"
 msgstr ""
 
-#: ../../source/system/time.rst:305 8b6d69eb269444fa832b7e0ccd072ecd
+#: ../../source/system/time.rst:331
 msgid ""
 "Returns the number of seconds, as an integer, since the Epoch, assuming "
 "that underlying RTC is set and maintained as described above. If an RTC "
@@ -534,11 +579,11 @@ msgstr ""
 "`time_ns()`。如果只需要相对时间，请使用 `ticks_ms()` 和 `ticks_us()`。如果需要日历时间，调用不带参数的 "
 "`gmtime()` 或 `localtime()` 会是更好的选择。"
 
-#: ../../source/system/time.rst:316 4b38cd66e3b6480584c544c5c36dd5d0
+#: ../../source/system/time.rst:342
 msgid "Difference to CPython"
 msgstr "与 CPython 的差异"
 
-#: ../../source/system/time.rst:319 993b0d8da39842f0ae97ed3f49f76d6b
+#: ../../source/system/time.rst:345
 msgid ""
 "In CPython, this function returns number of seconds since Unix epoch, "
 "1970-01-01 00:00 UTC, as a floating-point, usually having microsecond "
@@ -555,23 +600,23 @@ msgstr ""
 "端口使用相同的纪元，并且在浮点精度允许的情况下返回子秒级精度。嵌入式硬件通常没有足够的浮点精度同时表示很长的时间范围和子秒精度，因此会使用秒级精度的整数值。一些嵌入式硬件也缺少电池供电的"
 " RTC，因此会返回自上次上电或其它相对且与硬件相关的时间点（例如复位）以来的秒数。"
 
-#: ../../source/system/time.rst:332 7da395a7708e404593cef61c186b9493
+#: ../../source/system/time.rst:358
 msgid "|time.png|"
 msgstr ""
 
-#: ../../source/refs/system.time.ref:31 ce66a3341c304a1e85c2582b0c4097ac
+#: ../../source/refs/system.time.ref:31
 msgid "time.png"
 msgstr ""
 
-#: ../../source/system/time.rst:336 6b4e59182c214169b1d74089b79c245b
+#: ../../source/system/time.rst:362
 msgid ""
 "Similar to `time()` but returns nanoseconds since the Epoch, as an "
 "integer (usually a big integer, so will allocate on the heap)."
 msgstr "与 `time()` 类似，但返回自时间纪元以来的纳秒数，类型为整数（通常是大整数，因此会在堆上分配）。"
 
-#: ../../source/system/time.rst:341 8bcfe2f44fad4844ad371b69af4e5275
+#: ../../source/system/time.rst:367
 msgid "None"
-msgstr ""
+msgstr "None"
 
 #~ msgid ""
 #~ "This is inverse function of localtime."
@@ -581,4 +626,18 @@ msgstr ""
 #~ " is the number of seconds since "
 #~ "Jan 1, 2000."
 #~ msgstr ""
+
+#~ msgid ""
+#~ "When no parameters are passed in, "
+#~ "get the current time zone and "
+#~ "return the string of the time "
+#~ "zone."
+#~ msgstr "当不传入任何参数时，获取当前时区并返回表示该时区的字符串。"
+
+#~ msgid ""
+#~ "Pass in a time zone string to "
+#~ "set the time zone. The value of"
+#~ " ``tz`` can be found at this "
+#~ "`link <tz_database_>`_."
+#~ msgstr "传入一个时区字符串来设置时区。``tz`` 的可选值可以在此 `链接 <tz_database_>`_ 中找到。"
 

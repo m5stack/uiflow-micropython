@@ -1,0 +1,169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016 - 2026 M5Stack Technology Co., Ltd
+# This file is distributed under the same license as the UIFlow2 Programming
+# Guide package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: UIFlow2 Programming Guide \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 17:30+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../source/hardware/rtc.rst:5
+msgid "RTC"
+msgstr "RTC"
+
+#: ../../source/hardware/rtc.rst:7
+msgid ""
+"The ``hardware.RTC`` class manages the system clock. When RTC "
+"synchronization is enabled for a controller, setting the clock also "
+"synchronizes its built-in RTC. This is separate from the Grove-connected "
+"``unit.RTCUnit`` driver."
+msgstr ""
+"``hardware.RTC`` 类管理系统时钟。为控制器启用 RTC 同步后，设置时钟也会同步其内置 RTC。该类与通过 Grove 连接的 "
+"``unit.RTCUnit`` 驱动是两套独立接口。"
+
+#: ../../source/hardware/rtc.rst:12
+msgid "UiFlow2 Example"
+msgstr "UiFlow2 应用示例"
+
+#: ../../source/hardware/rtc.rst:14
+msgid "See the RTC clock example on the StopWatch controller page."
+msgstr "请参阅 StopWatch 控制器页面中的 RTC 时钟示例。"
+
+#: ../../source/hardware/rtc.rst:17
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
+
+#: ../../source/hardware/rtc.rst:19
+msgid ""
+"Set UTC time, configure a fixed local offset, and read both "
+"representations:"
+msgstr "设置 UTC 时间、配置固定的本地偏移，并读取两种表示："
+
+#: ../../source/hardware/rtc.rst:35
+msgid "API"
+msgstr "API参考"
+
+#: ../../source/hardware/rtc.rst:38
+msgid "Constructors"
+msgstr "构造函数"
+
+#: ../../source/hardware/rtc.rst:42
+msgid "Return the singleton RTC object. No constructor arguments are accepted."
+msgstr "返回 RTC 单例对象。不接受构造参数。"
+
+#: ../../source/hardware/rtc.rst:45
+msgid "Methods"
+msgstr "方法"
+
+#: ../../source/hardware/rtc.rst:49
+msgid ""
+"Set UTC using the eight-element tuple ``(year, month, day, hour, minute, "
+"second, ignored, microsecond)``. The seventh element is ignored. This "
+"order differs from ``datetime()``."
+msgstr ""
+"使用八元组 ``(year, month, day, hour, minute, second, ignored, microsecond)`` "
+"设置 UTC 时间。第七个元素会被忽略。该顺序与 ``datetime()`` 不同。"
+
+#: ../../source/hardware/rtc.rst:55
+msgid ""
+"With no argument, return the current UTC date and time as ``(year, month,"
+" day, weekday, hour, minute, second, microsecond)``. Weekdays run from "
+"Monday (0) to Sunday (6)."
+msgstr ""
+"不传参数时，以 ``(year, month, day, weekday, hour, minute, second, "
+"microsecond)`` 返回当前 UTC 日期和时间。星期从星期一（0）到星期日（6）。"
+
+#: ../../source/hardware/rtc.rst:59
+msgid ""
+"With an eight-element tuple ``(year, month, day, weekday, hour, minute, "
+"second, microsecond)``, set UTC time. The weekday field is ignored when "
+"setting the clock; it is computed when reading it."
+msgstr ""
+"传入八元组 ``(year, month, day, weekday, hour, minute, second, microsecond)`` "
+"时设置 UTC 时间。设置时钟时会忽略星期字段；读取时再计算。"
+
+#: ../../source/hardware/rtc.rst:66
+msgid ""
+"With no argument, return local time in the same tuple order as "
+"``datetime()``, applying the configured timezone."
+msgstr "不传参数时，按与 ``datetime()`` 相同的元组顺序返回本地时间，并应用已配置的时区。"
+
+#: ../../source/hardware/rtc.rst:69
+msgid ""
+"With an eight-element tuple in the same layout as ``datetime()``, set the"
+" clock."
+msgstr "传入与 ``datetime()`` 布局相同的八元组时设置时钟。"
+
+#: ../../source/hardware/rtc.rst:74
+msgid ""
+"In the current firmware, the setter stores the supplied date/time fields "
+"as UTC without subtracting the timezone offset. Use ``datetime()`` with "
+"UTC values to set the clock."
+msgstr ""
+"在当前固件中，setter 会把传入的日期/时间字段直接按 UTC 保存，不会减去时区偏移。请使用 UTC 值通过 ``datetime()`` "
+"设置时钟。"
+
+#: ../../source/hardware/rtc.rst:80
+msgid ""
+"With no argument, return the current time zone or ``None`` if no zone has"
+" been set. To set a fixed offset, pass a string such as ``\"GMT+8\"`` for"
+" UTC+08:00 or ``\"GMT-5\"`` for UTC-05:00. This changes local time "
+"conversion and leaves the UTC clock unchanged."
+msgstr ""
+"不传参数时返回当前时区，尚未设置时返回 ``None``。要设置固定偏移，请传入时区字符串，例如 ``\"GMT+8\"`` 表示 "
+"UTC+08:00，``\"GMT-5\"`` 表示 UTC-05:00。设置时区只影响本地时间换算，UTC 时钟保持不变。"
+
+#: ../../source/hardware/rtc.rst:85
+msgid ""
+"The setter applies the offset immediately and tries to save it in non-"
+"volatile storage (NVS). It returns ``None`` even if the NVS write fails. "
+"In that case, the previous setting or the default may take effect at "
+"startup. To verify that the setting was saved, restart the device and "
+"read ``RTC().timezone()`` before setting it again. For a temporary "
+"change, use :func:`time.timezone`."
+msgstr ""
+"设置后偏移立即生效，函数会尝试将时区写入非易失性存储（NVS）。即使写入失败，函数仍返回 "
+"``None``。这时重启后可能会恢复旧设置或默认值。要确认时区已保存，请在重启后、再次设置时区之前读取 "
+"``RTC().timezone()``。若只需临时修改，请使用 :func:`time.timezone`。"
+
+#: ../../source/hardware/rtc.rst:94
+msgid ""
+"Older firmware could save the offset with the wrong sign. Upgrading "
+"preserves existing values. If the sign is reversed after an upgrade, set "
+"the correct offset once and restart to verify it. For example, for "
+"UTC+08:00, run ``from hardware import RTC`` and then "
+"``RTC().timezone(\"GMT+8\")``. Leave correct settings unchanged."
+msgstr ""
+"旧版固件可能将时区偏移的正负号存反。升级时会保留已有值。若升级后发现偏移方向相反，请重新设置一次正确的时区，再重启核实。例如，使用 "
+"UTC+08:00 的设备可先执行 ``from hardware import RTC``，再执行 "
+"``RTC().timezone(\"GMT+8\")``。时区正确时无需修改。"
+
+#: ../../source/hardware/rtc.rst:102
+msgid ""
+"With no argument, return the user RTC memory as ``bytes``. With a bytes-"
+"like object, replace its contents. Oversized buffers raise "
+"``ValueError``. The default maximum size is 2048 bytes, and this method "
+"is absent from builds configured with ``MICROPY_HW_RTC_USER_MEM_MAX=0``."
+msgstr ""
+"不传参数时，以 ``bytes`` 返回用户 RTC 内存。传入类字节对象时，替换其内容。缓冲区过大时抛出 "
+"``ValueError``。默认最大容量为 2048 字节；配置了 ``MICROPY_HW_RTC_USER_MEM_MAX=0`` "
+"的构建中不包含该方法。"
+
+#: ../../source/hardware/rtc.rst:107
+msgid ""
+"RTC memory can survive deep sleep and resets, depending on the board "
+"configuration. It is not persistent storage across power loss."
+msgstr "根据开发板配置，RTC 内存可以在深度睡眠和复位后保留。它不是在断电后仍能保留的持久存储。"

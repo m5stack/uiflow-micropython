@@ -30,8 +30,6 @@
 
 .. |time.png| image:: https://static-cdn.m5stack.com/mpy_docs/system/time/time.png
 
-.. _tz_database: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
 .. |example.png| image:: https://static-cdn.m5stack.com/mpy_docs/system/time/example.png
 
 .. |cores3_time_example.m5f2| raw:: html

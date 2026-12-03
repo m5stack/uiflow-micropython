@@ -77,10 +77,25 @@ Methods
 
 .. method:: RTC.timezone([timezone])
 
-    Get or set the timezone string, for example ``"GMT+8"`` for UTC+08:00 or
-    ``"GMT-5"`` for UTC-05:00. The getter returns ``None`` if no timezone is set.
-    Setting a timezone updates local-time conversion and saves it in NVS;
-    it does not change the UTC clock. Use fixed offsets with this API.
+    With no argument, return the current time zone or ``None`` if no zone
+    has been set. To set a fixed offset, pass a string such as ``"GMT+8"``
+    for UTC+08:00 or ``"GMT-5"`` for UTC-05:00. This changes local time
+    conversion and leaves the UTC clock unchanged.
+
+    The setter applies the offset immediately and tries to save it in
+    non-volatile storage (NVS). It returns ``None`` even if the NVS write
+    fails. In that case, the previous setting or the default may take
+    effect at startup. To verify that the setting was saved, restart the
+    device and read ``RTC().timezone()`` before setting it again. For a
+    temporary change, use :func:`time.timezone`.
+
+    .. note::
+
+        Older firmware could save the offset with the wrong sign.
+        Upgrading preserves existing values. If the sign is reversed
+        after an upgrade, set the correct offset once and restart to
+        verify it. For example, for UTC+08:00, run ``from hardware import RTC``
+        and then ``RTC().timezone("GMT+8")``. Leave correct settings unchanged.
 
 .. method:: RTC.memory([data])
 
