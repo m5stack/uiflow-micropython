@@ -266,17 +266,24 @@ static mp_obj_t machine_rtc_timezone(size_t n_args, const mp_obj_t *args) {
         char timezone[64] = { 0 };
         snprintf(timezone, sizeof(timezone) - 1, "%s", mp_obj_str_get_str(args[1]));
 
-        char *ptr = strchr(timezone, '-');
+        // POSIX TZ strings use the opposite sign to the value exposed by this
+        // API. Convert only the copy passed to setenv(), and keep the
+        // user-facing form in NVS: startup restores it with time.timezone(),
+        // which performs the same sign conversion.
+        char posix_timezone[64] = { 0 };
+        snprintf(posix_timezone, sizeof(posix_timezone), "%s", timezone);
+
+        char *ptr = strchr(posix_timezone, '-');
         if (ptr != NULL) {
             *ptr = '+';
         } else {
-            ptr = strchr(timezone, '+');
+            ptr = strchr(posix_timezone, '+');
             if (ptr != NULL) {
                 *ptr = '-';
             }
         }
 
-        setenv("TZ", timezone, 1);
+        setenv("TZ", posix_timezone, 1);
         tzset();
 
         nvs_write_str_helper(UIFLOW_NVS_NAMESPACE, "tz", timezone);
