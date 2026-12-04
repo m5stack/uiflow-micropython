@@ -1,0 +1,251 @@
+# Chinese translations for UIFlow2 Programming Guide package.
+# Copyright (C) 2016 - 2026 M5Stack Technology Co., Ltd
+# This file is distributed under the same license as the UIFlow2 Programming Guide package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: UIFlow2 Programming Guide \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 15:15+0800\n"
+"PO-Revision-Date: 2026-12-16 15:18+0800\n"
+"Last-Translator: M5Stack\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../source/quick-reference/board-pins.rst:2
+msgid "Board Port Pins"
+msgstr "开发板端口引脚"
+
+#: ../../../source/quick-reference/board-pins.rst:4
+msgid ""
+"These are the default Port A pin assignments in M5Unified. Some boards use "
+"the default mapping for their chip. Check the board pinout to confirm which "
+"pins are exposed and available for output."
+msgstr ""
+"下表列出 M5Unified 中 Port A 的默认引脚。部分主机沿用芯片的默认映射。请对照主"
+"机引脚图，确认哪些引脚实际引出且可用于输出。"
+
+#: ../../../source/quick-reference/board-pins.rst:8
+msgid ""
+"M5Stack, Fire, Paper DIY, and ToughC5 share these pins with the internal I2C "
+"bus. Using a shared pin for LED data can disrupt other devices on that bus."
+msgstr ""
+"M5Stack、Fire、Paper DIY 和 ToughC5 的这些引脚与内部 I2C 总线共用。用共用引脚"
+"输出 LED 数据可能影响总线上的其他设备。"
+
+#: ../../../source/quick-reference/board-pins.rst:16
+msgid "Board"
+msgstr "开发板"
+
+#: ../../../source/quick-reference/board-pins.rst:17
+msgid "SCL"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:18
+msgid "SDA"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:19
+msgid "CoreS3, CoreS3 SE, StackChan"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:20
+#: ../../../source/quick-reference/board-pins.rst:29
+#: ../../../source/quick-reference/board-pins.rst:38
+#: ../../../source/quick-reference/board-pins.rst:44
+#: ../../../source/quick-reference/board-pins.rst:47
+#: ../../../source/quick-reference/board-pins.rst:62
+msgid "1"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:21
+#: ../../../source/quick-reference/board-pins.rst:30
+#: ../../../source/quick-reference/board-pins.rst:39
+#: ../../../source/quick-reference/board-pins.rst:45
+#: ../../../source/quick-reference/board-pins.rst:48
+#: ../../../source/quick-reference/board-pins.rst:63
+#: ../../../source/quick-reference/board-pins.rst:81
+msgid "2"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:22
+msgid "Core2, Tough"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:23
+#: ../../../source/quick-reference/board-pins.rst:41
+#: ../../../source/quick-reference/board-pins.rst:50
+msgid "33"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:24
+#: ../../../source/quick-reference/board-pins.rst:32
+#: ../../../source/quick-reference/board-pins.rst:42
+#: ../../../source/quick-reference/board-pins.rst:51
+msgid "32"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:25
+msgid "M5Stack, Fire"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:26
+msgid "22"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:27
+msgid "21"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:28
+msgid "AtomS3, AtomS3R, AtomS3 Lite, AtomS3U"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:31
+msgid "Atom Lite, Atom Matrix, AtomU, Atom PSRAM"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:33
+msgid "26"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:34
+msgid "StampS3, Capsule"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:35
+#: ../../../source/quick-reference/board-pins.rst:56
+#: ../../../source/quick-reference/board-pins.rst:84
+msgid "15"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:36
+#: ../../../source/quick-reference/board-pins.rst:57
+msgid "13"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:37
+msgid "StampS3 Mini"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:40
+msgid "StampPico"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:43
+msgid "Cardputer, Cardputer ADV"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:46
+msgid "StamPLC"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:49
+msgid "StickC, StickC Plus, StickC Plus2"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:52
+msgid "StickS3"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:53
+#: ../../../source/quick-reference/board-pins.rst:69
+msgid "10"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:54
+msgid "9"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:55
+msgid "Dial, DinMeter, AirQ"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:58
+msgid "PaperColor"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:59
+msgid "5"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:60
+msgid "4"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:61
+msgid "PaperS3"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:64
+msgid "Paper DIY"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:65
+msgid "42"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:66
+msgid "41"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:67
+msgid "StopWatch"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:68
+msgid "11"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:70
+msgid "ChainCaptain"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:71
+msgid "6"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:72
+msgid "7"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:73
+msgid "Tab5, Tab5X, Unit PoE P4"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:74
+msgid "54"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:75
+msgid "53"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:76
+msgid "CoreP4X"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:77
+#: ../../../source/quick-reference/board-pins.rst:83
+msgid "16"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:78
+msgid "18"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:79
+msgid "ToughC5"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:80
+msgid "3"
+msgstr ""
+
+#: ../../../source/quick-reference/board-pins.rst:82
+msgid "PowerHub"
+msgstr ""

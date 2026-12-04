@@ -1,143 +1,343 @@
-# SOME DESCRIPTIVE TITLE.
+# Chinese translations for the UIFlow2 Programming Guide.
 # Copyright (C) 2016 - 2026 M5Stack Technology Co., Ltd
 # This file is distributed under the same license as the UIFlow2 Programming
 # Guide package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-25 18:05+0800\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-16 15:17+0800\n"
+"PO-Revision-Date: 2026-12-16 15:18+0800\n"
+"Last-Translator: M5Stack\n"
+"Language-Team: Chinese (Simplified)\n"
 "Language: zh_CN\n"
-"Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/unit/rgb.rst:2 90ba9e095534431f91ee312582b5662e
+#: ../../../source/unit/rgb.rst:2
 msgid "RGB Unit"
 msgstr "RGB Unit"
 
-#: ../../source/unit/rgb.rst:6 021cf3d76dc147db916ecdc11b311221
+#: ../../../source/unit/rgb.rst:6
+msgid ""
+"Each RGB Unit contains three individually addressable SK6812 RGB LEDs. You "
+"can connect multiple Units in series and control them as one strip."
+msgstr ""
+"每个 RGB Unit 自带 3 颗可独立控制的 SK6812 RGB LED。多个 Unit 可以串接起来，"
+"作为一条灯带控制。"
+
+#: ../../../source/unit/rgb.rst:9
+msgid ""
+"See :doc:`../quick-reference/board-capabilities` for firmware support and :"
+"doc:`../quick-reference/board-pins` for the default Port A pins."
+msgstr ""
+"固件支持情况请参见 :doc:`../quick-reference/board-capabilities`，Port A 的默"
+"认引脚请参见 :doc:`../quick-reference/board-pins`。"
+
+#: ../../../source/unit/rgb.rst:12
 msgid "The following products are supported:"
 msgstr "以下产品受支持："
 
-#: ../../source/unit/rgb.rst:8 40614140214a4d468a321410a3df7059
+#: ../../../source/unit/rgb.rst:14
 msgid "|RGB|"
 msgstr ""
 
-#: ../../source/refs/unit.rgb.ref 8baee75d9e4d4b44a04160e4e303cedd
+#: ../../../source/refs/unit.rgb.ref:0
 msgid "RGB"
 msgstr "RGB"
 
-#: ../../source/unit/rgb.rst:11 e8b433e131ca4da68da74f421a4a2603
-msgid "Micropython Example::"
-msgstr "MicroPython 应用示例 ::"
-
-#: ../../source/unit/rgb.rst:26 86b5746b38854737b6a6791354ce2c71
-msgid "UIFLOW2 Example:"
+#: ../../../source/unit/rgb.rst:18
+msgid "UiFlow2 Example"
 msgstr "UiFlow2 应用示例"
 
-#: ../../source/unit/rgb.rst:28 7f361d461df244038fed7cab2f9a8a89
+#: ../../../source/unit/rgb.rst:20
+msgid ""
+"The UiFlow2 project selects M5Stack Basic and Port B ``(36, 26)``. Check "
+"that your base exposes this port. GPIO26 carries the LED data."
+msgstr ""
+"UiFlow2 工程选择了 M5Stack Basic 和 Port B ``(36, 26)``。请确认底座引出了该端"
+"口。LED 数据由 GPIO26 输出。"
+
+#: ../../../source/unit/rgb.rst:23
 msgid "|example.png|"
 msgstr ""
 
-#: ../../source/refs/unit.rgb.ref:6 29a9071b63924611b49fb363740ad882
+#: ../../../source/refs/unit.rgb.ref:6
 msgid "example.png"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:33 432a910892ca460c9e9ce826bf215dff
+#: ../../../source/unit/rgb.rst:27
 msgid "|rgb_core_example.m5f2|"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:37 c06bcf6ca4414d4987e0cb7cd7a82487
-msgid "class RGB"
+#: ../../../source/unit/rgb.rst:31
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
+
+#: ../../../source/unit/rgb.rst:33
+msgid ""
+"The following example uses Port A on CoreS3. Connect one RGB Unit and pass "
+"``(1, 2)`` for the port and ``3`` for the LED count. GPIO2 carries the LED "
+"data. Keep it free of I2C traffic while driving the Unit."
+msgstr ""
+"以下示例把一个 RGB Unit 接到 CoreS3 的 Port A。端口参数为 ``(1, 2)``，LED 数"
+"量为 ``3``。GPIO2 用于输出 LED 数据，使用期间请勿同时在该引脚上进行 I2C 通"
+"信。"
+
+#: ../../../source/unit/rgb.rst:50
+msgid "API"
+msgstr "API 参考"
+
+#: ../../../source/unit/rgb.rst:53
+msgid "class RGBUnit"
+msgstr "class RGBUnit"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of unit.rgb.RGBUnit:1
+msgid "Bases: :py:class:`~driver.neopixel.sk6812.SK6812`"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:40 4fe56a6fcba441988e21ca9f989b5bda
-msgid "Constructors"
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of unit.rgb.RGBUnit:1
+msgid "Control one or more RGB Units with the SK6812 driver."
+msgstr "使用 SK6812 驱动控制一个或多个 RGB Unit。"
+
+#: ../../../source/unit/rgb.rst:0
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:0
+#: driver.neopixel.NeoPixel.color_to_wrgb:0 driver.neopixel.NeoPixel.fill:0
+#: driver.neopixel.NeoPixel.fill_color:0
+#: driver.neopixel.NeoPixel.set_brightness:0
+#: driver.neopixel.NeoPixel.set_color:0
+#: driver.neopixel.sk6812.SK6812.set_screen:0
+msgid "Parameters"
+msgstr "参数"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of unit.rgb.RGBUnit:3
+msgid ""
+"Port pin pair. The second pin outputs the LED data and must support GPIO "
+"output."
 msgstr ""
+"端口的两个引脚组成的元组。第二个引脚用于发送 LED 数据，必须支持 GPIO 输出。"
 
-#: ../../source/unit/rgb.rst:44 ae51cc79279a47a4a5bf5fa6c7179284
-msgid "Create an RGB object."
-msgstr "创建一个 RGB 对象。"
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of unit.rgb.RGBUnit:5
+msgid "Total number of LEDs. Count three per RGB Unit."
+msgstr "LED 总数。每个 RGB Unit 有 3 颗 LED。"
 
-#: ../../source/unit/rgb.rst:48 8812d0722d14490598847408bfa83f19
-msgid "parameter is:"
-msgstr "参数为："
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of unit.rgb.RGBUnit:7
+msgid "UiFlow2 Code Block:"
+msgstr "UiFlow2 代码块："
 
-#: ../../source/unit/rgb.rst:47 42ca0048e01245beb9e0e45498560f69
-msgid "``port`` is the pins number of the port"
-msgstr "``port`` 是该端口的引脚编号"
-
-#: ../../source/unit/rgb.rst:48 903b1483cfa247dcb33dec9bf954fef4
-msgid "``number`` is the number of RGB lamp beads"
-msgstr "``number`` 是 RGB 灯珠的数量"
-
-#: ../../source/unit/rgb.rst:50 ../../source/unit/rgb.rst:62
-#: ../../source/unit/rgb.rst:71 ../../source/unit/rgb.rst:80
-#: 1a45565edefb49fdbfc304d415df6255 27546e662d7e4f8e9c62dd26cb6f579b
-#: 73ad23899cd04619b26af87498152bf6 c029898aeeac49bb8f3810c9a11fab03
-msgid "UIFLOW2:"
-msgstr "UiFlow2"
-
-#: ../../source/unit/rgb.rst:52 3014b2ffc40a4b2a800a78e5e20799b3
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of unit.rgb.RGBUnit:9
 msgid "|init.png|"
 msgstr ""
 
-#: ../../source/refs/unit.rgb.ref:8 00c406e1ebc745f39d1581ed4ed82856
+#: ../../../source/refs/unit.rgb.ref:8
 msgid "init.png"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:56 090caf786205406da6b6305f29327bd6
-msgid "Methods"
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:7
+#: driver.neopixel.NeoPixel.color_to_wrgb:7 driver.neopixel.NeoPixel.fill:8
+#: driver.neopixel.NeoPixel.fill_color:5
+#: driver.neopixel.NeoPixel.set_brightness:9
+#: driver.neopixel.NeoPixel.set_color:9 driver.neopixel.NeoPixel.write:3
+#: driver.neopixel.sk6812.SK6812.set_screen:8 unit.rgb.RGBUnit:11
+msgid "MicroPython Code Block:"
+msgstr "MicroPython 代码块："
+
+#: ../../../source/unit/rgb.rst:60
+msgid ""
+"Use ``0xRRGGBB`` or ``(r, g, b)`` for this three-byte RGB Unit. The "
+"inherited ``color_to_wrgb()`` method only converts a value. The Unit has no "
+"separate white channel. See :doc:`../hardware/rgb` for external strip "
+"examples and color formats."
+msgstr ""
+"RGB Unit 使用三字节 RGB 颜色，格式为 ``0xRRGGBB`` 或 ``(r, g, b)``。继承的 "
+"``color_to_wrgb()`` 方法仅用于数值转换，RGB Unit 没有独立的白光通道。外接灯带"
+"示例和颜色格式请参见 :doc:`../hardware/rgb`。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:1
+msgid "Convert a packed color to an ``(r, g, b)`` tuple scaled by brightness."
+msgstr "将打包颜色转换为按亮度缩放的 ``(r, g, b)`` 元组。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:3
+msgid "Packed color in ``0xRRGGBB`` format."
+msgstr "``0xRRGGBB`` 格式的打包颜色。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:0
+#: driver.neopixel.NeoPixel.color_to_wrgb:0
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:4
+msgid "Scaled RGB values."
+msgstr "缩放后的 RGB 值。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_rgb:0
+#: driver.neopixel.NeoPixel.color_to_wrgb:0 driver.neopixel.NeoPixel.fill:0
+#: driver.neopixel.NeoPixel.fill_color:0
+#: driver.neopixel.NeoPixel.set_brightness:0
+#: driver.neopixel.NeoPixel.set_color:0 driver.neopixel.NeoPixel.write:0
+#: driver.neopixel.sk6812.SK6812.set_screen:0
+msgid "Return type"
+msgstr "返回类型"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_wrgb:1
+msgid ""
+"Convert a packed color to an ``(r, g, b, w)`` tuple scaled by brightness."
+msgstr "将打包颜色转换为按亮度缩放的 ``(r, g, b, w)`` 元组。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_wrgb:3
+msgid "Packed color in ``0xWWRRGGBB`` format."
+msgstr "``0xWWRRGGBB`` 格式的打包颜色。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.color_to_wrgb:4
+msgid "Scaled RGBW values."
+msgstr "缩放后的 RGBW 值。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.fill:1
+msgid "Fill the whole buffer with one color tuple."
+msgstr "使用一个颜色元组填充整个缓冲区。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.fill:3
+msgid ""
+"This stores the channel values without applying the brightness setting. Call "
+"``write()`` to update the LEDs."
+msgstr ""
+"直接写入各通道的原始值，不按当前亮度缩放。调用 ``write()`` 后才会更新 LED。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.fill:6
+msgid "Color tuple in ``(r, g, b)`` or ``(r, g, b, w)`` order."
+msgstr "颜色元组，顺序为 ``(r, g, b)`` 或 ``(r, g, b, w)``。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.fill_color:1
+msgid "Set all LEDs to one color and write the strip immediately."
+msgstr "将所有 LED 设置为同一颜色并立即写入灯带。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.fill_color:3 driver.neopixel.NeoPixel.set_color:7
+msgid "Packed color value."
+msgstr "打包后的颜色值。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.set_brightness:1
+msgid "Set the brightness as a percentage from 0 to 100."
+msgstr "以百分比设置亮度，范围为 0-100。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.set_brightness:3
+msgid ""
+"This rescales the current buffer and updates the LEDs. After setting the "
+"brightness to zero, set a positive brightness and send the colors again to "
+"restore them."
+msgstr ""
+"该方法会按亮度缩放缓冲区中的颜色并更新 LED。亮度调至零后，要恢复原来的颜色，"
+"请先把亮度调到零以上，再重新设置颜色。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.set_brightness:7
+msgid "Brightness percentage."
+msgstr "亮度百分比。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.set_color:1
+msgid "Set one LED and write it to the strip immediately."
+msgstr "设置单个 LED 并立即写入灯带。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.set_color:3
+msgid ""
+"Three-byte pixels use ``0xRRGGBB`` and four-byte pixels use ``0xWWRRGGBB``."
+msgstr "三字节像素使用 ``0xRRGGBB``，四字节像素使用 ``0xWWRRGGBB``。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.set_color:6
+msgid "LED index, starting from 0."
+msgstr "LED 索引，从 0 开始。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.sk6812.SK6812.set_screen:1
+msgid "Set LEDs from a list of packed colors and write the strip immediately."
+msgstr "使用打包颜色列表设置 LED 并立即写入灯带。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.sk6812.SK6812.set_screen:3
+msgid ""
+"Start at LED 0 and provide at most one color per LED. A shorter list leaves "
+"the remaining LEDs unchanged."
+msgstr ""
+"从索引 0 开始依次设置颜色。颜色数量不能超过 LED 总数。列表较短时，其余 LED 的"
+"颜色保持不变。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.sk6812.SK6812.set_screen:6
+msgid "Colors in ``0xRRGGBB`` or ``0xWWRRGGBB`` format."
+msgstr "``0xRRGGBB`` 或 ``0xWWRRGGBB`` 格式的颜色列表。"
+
+#: ../../../../m5stack/libs/unit/rgb.py:docstring of
+#: driver.neopixel.NeoPixel.write:1
+msgid "Send the current buffer to the strip."
+msgstr "将当前缓冲区发送到灯带。"
+
+#: ../../../source/unit/rgb.rst:66
+msgid "UiFlow2 blocks"
+msgstr "UiFlow2 积木"
+
+#: ../../../source/unit/rgb.rst:72
+msgid "RGBUnit method"
+msgstr "RGBUnit 方法"
+
+#: ../../../source/unit/rgb.rst:73
+msgid "UiFlow2 block"
+msgstr "UiFlow2 积木"
+
+#: ../../../source/unit/rgb.rst:74
+msgid ":meth:`~unit.rgb.RGBUnit.set_brightness`"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:60 c86cba539d0e4744831de1e755a7b80d
-msgid ""
-"This method is used to set the brightness of RGB lamp beads, and the "
-"setting range is 0-100."
-msgstr "该方法用于设置 RGB 灯珠的亮度，设置范围为 0-100。"
-
-#: ../../source/unit/rgb.rst:64 f01c2fb0897f47d5ab5032daf09de605
+#: ../../../source/unit/rgb.rst:75
 msgid "|set_brightness.png|"
 msgstr ""
 
-#: ../../source/refs/unit.rgb.ref:10 0a968b18ea5044c0a116294bf67c9db8
+#: ../../../source/refs/unit.rgb.ref:10
 msgid "set_brightness.png"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:69 4fcc5b4f1816454ea404a7ec354037b7
-msgid ""
-"This method is used to set the color of all RGB lamp beads, and the input"
-" value is 3-byte RGB888."
-msgstr "该方法用于设置所有 RGB 灯珠的颜色，输入值为 3 字节 RGB888。"
+#: ../../../source/unit/rgb.rst:76
+msgid ":meth:`~unit.rgb.RGBUnit.fill_color`"
+msgstr ""
 
-#: ../../source/unit/rgb.rst:73 244408af7a1641c9a84bb47f2c94d106
+#: ../../../source/unit/rgb.rst:77
 msgid "|fill_color.png|"
 msgstr ""
 
-#: ../../source/refs/unit.rgb.ref:12 c704b9a2c2e543caa7d2496e67c6905c
+#: ../../../source/refs/unit.rgb.ref:12
 msgid "fill_color.png"
 msgstr ""
 
-#: ../../source/unit/rgb.rst:78 1f11309587184906a33ae53fb7af1c0c
-msgid ""
-"This method is used to set the specified RGB lamp bead color. The input "
-"value is the lamp bead index and 3-byte RGB888."
-msgstr "该方法用于设置指定 RGB 灯珠的颜色。输入值为灯珠索引和 3 字节 RGB888。"
+#: ../../../source/unit/rgb.rst:78
+msgid ":meth:`~unit.rgb.RGBUnit.set_color`"
+msgstr ""
 
-#: ../../source/unit/rgb.rst:82 568e44b7fd394c47b74532e11060bfdd
+#: ../../../source/unit/rgb.rst:79
 msgid "|set_color.png|"
 msgstr ""
 
-#: ../../source/refs/unit.rgb.ref:14 7c94d7bc3510412da3c591e9096c2f53
+#: ../../../source/refs/unit.rgb.ref:14
 msgid "set_color.png"
 msgstr ""
-

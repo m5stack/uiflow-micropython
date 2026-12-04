@@ -1,86 +1,79 @@
 RGB Unit
 ========
 
-
-For compatible firmware and host interfaces, see
-`Board Capabilities <../quick-reference/board-capabilities.html>`_.
-
 .. include:: ../refs/unit.rgb.ref
+
+Each RGB Unit contains three individually addressable SK6812 RGB LEDs.
+You can connect multiple Units in series and control them as one strip.
+
+See :doc:`../quick-reference/board-capabilities` for firmware support and
+:doc:`../quick-reference/board-pins` for the default Port A pins.
 
 The following products are supported:
 
     |RGB|
 
 
-Micropython Example::
+UiFlow2 Example
+---------------
 
-    import M5
-    from M5 import *
-    from unit import RGBUnit
-
-    M5.begin()
-    rgb_0 = RGBUnit((36, 26), 3)
-    Widgets.fillScreen(0x222222)
-
-    rgb_0.set_brightness(80)
-    rgb_0.fill_color(0xff0000)
-    rgb_0.set_color(0, 0x33ff33)
-
-
-UIFLOW2 Example:
+The UiFlow2 project selects M5Stack Basic and Port B ``(36, 26)``.
+Check that your base exposes this port. GPIO26 carries the LED data.
 
     |example.png|
-
 
 .. only:: builder_html
 
     |rgb_core_example.m5f2|
 
 
+MicroPython Example
+-------------------
+
+The following example uses Port A on CoreS3. Connect one RGB Unit and
+pass ``(1, 2)`` for the port and ``3`` for the LED count. GPIO2 carries
+the LED data. Keep it free of I2C traffic while driving the Unit.
+
+.. code-block:: python
+
+    import M5
+    from unit import RGBUnit
+
+    M5.begin()
+    strip = RGBUnit((1, 2), 3)
+    strip.set_brightness(80)
+    strip.fill_color(0xFF0000)
+    strip.set_color(0, 0x33FF33)
+
+
+API
+---
+
 class RGBUnit
--------------
+^^^^^^^^^^^^^
 
-Constructors
-------------
+.. autoclass:: unit.rgb.RGBUnit
+    :members:
+    :inherited-members:
+    :member-order: bysource
 
-.. class:: RGBUnit(port, number)
+    Use ``0xRRGGBB`` or ``(r, g, b)`` for this three-byte RGB Unit.
+    The inherited ``color_to_wrgb()`` method only converts a value.
+    The Unit has no separate white channel. See :doc:`../hardware/rgb` for
+    external strip examples and color formats.
 
-    Create an RGBUnit object.
+UiFlow2 blocks
+^^^^^^^^^^^^^^
 
-    parameter is:
-        - ``port`` is the pins number of the port
-        - ``number`` is the number of RGB lamp beads
+.. list-table::
+    :header-rows: 1
+    :widths: 40 60
 
-    UIFLOW2:
-
-        |init.png|
-
-
-Methods
--------
-
-.. method:: RGBUnit.set_brightness(br: int)
-
-    This method is used to set the brightness of RGB lamp beads, and the setting range is 0-100.
-
-    UIFLOW2:
-
-        |set_brightness.png|
-
-
-.. method:: RGBUnit.fill_color(c: int)
-
-    This method is used to set the color of all RGB lamp beads, and the input value is 3-byte RGB888.
-
-    UIFLOW2:
-
-        |fill_color.png|
-
-
-.. method:: RGBUnit.set_color(i, c: int)
-
-    This method is used to set the specified RGB lamp bead color. The input value is the lamp bead index and 3-byte RGB888.
-
-    UIFLOW2:
-
-        |set_color.png|
+    * - RGBUnit method
+      - UiFlow2 block
+    * - :meth:`~unit.rgb.RGBUnit.set_brightness`
+      - |set_brightness.png|
+    * - :meth:`~unit.rgb.RGBUnit.fill_color`
+      - |fill_color.png|
+    * - :meth:`~unit.rgb.RGBUnit.set_color`
+      - |set_color.png|

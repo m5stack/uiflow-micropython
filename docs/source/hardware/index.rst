@@ -19,6 +19,7 @@ Hardware
     pin.rst
     pwr485.rst
     pwrcan.rst
+    rgb.rst
     rotary.rst
     rtc.rst
     scd40.rst
