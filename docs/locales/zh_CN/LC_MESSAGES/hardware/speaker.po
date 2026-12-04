@@ -9,44 +9,45 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 12:35+0800\n"
+"POT-Creation-Date: 2026-12-04 14:03+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/hardware/speaker.rst:4 3fb08b53bcf14cf7b39f545235b94a3b
+#: ../../source/hardware/speaker.rst:4
 msgid "Speaker"
 msgstr "Speaker"
 
-#: ../../source/hardware/speaker.rst:10 5fa2f6e8d4c442cbafb21f3551b9ec35
+#: ../../source/hardware/speaker.rst:10
 msgid ""
-"The Speaker is used to control the built-in speaker inside the host "
-"device. Below is the detailed support for Speaker on the host:"
+"The Speaker is used to control the built-in speaker inside the host device. "
+"Below is the detailed support for Speaker on the host:"
 msgstr "Speaker 用于控制主机内部集成的按键。以下是主机的 Speaker 支持详细："
 
-#: ../../source/hardware/speaker.rst:18 98c3d26786ae414e949f8a2103cbeca9
+#: ../../source/hardware/speaker.rst:18 ../../source/hardware/speaker.rst:76
 msgid "Controller"
 msgstr "控制器"
 
-#: ../../source/hardware/speaker.rst:18 6c2e508be84246b78a626895baf90b50
+#: ../../source/hardware/speaker.rst:18
 msgid "NS4168"
 msgstr "NS4168"
 
-#: ../../source/hardware/speaker.rst:18 2a46c15cba21404787dc8653fe7fa58e
+#: ../../source/hardware/speaker.rst:18
 msgid "AW88298"
 msgstr "AW88298"
 
-#: ../../source/hardware/speaker.rst:18 e74baf8197fb416db97a1b7694adc60e
+#: ../../source/hardware/speaker.rst:18
 msgid "Buzzer"
-msgstr "Buzzer"
+msgstr ""
+"蜂鸣器"
 
-#: ../../source/hardware/speaker.rst:20 d69c1d0b36484df0a8e6dc1fb0d68861
+#: ../../source/hardware/speaker.rst:20
 msgid "AirQ"
 msgstr "AirQ"
 
@@ -56,832 +57,830 @@ msgstr "AirQ"
 #: ../../source/hardware/speaker.rst:46 ../../source/hardware/speaker.rst:48
 #: ../../source/hardware/speaker.rst:50 ../../source/hardware/speaker.rst:62
 #: ../../source/hardware/speaker.rst:64 ../../source/hardware/speaker.rst:66
-#: ../../source/hardware/speaker.rst:68 19b8b4a230b745ed916acf96b3c44ac4
-#: 19d44ca1ae2d4286a88eab56d88f1521 217c5a72550641f4ba736e52b696318b
-#: 4020369418104b93a64bb242ecd22be7 41e71562c663457f8349b787d4f7c641
-#: 51c3866b7c734fa485e6e8e00036709f 6a51ff92538e4191b0ca9d2ef3627e14
-#: 6e25f8f3a99c42c6ae939baf4c886aac 87d526b06c1f4b10ae3e3427fef5ef65
-#: 8e7afa09533a4078b652ba9fce9d51cc b4f34180c97641c4bc9171c1ddc091d0
-#: c250cc1ac61d43158985f506e01eb362 f1996cdf991644649d80d79fa3f7fe1b
+#: ../../source/hardware/speaker.rst:68
 msgid "|S|"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:22 871ed9bd84e84caabdeb3974f1add15e
+#: ../../source/hardware/speaker.rst:22
 msgid "Atom Echo"
 msgstr "Atom Echo"
 
-#: ../../source/hardware/speaker.rst:24 10ce25652b6d4710a31ab7da8344f14c
+#: ../../source/hardware/speaker.rst:24
 msgid "Atom Lite"
 msgstr "Atom Lite"
 
-#: ../../source/hardware/speaker.rst:26 9636da6cb544496d93277559a4bdada6
+#: ../../source/hardware/speaker.rst:26
 msgid "Atom Martrix"
 msgstr "Atom Martrix"
 
-#: ../../source/hardware/speaker.rst:28 74c7f99c833d4080a87aae3be0f937e5
+#: ../../source/hardware/speaker.rst:28
 msgid "AtomS3"
 msgstr "AtomS3"
 
-#: ../../source/hardware/speaker.rst:30 6e90c6893309480da67774ae413346e0
+#: ../../source/hardware/speaker.rst:30
 msgid "AtomS3 Lite"
 msgstr "AtomS3 Lite"
 
-#: ../../source/hardware/speaker.rst:32 7189fd7e0f5848b3bcc9ad949fb2debd
+#: ../../source/hardware/speaker.rst:32
 msgid "AtomS3U"
 msgstr "AtomS3U"
 
-#: ../../source/hardware/speaker.rst:34 f3a73d4ec7374a7db2d5fc5461463c91
+#: ../../source/hardware/speaker.rst:34
 msgid "AtomU"
 msgstr "AtomU"
 
-#: ../../source/hardware/speaker.rst:36 4f4e5e5e59834bc881e14ef689738616
+#: ../../source/hardware/speaker.rst:36
 msgid "Basic"
-msgstr "基础"
+msgstr ""
+"Basic"
 
-#: ../../source/hardware/speaker.rst:38 8491889f36b644eab4e5033a4e053b74
+#: ../../source/hardware/speaker.rst:38
 msgid "Capsule"
-msgstr "胶囊"
+msgstr ""
+"Capsule"
 
-#: ../../source/hardware/speaker.rst:40 b19064b12c07487890f3a512a911013c
+#: ../../source/hardware/speaker.rst:40
 msgid "Cardputer"
 msgstr "Cardputer"
 
-#: ../../source/hardware/speaker.rst:42 156ab9613f864e5da94e5a7a6e8aaca4
+#: ../../source/hardware/speaker.rst:42
 msgid "Core2"
 msgstr "Core2"
 
-#: ../../source/hardware/speaker.rst:44 56d0a4d13d8a4328b09f0795453bcbd7
+#: ../../source/hardware/speaker.rst:44
 msgid "CoreInk"
 msgstr "CoreInk"
 
-#: ../../source/hardware/speaker.rst:46 4014374dbccb46e39e9fcf037e3d5f2b
+#: ../../source/hardware/speaker.rst:46
 msgid "CoreS3"
 msgstr "CoreS3"
 
-#: ../../source/hardware/speaker.rst:48 d4f40d54756d4895ba5b19654dc61ad5
+#: ../../source/hardware/speaker.rst:48
 msgid "Dial"
-msgstr "拨号"
+msgstr ""
+"Dial"
 
-#: ../../source/hardware/speaker.rst:50 3be27172c12e4f84a87196d4b4dfc082
+#: ../../source/hardware/speaker.rst:50
 msgid "DinMeter"
 msgstr "DinMeter"
 
-#: ../../source/hardware/speaker.rst:52 9a08c27583cf40f7a30a522d24a424a5
+#: ../../source/hardware/speaker.rst:52
 msgid "Fire"
-msgstr "火"
+msgstr ""
+"Fire"
 
-#: ../../source/hardware/speaker.rst:54 91a60714246e4e7f877b44686d9c1863
+#: ../../source/hardware/speaker.rst:54
 msgid "Paper"
 msgstr "Paper"
 
-#: ../../source/hardware/speaker.rst:56 360fb75b818f4937ba490f02edd1847d
+#: ../../source/hardware/speaker.rst:56
 msgid "Stamp PICO"
 msgstr "Stamp PICO"
 
-#: ../../source/hardware/speaker.rst:58 0e59f55e74594a8b9c52f4f7d37511c9
+#: ../../source/hardware/speaker.rst:58
 msgid "StampS3"
 msgstr "StampS3"
 
-#: ../../source/hardware/speaker.rst:60 2ecedeb8bbb04d30b2751b6cbdd78984
+#: ../../source/hardware/speaker.rst:60
 msgid "Station"
 msgstr "Station"
 
-#: ../../source/hardware/speaker.rst:62 54ef04dda0df4c6e9310c98d992ded06
+#: ../../source/hardware/speaker.rst:62
 msgid "StickC"
 msgstr "StickC"
 
-#: ../../source/hardware/speaker.rst:64 63feffc8f2b5489991b8042ea45bafd7
+#: ../../source/hardware/speaker.rst:64
 msgid "StickC PLUS"
 msgstr "StickC PLUS"
 
-#: ../../source/hardware/speaker.rst:66 130f656e324e4baabfe5a37cf20ef0c8
+#: ../../source/hardware/speaker.rst:66
 msgid "StickC PLUS2"
 msgstr "StickC PLUS2"
 
-#: ../../source/hardware/speaker.rst:68 ae0338862b6a4725a9b48e246a92c58d
+#: ../../source/hardware/speaker.rst:68
 msgid "TOUGH"
 msgstr "TOUGH"
 
-#: ../../source/hardware/speaker.rst:74 5da3931d7d7c44f9aa21023ad640f9e8
+#: ../../source/hardware/speaker.rst:71
+msgid "Additional controller support:"
+msgstr ""
+"其他控制器支持："
+
+#: ../../source/hardware/speaker.rst:77
+msgid "Speaker path"
+msgstr ""
+"扬声器路径"
+
+#: ../../source/hardware/speaker.rst:78
+msgid "StopWatch"
+msgstr ""
+
+#: ../../source/hardware/speaker.rst:79 ../../source/hardware/speaker.rst:81
+msgid "ES8311 codec and AW8737A amplifier; ``M5.Speaker``."
+msgstr ""
+"ES8311 编解码器与 AW8737A 放大器；``M5.Speaker``。"
+
+#: ../../source/hardware/speaker.rst:80
+msgid "StickS3"
+msgstr ""
+
+#: ../../source/hardware/speaker.rst:83
+msgid ""
+"Upload ``poweron_2_5s.wav`` to ``/flash/res/audio/`` before running the "
+"example, or change its path to an existing compatible WAV. See `Resource "
+"Files and Paths <../quick-reference/resource-files.html>`_."
+msgstr ""
+"运行示例前，请将 ``poweron_2_5s.wav`` 上传到 ``/flash/res/audio/``，或将其路径改为已有的兼容"
+" WAV 文件。参见 `资源文件与路径 <../quick-reference/resource-files.html>`_。"
+
+#: ../../source/hardware/speaker.rst:91
 msgid "Micropython Example:"
 msgstr "MicroPython 应用示例："
 
-#: ../../source/hardware/speaker.rst:81 c8bed5fef8b2441c86eb1f150ac2162b
+#: ../../source/hardware/speaker.rst:98
 msgid "UIFLOW2 Example:"
 msgstr "UiFlow2 应用示例："
 
-#: ../../source/hardware/speaker.rst:83 c191a167aa3948bf8e5d9b7281d5a969
+#: ../../source/hardware/speaker.rst:100
 msgid "|example.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:45 1748e54e2cd4417c8eb235077a6a3248
+#: ../../source/refs/hardware.speaker.ref:45
 msgid "example.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:88 331b7d0019314686a526c925153fbaa6
+#: ../../source/hardware/speaker.rst:105
 msgid "|cores3_speaker_example.m5f2|"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:90 5383d7d8358a41909ef19d57b7024f7a
+#: ../../source/hardware/speaker.rst:107
 msgid ""
-":download:`poweron_2_5s.wav "
-"<../../../examples/hardware/speaker/poweron_2_5s.wav>`"
+":download:`poweron_2_5s.wav <../../../examples/hardware/speaker/"
+"poweron_2_5s.wav>`"
 msgstr ""
-":download:`poweron_2_5s.wav "
-"<../../../examples/hardware/speaker/poweron_2_5s.wav>`"
+":download:`poweron_2_5s.wav <../../../examples/hardware/speaker/"
+"poweron_2_5s.wav>`"
 
-#: ../../source/hardware/speaker.rst:93 efe1a8eb01c747e7827a18f137574e69
+#: ../../source/hardware/speaker.rst:110
 msgid "class Speaker"
 msgstr "class Speaker"
 
-#: ../../source/hardware/speaker.rst:97 927b342d6a824936bb796c48d3566ec7
+#: ../../source/hardware/speaker.rst:114
 msgid ""
-"Methods of the Speaker Class heavily rely on ``M5.begin()`` "
-"|M5.begin.png| and ``M5.update()`` |M5.update.png|."
+"Methods of the Speaker Class heavily rely on ``M5.begin()`` |M5.begin.png| "
+"and ``M5.update()`` |M5.update.png|."
 msgstr ""
-"Speaker Class 的方法高度依赖 ``M5.begin()`` |M5.begin.png| 和 ``M5.update()`` "
-"|M5.update.png|。"
+"Speaker Class 的方法高度依赖 ``M5.begin()`` |M5.begin.png| 和 "
+"``M5.update()`` |M5.update.png|。"
 
-#: ../../source/refs/system.ref:1 068f839409214193b6e3a89d1de26135
-#: d333fb2067a340e49f7f6eb0c03a28c8
+#: ../../source/refs/system.ref:1
 msgid "M5.begin.png"
 msgstr ""
 
-#: ../../source/refs/system.ref:3 3444c24f6ad34bf4951a106487b8eb96
-#: a227c9ca0b5f48ffb330624cf51eea2c
+#: ../../source/refs/system.ref:3
 msgid "M5.update.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:99 2a541e31364446ad8a30e08ba692dc63
+#: ../../source/hardware/speaker.rst:116
 msgid ""
 "All calls to methods of Speaker objects should be placed after "
-"``M5.begin()`` |M5.begin.png|, and ``M5.update()`` |M5.update.png| should"
-" be called in the main loop."
+"``M5.begin()`` |M5.begin.png|, and ``M5.update()`` |M5.update.png| should be "
+"called in the main loop."
 msgstr ""
-"对 Speaker 对象方法的所有调用都应放在 ``M5.begin()`` |M5.begin.png| 之后，并且应在主循环中调用 "
-"``M5.update()`` |M5.update.png|。"
+"对 Speaker 对象方法的所有调用都应放在 ``M5.begin()`` |M5.begin.png| 之后，并"
+"且应在主循环中调用 ``M5.update()`` |M5.update.png|。"
 
-#: ../../source/hardware/speaker.rst:103 bd6587f3ed964b4a80aa4c56b0225fd1
+#: ../../source/hardware/speaker.rst:120
 msgid ""
 "Speaker is registered in the ``M5`` module, **not** in the ``hardware`` "
-"module. Use ``from M5 import *`` to make ``Speaker`` available. Do not "
-"write ``from hardware import Speaker``."
+"module. Use ``from M5 import *`` to make ``Speaker`` available. Do not write "
+"``from hardware import Speaker``."
 msgstr ""
-"Speaker 注册在 ``M5`` 模块中，**不在** ``hardware`` 模块中。请使用 ``from M5 import *`` 导入 "
-"``Speaker``，不要使用 ``from hardware import Speaker``。"
+"Speaker 注册在 ``M5`` 模块中，**不在** ``hardware`` 模块中。请使用 ``from M5 "
+"import *`` 导入 ``Speaker``，不要使用 ``from hardware import Speaker``。"
 
-#: ../../source/hardware/speaker.rst:110 7d00518d93ed42da9a624ed7f5c941d6
+#: ../../source/hardware/speaker.rst:126
+msgid ""
+"The built-in PWM buzzers on CoreMatrix and ToughC5 support one tone at a "
+"time through ``tone()``. They cannot play PCM or WAV audio. The mixing "
+"and queue descriptions below apply to devices with PCM playback."
+msgstr "CoreMatrix 和 ToughC5 的内置 PWM 蜂鸣器只能通过 ``tone()`` 发声，一次只能播放一个音调，无法播放 PCM 或 WAV 音频。下文的混音和排队说明适用于支持 PCM 播放的设备。"
+
+#: ../../source/hardware/speaker.rst:133
 msgid "Methods"
 msgstr "方法"
 
-#: ../../source/hardware/speaker.rst:116 0441743975d44be589d13394bdf44582
+#: ../../source/hardware/speaker.rst:139
 msgid "Get or set the parameters of the Speaker object."
 msgstr "获取或者设置 Speaker 对象的参数。"
 
-#: ../../source/hardware/speaker.rst:118 ../../source/hardware/speaker.rst:162
-#: ../../source/hardware/speaker.rst:171 ../../source/hardware/speaker.rst:180
-#: ../../source/hardware/speaker.rst:189 ../../source/hardware/speaker.rst:201
-#: ../../source/hardware/speaker.rst:210 ../../source/hardware/speaker.rst:219
-#: ../../source/hardware/speaker.rst:228 ../../source/hardware/speaker.rst:237
-#: ../../source/hardware/speaker.rst:246 ../../source/hardware/speaker.rst:255
-#: ../../source/hardware/speaker.rst:269 ../../source/hardware/speaker.rst:278
-#: ../../source/hardware/speaker.rst:288 ../../source/hardware/speaker.rst:304
-#: ../../source/hardware/speaker.rst:322 ../../source/hardware/speaker.rst:338
-#: ../../source/hardware/speaker.rst:353 1b5f49249627423ea38114be0b7fe781
-#: 1d642f7aa1214c9f90306892657bc2e7 2a551e3ffb8e460d8d9bab04757c2c39
-#: 338dcbd187bf49aa96c91ed64a52cd91 38ec5af56b2846009e60c67759f0ce77
-#: 3e239b928c0e4f15bbb85c8641b484d8 4480b6e41cd0481394a1e83ef3302431
-#: 56f3d471f0ab4b7a86b84388a5980edc 57562f6eee5b42f590bd903c0cd532c4
-#: 67d0603d18a848e789a6bf88d76a0840 88de30b444f94116a60dc606a57c1e5e
-#: 9021c90567394383b1d923e7ef32579a 9d21d235fb464270a5e7cb506bc6c6ca
-#: ab2ffad646844bbc8f00953528c5dfe5 bb50d0f408df49d9ba784cc8f4ff2d50
-#: cf3e35cc50d94d04884e1d085bb39e5b d91b9044178f408b9f80db4e9758338b
-#: dcf03771d9b442088cea638f1f1f1b2e dee618b5674b4f4aad99b2dee9046071
+#: ../../source/hardware/speaker.rst:141 ../../source/hardware/speaker.rst:185
+#: ../../source/hardware/speaker.rst:194 ../../source/hardware/speaker.rst:203
+#: ../../source/hardware/speaker.rst:212 ../../source/hardware/speaker.rst:227
+#: ../../source/hardware/speaker.rst:236 ../../source/hardware/speaker.rst:250
+#: ../../source/hardware/speaker.rst:259 ../../source/hardware/speaker.rst:268
+#: ../../source/hardware/speaker.rst:277 ../../source/hardware/speaker.rst:286
+#: ../../source/hardware/speaker.rst:300 ../../source/hardware/speaker.rst:309
+#: ../../source/hardware/speaker.rst:319 ../../source/hardware/speaker.rst:337
+#: ../../source/hardware/speaker.rst:423 ../../source/hardware/speaker.rst:443
+#: ../../source/hardware/speaker.rst:462
 msgid "UIFLOW2:"
-msgstr "UiFlow2"
+msgstr ""
+"UiFlow2："
 
-#: ../../source/hardware/speaker.rst:120 2cb21c46cf3e4d738da400b511a07dfe
+#: ../../source/hardware/speaker.rst:143
 msgid "Read property:"
 msgstr "读取属性："
 
-#: ../../source/hardware/speaker.rst:123 5396d20e714242f892929205d3635c83
+#: ../../source/hardware/speaker.rst:146
 msgid "Parameter"
 msgstr ""
+"参数"
 
-#: ../../source/hardware/speaker.rst:123 4e946b46ecca4b08a4be7b5032bcfdf2
+#: ../../source/hardware/speaker.rst:146
 msgid "Type"
-msgstr "Type"
+msgstr ""
+"类型"
 
-#: ../../source/hardware/speaker.rst:123 de5b744cd72b4f23ba5f5c69ee870cc1
+#: ../../source/hardware/speaker.rst:146
 msgid "Description"
 msgstr ""
+"描述"
 
-#: ../../source/hardware/speaker.rst:125 537040e4e1bd405997ecb8065ac664dc
+#: ../../source/hardware/speaker.rst:148
 msgid "pin_data_out"
 msgstr "pin_data_out"
 
-#: ../../source/hardware/speaker.rst:125 ../../source/hardware/speaker.rst:126
-#: ../../source/hardware/speaker.rst:127 ../../source/hardware/speaker.rst:128
-#: ../../source/hardware/speaker.rst:132 ../../source/hardware/speaker.rst:133
-#: ../../source/hardware/speaker.rst:134 ../../source/hardware/speaker.rst:135
-#: ../../source/hardware/speaker.rst:136 ../../source/hardware/speaker.rst:137
-#: ../../source/hardware/speaker.rst:138 135cc49b74d94369af74d9b0f1a3667d
-#: 239a2bdb3a0c4a6ba1f951a4255fb051 3b22140a452f4e09b0284dccd5a3491b
-#: 4a01c74012234ab29c7d1959a894af1f 4c1526c71cad4ab9bf470dbc793ef2b8
-#: 4f542c46a20c4ea6b871efb888491053 901f4c43919e4e49bc71d5e1cecea090
-#: abc0bc6ef915483a9e1542765d8157d3 c0a4c38c93594816ab998bf6eb1c5be1
-#: ef0271e60f6e46f48f5b903667700b6c f3431c78c2184b7692d17544a8b184fb
+#: ../../source/hardware/speaker.rst:148 ../../source/hardware/speaker.rst:149
+#: ../../source/hardware/speaker.rst:150 ../../source/hardware/speaker.rst:151
+#: ../../source/hardware/speaker.rst:155 ../../source/hardware/speaker.rst:156
+#: ../../source/hardware/speaker.rst:157 ../../source/hardware/speaker.rst:158
+#: ../../source/hardware/speaker.rst:159 ../../source/hardware/speaker.rst:160
+#: ../../source/hardware/speaker.rst:161
 msgid "(integer)"
 msgstr "(integer)"
 
-#: ../../source/hardware/speaker.rst:125 8943a0d5297c41b597b0a75c5cd0f5e7
+#: ../../source/hardware/speaker.rst:148
 msgid "Serial data line of I2S, representing audio data in binary complement."
 msgstr "I2S 的串行数据线，用二进制补码表示的音频数据。"
 
-#: ../../source/hardware/speaker.rst:126 dee6a94e835748df969d3f6aa3645f60
+#: ../../source/hardware/speaker.rst:149
 msgid "pin_bck"
 msgstr "pin_bck"
 
-#: ../../source/hardware/speaker.rst:126 af4f885ec9c94a3498885c950a78b31d
-msgid "Serial clock line of I2S, corresponding to each bit of digital audio data."
+#: ../../source/hardware/speaker.rst:149
+msgid ""
+"Serial clock line of I2S, corresponding to each bit of digital audio data."
 msgstr "I2S 的串行时钟线，对应数字音频的每一位数据。"
 
-#: ../../source/hardware/speaker.rst:127 ad2c8fe4817c44fd8279a3179e253646
+#: ../../source/hardware/speaker.rst:150
 msgid "pin_ws"
 msgstr "pin_ws"
 
-#: ../../source/hardware/speaker.rst:127 3ade99d8c0b74464a332b4585ed3def6
+#: ../../source/hardware/speaker.rst:150
 msgid "Frame clock of I2S, used to switch left and right channel data."
 msgstr "I2S 的帧时钟，用于切换左右声道的数据。"
 
-#: ../../source/hardware/speaker.rst:128 1fcf95631e27408e8d3cea92afcdb8a1
+#: ../../source/hardware/speaker.rst:151
 msgid "sample_rate"
 msgstr "sample_rate"
 
-#: ../../source/hardware/speaker.rst:128 3f5517cfb46147a29a4d0743b85cb868
+#: ../../source/hardware/speaker.rst:151
 msgid "Target sampling rate of output audio."
 msgstr "音频输出的采样率。"
 
-#: ../../source/hardware/speaker.rst:129 9090c920b5c947dbba8ba1b6648fbc27
+#: ../../source/hardware/speaker.rst:152
 msgid "stereo"
 msgstr "立体声"
 
-#: ../../source/hardware/speaker.rst:129 ../../source/hardware/speaker.rst:130
-#: ../../source/hardware/speaker.rst:131 5775c9d7e72a4e129b6f4bdaeaff2baf
-#: aa1f8d80a3284adea2b4c4915241e075 dd71e4df3d104ab091823124294d02ad
+#: ../../source/hardware/speaker.rst:152 ../../source/hardware/speaker.rst:153
+#: ../../source/hardware/speaker.rst:154
 msgid "(boolean)"
 msgstr "(boolean)"
 
-#: ../../source/hardware/speaker.rst:129 2c253fcd350b4a079d10d92578c194e3
+#: ../../source/hardware/speaker.rst:152
 msgid "Use stereo output."
 msgstr "使用双声道输出。"
 
-#: ../../source/hardware/speaker.rst:130 b79ca57501ae44269af58157a54e90ed
+#: ../../source/hardware/speaker.rst:153
 msgid "buzzer"
 msgstr "蜂鸣器"
 
-#: ../../source/hardware/speaker.rst:130 4d06f3bd92294716acc9e9d8182af885
+#: ../../source/hardware/speaker.rst:153
 msgid "Use single GPIO buzzer."
 msgstr "使用单GPIO蜂鸣器。"
 
-#: ../../source/hardware/speaker.rst:131 b371e8fb750b4f2f8c748175a9e0c4ab
+#: ../../source/hardware/speaker.rst:154
 msgid "use_dac"
 msgstr "use_dac"
 
-#: ../../source/hardware/speaker.rst:131 635f04ff729e4fe3bb1f3a2bcd117332
+#: ../../source/hardware/speaker.rst:154
 msgid "Use DAC speaker."
 msgstr "使用DAC音箱。"
 
-#: ../../source/hardware/speaker.rst:132 6e09d6dba99a4c3e8a273fc7c1124223
+#: ../../source/hardware/speaker.rst:155
 msgid "dac_zero_level"
 msgstr "dac_zero_level"
 
-#: ../../source/hardware/speaker.rst:132 10365a1faa6f49308f4fd5401a9ca8b2
+#: ../../source/hardware/speaker.rst:155
 msgid "Zero level reference value when using DAC."
 msgstr "使用DAC时的零电平参考值。"
 
-#: ../../source/hardware/speaker.rst:133 5518b0e8aa4c4043bcccfaf4db8245fb
+#: ../../source/hardware/speaker.rst:156
 msgid "magnification"
 msgstr "放大倍数"
 
-#: ../../source/hardware/speaker.rst:133 0838c493c4af42ce99df9ac859229e85
+#: ../../source/hardware/speaker.rst:156
 msgid "Multiplier of the input value."
 msgstr "输入值的乘数。"
 
-#: ../../source/hardware/speaker.rst:134 aa424136f420430ca0fc39519190eee8
+#: ../../source/hardware/speaker.rst:157
 msgid "dma_buf_len"
 msgstr "dma_buf_len"
 
-#: ../../source/hardware/speaker.rst:134 6ce6c727a21c41849f09c0dbb789aad8
+#: ../../source/hardware/speaker.rst:157
 msgid "DMA buffer length of I2S."
 msgstr "I2S 的DMA缓冲区长度。"
 
-#: ../../source/hardware/speaker.rst:135 d6cd7a27394846059e0c6d95176f22c9
+#: ../../source/hardware/speaker.rst:158
 msgid "dma_buf_count"
 msgstr "dma_buf_count"
 
-#: ../../source/hardware/speaker.rst:135 1b83107038974f95988129e91fe8b416
+#: ../../source/hardware/speaker.rst:158
 msgid "Number of DMA buffers of I2S."
 msgstr "I2S 的DMA缓冲区数量。"
 
-#: ../../source/hardware/speaker.rst:136 e1ca5b11a175407b8c7900d0c087c802
+#: ../../source/hardware/speaker.rst:159
 msgid "task_priority"
 msgstr "task_priority"
 
-#: ../../source/hardware/speaker.rst:136 a3a7aa08895744c6ac219bb3b5a024a2
+#: ../../source/hardware/speaker.rst:159
 msgid "Priority of background tasks."
 msgstr "后台任务优先级。"
 
-#: ../../source/hardware/speaker.rst:137 f7e0f1d49ecf4aac9be718ef42a93c11
+#: ../../source/hardware/speaker.rst:160
 msgid "task_pinned_core"
 msgstr "task_pinned_core"
 
-#: ../../source/hardware/speaker.rst:137 49fef5bb164b42f7b9e6f8aa7c588e58
+#: ../../source/hardware/speaker.rst:160
 msgid "CPU used by background tasks."
 msgstr "后台任务使用的CPU。"
 
-#: ../../source/hardware/speaker.rst:138 9a61181cac9440c4b38eb44a6fafa6f2
+#: ../../source/hardware/speaker.rst:161
 msgid "i2s_port"
 msgstr "i2s_port"
 
-#: ../../source/hardware/speaker.rst:138 55c90c51d2364ea18a2133cc7ddfb8ad
+#: ../../source/hardware/speaker.rst:161
 msgid "I2S port."
 msgstr "I2S端口。"
 
-#: ../../source/hardware/speaker.rst:141 ../../source/hardware/speaker.rst:150
-#: ae787694ea80419f9f5026444660905b de766bd5bffe482f81703a568bc63b6b
+#: ../../source/hardware/speaker.rst:164 ../../source/hardware/speaker.rst:173
 msgid "Python::"
 msgstr "Python："
 
-#: ../../source/hardware/speaker.rst:145 267873c352da4a82b24b267742651c4b
+#: ../../source/hardware/speaker.rst:168
 msgid "|get_config.png| |get_config1.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:1 4702fe46feb149729ae4ff2df943a21b
+#: ../../source/refs/hardware.speaker.ref:1
 msgid "get_config.png"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:3 3ce6e125d0da478fbda0baa28a771c8f
+#: ../../source/refs/hardware.speaker.ref:3
 msgid "get_config1.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:148 0aee947001074e9b926fa52916ac7c2e
+#: ../../source/hardware/speaker.rst:171
 msgid "Set property:"
 msgstr "设置属性："
 
-#: ../../source/hardware/speaker.rst:154 27f85e00bcd64888a838a13aae937ebb
+#: ../../source/hardware/speaker.rst:177
 msgid "|set_config.png| |set_config1.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:5 1b37891018634225895f3e110565b049
+#: ../../source/refs/hardware.speaker.ref:5
 msgid "set_config.png"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:7 543bae2631c94ae29d95d3950e7e9c27
+#: ../../source/refs/hardware.speaker.ref:7
 msgid "set_config1.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:160 f05dad957f164b388dedd226a9c0a73f
+#: ../../source/hardware/speaker.rst:183
 msgid "Start the Speaker function. Returns True if successful."
 msgstr "启动 Speaker 功能。执行成功返回 True 。"
 
-#: ../../source/hardware/speaker.rst:164 e0cc093f44be40e2ba942b179d1b7d1f
+#: ../../source/hardware/speaker.rst:187
 msgid "|begin.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:9 6637b07692dd47debe25cdb4ba688595
+#: ../../source/refs/hardware.speaker.ref:9
 msgid "begin.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:169 7bc41699084e4c4ab99987e91a003cfe
+#: ../../source/hardware/speaker.rst:192
 msgid "Disable the Speaker."
 msgstr "禁用 Speaker 。"
 
-#: ../../source/hardware/speaker.rst:173 fa498655a7454830b2fdd942e2f527ce
+#: ../../source/hardware/speaker.rst:196
 msgid "|end.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:11 0dfed423afaf43fa91910e9eda29554c
+#: ../../source/refs/hardware.speaker.ref:11
 msgid "end.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:178 6b38eb78344e46f9acbf0046f095ccb0
+#: ../../source/hardware/speaker.rst:201
 msgid "Check if the Speaker is running. Returns a boolean value."
 msgstr "获取 Speaker 是否处于运行状态， 返回bool类型。"
 
-#: ../../source/hardware/speaker.rst:182 de5c81d304e24a02bb54fd3ca47a0d5f
+#: ../../source/hardware/speaker.rst:205
 msgid "|isRunning.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:13 8fcfdfeb83df46fca5b578e063477155
+#: ../../source/refs/hardware.speaker.ref:13
 msgid "isRunning.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:187 5144c606ff7a40fd955b045000c39229
+#: ../../source/hardware/speaker.rst:210
 msgid "Check if the Speaker is enabled. Returns a boolean value."
 msgstr "获取 Speaker 是否处于使能状态， 返回bool类型。"
 
-#: ../../source/hardware/speaker.rst:191 d3b585d3d640433d84862f7c433a28d6
+#: ../../source/hardware/speaker.rst:214
 msgid "|isEnabled.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:15 d7cd550733344da7aa82f8bb77279bd4
+#: ../../source/refs/hardware.speaker.ref:15
 msgid "isEnabled.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:196 7c1687eb6c844c2bb8f4d21130caada6
-msgid "Check if the Speaker is playing sound. Returns a boolean value."
-msgstr "获取 Speaker 是否处于声音输出状态， 返回bool类型。"
-
-#: ../../source/hardware/speaker.rst:198 2eb7c75c18bc4c1391e5948164683e8c
+#: ../../source/hardware/speaker.rst:219
 msgid ""
-"If the parameter ``channel`` is provided, it checks the playback status "
-"of the specified channel. ``channel`` accepts values from 0 to 7."
-msgstr "传入参数 ``channel`` 时，获取指定通道的播放状态。``channel`` 接受的值是 0 ~ 7 。"
+"Check if the Speaker is playing sound. Without ``channel``, returns a "
+"boolean value."
+msgstr "检查 Speaker 是否正在播放声音。不传入 ``channel`` 时返回布尔值。"
 
-#: ../../source/hardware/speaker.rst:203 5d2415111b484c55bfaf1b7e358e36ca
+#: ../../source/hardware/speaker.rst:222
+msgid ""
+"With a virtual channel number (0 to 7), the result is an integer. For PCM"
+" playback, ``0`` means idle, ``1`` means one slot is occupied, and ``2`` "
+"means both slots are occupied. On CoreMatrix and ToughC5, the built-in "
+"buzzer reports only ``0`` (idle) or ``1`` (playing)."
+msgstr "传入虚拟通道号（0 到 7）时，返回值为整数。播放 PCM 时，``0`` 表示空闲，``1`` 表示已占用一个播放槽位，``2`` 表示两个槽位均已占用。CoreMatrix 和 ToughC5 的内置蜂鸣器空闲时返回 ``0``，播放时返回 ``1``。"
+
+#: ../../source/hardware/speaker.rst:229
 msgid "|isPlaying.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:17 afb97839fa5c41bcbc5f1bf4c2805622
+#: ../../source/refs/hardware.speaker.ref:17
 msgid "isPlaying.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:208 96451b07afd048d7b8edbbe4c8de9c62
+#: ../../source/hardware/speaker.rst:234
 msgid "Get the number of channels currently playing."
 msgstr "获取正在播放的频道数。"
 
-#: ../../source/hardware/speaker.rst:212 5cffa278b00f4ed090facfd8382827c5
+#: ../../source/hardware/speaker.rst:238
 msgid "|getPlayingChannels.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:19 f1ed95b316b04fcfba349f1357333711
+#: ../../source/refs/hardware.speaker.ref:19
 msgid "getPlayingChannels.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:217 bfea7596adb84421b00f62d6f8612b52
+#: ../../source/hardware/speaker.rst:243
 msgid ""
 "Set the master volume level for audio output. ``volume`` accepts volume "
 "levels from 0 to 255."
 msgstr "设置声音的输出主音量。``volume`` 接受 0 ~ 255 的音量等级。"
 
-#: ../../source/hardware/speaker.rst:221 05cd161fda1d42ccad8fd330e38ba373
+#: ../../source/hardware/speaker.rst:245
+msgid ""
+"The 0~255 range is not checked or clamped: the underlying volume is an "
+"unsigned 8-bit value. For example, ``setVolume(300)`` stores 44, and "
+"``setVolume(-1)`` stores 255. Validate the range before calling; this "
+"differs from ``setVolumePercentage()``, which clamps its ratio."
+msgstr ""
+"0~255 范围不会被检查或截断：底层音量是 8 位无符号值。例如，``setVolume(300)`` 会存储为 44，``setVo"
+"lume(-1)`` 会存储为 255。调用前请自行校验范围；这与 ``setVolumePercentage()`` 不同，后者会限制"
+"比例范围。"
+
+#: ../../source/hardware/speaker.rst:252
 msgid "|setVolume.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:21 09f9f97bcf744516b0e8cd0c4d4f0032
+#: ../../source/refs/hardware.speaker.ref:21
 msgid "setVolume.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:226 e0cfcdd615774c0c8b7cc98b776ff631
+#: ../../source/hardware/speaker.rst:257
 msgid ""
-"Get the master volume level for audio output. Returns volume levels from "
-"0 to 255."
+"Get the master volume level for audio output. Returns volume levels from 0 "
+"to 255."
 msgstr "获取声音的输出主音量。返回 0 ~ 255 的音量等级。"
 
-#: ../../source/hardware/speaker.rst:230 836c9d12a93a498d8094564060f51407
+#: ../../source/hardware/speaker.rst:261
 msgid "|getVolume.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:23 1d37f8c593b946eba3bf8383e69a52b4
+#: ../../source/refs/hardware.speaker.ref:23
 msgid "getVolume.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:235 174c3022cd5541a5957d384e9b9beb25
+#: ../../source/hardware/speaker.rst:266
 msgid ""
-"Set the master volume level for audio output as a ratio from 0.0 to 1.0. "
-"For example, 0.5 means 50% and 1.0 means 100%. Values outside this range are clamped."
-msgstr "使用 0.0 到 1.0 的比例设置声音的输出主音量。例如，0.5 表示 50%，1.0 表示 100%。超出范围的值会限制在此范围内。"
+"Set the master volume level for audio output as a ratio from 0.0 to 1.0. For "
+"example, 0.5 means 50% and 1.0 means 100%. Values outside this range are "
+"clamped."
+msgstr ""
+"使用 0.0 到 1.0 的比例设置声音的输出主音量。例如，0.5 表示 50%，1.0 表示 "
+"100%。超出范围的值会限制在此范围内。"
 
-#: ../../source/hardware/speaker.rst:239 767c4bc5135b4fd4bb9c8792556daf90
+#: ../../source/hardware/speaker.rst:270
 msgid "|setVolumePercentage.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:25 f88055267a4a46bf97a867ddb84027fd
+#: ../../source/refs/hardware.speaker.ref:25
 msgid "setVolumePercentage.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:244 d4f0b8e6b8fb4cb1b327b3345391f46b
+#: ../../source/hardware/speaker.rst:275
 msgid ""
 "Get the master volume level for audio output as a ratio from 0.0 to 1.0, "
 "using the same units as ``setVolumePercentage``. For example, 0.5 means 50%."
-msgstr "获取声音的输出主音量，返回 0.0 到 1.0 的比例，与 ``setVolumePercentage`` 使用相同单位。例如，0.5 表示 50%。"
+msgstr ""
+"获取声音的输出主音量，返回 0.0 到 1.0 的比例，与 ``setVolumePercentage`` 使用"
+"相同单位。例如，0.5 表示 50%。"
 
-#: ../../source/hardware/speaker.rst:248 39424647c53946d289e7efc9edefb8fb
+#: ../../source/hardware/speaker.rst:279
 msgid "|getVolumePercentage.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:27 90fe1478e6aa49a0ab56326e8613e289
+#: ../../source/refs/hardware.speaker.ref:27
 msgid "getVolumePercentage.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:253 4078222eee1b438bbb2aebb323b27973
+#: ../../source/hardware/speaker.rst:284
 msgid ""
 "Set the volume level for all virtual channels. ``volume`` accepts volume "
 "levels from 0 to 255."
 msgstr "设置所有虚拟通道的声音输出音量。``volume`` 接受 0 ~ 255 的音量等级。"
 
-#: ../../source/hardware/speaker.rst:257 aef48a8fe8aa42c6a511aa81b2ec99e9
+#: ../../source/hardware/speaker.rst:288
 msgid "|setAllChannelVolume.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:29 a629d86bb96045fba27b93e115ad5850
+#: ../../source/refs/hardware.speaker.ref:29
 msgid "setAllChannelVolume.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:262 09ab07a4bb8f429ab2c16187eec2b384
+#: ../../source/hardware/speaker.rst:293
 msgid "Set the volume level for a specific virtual channel."
 msgstr "设置指定虚拟通道的声音输出音量。"
 
-#: ../../source/hardware/speaker.rst:264 ../../source/hardware/speaker.rst:297
-#: ../../source/hardware/speaker.rst:313 ../../source/hardware/speaker.rst:331
-#: ../../source/hardware/speaker.rst:346 0bbe662e7b7a45e6ad07f24fe22f2bf0
-#: 55bcfd39799a4ee8acadf9b015570809 8d654b39ccac4ce2875db6d8c7e1f8dd
-#: b4051e3548644094a01ef747e0695fb6 db8b8ad11df34327aa9c952919f7b024
+#: ../../source/hardware/speaker.rst:295 ../../source/hardware/speaker.rst:328
+#: ../../source/hardware/speaker.rst:364 ../../source/hardware/speaker.rst:433
+#: ../../source/hardware/speaker.rst:452
 msgid "Parameters:"
 msgstr "参数："
 
-#: ../../source/hardware/speaker.rst:266 5e8e40ed5b1442ce8d190bff187d01cd
+#: ../../source/hardware/speaker.rst:297
 msgid "``volume`` accepts volume levels from 0 to 255."
 msgstr "``volume`` 接受 0 ~ 255 的音量等级。"
 
-#: ../../source/hardware/speaker.rst:267 446cdc90d1934f90bef2c4928fdcace5
+#: ../../source/hardware/speaker.rst:298
 msgid "``channel`` is the channel to play, ranging from 0 to 7."
 msgstr "``channel`` 是播放的通道，范围是 0 ~ 7 。"
 
-#: ../../source/hardware/speaker.rst:271 7e66cb7a5b6d489cb4628d2f852f5c20
+#: ../../source/hardware/speaker.rst:302
 msgid "|setChannelVolume.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:31 667360ac551d4c8ba13a67c110967130
+#: ../../source/refs/hardware.speaker.ref:31
 msgid "setChannelVolume.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:276 95904d3b5157452baba1c034a21dd5a7
+#: ../../source/hardware/speaker.rst:307
 msgid ""
-"Get the volume level for a specific virtual channel. ``channel`` ranges "
-"from 0 to 7."
-msgstr "获取指定虚拟通道的声音输出音量。``channel`` 是虚拟通道，范围是 0 ~ 7 。"
+"Get the volume level for a specific virtual channel. ``channel`` ranges from "
+"0 to 7."
+msgstr ""
+"获取指定虚拟通道的声音输出音量。``channel`` 是虚拟通道，范围是 0 ~ 7 。"
 
-#: ../../source/hardware/speaker.rst:280 73e364e7b12941c49a16a8e056326a1c
+#: ../../source/hardware/speaker.rst:311
 msgid "|getChannelVolume.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:33 ad3c4bc8a0af43eda29315712ea753dc
+#: ../../source/refs/hardware.speaker.ref:33
 msgid "getChannelVolume.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:285 5b1dfdfa732346a1a4b59a668743c1d9
+#: ../../source/hardware/speaker.rst:316
 msgid ""
-"Stop sound output. If ``channel`` is not specified, stop sound output for"
-" all channels. ``channel`` accepts values from 0 to 7."
-msgstr "停止声音输出。当不使用 ``channel`` 时，停止所有通道的声音输出。``channel`` 接受的值是 0 ~ 7 。"
+"Stop sound output. If ``channel`` is not specified, stop sound output for "
+"all channels. ``channel`` accepts values from 0 to 7."
+msgstr ""
+"停止声音输出。当不使用 ``channel`` 时，停止所有通道的声音输出。``channel`` 接"
+"受的值是 0 ~ 7 。"
 
-#: ../../source/hardware/speaker.rst:290 74ccfd8e72344569a94f676a990afb07
+#: ../../source/hardware/speaker.rst:321
 msgid "|stop.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:35 8c2c41b91b4946d984678b1893ab6a8a
+#: ../../source/refs/hardware.speaker.ref:35
 msgid "stop.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:295 3a18eadfe64d492289352e0a255d476d
+#: ../../source/hardware/speaker.rst:326
 msgid "Play a simple tone."
 msgstr "播放简单的音调声音。"
 
-#: ../../source/hardware/speaker.rst:299 2e0423df9d174836ad017930a289a216
+#: ../../source/hardware/speaker.rst:330
 msgid "``frequency`` is the frequency of the tone in Hz."
 msgstr "``frequency`` 是音调的频率，单位是 Hz。"
 
-#: ../../source/hardware/speaker.rst:300 81e186e67008432d86213cef078b8a09
+#: ../../source/hardware/speaker.rst:331
 msgid "``duration`` is the duration of the tone in milliseconds."
 msgstr "``duration`` 是音调的持续时间，单位是毫秒。"
 
-#: ../../source/hardware/speaker.rst:301 ../../source/hardware/speaker.rst:319
-#: ../../source/hardware/speaker.rst:335 ../../source/hardware/speaker.rst:350
-#: 23a6b035ce3c41f98ca14ebf29068771 3aa9a7281fd74ac0bef42a63b0cf6ce1
-#: 5039584fb7594872b6ac78997b20406b f55e6c7f1bb348c98c254b9366da7a77
-msgid ""
-"``channel`` is the channel to play, ranging from 0 to 7. By default, it "
-"is -1, which means using an available channel."
-msgstr "``channel`` 是播放的通道，范围是 0 ~ 7 ，默认填 -1 ，使用可用的通道播放。"
+#: ../../source/hardware/speaker.rst:332
+msgid "``channel`` selects a virtual channel (0 to 7). The default is ``0``."
+msgstr "``channel`` 用于选择虚拟通道（0 到 7），默认值为 ``0``。"
 
-#: ../../source/hardware/speaker.rst:302 ../../source/hardware/speaker.rst:320
-#: ../../source/hardware/speaker.rst:336 ../../source/hardware/speaker.rst:351
-#: 539a4a5cd8a2418c8590a346ec137acc 68286e4e89564b9b9774a97287fed2ab
-#: d13b0c5078694186875381dd656242bf dccb7a18b0eb4c3891a474c23a680029
+#: ../../source/hardware/speaker.rst:333
 msgid ""
-"``stop_current_sound`` controls whether to wait for the previous audio "
-"playback to finish. If True, start the new output without waiting for the"
-" current output to finish."
-msgstr "``stop_current_sound`` 用于控制是否等待之前的音频播放完成，为 True 时，无需等待当前输出完成即可开始新的输出。"
+"``stop_current_sound`` defaults to ``True``, so a new tone interrupts the"
+" current sound on that channel. On devices with PCM playback, set it to "
+"``False`` to queue the tone instead."
+msgstr "``stop_current_sound`` 默认为 ``True``，新音调会打断该通道上正在播放的声音。在支持 PCM 播放的设备上，可将其设为 ``False``，让新音调排队等待播放。"
 
-#: ../../source/hardware/speaker.rst:306 8256c47e682d4ec8b99c2d329c41b4e2
+#: ../../source/hardware/speaker.rst:339
 msgid "|tone.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:37 28297d6d623c4a339d7919d4d060f113
+#: ../../source/refs/hardware.speaker.ref:37
 msgid "tone.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:311 3bc46bf0f5b14ee4aeb316c0f2359464
-msgid "Play PCM data."
-msgstr "播放 PCM 的数据。"
+#: ../../source/hardware/speaker.rst:344
+msgid ""
+"Play raw PCM data. ``playRaw`` interprets the buffer as signed 16-bit "
+"little-endian PCM. It does not parse a WAV header."
+msgstr "播放原始 PCM 数据。``playRaw`` 将缓冲区内容按有符号 16 位小端 PCM 解析，不会解析 WAV 文件头。"
 
-#: ../../source/hardware/speaker.rst:315 ../../source/hardware/speaker.rst:333
-#: 91057f0d686245e2adb9140da68a7466 f38dfbc1d8d44fe280e04b810be3580e
-msgid "``wav_data`` is the buffer of audio data."
-msgstr "``wav_data`` 是音频数据的 buffer。"
+#: ../../source/hardware/speaker.rst:349
+msgid ""
+"For unsigned 8-bit PCM, use a WAV file with ``playWav`` or "
+"``playWavFile``. Convert 24-bit PCM to signed 16-bit PCM first."
+msgstr "对于无符号 8 位 PCM，请先封装成 WAV 文件，再使用 ``playWav`` 或 ``playWavFile`` 播放。对于 24 位 PCM，请先转换为有符号 16 位 PCM。"
 
-#: ../../source/hardware/speaker.rst:316 9f31b18855e6477993a134bab6562023
-msgid "``sample_rate`` is the sample rate of the audio data."
-msgstr "``sample_rate`` 是设置音频数据的采样率。"
+#: ../../source/hardware/speaker.rst:352
+msgid ""
+"Mono samples are stored consecutively. With ``stereo=True``, samples are "
+"interleaved left/right (L, R, L, R, ...), so each frame is four bytes. The "
+"buffer length should be a multiple of 2 bytes for mono and 4 bytes for "
+"stereo."
+msgstr ""
+"单声道样本连续存放。``stereo=True`` 时，样本按左/右交错排列（L、R、L、R……），"
+"每帧 4 字节。单声道 buffer 长度应为 2 字节的整数倍，立体声应为 4 字节的整数"
+"倍。"
 
-#: ../../source/hardware/speaker.rst:317 8fe9f3bdc4174eb7ae4d656e31474e42
-msgid "``stereo`` specifies if the audio is stereo."
-msgstr "``stereo`` 是设置音频为双声道。"
+#: ../../source/hardware/speaker.rst:357
+msgid ""
+"The audio task reads directly from ``raw`` without copying it. Keep the "
+"buffer alive and unchanged until playback has finished or the channel has"
+" stopped."
+msgstr "音频任务直接读取 ``raw``，不会复制数据。在播放完成或通道停止之前，请保留对缓冲区的引用，不要修改其内容。"
 
-#: ../../source/hardware/speaker.rst:318 ../../source/hardware/speaker.rst:334
-#: ../../source/hardware/speaker.rst:349 5a9065213c8940d7b563672eb30d5540
-#: 694e17aeb78e45358715347e564d3172 a627de9acc584ff88cf80b3a187dd5f6
-msgid "``repeat`` is the number of times to repeat the audio. Default is 1."
-msgstr "``repeat`` 是音频播放的次数，默认是 1 。"
+#: ../../source/hardware/speaker.rst:361
+msgid ""
+"Call ``M5.begin()`` before using the speaker. ``playRaw`` starts the "
+"speaker if necessary, so calling ``Speaker.begin()`` is optional."
+msgstr "使用扬声器前请调用 ``M5.begin()``。``playRaw`` 会在需要时自动启动扬声器，因此可省略 ``Speaker.begin()``。"
 
-#: ../../source/hardware/speaker.rst:324 e23e4ad839034b1e9f6f9367bec624de
+#: ../../source/hardware/speaker.rst:366
+msgid "``raw`` holds the PCM samples, for example an ``array(\"h\")``."
+msgstr "``raw`` 存放 PCM 采样数据，例如可使用 ``array(\"h\")``。"
+
+#: ../../source/hardware/speaker.rst:367
+msgid ""
+"``rate`` is the input sample rate in Hz. Use a positive value. The "
+"default is ``44100``. The speaker resamples the data to its configured "
+"output rate."
+msgstr "``rate`` 是输入采样率，单位为 Hz。请使用正数，默认值为 ``44100``。扬声器会按配置的输出采样率对数据重采样。"
+
+#: ../../source/hardware/speaker.rst:370
+msgid ""
+"``stereo`` defaults to ``False`` for mono. Set it to ``True`` for "
+"interleaved left and right samples."
+msgstr "``stereo`` 默认为 ``False``，表示单声道。左右声道采样交错排列时，请设为 ``True``。"
+
+#: ../../source/hardware/speaker.rst:372 ../../source/hardware/speaker.rst:437
+msgid ""
+"``repeat`` sets the total number of plays. The default is ``1``. Use "
+"``0`` to loop indefinitely."
+msgstr "``repeat`` 指定总播放次数，默认为 ``1``。设为 ``0`` 时无限循环播放。"
+
+#: ../../source/hardware/speaker.rst:374
+msgid ""
+"``channel`` selects one of eight virtual channels (0 to 7), which are "
+"mixed into the output. It does not select the left or right speaker. The "
+"default, ``-1``, selects a free channel. If none is free, the call "
+"returns ``False``."
+msgstr "``channel`` 用于选择八个虚拟通道（0 到 7）之一，各通道的声音会混合输出。该参数不用于选择左、右声道。默认值 ``-1`` 表示自动选择空闲通道。若没有空闲通道，调用会返回 ``False``。"
+
+#: ../../source/hardware/speaker.rst:378
+msgid ""
+"``stop_current_sound`` defaults to ``False``. On a specified channel, the"
+" new sound queues after the current one and the call may wait for a free "
+"slot. Set it to ``True`` to replace the current sound on that channel."
+msgstr "``stop_current_sound`` 默认为 ``False``。指定通道后，新声音会排在当前声音之后，调用可能会等待空闲槽位。设为 ``True`` 可替换该通道上正在播放的声音。"
+
+#: ../../source/hardware/speaker.rst:385
+msgid ""
+"When a sound loops indefinitely (``repeat=0``), a queued sound cannot "
+"start while the loop continues, even if ``playRaw`` returned ``True``. To"
+" replace the loop, specify the same channel and pass "
+"``stop_current_sound=True``."
+msgstr "当前声音无限循环播放（``repeat=0``）时，即使 ``playRaw`` 返回 ``True``，排队的声音也无法在循环期间开始播放。要替换当前循环，请指定同一通道并传入 ``stop_current_sound=True``。"
+
+#: ../../source/hardware/speaker.rst:390
+msgid "Returns:"
+msgstr "返回值："
+
+#: ../../source/hardware/speaker.rst:392
+msgid "``True`` if the request was accepted, ``False`` otherwise."
+msgstr "播放请求被接受时返回 ``True``，否则返回 ``False``。"
+
+#: ../../source/hardware/speaker.rst:394
+msgid "MicroPython Example:"
+msgstr "MicroPython 应用示例："
+
+#: ../../source/hardware/speaker.rst:425
 msgid "|playRaw.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:39 f91cb6b308c2411f932114be3031efa8
+#: ../../source/refs/hardware.speaker.ref:39
 msgid "playRaw.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:329 ../../source/hardware/speaker.rst:344
-#: 4ba685a4d05c4ac39a114306367b172f b91c75d940bd432ea9af2d790e5133bf
+#: ../../source/hardware/speaker.rst:430
 msgid ""
-"Play audio data in WAV format. Requires passing the raw data of the "
-"entire audio file."
-msgstr "播放 wave 格式的音频数据。要求传入整个音频文件的原始数据。"
+"Play a complete WAV file from memory, including its header. Use "
+"``playRaw`` for headerless PCM."
+msgstr "从内存播放包含文件头的完整 WAV 文件。播放不含文件头的 PCM 数据时，请使用 ``playRaw``。"
 
-#: ../../source/hardware/speaker.rst:340 0b0f9aa401c74e789b58b91f5208c030
+#: ../../source/hardware/speaker.rst:435
+msgid ""
+"``wav_data`` contains the complete WAV file. Keep the buffer alive and "
+"unchanged until playback has finished or the channel has stopped."
+msgstr "``wav_data`` 包含完整的 WAV 文件。在播放完成或通道停止之前，请保留对缓冲区的引用，不要修改其内容。"
+
+#: ../../source/hardware/speaker.rst:439
+msgid "``ch`` selects a virtual channel (0 to 7). The default is ``0``."
+msgstr "``ch`` 用于选择虚拟通道（0 到 7），默认值为 ``0``。"
+
+#: ../../source/hardware/speaker.rst:440
+msgid ""
+"``stop_current_sound`` defaults to ``True``. Set it to ``False`` to queue"
+" the sound instead of interrupting playback on that channel."
+msgstr "``stop_current_sound`` 默认为 ``True``。设为 ``False`` 可让新声音排队等待播放，避免打断该通道上正在播放的声音。"
+
+#: ../../source/hardware/speaker.rst:445
 msgid "|playWav.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:41 09b46850bb83409595bacc4c0058e2dd
+#: ../../source/refs/hardware.speaker.ref:41
 msgid "playWav.png"
 msgstr ""
 
-#: ../../source/hardware/speaker.rst:348 3719240222e8448d90dbb3f9bdeae0c3
-msgid "``path`` is the path to the audio file."
-msgstr "``path`` 是音频文件的路径。"
+#: ../../source/hardware/speaker.rst:449
+msgid ""
+"Play an existing WAV file from the filesystem. The method does not "
+"download the file."
+msgstr "播放文件系统中已有的 WAV 文件。此方法不会下载文件。"
 
-#: ../../source/hardware/speaker.rst:355 02ecf984c60040f69517539cc1e3b894
+#: ../../source/hardware/speaker.rst:454
+msgid "``path`` is the path to the local WAV file."
+msgstr "``path`` 是本地 WAV 文件的路径。"
+
+#: ../../source/hardware/speaker.rst:455
+msgid ""
+"The current firmware accepts ``repeat``, ``ch`` and "
+"``stop_current_sound`` but ignores all three. It streams the file once on"
+" virtual channel ``0`` without interrupting the current sound."
+msgstr "当前固件接受 ``repeat``、``ch`` 和 ``stop_current_sound``，但这三个参数均不生效。固件会在虚拟通道 ``0`` 上分块播放文件一次，不会打断当前声音。"
+
+#: ../../source/hardware/speaker.rst:459
+msgid ""
+"To control repetition, the channel or interruption, load the complete WAV"
+" file into memory and use ``playWav()``."
+msgstr "如需控制播放次数、通道或是否打断当前声音，请将完整的 WAV 文件读入内存，再调用 ``playWav()``。"
+
+#: ../../source/hardware/speaker.rst:464
 msgid "|playWavFile.png|"
 msgstr ""
 
-#: ../../source/refs/hardware.speaker.ref:43 4a941ed709574cb49dbdc0d1eb806dac
+#: ../../source/refs/hardware.speaker.ref:43
 msgid "playWavFile.png"
 msgstr ""
-
-#~ msgid "|config.svg|"
-#~ msgstr ""
-
-#~ msgid "config.svg"
-#~ msgstr ""
-
-#~ msgid "|config1.svg|"
-#~ msgstr ""
-
-#~ msgid "config1.svg"
-#~ msgstr ""
-
-#~ msgid "Micropython Example::"
-#~ msgstr ""
-
-#~ msgid "UIFLOW2 Example::"
-#~ msgstr ""
-
-#~ msgid "M5.begin.svg"
-#~ msgstr ""
-
-#~ msgid "M5.update.svg"
-#~ msgstr ""
-
-#~ msgid "|get_config.svg| |get_config1.svg|"
-#~ msgstr ""
-
-#~ msgid "get_config.svg"
-#~ msgstr ""
-
-#~ msgid "get_config1.svg"
-#~ msgstr ""
-
-#~ msgid "|set_config.svg| |set_config1.svg|"
-#~ msgstr ""
-
-#~ msgid "set_config.svg"
-#~ msgstr ""
-
-#~ msgid "set_config1.svg"
-#~ msgstr ""
-
-#~ msgid "|begin.svg|"
-#~ msgstr ""
-
-#~ msgid "begin.svg"
-#~ msgstr ""
-
-#~ msgid "|end.svg|"
-#~ msgstr ""
-
-#~ msgid "end.svg"
-#~ msgstr ""
-
-#~ msgid "|isRunning.svg|"
-#~ msgstr ""
-
-#~ msgid "isRunning.svg"
-#~ msgstr ""
-
-#~ msgid "|isEnabled.svg|"
-#~ msgstr ""
-
-#~ msgid "isEnabled.svg"
-#~ msgstr ""
-
-#~ msgid "|isPlaying.svg|"
-#~ msgstr ""
-
-#~ msgid "isPlaying.svg"
-#~ msgstr ""
-
-#~ msgid "|getPlayingChannels.svg|"
-#~ msgstr ""
-
-#~ msgid "getPlayingChannels.svg"
-#~ msgstr ""
-
-#~ msgid "|setVolume.svg|"
-#~ msgstr ""
-
-#~ msgid "setVolume.svg"
-#~ msgstr ""
-
-#~ msgid "|getVolume.svg|"
-#~ msgstr ""
-
-#~ msgid "getVolume.svg"
-#~ msgstr ""
-
-#~ msgid "|setVolumePercentage.svg|"
-#~ msgstr ""
-
-#~ msgid "setVolumePercentage.svg"
-#~ msgstr ""
-
-#~ msgid "|getVolumePercentage.svg|"
-#~ msgstr ""
-
-#~ msgid "getVolumePercentage.svg"
-#~ msgstr ""
-
-#~ msgid "|setAllChannelVolume.svg|"
-#~ msgstr ""
-
-#~ msgid "setAllChannelVolume.svg"
-#~ msgstr ""
-
-#~ msgid "|setChannelVolume.svg|"
-#~ msgstr ""
-
-#~ msgid "setChannelVolume.svg"
-#~ msgstr ""
-
-#~ msgid "|getChannelVolume.svg|"
-#~ msgstr ""
-
-#~ msgid "getChannelVolume.svg"
-#~ msgstr ""
-
-#~ msgid "|stop.svg|"
-#~ msgstr ""
-
-#~ msgid "stop.svg"
-#~ msgstr ""
-
-#~ msgid "|tone.svg|"
-#~ msgstr ""
-
-#~ msgid "tone.svg"
-#~ msgstr ""
-
-#~ msgid "|playRaw.svg|"
-#~ msgstr ""
-
-#~ msgid "playRaw.svg"
-#~ msgstr ""
-
-#~ msgid "|playWav.svg|"
-#~ msgstr ""
-
-#~ msgid "playWav.svg"
-#~ msgstr ""
