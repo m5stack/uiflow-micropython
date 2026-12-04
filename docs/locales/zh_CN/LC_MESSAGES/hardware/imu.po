@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-18 15:58+0800\n"
+"POT-Creation-Date: 2026-12-04 16:59+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,96 +20,237 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/hardware/imu.rst:2 05a6e6002c344762bedf186687c3f7a6
+#: ../../source/hardware/imu.rst:2
 msgid "IMU"
 msgstr "IMU"
 
-#: ../../en/hardware/imu.rst:7 7434f456710249ab9b3d6d5903d8168e
+#: ../../source/hardware/imu.rst:7
 msgid ""
 "IMU is used to control the built-in accelerometer and gyroscope inside "
-"the host device. Below is the detailed IMU support for the host:"
-msgstr "IMU 用于控制主机内部集成加速计与陀螺仪的按键。以下是主机的 IMU 支持详细："
+"the host device. M5Unified detects the built-in IMU automatically during "
+"``M5.begin()``. Use ``M5.Imu.isEnabled()`` to check whether an IMU is "
+"present."
+msgstr ""
+"IMU 用于控制主机内置的加速度计和陀螺仪。M5Unified 会在 ``M5.begin()`` 期间自动检测内置 IMU。可用 "
+"``M5.Imu.isEnabled()`` 检查是否存在 IMU。"
 
-#: ../../en/hardware/imu.rst:15 a10c0cc1775b46f0a6492ef1f4fb3d43
-msgid "MPU6886"
-msgstr "MPU6886"
+#: ../../source/hardware/imu.rst:16
+msgid "Controller"
+msgstr "控制器"
 
-#: ../../en/hardware/imu.rst:15 6fb92093594d4023b2b473dec5bc1b57
-msgid "BMI270"
-msgstr "BMI270"
+#: ../../source/hardware/imu.rst:16
+msgid "Accelerometer + Gyro"
+msgstr "加速度计 + 陀螺仪"
 
-#: ../../en/hardware/imu.rst:15 f6c3785004364c588cf022762c0d1bb4
-msgid "BMM150"
-msgstr "BMM150"
+#: ../../source/hardware/imu.rst:16
+msgid "Magnetometer"
+msgstr "磁力计"
 
-#: ../../en/hardware/imu.rst:17 726cb84c3b594eb1ab44cad38849dc3d
+#: ../../source/hardware/imu.rst:18
+msgid "Atom Matrix"
+msgstr "Atom Matrix"
+
+#: ../../source/hardware/imu.rst:18
+msgid "MPU6886 or BMI270"
+msgstr "MPU6886 或 BMI270"
+
+#: ../../source/hardware/imu.rst:18 ../../source/hardware/imu.rst:20
+#: ../../source/hardware/imu.rst:26 ../../source/hardware/imu.rst:28
+#: ../../source/hardware/imu.rst:30 ../../source/hardware/imu.rst:32
+#: ../../source/hardware/imu.rst:34 ../../source/hardware/imu.rst:36
+#: ../../source/hardware/imu.rst:42 ../../source/hardware/imu.rst:44
+#: ../../source/hardware/imu.rst:46 ../../source/hardware/imu.rst:48
+#: ../../source/hardware/imu.rst:50 ../../source/hardware/imu.rst:52
+msgid "None"
+msgstr "无"
+
+#: ../../source/hardware/imu.rst:20
 msgid "AtomS3"
 msgstr "AtomS3"
 
-#: ../../en/hardware/imu.rst:17 ../../en/hardware/imu.rst:25
-#: ../../en/hardware/imu.rst:27 ../../en/hardware/imu.rst:31
-#: ../../en/hardware/imu.rst:33 77518937635c499e9846f2f79e452b92
-#: e6bb00d5d8ec460797a0470ae665cb18 eb09c61ff3774ba79592378bd57c2398
-msgid "|S|"
-msgstr ""
+#: ../../source/hardware/imu.rst:20 ../../source/hardware/imu.rst:32
+#: ../../source/hardware/imu.rst:42 ../../source/hardware/imu.rst:44
+msgid "MPU6886"
+msgstr "MPU6886"
 
-#: ../../en/hardware/imu.rst:19 af7d25a0e49e49869e2d737743b1af6a
-msgid "AtomS3 Lite"
-msgstr "AtomS3 Lite"
+#: ../../source/hardware/imu.rst:22
+msgid "AtomS3R"
+msgstr "AtomS3R"
 
-#: ../../en/hardware/imu.rst:21 b06f1bec2d784023998d364044b70fe1
-msgid "AtomS3U"
-msgstr "AtomS3U"
+#: ../../source/hardware/imu.rst:22 ../../source/hardware/imu.rst:24
+#: ../../source/hardware/imu.rst:26 ../../source/hardware/imu.rst:28
+#: ../../source/hardware/imu.rst:30 ../../source/hardware/imu.rst:34
+#: ../../source/hardware/imu.rst:38 ../../source/hardware/imu.rst:40
+#: ../../source/hardware/imu.rst:46 ../../source/hardware/imu.rst:48
+#: ../../source/hardware/imu.rst:50 ../../source/hardware/imu.rst:52
+msgid "BMI270"
+msgstr "BMI270"
 
-#: ../../en/hardware/imu.rst:23 1f01250f751f415ea2a3ac6ff6d9be21
-msgid "StampS3"
-msgstr "StampS3"
+#: ../../source/hardware/imu.rst:22 ../../source/hardware/imu.rst:24
+#: ../../source/hardware/imu.rst:38 ../../source/hardware/imu.rst:40
+msgid "BMM150"
+msgstr "BMM150"
 
-#: ../../en/hardware/imu.rst:25 a3c91f6d575e4f048a7107aa5c4fef0a
-msgid "CoreS3"
-msgstr "CoreS3"
+#: ../../source/hardware/imu.rst:24
+msgid "AtomS3R CAM"
+msgstr "AtomS3R CAM"
 
-#: ../../en/hardware/imu.rst:27 e67964caa6ae451a95030cd6a430fe58
+#: ../../source/hardware/imu.rst:26
+msgid "Capsule"
+msgstr "Capsule"
+
+#: ../../source/hardware/imu.rst:28
+msgid "Cardputer Adv"
+msgstr "Cardputer Adv"
+
+#: ../../source/hardware/imu.rst:30
+msgid "Chain Captain"
+msgstr "Chain Captain"
+
+#: ../../source/hardware/imu.rst:32
 msgid "Core2"
 msgstr "Core2"
 
-#: ../../en/hardware/imu.rst:29 e722da7a08cd4694b57760791628b040
-msgid "TOUGH"
-msgstr "TOUGH"
+#: ../../source/hardware/imu.rst:34
+msgid "CoreMatrix"
+msgstr "CoreMatrix"
 
-#: ../../en/hardware/imu.rst:31 3467dfd913fd431db5cfc1b5917eebb5
+#: ../../source/hardware/imu.rst:36
+msgid "CoreP4X"
+msgstr "CoreP4X"
+
+#: ../../source/hardware/imu.rst:36
+msgid "LSM6DS3TR-C"
+msgstr "LSM6DS3TR-C"
+
+#: ../../source/hardware/imu.rst:38
+msgid "CoreS3"
+msgstr "CoreS3"
+
+#: ../../source/hardware/imu.rst:40
+msgid "StackChan"
+msgstr "StackChan"
+
+#: ../../source/hardware/imu.rst:42
 msgid "StickC Plus"
 msgstr "StickC Plus"
 
-#: ../../en/hardware/imu.rst:33 7c4f6b9cda8d4312ba8e43e621a596c7
+#: ../../source/hardware/imu.rst:44
 msgid "StickC Plus2"
 msgstr "StickC Plus2"
 
-#: ../../en/hardware/imu.rst:39 764245c4153e4259bd70857c3f349f26
+#: ../../source/hardware/imu.rst:46
+msgid "StickS3"
+msgstr "StickS3"
+
+#: ../../source/hardware/imu.rst:48
+msgid "StopWatch"
+msgstr "StopWatch"
+
+#: ../../source/hardware/imu.rst:50
+msgid "Tab5"
+msgstr "Tab5"
+
+#: ../../source/hardware/imu.rst:52
+msgid "Tab5X"
+msgstr "Tab5X"
+
+#: ../../source/hardware/imu.rst:55
+msgid ""
+"The driver probes these I2C addresses automatically: "
+"MPU6886/MPU6050/MPU9250 at 0x68, BMI270 at 0x69 with 0x68 as fallback, "
+"LSM6DS3TR-C at 0x6A with 0x6B as fallback, and SH200Q at 0x6C. "
+"Magnetometers are BMM150 at 0x10 and AK8963 at 0x0C. On the AtomS3R "
+"series, BMM150 is connected through the BMI270 auxiliary bus."
+msgstr ""
+"驱动会自动探测以下 I2C 地址：MPU6886/MPU6050/MPU9250 位于 0x68，BMI270 位于 0x69（回退到 "
+"0x68），LSM6DS3TR-C 位于 0x6A（回退到 0x6B），SH200Q 位于 0x6C。磁力计为 BMM150（0x10）和 "
+"AK8963（0x0C）。在 AtomS3R 系列上，BMM150 通过 BMI270 的辅助总线连接。"
+
+#: ../../source/hardware/imu.rst:62
+msgid "Coordinate Axes"
+msgstr "坐标轴"
+
+#: ../../source/hardware/imu.rst:64
+msgid ""
+"M5Unified aligns the sensor axes so that ``getAccel()``, ``getGyro()``, "
+"and ``getMag()`` use the same right-handed coordinate system. Positive "
+"angular velocity follows the right-hand rule around each axis."
+msgstr ""
+"M5Unified 会校正传感器的轴向，使 ``getAccel()``、``getGyro()`` 和 ``getMag()`` "
+"使用同一套右手坐标系。各轴的角速度正方向遵循右手定则。"
+
+#: ../../source/hardware/imu.rst:68
+msgid ""
+"On controllers with a built-in display, use the display in its default "
+"orientation as a reference. Changing the display rotation in software "
+"leaves the IMU axes fixed relative to the hardware."
+msgstr "对于带内置显示屏的主机，以屏幕的默认朝向为参照。IMU 的坐标轴固定在硬件上，在软件中旋转显示画面不会改变 IMU 读数。"
+
+#: ../../source/hardware/imu.rst:72
+msgid "**+X** points toward the right edge of the display."
+msgstr "**+X** 指向显示屏右侧。"
+
+#: ../../source/hardware/imu.rst:73
+msgid "**+Y** points toward the top edge of the display."
+msgstr "**+Y** 指向显示屏顶部。"
+
+#: ../../source/hardware/imu.rst:74
+msgid "**+Z** points out of the display toward the user."
+msgstr "**+Z** 垂直于显示屏指向用户。"
+
+#: ../../source/hardware/imu.rst:76
+msgid ""
+"Accelerometer readings include gravity. The following examples show "
+"``M5.Imu.getAccel()`` readings for a stationary controller with a built-"
+"in display."
+msgstr "加速度计的读数包含重力。以下示例给出了带内置显示屏的主机在不同静止姿态下的 ``M5.Imu.getAccel()`` 读数。"
+
+#: ../../source/hardware/imu.rst:80
+msgid "Display facing up and flat: approximately ``(0, 0, 1)`` g."
+msgstr "显示屏朝上平放：约为 ``(0, 0, 1)`` g。"
+
+#: ../../source/hardware/imu.rst:81
+msgid "Display facing down and flat: approximately ``(0, 0, -1)`` g."
+msgstr "显示屏朝下平放：约为 ``(0, 0, -1)`` g。"
+
+#: ../../source/hardware/imu.rst:82
+msgid "Display vertical with the top edge up: approximately ``(0, 1, 0)`` g."
+msgstr "显示屏竖直且顶部朝上：约为 ``(0, 1, 0)`` g。"
+
+#: ../../source/hardware/imu.rst:84
+msgid ""
+"On controllers without a display, point each face upward in turn. Hold "
+"the controller still and read ``M5.Imu.getAccel()`` in each position. A "
+"component close to ``+1 g`` means the positive direction of that axis "
+"points up."
+msgstr "对于无屏主机，将各个面依次朝上，每次静置后读取 ``M5.Imu.getAccel()``。哪个分量接近 ``+1 g``，对应轴的正方向就朝上。"
+
+#: ../../source/hardware/imu.rst:89
 msgid "Micropython Example:"
 msgstr "MicroPython 应用示例"
 
-#: ../../en/hardware/imu.rst:45 314aa265cde6453d89598e9f40660427
+#: ../../source/hardware/imu.rst:95
 msgid "UIFLOW2 Example:"
 msgstr "UiFlow2 应用示例："
 
-#: ../../en/hardware/imu.rst:47 246326f3f530442aaa20913fde3602ab
+#: ../../source/hardware/imu.rst:97
 msgid "|example.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:20 f78e3aa3903b48e1b9ec7cd1a214d58c
+#: ../../source/refs/hardware.imu.ref:20
 msgid "example.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:51 a240f49506bd4b1e838cc2e4f9c57cbd
+#: ../../source/hardware/imu.rst:101
 msgid "|imu_cores3_example.m5f2|"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:55 3b1662bc1ca54eacb95cc78a6b31bca4
+#: ../../source/hardware/imu.rst:105
 msgid "class IMU"
 msgstr "class IMU"
 
-#: ../../en/hardware/imu.rst:59 6dff35f9cb8143228c60ff2aeef5c319
+#: ../../source/hardware/imu.rst:109
 msgid ""
 "Methods of the IMU Class heavily rely on ``M5.begin()`` |M5.begin.png| "
 "and ``M5.update()`` |M5.update.png|."
@@ -117,15 +258,15 @@ msgstr ""
 "IMU Class 的方法严重依赖于 ``M5.begin()`` |M5.begin.png| 和 ``M5.update()`` "
 "|M5.update.png|。"
 
-#: ../../en/refs/system.ref:1 d4092b1286b84ae1a159ac8b0dd11f20
+#: ../../source/refs/system.ref:1
 msgid "M5.begin.png"
 msgstr ""
 
-#: ../../en/refs/system.ref:3 0eafcaf2952a48c4b4c397c628e87c33
+#: ../../source/refs/system.ref:3
 msgid "M5.update.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:61 8065a09e7d3a489bb546beffdf70d37e
+#: ../../source/hardware/imu.rst:111
 msgid ""
 "All calls to methods of IMU objects should be placed after ``M5.begin()``"
 " |M5.begin.png|, and ``M5.update()`` |M5.update.png| should be called in "
@@ -134,170 +275,200 @@ msgstr ""
 "对 IMU 对象方法的所有调用都应放在 ``M5.begin()`` |M5.begin.png| 之后，并且应在主循环中调用 "
 "``M5.update()`` |M5.update.png|。"
 
-#: ../../en/hardware/imu.rst:65 79f1f4581d79469c92e045282e117053
+#: ../../source/hardware/imu.rst:115
 msgid "Methods"
+msgstr "方法"
+
+#: ../../source/hardware/imu.rst:119
+msgid "Return ``True`` if an IMU was detected during ``M5.begin()``."
+msgstr "如果 ``M5.begin()`` 期间检测到 IMU，则返回 ``True``。"
+
+#: ../../source/hardware/imu.rst:123
+msgid ""
+"After ``M5.begin()``, call ``M5.Imu.getType()`` to get the integer code "
+"for the detected IMU. Compare the result with the :ref:`type constants "
+"<imu-type-codes>` under ``M5.Imu.IMU_TYPE``."
 msgstr ""
+"调用 ``M5.begin()`` 后，用 ``M5.Imu.getType()`` 读取 IMU 的整数类型码。可将返回值与 "
+"``M5.Imu.IMU_TYPE`` 下的 :ref:`类型常量 <imu-type-codes>` 进行比较。"
 
-#: ../../en/hardware/imu.rst:69 36f8dda6a514427cbd2914778b371ea7
-msgid "Get the tuple of x, y, and z values of the accelerometer."
-msgstr "获取加速度计的 x、y 和 z 值的三元组。"
+#: ../../source/hardware/imu.rst:127
+msgid ""
+"For the LSM6DS3TR-C, ``getType()`` returns ``7``. This firmware has no "
+"named constant for that value."
+msgstr "LSM6DS3TR-C 的返回值为 ``7``。当前固件未为该值导出命名常量。"
 
-#: ../../en/hardware/imu.rst:71 ../../en/hardware/imu.rst:85
-#: ../../en/hardware/imu.rst:97 39b5a589dc1d410383f758ca6be12cba
+#: ../../source/hardware/imu.rst:147
+msgid ""
+"Get the tuple of x, y, and z acceleration values in g (standard gravity),"
+" not m/s². Multiply each value by 9.80665 for m/s²."
+msgstr "获取加速度计的 x、y、z 值，单位为 g（标准重力），不是 m/s²。乘以 9.80665 可转换为 m/s²。"
+
+#: ../../source/hardware/imu.rst:150 ../../source/hardware/imu.rst:165
+#: ../../source/hardware/imu.rst:182
 msgid "UIFLOW2:"
 msgstr "UiFlow2："
 
-#: ../../en/hardware/imu.rst:73 814f7072521448aa9c86d702b6f2341d
+#: ../../source/hardware/imu.rst:152
 msgid "|getAccel.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:2 971feb9ee7ef4daa9e5139f358d8aad3
+#: ../../source/refs/hardware.imu.ref:2
 msgid "getAccel.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:75 a69db91530904241a2c266712546b158
+#: ../../source/hardware/imu.rst:154
 msgid "|getAccel2.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:4 e214c5d055d54aeb852a68f9c0776dd7
+#: ../../source/refs/hardware.imu.ref:4
 msgid "getAccel2.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:77 a4b6d42a01664068822e1b22574effd5
+#: ../../source/hardware/imu.rst:156
 msgid "|getAccel3.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:6 6a0596f00d4a41548b21f64805af428e
+#: ../../source/refs/hardware.imu.ref:6
 msgid "getAccel3.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:83 db17b9a98ca9470f8cd1244f9c9b5834
-msgid "Get the tuple of x, y, and z values of the gyroscope."
-msgstr "获取角速度传感器（陀螺仪）的 x、y 和 z 值的三元组。"
+#: ../../source/hardware/imu.rst:162
+msgid ""
+"Get the tuple of x, y, and z angular velocity values in degrees per "
+"second (dps)."
+msgstr "获取陀螺仪的 x、y、z 角速度值，单位为度每秒（dps）。"
 
-#: ../../en/hardware/imu.rst:87 c447fe25b21a4692853e6bed92c67594
+#: ../../source/hardware/imu.rst:167
 msgid "|getGyro.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:8 649dab3554a740079e589ad57717f2b4
+#: ../../source/refs/hardware.imu.ref:8
 msgid "getGyro.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:89 b69cdb13de5749c098c5c1b6e0b3dcc4
+#: ../../source/hardware/imu.rst:169
 msgid "|getGyro2.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:10 bd5981f1a01b40a9b1b26ff5762230d1
+#: ../../source/refs/hardware.imu.ref:10
 msgid "getGyro2.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:91 87810d18154d4ab7945c4862f75943c5
+#: ../../source/hardware/imu.rst:171
 msgid "|getGyro3.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:12 50af6ff990104b07b56fb85d187a7e24
+#: ../../source/refs/hardware.imu.ref:12
 msgid "getGyro3.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:95 a774e35b969946cf94f08b5f9cc1a9a7
+#: ../../source/hardware/imu.rst:175
 msgid "Get the tuple of x, y, and z values of the magnetometer."
 msgstr "获取磁力计的 x、y、z 值元组。"
 
-#: ../../en/hardware/imu.rst:99 829e513edb4943bc82d6d1c36bb69d18
+#: ../../source/hardware/imu.rst:177
+msgid ""
+"Check the Magnetometer column in the support table above. On controllers "
+"without a magnetometer, the returned values do not represent a magnetic "
+"field. An all-zero reading cannot tell you whether a magnetometer is "
+"present. ``M5.Imu.isEnabled()`` only checks for an IMU."
+msgstr ""
+"请查看上方支持表中的“磁力计”一列。对于没有磁力计的主机，返回值不代表磁场。不能根据读数是否全为零判断主机是否配有磁力计。``M5.Imu.isEnabled()``"
+" 只检查是否检测到 IMU。"
+
+#: ../../source/hardware/imu.rst:184
 msgid "|getMag.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:14 4ecbf452128143e787de412a749b0470
+#: ../../source/refs/hardware.imu.ref:14
 msgid "getMag.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:101 865a9983985a44e9907b45abb85d8de1
+#: ../../source/hardware/imu.rst:186
 msgid "|getMag2.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:16 31b029a67bc44431af83740d277413fd
+#: ../../source/refs/hardware.imu.ref:16
 msgid "getMag2.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:103 4407d4541d274bcfa1d1dda2235de0df
+#: ../../source/hardware/imu.rst:188
 msgid "|getMag3.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.imu.ref:18 8e7222f6f8824aa69da949f80afd1476
+#: ../../source/refs/hardware.imu.ref:18
 msgid "getMag3.png"
 msgstr ""
 
-#: ../../en/hardware/imu.rst:107 a136477668274c1e8e8dce7b0bac1782
+#: ../../source/hardware/imu.rst:192
 msgid "class IMU_TYPE"
 msgstr "class IMU_TYPE"
 
-#: ../../en/hardware/imu.rst:110 7cf41bc485ee417eba78b3cef09810ac
+#: ../../source/hardware/imu.rst:197
 msgid "Constants"
-msgstr "Constants"
+msgstr "常量"
 
-#: ../../en/hardware/imu.rst:121 78abeca8dc8c41baade7cdf1dc98ea2a
-msgid "The model of the IMU."
-msgstr "IMU 的型号。"
+#: ../../source/hardware/imu.rst:203
+msgid "No IMU was detected."
+msgstr "未检测到 IMU。"
 
-#~ msgid "IMU 用于控制主机内部集成加速计与陀螺仪的按键。以下是主机的 IMU 支持详细："
-#~ msgstr ""
+#: ../../source/hardware/imu.rst:209
+msgid "The IMU model is unknown."
+msgstr "未识别出 IMU 型号。"
+
+#~ msgid "``None`` means the controller does not provide that built-in sensor."
+#~ msgstr "``None`` 表示该控制器不提供对应的内置传感器。"
 
 #~ msgid ""
-#~ "IMU Class的方法重度依赖 ``M5.begin()`` |M5.begin.svg| "
-#~ "和 ``M5.update()`` |M5.update.svg|。"
-#~ msgstr ""
+#~ "IMU is used to control the "
+#~ "built-in accelerometer and gyroscope inside"
+#~ " the host device. Below is the "
+#~ "detailed IMU support for the host:"
+#~ msgstr "IMU 用于控制主机内部集成加速计与陀螺仪的按键。以下是主机的 IMU 支持详细："
 
-#~ msgid ""
-#~ "调用 IMU 对象的所有方法，需要放在 ``M5.begin()`` "
-#~ "|M5.begin.svg| 的后面， 并在主循环中调用 ``M5.update()`` "
-#~ "|M5.update.svg|。"
-#~ msgstr ""
+#~ msgid "AtomS3 Lite"
+#~ msgstr "AtomS3 Lite"
 
-#~ msgid "获取加速度计的 x、y 和 z 值的三元组。"
-#~ msgstr ""
+#~ msgid "AtomS3U"
+#~ msgstr "AtomS3U"
 
-#~ msgid "获取角速度传感器（陀螺仪）的 x、y 和 z 值的三元组。"
-#~ msgstr ""
+#~ msgid "StampS3"
+#~ msgstr "StampS3"
 
-#~ msgid "获取 IMU 对象是否使能。"
-#~ msgstr ""
+#~ msgid "TOUGH"
+#~ msgstr "TOUGH"
 
-#~ msgid "获取 IMU 的芯片型号。"
-#~ msgstr ""
+#~ msgid "Get the tuple of x, y, and z values of the accelerometer."
+#~ msgstr "获取加速度计的 x、y 和 z 值的三元组。"
 
-#~ msgid "IMU 的型号。"
-#~ msgstr ""
-
-#~ msgid "Micropython Example::"
-#~ msgstr ""
-
-#~ msgid "UIFLOW2 Example::"
-#~ msgstr ""
-
-#~ msgid "|getAccel.svg|"
-#~ msgstr ""
-
-#~ msgid "getAccel.svg"
-#~ msgstr ""
-
-#~ msgid "|getGyro.svg|"
-#~ msgstr ""
-
-#~ msgid "getGyro.svg"
-#~ msgstr ""
+#~ msgid "Get the tuple of x, y, and z values of the gyroscope."
+#~ msgstr "获取角速度传感器（陀螺仪）的 x、y 和 z 值的三元组。"
 
 #~ msgid "Get whether the IMU object is enabled."
 #~ msgstr "获取 IMU 对象是否使能。"
 
-#~ msgid "None"
-#~ msgstr ""
-
 #~ msgid "Get the chip model of the IMU."
 #~ msgstr "获取 IMU 的芯片型号。"
 
-#~ msgid "M5.begin.svg"
+#~ msgid ""
+#~ "The table below lists the built-in"
+#~ " IMU of the currently documented "
+#~ "controllers. A controller that is not"
+#~ " listed may still detect an IMU "
+#~ "at runtime, so prefer ``M5.Imu.isEnabled()``"
+#~ " when in doubt."
 #~ msgstr ""
+#~ "下表列出当前已收录控制器的内置 IMU。未列出的控制器仍可能在运行时检测到 IMU，如有疑问请优先使用 "
+#~ "``M5.Imu.isEnabled()``。"
 
-#~ msgid "M5.update.svg"
-#~ msgstr ""
+#~ msgid ""
+#~ "In the table, ``None`` means the "
+#~ "controller does not provide that sensor,"
+#~ " and ``Not verified`` means it is "
+#~ "not confirmed for that controller."
+#~ msgstr "表中 ``None`` 表示该控制器不提供对应传感器，``Not verified`` 表示该控制器尚未确认。"
+
+#~ msgid "Not verified"
+#~ msgstr "未验证"
 
