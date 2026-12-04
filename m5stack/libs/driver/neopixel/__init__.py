@@ -6,40 +6,36 @@ from machine import bitstream, Pin
 
 
 class NeoPixel:
-    """
-    note:
-        en: NeoPixel is a class to control WS2812 and similar LED strips using a single pin. It allows setting individual
-            LED colors, filling the strip with a color, and adjusting brightness.
+    """Create a driver for WS2812 and similar addressable LED strips.
 
-    details:
-        link: https://docs.m5stack.com/en/unit/neopixel
-        image: https://static-cdn.m5stack.com/resource/docs/products/unit/neopixel/neopixel_01.webp
-        category: Unit
+    The driver stores pixel data in a buffer. ``set_color()``,
+    ``fill_color()``, and ``set_brightness()`` update the strip immediately,
+    while ``fill()`` and indexed assignment change only the buffer until
+    ``write()`` is called.
 
-    example:
-        - ../../../examples/unit/neopixel/neopixel_cores3_example.py
+    When creating ``NeoPixel`` directly, set the brightness before using
+    packed colors. ``WS2812`` and ``SK6812`` initialize it to 100 percent.
 
-    m5f2:
-        - unit/neopixel/neopixel_cores3_example.m5f2
+    :param Pin pin: The pin used to drive the LED strip.
+    :param int n: Number of LEDs in the strip.
+    :param int bpp: Bytes per pixel. Use 3 for RGB and 4 for RGBW. Default is 3.
+    :param timing: Signal timing. Use 1 for 800 kHz, 0 for 400 kHz, or a custom tuple in nanoseconds. Default is 1.
+    :type timing: int or tuple
+
+    MicroPython Code Block:
+
+        .. code-block:: python
+
+            from machine import Pin
+            from driver.neopixel import NeoPixel
+
+            strip = NeoPixel(Pin(2), 30)
+            strip.set_brightness(100)
     """
 
     ORDER = (1, 0, 2, 3)
 
     def __init__(self, pin: Pin, n: int, bpp: int = 3, timing: int = 1) -> None:
-        """
-        note:
-            en: Initialize the NeoPixel object with the specified pin, number of LEDs, bytes per pixel (bpp), and timing.
-
-        params:
-            pin:
-                note: The Pin object used to control the NeoPixel strip.
-            n:
-                note: The number of LEDs in the strip.
-            bpp:
-                note: The number of bytes per pixel (3 for RGB, 4 for RGBW). Default is 3.
-            timing:
-                note: The timing for signal transmission, can be 1 for 800kHz or 0 for 400kHz, or custom timing in ns. Default is 1.
-        """
         self.pin = pin
         self.n = n
         self.bpp = bpp
@@ -55,53 +51,69 @@ class NeoPixel:
         )
 
     def __len__(self) -> int:
-        """
-        note:
-            en: Return the number of LEDs in the NeoPixel strip.
+        """Return the number of LEDs in the strip.
 
-        params:
-            note:
+        :returns: Number of LEDs.
+        :rtype: int
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                len(strip)
         """
         return self.n
 
     def __setitem__(self, i: int, v: int) -> None:
-        """
-        note:
-            en: Set the color of the LED at the specified index using the provided RGB values.
+        """Set one pixel in the buffer using an ``(r, g, b)`` or ``(r, g, b, w)`` tuple.
 
-        params:
-            i:
-                note: The index of the LED to set.
-            v:
-                note: A tuple containing the RGB values for the LED.
+        This stores the channel values without applying the brightness
+        setting. Call ``write()`` to update the LEDs.
+
+        :param int i: LED index, starting from 0.
+        :param tuple v: Pixel color values.
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip[0] = (255, 0, 0)
+                strip.write()
         """
         offset = i * self.bpp
         for i in range(self.bpp):
             self.buf[offset + self.ORDER[i]] = v[i]
 
     def __getitem__(self, i: int) -> tuple:
-        """
-        note:
-            en: Get the color of the LED at the specified index as an RGB tuple.
+        """Return the color of one pixel as a tuple.
 
-        params:
-            i:
-                note: The index of the LED to get.
+        :param int i: LED index, starting from 0.
+        :returns: Pixel color values.
+        :rtype: tuple
 
-        returns:
-            note: A tuple containing the RGB values of the LED.
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                color = strip[0]
         """
         offset = i * self.bpp
         return tuple(self.buf[offset + self.ORDER[i]] for i in range(self.bpp))
 
     def fill(self, v: int) -> None:
-        """
-        note:
-            en: Fill the entire NeoPixel strip with the specified color.
+        """Fill the whole buffer with one color tuple.
 
-        params:
-            v:
-                note: A tuple containing the RGB (or RGBW) values to fill the strip with.
+        This stores the channel values without applying the brightness
+        setting. Call ``write()`` to update the LEDs.
+
+        :param tuple v: Color tuple in ``(r, g, b)`` or ``(r, g, b, w)`` order.
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.fill((255, 0, 0))
+                strip.write()
         """
         b = self.buf
         l = len(self.buf)
@@ -114,23 +126,28 @@ class NeoPixel:
                 j += bpp
 
     def write(self) -> None:
-        """
-        note:
-            en: Write the current buffer to the NeoPixel strip to update the LED colors.
+        """Send the current buffer to the strip.
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.write()
         """
         bitstream(self.pin, 0, self.timing, self.buf)
 
     def color_to_rgb(self, c: int) -> tuple:
-        """
-        note:
-            en: Convert a color value (in the form R << 16 | G << 8 | B) to an RGB tuple.
+        """Convert a packed color to an ``(r, g, b)`` tuple scaled by brightness.
 
-        params:
-            c:
-                note: The color value in the form R << 16 | G << 8 | B.
+        :param int c: Packed color in ``0xRRGGBB`` format.
+        :returns: Scaled RGB values.
+        :rtype: tuple
 
-        returns:
-            note: A tuple containing the RGB values.
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.color_to_rgb(0xFF0000)
         """
         v = []
         v.append(int(((c >> 16) & 0xFF) * self.br))  # R
@@ -139,16 +156,17 @@ class NeoPixel:
         return tuple(v)
 
     def color_to_wrgb(self, c: int) -> tuple:
-        """
-        note:
-            en: Convert a color value (in the form W << 24 | R << 16 | G << 8 | B) to a WRGB tuple.
+        """Convert a packed color to an ``(r, g, b, w)`` tuple scaled by brightness.
 
-        params:
-            c:
-                note: The color value in the form W << 24 | R << 16 | G << 8 | B.
+        :param int c: Packed color in ``0xWWRRGGBB`` format.
+        :returns: Scaled RGBW values.
+        :rtype: tuple
 
-        returns:
-            note: A tuple containing the WRGB values.
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.color_to_wrgb(0x00FF0000)
         """
         v = []
         v.append(int(((c >> 16) & 0xFF) * self.br))  # R
@@ -158,15 +176,19 @@ class NeoPixel:
         return tuple(v)
 
     def set_color(self, i, c: int) -> None:
-        """
-        note:
-            en: Set the color of the LED at the specified index.
+        """Set one LED and write it to the strip immediately.
 
-        params:
-            i:
-                note: The index of the LED to set.
-            c:
-                note: The color value to set the LED to (in RGB or RGBW format).
+        Three-byte pixels use ``0xRRGGBB`` and four-byte pixels use
+        ``0xWWRRGGBB``.
+
+        :param int i: LED index, starting from 0.
+        :param int c: Packed color value.
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.set_color(0, 0x00FF00)
         """
         offset = i * self.bpp
         v = None
@@ -179,13 +201,15 @@ class NeoPixel:
         self.write()
 
     def fill_color(self, c: int) -> None:
-        """
-        note:
-            en: Fill the entire NeoPixel strip with the specified color.
+        """Set all LEDs to one color and write the strip immediately.
 
-        params:
-            c:
-                note: The color value to fill the strip with (in RGB or RGBW format).
+        :param int c: Packed color value.
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.fill_color(0xFF0000)
         """
         v = None
         if self.bpp == 3:
@@ -196,13 +220,19 @@ class NeoPixel:
         self.write()
 
     def set_brightness(self, br: int) -> None:
-        """
-        note:
-            en: Set the brightness for the NeoPixel strip.
+        """Set the brightness as a percentage from 0 to 100.
 
-        params:
-            br:
-                note: The brightness level as a percentage (0-100).
+        This rescales the current buffer and updates the LEDs. After
+        setting the brightness to zero, set a positive brightness and
+        send the colors again to restore them.
+
+        :param int br: Brightness percentage.
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                strip.set_brightness(50)
         """
         if hasattr(self, "br") and self.br > 0:
             for i in range(len(self.buf)):
