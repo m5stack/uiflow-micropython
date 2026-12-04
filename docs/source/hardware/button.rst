@@ -5,59 +5,208 @@ Button
 .. include:: ../refs/hardware.button.ref
 
 
-Button is used to control the built-in buttons inside the host device. Below is
-the detailed Button support for the host:
+Call ``M5.begin()`` before using the built-in buttons. A check mark shows a
+default button mapping in UiFlow2. A blank cell means no default mapping is
+confirmed for that model.
 
 .. table::
     :widths: auto
     :align: center
 
-    +-----------------+------+------+------+--------+--------+
-    |                 | BtnA | BtnB | BtnC | BtnPWR | BtnEXT |
-    +=================+======+======+======+========+========+
-    | AtomS3          | |S|  |      |      |        |        |
-    +-----------------+------+------+------+--------+--------+
-    | AtomS3 Lite     | |S|  |      |      |        |        |
-    +-----------------+------+------+------+--------+--------+
-    | AtomS3U         | |S|  |      |      |        |        |
-    +-----------------+------+------+------+--------+--------+
-    | StampS3         | |S|  |      |      |        |        |
-    +-----------------+------+------+------+--------+--------+
-    | CoreS3          |      |      |      | |S|    |        |
-    +-----------------+------+------+------+--------+--------+
-    | Core2           | |S|  | |S|  | |S|  |        |        |
-    +-----------------+------+------+------+--------+--------+
-    | TOUGH           |      |      |      |        |        |
-    +-----------------+------+------+------+--------+--------+
-    | StopWatch       | |S|  | |S|  |      |        |        |
-    +-----------------+------+------+------+--------+--------+
+    +---------------------+------+------+------+--------+--------+
+    | Controller          | BtnA | BtnB | BtnC | BtnPWR | BtnEXT |
+    +=====================+======+======+======+========+========+
+    | AirQ                | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Atom Echo           | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Atom EchoS3R        | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Atom Lite           | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Atom Matrix         | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | AtomU               | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | AtomS3              | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | AtomS3 Lite         | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | AtomS3R             | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | AtomS3R CAM         |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | AtomS3U             | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Basic / Core / Fire | |S|  | |S|  | |S|  |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Capsule             | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Cardputer           | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Cardputer Adv       | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Chain Captain       | |S|  | |S|  | |S|  | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | Core2               | |S|  | |S|  | |S|  | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | CoreInk             | |S|  | |S|  | |S|  | |S|    | |S|    |
+    +---------------------+------+------+------+--------+--------+
+    | CoreMatrix          | |S|  | |S|  | |S|  | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | CoreP4X             |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | CoreS3              |      |      |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | Dial                | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | DinMeter            | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | DualKey             | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | NanoC6              | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Nesso N1            | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Paper               | |S|  | |S|  | |S|  |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | PaperColor          | |S|  | |S|  | |S|  | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | PaperDIY            | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | PaperMono           | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | PaperS3             |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | PowerHub            | |S|  | |S|  |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StackChan           |      |      |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | StamPLC             | |S|  | |S|  | |S|  |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Stamp PICO          | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampC5             |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampC6             |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampP4             |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampP4X            |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampS3             | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampS3Bat          |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | StampS3 Mini        |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Station             | |S|  | |S|  | |S|  | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | StickC              | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | StickC Plus         | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | StickC Plus2        | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | StickS3             | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | StopWatch           | |S|  | |S|  |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | Tab5                |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Tab5X               |      |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Tough               |      |      |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | ToughC5             |      |      |      | |S|    |        |
+    +---------------------+------+------+------+--------+--------+
+    | Unit C6L            | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
+    | Unit PoE-P4         | |S|  |      |      |        |        |
+    +---------------------+------+------+------+--------+--------+
 
 .. |S| unicode:: U+2714
 
 
-Micropython Example::
+Button Names
+------------
 
-    import os, sys, io
+* ``BtnA``, ``BtnB`` and ``BtnC`` are the user buttons. On Core2, tap the
+  left, middle or right touch area below the display. On Paper, use the three
+  physical buttons.
+* On CoreS3, StackChan, Tough, ToughC5, PaperS3, Tab5 and Tab5X, UiFlow2 does
+  not map the bottom of the screen to ``BtnA``, ``BtnB`` or ``BtnC`` by
+  default. To define your own touch areas, check ``M5.Touch.getCount()`` and
+  read ``M5.Touch.getX()`` and ``M5.Touch.getY()`` when a touch is present.
+* ``BtnPWR`` represents the power key. On CoreInk and StickC Plus2, it is
+  wired to a GPIO pin and supports press and release events. On models where a
+  power management chip reports key events, use ``wasClicked()`` or, if
+  supported, ``wasHold()``. If the chip reports only clicks and holds, there
+  are no separate press or release events. In that case, ``isPressed()``,
+  ``isReleased()`` and ``isHolding()`` cannot tell you whether the key is
+  still down.
+* ``BtnEXT`` is the extra button on the top of CoreInk.
+
+
+Button Events
+-------------
+
+Call ``M5.update()`` once at the start of each loop iteration. It updates the
+supported buttons and schedules registered callbacks for detected events. The
+following example uses a controller with ``BtnA``.
+
+.. code-block:: python
+
+    import time
     import M5
-    from M5 import *
-
-    def btnPWR_wasClicked_event(state):
-        global label0
-        label0.setText('clicked')
-
-    def btnPWR_wasHold_event(state):
-        global label0
-        label0.setText('hold')
+    from M5 import BtnA
 
     M5.begin()
-    Widgets.fillScreen(0x222222)
-    label0 = Widgets.Label("Text", 58, 43, 1.0, 0xffffff, 0x222222, Widgets.FONTS.DejaVu24)
-
-    BtnPWR.setCallback(type=BtnPWR.CB_TYPE.WAS_CLICKED, cb=btnPWR_wasClicked_event)
-    BtnPWR.setCallback(type=BtnPWR.CB_TYPE.WAS_HOLD, cb=btnPWR_wasHold_event)
 
     while True:
         M5.update()
+
+        if BtnA.wasPressed():
+            print("BtnA pressed")
+        if BtnA.wasReleased():
+            print("BtnA released")
+
+        time.sleep_ms(10)
+
+Read ``wasPressed()`` and ``wasReleased()`` after ``M5.update()`` and before
+the next update. They report transitions between the previous and current
+button states. A second update can hide a transition. Use ``isPressed()`` or
+``isReleased()`` to check the current state.
+
+Each short press triggers ``wasClicked()`` on release. A double click produces
+two such events. To distinguish a single click from a double click, use
+``wasSingleClicked()`` and ``wasDoubleClicked()``. These report the result
+after the driver finishes counting clicks.
+
+This CoreS3 example displays the power key events reported by ``BtnPWR``.
+
+.. code-block:: python
+
+    import time
+    import M5
+    from M5 import BtnPWR, Widgets
+
+    def on_click(state):
+        label.setText("clicked")
+
+    def on_hold(state):
+        label.setText("hold")
+
+    M5.begin()
+    Widgets.fillScreen(0x222222)
+    label = Widgets.Label("Text", 58, 43, 1.0, 0xffffff, 0x222222, Widgets.FONTS.DejaVu24)
+
+    BtnPWR.setCallback(type=BtnPWR.CB_TYPE.WAS_CLICKED, cb=on_click)
+    BtnPWR.setCallback(type=BtnPWR.CB_TYPE.WAS_HOLD, cb=on_hold)
+
+    while True:
+        M5.update()
+        time.sleep_ms(10)
 
 
 UIFLOW2 Example:
@@ -73,11 +222,12 @@ UIFLOW2 Example:
 class Button
 ------------
 
+
 .. important::
 
-    Methods of Button Class heavily rely on ``M5.begin()`` |M5.begin.png| and ``M5.update()`` |M5.update.png|.
-
-    All calls to methods of Button objects should be placed after ``M5.begin()`` |M5.begin.png| and ``M5.update()`` |M5.update.png| should be called in the main loop.
+    Initialize the buttons with ``M5.begin()`` |M5.begin.png| before
+    registering callbacks. Keep calling ``M5.update()`` |M5.update.png| in the
+    main loop so that the firmware can detect new events.
 
 
 Methods
@@ -112,7 +262,8 @@ Methods
 
 .. method:: Button.wasClicked()
 
-    Returns True when the Button object is briefly pressed and released.
+    Return ``True`` for each short press when the button is released,
+    including both clicks of a double click.
 
     UIFLOW2:
 
@@ -121,7 +272,7 @@ Methods
 
 .. method:: Button.wasDoubleClicked()
 
-    Returns True when the Button object is double-clicked after a certain amount of time.
+    Return ``True`` when the driver confirms exactly two clicks.
 
     UIFLOW2:
 
@@ -130,7 +281,9 @@ Methods
 
 .. method:: Button.wasHold()
 
-    Returns True when the Button object is held down for a certain amount of time.
+    Return ``True`` when a long press is first detected. On buttons that
+    report both press and release events, use ``isHolding()`` to check whether
+    the button is still held down.
 
     UIFLOW2:
 
@@ -139,7 +292,7 @@ Methods
 
 .. method:: Button.wasPressed()
 
-    Returns True when the Button object is pressed.
+    Return ``True`` when the button changes from released to pressed.
 
     UIFLOW2:
 
@@ -148,7 +301,7 @@ Methods
 
 .. method:: Button.wasReleased()
 
-    Returns True when the Button object is released.
+    Return ``True`` when the button changes from pressed to released.
 
     UIFLOW2:
 
@@ -157,7 +310,7 @@ Methods
 
 .. method:: Button.wasSingleClicked()
 
-    Returns True when the Button object is single-clicked after a certain amount of time.
+    Return ``True`` when the driver confirms exactly one click.
 
     UIFLOW2:
 
@@ -167,13 +320,51 @@ Methods
 Event Handling
 --------------
 
-.. method:: Button.setCallback(type:Callback_Type, cb)
+.. method:: Button.setCallback(type: int, cb) -> None
 
-    Sets the event callback function.
+    Choose an event from the button's ``CB_TYPE`` constants. Register a
+    function that accepts one argument, ``cb(state)``. Registering another
+    function for the same button and event replaces the previous callback.
+
+    When the event occurs, ``M5.update()`` queues the callback for the
+    MicroPython scheduler. The integer ``state`` describes the button state at
+    that update. Use the registered event type to identify the event. Single
+    and double clicks share the same ``state`` value when the click count is
+    confirmed.
+
+    To perform different actions for single and double clicks, register
+    separate callbacks as shown below.
+
+    .. code-block:: python
+
+        import time
+        import M5
+        from M5 import BtnA
+
+        def on_single(state):
+            print("single click")
+
+        def on_double(state):
+            print("double click")
+
+        M5.begin()
+        BtnA.setCallback(type=BtnA.CB_TYPE.WAS_SINGLE_CLICKED, cb=on_single)
+        BtnA.setCallback(type=BtnA.CB_TYPE.WAS_DOUBLECLICKED, cb=on_double)
+
+        while True:
+            M5.update()
+            time.sleep_ms(10)
 
     UIFLOW2:
 
         |setCallback.png|
+
+.. method:: Button.removeCallback(type: int) -> None
+
+    Stop scheduling the callback for the specified button and event. For
+    example, ``BtnA.removeCallback(type=BtnA.CB_TYPE.WAS_SINGLE_CLICKED)``
+    removes the single-click callback and leaves the double-click callback in
+    place.
 
 
 Constants
@@ -181,8 +372,8 @@ Constants
 
 .. data:: Button.CB_TYPE
 
-    A Callback_Type object.
-
+    Event types for ``setCallback()`` and ``removeCallback()``. Access them
+    through the button, for example ``M5.BtnA.CB_TYPE.WAS_PRESSED``.
 
 class Callback_Type
 -------------------
@@ -190,26 +381,32 @@ class Callback_Type
 Constants
 ---------
 
+
 .. data:: Callback_Type.WAS_CLICKED
 
-    Single click event type.
+    Each short press and release, including each click in a double click.
+
+
+.. data:: Callback_Type.WAS_SINGLE_CLICKED
+
+    A confirmed single click.
 
 
 .. data:: Callback_Type.WAS_DOUBLECLICKED
 
-    Double click event type.
+    A confirmed double click.
 
 
 .. data:: Callback_Type.WAS_HOLD
 
-    Long press event type.
+    The start of a long press.
 
 
 .. data:: Callback_Type.WAS_PRESSED
 
+    Press event.
 
-    Press event type
 
 .. data:: Callback_Type.WAS_RELEASED
 
-    Release event type
+    Release event.

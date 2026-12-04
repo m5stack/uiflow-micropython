@@ -9,444 +9,622 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-18 15:58+0800\n"
+"POT-Creation-Date: 2026-12-04 17:17+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/hardware/button.rst:2 a58bbba53b8d48d980ca31d3142489ff
+#: ../../source/hardware/button.rst:2
 msgid "Button"
 msgstr "Button"
 
-#: ../../en/hardware/button.rst:8 13c4bf9f47ca4945808461577f054fb9
+#: ../../source/hardware/button.rst:8
 msgid ""
-"Button is used to control the built-in buttons inside the host device. "
-"Below is the detailed Button support for the host:"
-msgstr "Button用于控制主机内部集成的按键。以下是主机的Button支持详细："
+"Call ``M5.begin()`` before using the built-in buttons. A check mark shows"
+" a default button mapping in UiFlow2. A blank cell means no default "
+"mapping is confirmed for that model."
+msgstr "使用内置按键前，请先调用 ``M5.begin()``。表中勾选的按键在 UiFlow2 中有默认映射。空白表示尚未确认该机型有对应的默认映射。"
 
-#: ../../en/hardware/button.rst:16 083bf20a84534e2db23984b362e07d66
+#: ../../source/hardware/button.rst:17
+msgid "Controller"
+msgstr "主机"
+
+#: ../../source/hardware/button.rst:17
 msgid "BtnA"
 msgstr "BtnA"
 
-#: ../../en/hardware/button.rst:16 6f393a8a677b4c2d81f966bc0e4d668f
+#: ../../source/hardware/button.rst:17
 msgid "BtnB"
 msgstr "BtnB"
 
-#: ../../en/hardware/button.rst:16 09cbc5ee0baf4883b8580ab71a73be65
+#: ../../source/hardware/button.rst:17
 msgid "BtnC"
 msgstr "BtnC"
 
-#: ../../en/hardware/button.rst:16 2b9e56f32802432aaa7b41bcbec91c44
+#: ../../source/hardware/button.rst:17
 msgid "BtnPWR"
 msgstr "BtnPWR"
 
-#: ../../en/hardware/button.rst:16 f7145819fc6348e88c75400751c9fd40
+#: ../../source/hardware/button.rst:17
 msgid "BtnEXT"
 msgstr "BtnEXT"
 
-#: ../../en/hardware/button.rst:18 1c71bf19c9ef4d4da4ededd3dee51df4
-msgid "AtomS3"
-msgstr "AtomS3"
+#: ../../source/hardware/button.rst:19
+msgid "AirQ"
+msgstr "AirQ"
 
-#: ../../en/hardware/button.rst:18 ../../en/hardware/button.rst:20
-#: ../../en/hardware/button.rst:22 ../../en/hardware/button.rst:24
-#: ../../en/hardware/button.rst:26 ../../en/hardware/button.rst:28
-#: 091ca64e5b4345db8df50a137ee94ef9 2c2b80de6c2d45dd9601e3211f074dba
-#: 3772fc2c4dc743179fe50c1f9e59d09c 834aab65451b4f66b039d83c1cb29597
-#: 9468a3e64db94daa9324b736a684ea93 ab15942d55704677969a39e1fbeef723
-#: ab3c869b601b4f95b196f52b6af3619e
+#: ../../source/hardware/button.rst:19 ../../source/hardware/button.rst:21
+#: ../../source/hardware/button.rst:23 ../../source/hardware/button.rst:25
+#: ../../source/hardware/button.rst:27 ../../source/hardware/button.rst:29
+#: ../../source/hardware/button.rst:31 ../../source/hardware/button.rst:33
+#: ../../source/hardware/button.rst:35 ../../source/hardware/button.rst:39
+#: ../../source/hardware/button.rst:41 ../../source/hardware/button.rst:43
+#: ../../source/hardware/button.rst:45 ../../source/hardware/button.rst:47
+#: ../../source/hardware/button.rst:49 ../../source/hardware/button.rst:51
+#: ../../source/hardware/button.rst:53 ../../source/hardware/button.rst:55
+#: ../../source/hardware/button.rst:59 ../../source/hardware/button.rst:61
+#: ../../source/hardware/button.rst:63 ../../source/hardware/button.rst:65
+#: ../../source/hardware/button.rst:67 ../../source/hardware/button.rst:69
+#: ../../source/hardware/button.rst:71 ../../source/hardware/button.rst:73
+#: ../../source/hardware/button.rst:75 ../../source/hardware/button.rst:77
+#: ../../source/hardware/button.rst:81 ../../source/hardware/button.rst:83
+#: ../../source/hardware/button.rst:85 ../../source/hardware/button.rst:87
+#: ../../source/hardware/button.rst:97 ../../source/hardware/button.rst:103
+#: ../../source/hardware/button.rst:105 ../../source/hardware/button.rst:107
+#: ../../source/hardware/button.rst:109 ../../source/hardware/button.rst:111
+#: ../../source/hardware/button.rst:113 ../../source/hardware/button.rst:119
+#: ../../source/hardware/button.rst:121 ../../source/hardware/button.rst:123
+#: ../../source/hardware/button.rst:125
 msgid "|S|"
 msgstr ""
 
-#: ../../en/hardware/button.rst:20 1859cf2c59734f86b5a7fef19243689a
+#: ../../source/hardware/button.rst:21
+msgid "Atom Echo"
+msgstr "Atom Echo"
+
+#: ../../source/hardware/button.rst:23
+msgid "Atom EchoS3R"
+msgstr "Atom EchoS3R"
+
+#: ../../source/hardware/button.rst:25
+msgid "Atom Lite"
+msgstr "Atom Lite"
+
+#: ../../source/hardware/button.rst:27
+msgid "Atom Matrix"
+msgstr "Atom Matrix"
+
+#: ../../source/hardware/button.rst:29
+msgid "AtomU"
+msgstr "AtomU"
+
+#: ../../source/hardware/button.rst:31
+msgid "AtomS3"
+msgstr "AtomS3"
+
+#: ../../source/hardware/button.rst:33
 msgid "AtomS3 Lite"
 msgstr "AtomS3 Lite"
 
-#: ../../en/hardware/button.rst:22 6c31b1179e324d189ab6a7461ab52038
+#: ../../source/hardware/button.rst:35
+msgid "AtomS3R"
+msgstr "AtomS3R"
+
+#: ../../source/hardware/button.rst:37
+msgid "AtomS3R CAM"
+msgstr "AtomS3R CAM"
+
+#: ../../source/hardware/button.rst:39
 msgid "AtomS3U"
 msgstr "AtomS3U"
 
-#: ../../en/hardware/button.rst:24 a93da48715bc45c4815b5875a683d8d4
-msgid "StampS3"
-msgstr "StampS3"
+#: ../../source/hardware/button.rst:41
+msgid "Basic / Core / Fire"
+msgstr "Basic / Core / Fire"
 
-#: ../../en/hardware/button.rst:26 ee1afdf2c170422db392f668c002588d
-msgid "CoreS3"
-msgstr "CoreS3"
+#: ../../source/hardware/button.rst:43
+msgid "Capsule"
+msgstr "Capsule"
 
-#: ../../en/hardware/button.rst:28 e15d44c48d1b4d6cb547b902533052bc
+#: ../../source/hardware/button.rst:45
+msgid "Cardputer"
+msgstr "Cardputer"
+
+#: ../../source/hardware/button.rst:47
+msgid "Cardputer Adv"
+msgstr "Cardputer Adv"
+
+#: ../../source/hardware/button.rst:49
+msgid "Chain Captain"
+msgstr "Chain Captain"
+
+#: ../../source/hardware/button.rst:51
 msgid "Core2"
 msgstr "Core2"
 
-#: ../../en/hardware/button.rst:30 260b6749bbe644cc9ff909a1f30d09cd
-msgid "TOUGH"
-msgstr "TOUGH"
+#: ../../source/hardware/button.rst:53
+msgid "CoreInk"
+msgstr "CoreInk"
 
-#: ../../en/hardware/button.rst:36 c0f85be758b643748dd494884b0577e2
-msgid "Micropython Example::"
-msgstr "MicroPython 应用示例："
+#: ../../source/hardware/button.rst:55
+msgid "CoreMatrix"
+msgstr "CoreMatrix"
 
-#: ../../en/hardware/button.rst:61 f7f6bbfbb83b4289be59055287ae7d6d
+#: ../../source/hardware/button.rst:57
+msgid "CoreP4X"
+msgstr "CoreP4X"
+
+#: ../../source/hardware/button.rst:59
+msgid "CoreS3"
+msgstr "CoreS3"
+
+#: ../../source/hardware/button.rst:61
+msgid "Dial"
+msgstr "Dial"
+
+#: ../../source/hardware/button.rst:63
+msgid "DinMeter"
+msgstr "DinMeter"
+
+#: ../../source/hardware/button.rst:65
+msgid "DualKey"
+msgstr "DualKey"
+
+#: ../../source/hardware/button.rst:67
+msgid "NanoC6"
+msgstr "NanoC6"
+
+#: ../../source/hardware/button.rst:69
+msgid "Nesso N1"
+msgstr "Nesso N1"
+
+#: ../../source/hardware/button.rst:71
+msgid "Paper"
+msgstr "Paper"
+
+#: ../../source/hardware/button.rst:73
+msgid "PaperColor"
+msgstr "PaperColor"
+
+#: ../../source/hardware/button.rst:75
+msgid "PaperDIY"
+msgstr "PaperDIY"
+
+#: ../../source/hardware/button.rst:77
+msgid "PaperMono"
+msgstr "PaperMono"
+
+#: ../../source/hardware/button.rst:79
+msgid "PaperS3"
+msgstr "PaperS3"
+
+#: ../../source/hardware/button.rst:81
+msgid "PowerHub"
+msgstr "PowerHub"
+
+#: ../../source/hardware/button.rst:83
+msgid "StackChan"
+msgstr "StackChan"
+
+#: ../../source/hardware/button.rst:85
+msgid "StamPLC"
+msgstr "StamPLC"
+
+#: ../../source/hardware/button.rst:87
+msgid "Stamp PICO"
+msgstr "Stamp PICO"
+
+#: ../../source/hardware/button.rst:89
+msgid "StampC5"
+msgstr "StampC5"
+
+#: ../../source/hardware/button.rst:91
+msgid "StampC6"
+msgstr "StampC6"
+
+#: ../../source/hardware/button.rst:93
+msgid "StampP4"
+msgstr "StampP4"
+
+#: ../../source/hardware/button.rst:95
+msgid "StampP4X"
+msgstr "StampP4X"
+
+#: ../../source/hardware/button.rst:97
+msgid "StampS3"
+msgstr "StampS3"
+
+#: ../../source/hardware/button.rst:99
+msgid "StampS3Bat"
+msgstr "StampS3Bat"
+
+#: ../../source/hardware/button.rst:101
+msgid "StampS3 Mini"
+msgstr "StampS3 Mini"
+
+#: ../../source/hardware/button.rst:103
+msgid "Station"
+msgstr "Station"
+
+#: ../../source/hardware/button.rst:105
+msgid "StickC"
+msgstr "StickC"
+
+#: ../../source/hardware/button.rst:107
+msgid "StickC Plus"
+msgstr "StickC Plus"
+
+#: ../../source/hardware/button.rst:109
+msgid "StickC Plus2"
+msgstr "StickC Plus2"
+
+#: ../../source/hardware/button.rst:111
+msgid "StickS3"
+msgstr "StickS3"
+
+#: ../../source/hardware/button.rst:113
+msgid "StopWatch"
+msgstr "StopWatch"
+
+#: ../../source/hardware/button.rst:115
+msgid "Tab5"
+msgstr "Tab5"
+
+#: ../../source/hardware/button.rst:117
+msgid "Tab5X"
+msgstr "Tab5X"
+
+#: ../../source/hardware/button.rst:119
+msgid "Tough"
+msgstr "Tough"
+
+#: ../../source/hardware/button.rst:121
+msgid "ToughC5"
+msgstr "ToughC5"
+
+#: ../../source/hardware/button.rst:123
+msgid "Unit C6L"
+msgstr "Unit C6L"
+
+#: ../../source/hardware/button.rst:125
+msgid "Unit PoE-P4"
+msgstr "Unit PoE-P4"
+
+#: ../../source/hardware/button.rst:132
+msgid "Button Names"
+msgstr "按键名称"
+
+#: ../../source/hardware/button.rst:134
+msgid ""
+"``BtnA``, ``BtnB`` and ``BtnC`` are the user buttons. On Core2, tap the "
+"left, middle or right touch area below the display. On Paper, use the "
+"three physical buttons."
+msgstr ""
+"``BtnA``、``BtnB`` 和 ``BtnC`` 是用户按键。在 Core2 上，分别点按屏幕下方左、中、右三个触摸区。在 Paper "
+"上，使用三个实体按键。"
+
+#: ../../source/hardware/button.rst:137
+msgid ""
+"On CoreS3, StackChan, Tough, ToughC5, PaperS3, Tab5 and Tab5X, UiFlow2 "
+"does not map the bottom of the screen to ``BtnA``, ``BtnB`` or ``BtnC`` "
+"by default. To define your own touch areas, check ``M5.Touch.getCount()``"
+" and read ``M5.Touch.getX()`` and ``M5.Touch.getY()`` when a touch is "
+"present."
+msgstr ""
+"在 CoreS3、StackChan、Tough、ToughC5、PaperS3、Tab5 和 Tab5X 上，UiFlow2 "
+"默认不将屏幕底部映射为 ``BtnA``、``BtnB`` 或 ``BtnC``。如需自定义触摸区，可先用 "
+"``M5.Touch.getCount()`` 检查触点数量，有触点时再用 ``M5.Touch.getX()`` 和 "
+"``M5.Touch.getY()`` 读取坐标。"
+
+#: ../../source/hardware/button.rst:141
+msgid ""
+"``BtnPWR`` represents the power key. On CoreInk and StickC Plus2, it is "
+"wired to a GPIO pin and supports press and release events. On models "
+"where a power management chip reports key events, use ``wasClicked()`` "
+"or, if supported, ``wasHold()``. If the chip reports only clicks and "
+"holds, there are no separate press or release events. In that case, "
+"``isPressed()``, ``isReleased()`` and ``isHolding()`` cannot tell you "
+"whether the key is still down."
+msgstr ""
+"``BtnPWR`` 表示电源键。CoreInk 和 StickC Plus2 的电源键直连 "
+"GPIO，支持按下和松开事件。对于由电源管理芯片上报按键事件的机型，可用 ``wasClicked()`` 检测短按，支持长按时还可用 "
+"``wasHold()``。如果芯片只上报短按或长按，就没有独立的按下和松开事件，也无法通过 "
+"``isPressed()``、``isReleased()`` 或 ``isHolding()`` 判断按键是否仍被按住。"
+
+#: ../../source/hardware/button.rst:148
+msgid "``BtnEXT`` is the extra button on the top of CoreInk."
+msgstr "``BtnEXT`` 是 CoreInk 顶部的附加按键。"
+
+#: ../../source/hardware/button.rst:152
+msgid "Button Events"
+msgstr "按键事件"
+
+#: ../../source/hardware/button.rst:154
+msgid ""
+"Call ``M5.update()`` once at the start of each loop iteration. It updates"
+" the supported buttons and schedules registered callbacks for detected "
+"events. The following example uses a controller with ``BtnA``."
+msgstr ""
+"每轮主循环开始时调用一次 ``M5.update()``。它会更新支持的按键状态，并将检测到的事件所对应的回调交给 MicroPython "
+"调度。以下示例适用于支持 ``BtnA`` 的主机。"
+
+#: ../../source/hardware/button.rst:176
+msgid ""
+"Read ``wasPressed()`` and ``wasReleased()`` after ``M5.update()`` and "
+"before the next update. They report transitions between the previous and "
+"current button states. A second update can hide a transition. Use "
+"``isPressed()`` or ``isReleased()`` to check the current state."
+msgstr ""
+"在本次 ``M5.update()`` 之后、下次更新之前读取 ``wasPressed()`` 和 "
+"``wasReleased()``。它们分别检测按键从松开到按下、从按下到松开的变化。连续更新两次再读取可能会漏掉这些变化。要查询当前状态，可用 "
+"``isPressed()`` 或 ``isReleased()``。"
+
+#: ../../source/hardware/button.rst:181
+msgid ""
+"Each short press triggers ``wasClicked()`` on release. A double click "
+"produces two such events. To distinguish a single click from a double "
+"click, use ``wasSingleClicked()`` and ``wasDoubleClicked()``. These "
+"report the result after the driver finishes counting clicks."
+msgstr ""
+"每次短按松开时，``wasClicked()`` 都会返回一次 ``True``，因此双击会产生两次短按事件。要区分单击与双击，请使用 "
+"``wasSingleClicked()`` 和 ``wasDoubleClicked()``。驱动完成连击计数后，这两个方法才会报告判定结果。"
+
+#: ../../source/hardware/button.rst:186
+msgid "This CoreS3 example displays the power key events reported by ``BtnPWR``."
+msgstr "以下 CoreS3 示例在屏幕上显示 ``BtnPWR`` 上报的电源键事件。"
+
+#: ../../source/hardware/button.rst:212
 msgid "UIFLOW2 Example:"
 msgstr "UiFlow2 应用示例："
 
-#: ../../en/hardware/button.rst:63 2b94edd6b17e450bb94aecb84c7359b8
+#: ../../source/hardware/button.rst:214
 msgid "|example.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:1 41f797bf788c4ed6af392ee0ee15f163
+#: ../../source/refs/hardware.button.ref:1
 msgid "example.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:68 db29a313f284421c9e4e6eeea4631fd1
+#: ../../source/hardware/button.rst:219
 msgid "|button_cores3_example.m5f2|"
 msgstr ""
 
-#: ../../en/hardware/button.rst:72 3b1960b3c1464e0b90793efe677e738a
+#: ../../source/hardware/button.rst:223
 msgid "class Button"
 msgstr "class Button"
 
-#: ../../en/hardware/button.rst:76 fdb545a1170a48b6bc0b41e5a5d178ec
+#: ../../source/hardware/button.rst:228
 msgid ""
-"Methods of Button Class heavily rely on ``M5.begin()`` |M5.begin.png| and"
-" ``M5.update()`` |M5.update.png|."
+"Initialize the buttons with ``M5.begin()`` |M5.begin.png| before "
+"registering callbacks. Keep calling ``M5.update()`` |M5.update.png| in "
+"the main loop so that the firmware can detect new events."
 msgstr ""
-"Button 类的方法高度依赖于 ``M5.begin()`` |M5.begin.png| 和 ``M5.update()`` "
-"|M5.update.png|。"
+"注册回调前，用 ``M5.begin()`` |M5.begin.png| 初始化按键。在主循环中持续调用 ``M5.update()`` "
+"|M5.update.png|，使固件能够检测新的按键事件。"
 
-#: ../../en/refs/system.ref:1 1c2a4e96c9d54ba2ad4d5e3733012b1d
+#: ../../source/refs/system.ref:1
 msgid "M5.begin.png"
 msgstr ""
 
-#: ../../en/refs/system.ref:3 84c54c18473449ebaf2ae0d110cdcd19
+#: ../../source/refs/system.ref:3
 msgid "M5.update.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:78 ef2b2f21216741a99a679ecffbc8f285
-msgid ""
-"All calls to methods of Button objects should be placed after "
-"``M5.begin()`` |M5.begin.png| and ``M5.update()`` |M5.update.png| should "
-"be called in the main loop."
-msgstr ""
-"所有对 Button 对象方法的调用都应放在 ``M5.begin()`` 之后，主循环中应调用 ``M5.update()``。 "
-"|M5.begin.png| |M5.update.png|"
-
-#: ../../en/hardware/button.rst:82 b0496842fb054501849d92562dd6dc41
+#: ../../source/hardware/button.rst:234
 msgid "Methods"
-msgstr ""
+msgstr "方法"
 
-#: ../../en/hardware/button.rst:86 903f4446c8254ef9ac697f8f8006c52c
+#: ../../source/hardware/button.rst:238
 msgid "Returns whether the Button object is in a long press state."
 msgstr "返回 Button 对象是否处于长按状态。"
 
-#: ../../en/hardware/button.rst:88 ../../en/hardware/button.rst:97
-#: ../../en/hardware/button.rst:106 ../../en/hardware/button.rst:115
-#: ../../en/hardware/button.rst:124 ../../en/hardware/button.rst:133
-#: ../../en/hardware/button.rst:142 ../../en/hardware/button.rst:151
-#: ../../en/hardware/button.rst:160 ../../en/hardware/button.rst:172
-#: fba9539e34d1421b8de4aa318a2b68e6
+#: ../../source/hardware/button.rst:240 ../../source/hardware/button.rst:249
+#: ../../source/hardware/button.rst:258 ../../source/hardware/button.rst:268
+#: ../../source/hardware/button.rst:277 ../../source/hardware/button.rst:288
+#: ../../source/hardware/button.rst:297 ../../source/hardware/button.rst:306
+#: ../../source/hardware/button.rst:315 ../../source/hardware/button.rst:358
 msgid "UIFLOW2:"
 msgstr "UiFlow2"
 
-#: ../../en/hardware/button.rst:90 21e6f5d14126483bb35e6ad664d424fa
+#: ../../source/hardware/button.rst:242
 msgid "|isHolding.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:3 c00ecaeeb3c54df885659f1db7e245e7
+#: ../../source/refs/hardware.button.ref:3
 msgid "isHolding.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:95 1f7c45eb8a674173930e49424a323ad1
+#: ../../source/hardware/button.rst:247
 msgid "Returns whether the Button object is in a pressed state."
 msgstr "返回 Button 对象是否处于按下状态。"
 
-#: ../../en/hardware/button.rst:99 7e5b4fc481db4181aa6dc6271510af83
+#: ../../source/hardware/button.rst:251
 msgid "|isPressed.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:5 6fa023643b1a4069bb2b204159db5ce9
+#: ../../source/refs/hardware.button.ref:5
 msgid "isPressed.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:104 8266568ed24945f6aee151b3e0dbb394
+#: ../../source/hardware/button.rst:256
 msgid "Returns whether the Button object is in a released state."
 msgstr "返回 Button 对象是否处于松开状态。"
 
-#: ../../en/hardware/button.rst:108 394df28813254ab7bf3e3f94ac608cc0
+#: ../../source/hardware/button.rst:260
 msgid "|isReleased.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:7 3a17cde67cd24a5a9bedf2fa620af659
+#: ../../source/refs/hardware.button.ref:7
 msgid "isReleased.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:113 cef979bacc214f5a9b3ab5d96945d189
-msgid "Returns True when the Button object is briefly pressed and released."
-msgstr "当 Button 对象被短暂按下并释放时返回 True。"
+#: ../../source/hardware/button.rst:265
+msgid ""
+"Return ``True`` for each short press when the button is released, "
+"including both clicks of a double click."
+msgstr "每次短按松开时返回 ``True``。双击中的两次短按都会触发此事件。"
 
-#: ../../en/hardware/button.rst:117 efa00524d2ab4666897ec88e72572dab
+#: ../../source/hardware/button.rst:270
 msgid "|wasClicked.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:9 d13ea5ee87d3497fa4178b9e335f0a29
+#: ../../source/refs/hardware.button.ref:9
 msgid "wasClicked.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:122 806287c2d16946a3b0e8ff09207a38f2
-msgid ""
-"Returns True when the Button object is double-clicked after a certain "
-"amount of time."
-msgstr "当 Button 对象被双击后经过一段时间后返回 True。"
+#: ../../source/hardware/button.rst:275
+msgid "Return ``True`` when the driver confirms exactly two clicks."
+msgstr "驱动确认双击时返回 ``True``。"
 
-#: ../../en/hardware/button.rst:126 cb7d53f41ac84953852270b0e3cbebf7
+#: ../../source/hardware/button.rst:279
 msgid "|wasDoubleClicked.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:11 4a5feb297ea5421a8d02e100eba16ef3
+#: ../../source/refs/hardware.button.ref:11
 msgid "wasDoubleClicked.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:131 3ef32c26cf33466bae841711a97f3593
+#: ../../source/hardware/button.rst:284
 msgid ""
-"Returns True when the Button object is held down for a certain amount of "
-"time."
-msgstr "当 Button 对象被按住一段时间时返回 True。"
+"Return ``True`` when a long press is first detected. On buttons that "
+"report both press and release events, use ``isHolding()`` to check "
+"whether the button is still held down."
+msgstr "首次检测到长按时返回 ``True``。对于支持按下和松开事件的按键，可用 ``isHolding()`` 判断是否仍处于长按状态。"
 
-#: ../../en/hardware/button.rst:135 874ae55c03b84e1384afd156e0f498f2
+#: ../../source/hardware/button.rst:290
 msgid "|wasHold.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:13 0de1d00b1ba147b0ade2c8409367a346
+#: ../../source/refs/hardware.button.ref:13
 msgid "wasHold.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:140 78f6a73868694e22acdfece71a78eb6e
-msgid "Returns True when the Button object is pressed."
-msgstr "当 Button 对象被按下时返回 True。"
+#: ../../source/hardware/button.rst:295
+msgid "Return ``True`` when the button changes from released to pressed."
+msgstr "按键从松开变为按下时返回 ``True``。"
 
-#: ../../en/hardware/button.rst:144 20872fdc0b8947cc82390d55e404c7ac
+#: ../../source/hardware/button.rst:299
 msgid "|wasPressed.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:15 1c02dfb111864ca39f559993f67388ee
+#: ../../source/refs/hardware.button.ref:15
 msgid "wasPressed.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:149 efcae6311a164b88b51c55a6f113d40a
-msgid "Returns True when the Button object is released."
-msgstr "当 Button 对象被松开时返回 True。"
+#: ../../source/hardware/button.rst:304
+msgid "Return ``True`` when the button changes from pressed to released."
+msgstr "按键从按下变为松开时返回 ``True``。"
 
-#: ../../en/hardware/button.rst:153 fbe99d901ea44be3a7a1e841416a981b
+#: ../../source/hardware/button.rst:308
 msgid "|wasReleased.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:17 36110d5ef20f4fa9b338d2263dcb7356
+#: ../../source/refs/hardware.button.ref:17
 msgid "wasReleased.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:158 700259f387e0455f9fdc44955004d6c6
-msgid ""
-"Returns True when the Button object is single-clicked after a certain "
-"amount of time."
-msgstr "当 Button 对象被单击后经过一段时间后返回 True。"
+#: ../../source/hardware/button.rst:313
+msgid "Return ``True`` when the driver confirms exactly one click."
+msgstr "驱动确认单击时返回 ``True``。"
 
-#: ../../en/hardware/button.rst:162 1e181380de5043dfb3f2e434c1115dc3
+#: ../../source/hardware/button.rst:317
 msgid "|wasSingleClicked.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:19 44ab82320ce648a19a6c47a8d5078a8f
+#: ../../source/refs/hardware.button.ref:19
 msgid "wasSingleClicked.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:166 489467daeb1f4e8d8007973844fe2580
+#: ../../source/hardware/button.rst:321
 msgid "Event Handling"
 msgstr "事件处理"
 
-#: ../../en/hardware/button.rst:170 453a2928934a414eb0a67243868f111b
-msgid "Sets the event callback function."
-msgstr "设置事件回调函数"
+#: ../../source/hardware/button.rst:325
+msgid ""
+"Choose an event from the button's ``CB_TYPE`` constants. Register a "
+"function that accepts one argument, ``cb(state)``. Registering another "
+"function for the same button and event replaces the previous callback."
+msgstr ""
+"从该按键的 ``CB_TYPE`` 常量中选择事件类型，注册接收一个参数的回调函数 "
+"``cb(state)``。对同一按键的同一事件再次注册时，新回调会替换原回调。"
 
-#: ../../en/hardware/button.rst:174 e7094d63826a4608949deeb33f886652
+#: ../../source/hardware/button.rst:329
+msgid ""
+"When the event occurs, ``M5.update()`` queues the callback for the "
+"MicroPython scheduler. The integer ``state`` describes the button state "
+"at that update. Use the registered event type to identify the event. "
+"Single and double clicks share the same ``state`` value when the click "
+"count is confirmed."
+msgstr ""
+"检测到事件时，``M5.update()`` 将回调加入 MicroPython 调度队列。整数参数 ``state`` "
+"表示本次更新时的按键状态。请根据注册时选择的事件类型区分事件。确认连击次数时，单击和双击回调收到的 ``state`` 值相同。"
+
+#: ../../source/hardware/button.rst:335
+msgid ""
+"To perform different actions for single and double clicks, register "
+"separate callbacks as shown below."
+msgstr "如需让单击和双击执行不同操作，可分别注册回调。"
+
+#: ../../source/hardware/button.rst:360
 msgid "|setCallback.png|"
 msgstr ""
 
-#: ../../en/refs/hardware.button.ref:21 82f8fbe48a75456ba16f561801222ed6
+#: ../../source/refs/hardware.button.ref:21
 msgid "setCallback.png"
 msgstr ""
 
-#: ../../en/hardware/button.rst:178 ../../en/hardware/button.rst:189
-#: 27d685ac523b4ae6ba37dea1f350eea3
+#: ../../source/hardware/button.rst:364
+msgid ""
+"Stop scheduling the callback for the specified button and event. For "
+"example, ``BtnA.removeCallback(type=BtnA.CB_TYPE.WAS_SINGLE_CLICKED)`` "
+"removes the single-click callback and leaves the double-click callback in"
+" place."
+msgstr ""
+"停止调度该按键指定事件的回调。例如，``BtnA.removeCallback(type=BtnA.CB_TYPE.WAS_SINGLE_CLICKED)``"
+" 只移除单击回调，保留双击回调。"
+
+#: ../../source/hardware/button.rst:371 ../../source/hardware/button.rst:382
 msgid "Constants"
-msgstr "Constants"
+msgstr "常量"
 
-#: ../../en/hardware/button.rst:182 c0c4a7e39d5d4a15ae79093216d4d576
-msgid "A Callback_Type object."
-msgstr "一个 Callback_Type 对象。"
+#: ../../source/hardware/button.rst:375
+msgid ""
+"Event types for ``setCallback()`` and ``removeCallback()``. Access them "
+"through the button, for example ``M5.BtnA.CB_TYPE.WAS_PRESSED``."
+msgstr ""
+"``setCallback()`` 和 ``removeCallback()`` 使用的事件类型。通过按键对象访问，例如 "
+"``M5.BtnA.CB_TYPE.WAS_PRESSED``。"
 
-#: ../../en/hardware/button.rst:186 e19bcf66b0d44125b3a596251bccc8c6
+#: ../../source/hardware/button.rst:379
 msgid "class Callback_Type"
-msgstr "一个 Callback_Type 对象。"
+msgstr "class Callback_Type"
 
-#: ../../en/hardware/button.rst:193 94ea629a89e64e0ab441a48e9d3612d0
-msgid "Single click event type."
-msgstr "单击事件类型。"
+#: ../../source/hardware/button.rst:387
+msgid "Each short press and release, including each click in a double click."
+msgstr "每次短按松开时触发，双击时触发两次。"
 
-#: ../../en/hardware/button.rst:198 af52fdc2d8114c93ab737a0bcfaf9dad
-msgid "Double click event type."
-msgstr "双击事件类型。"
+#: ../../source/hardware/button.rst:392
+msgid "A confirmed single click."
+msgstr "确认单击时触发。"
 
-#: ../../en/hardware/button.rst:203 28b0338cbfdb46a880e46175a522cefc
-msgid "Long press event type."
-msgstr "长按事件类型。"
+#: ../../source/hardware/button.rst:397
+msgid "A confirmed double click."
+msgstr "确认双击时触发。"
 
-#: ../../en/hardware/button.rst:209 94568f6c1312471c92ab361dcbc0891e
-msgid "Press event type"
-msgstr "按下事件类型。"
+#: ../../source/hardware/button.rst:402
+msgid "The start of a long press."
+msgstr "首次检测到长按时触发。"
 
-#: ../../en/hardware/button.rst:213 f6176c04341f4561955a0545feb09021
-msgid "Release event type"
-msgstr "发布事件类型"
+#: ../../source/hardware/button.rst:407
+msgid "Press event."
+msgstr "按下事件。"
 
-#~ msgid "Button用于控制主机内部集成的按键。以下是主机的Button支持详细："
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Button Class的方法重度依赖 ``M5.begin()`` |M5.begin.svg|"
-#~ " 和 ``M5.update()`` |M5.update.svg|。"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "调用 Button 对象的所有方法，需要放在 ``M5.begin()`` "
-#~ "|M5.begin.svg| 的后面，并在 主循环中调用 ``M5.update()`` "
-#~ "|M5.update.svg|。"
-#~ msgstr ""
-
-#~ msgid "返回 Button 对象是否处于长按状态。"
-#~ msgstr ""
-
-#~ msgid "返回 Button 对象是否处于按下状态。"
-#~ msgstr ""
-
-#~ msgid "返回 Button 对象是否处于松开状态。"
-#~ msgstr ""
-
-#~ msgid "当 Button 对象被短暂按下并释放时返回 True。"
-#~ msgstr ""
-
-#~ msgid "当 Button 对象被双击后经过一段时间后返回 True。"
-#~ msgstr ""
-
-#~ msgid "当 Button 对象被按住一段时间时返回 True。"
-#~ msgstr ""
-
-#~ msgid "当 Button 对象被按下时返回 True。"
-#~ msgstr ""
-
-#~ msgid "当 Button 对象被松开时返回 True。"
-#~ msgstr ""
-
-#~ msgid "当 Button 对象被单击后经过一段时间后返回 True。"
-#~ msgstr ""
-
-#~ msgid "设置事件回调函数"
-#~ msgstr ""
-
-#~ msgid "一个 Callback_Type 对象。"
-#~ msgstr ""
-
-#~ msgid "单击事件类型"
-#~ msgstr ""
-
-#~ msgid "双击事件类型"
-#~ msgstr ""
-
-#~ msgid "长按事件类型"
-#~ msgstr ""
-
-#~ msgid "按下事件类型"
-#~ msgstr ""
-
-#~ msgid "松开事件类型"
-#~ msgstr ""
-
-#~ msgid ":download:`example.m5f2 <../../_static/hardware/button/example.m5f2>`"
-#~ msgstr ""
-
-#~ msgid "|example.svg|"
-#~ msgstr ""
-
-#~ msgid "example.svg"
-#~ msgstr ""
-
-#~ msgid "M5.begin.svg"
-#~ msgstr ""
-
-#~ msgid "M5.update.svg"
-#~ msgstr ""
-
-#~ msgid "|isHolding.svg|"
-#~ msgstr ""
-
-#~ msgid "isHolding.svg"
-#~ msgstr ""
-
-#~ msgid "|isPressed.svg|"
-#~ msgstr ""
-
-#~ msgid "isPressed.svg"
-#~ msgstr ""
-
-#~ msgid "|isReleased.svg|"
-#~ msgstr ""
-
-#~ msgid "isReleased.svg"
-#~ msgstr ""
-
-#~ msgid "|wasClicked.svg|"
-#~ msgstr ""
-
-#~ msgid "wasClicked.svg"
-#~ msgstr ""
-
-#~ msgid "|wasDoubleClicked.svg|"
-#~ msgstr ""
-
-#~ msgid "wasDoubleClicked.svg"
-#~ msgstr ""
-
-#~ msgid "|wasHold.svg|"
-#~ msgstr ""
-
-#~ msgid "wasHold.svg"
-#~ msgstr ""
-
-#~ msgid "|wasPressed.svg|"
-#~ msgstr ""
-
-#~ msgid "wasPressed.svg"
-#~ msgstr ""
-
-#~ msgid "|wasReleased.svg|"
-#~ msgstr ""
-
-#~ msgid "wasReleased.svg"
-#~ msgstr ""
-
-#~ msgid "|wasSingleClicked.svg|"
-#~ msgstr ""
-
-#~ msgid "wasSingleClicked.svg"
-#~ msgstr ""
-
-#~ msgid "|setCallback.svg|"
-#~ msgstr ""
-
-#~ msgid "setCallback.svg"
-#~ msgstr ""
-
+#: ../../source/hardware/button.rst:412
+msgid "Release event."
+msgstr "松开事件。"
