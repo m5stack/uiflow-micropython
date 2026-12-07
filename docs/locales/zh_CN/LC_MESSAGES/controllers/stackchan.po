@@ -9,20 +9,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 11:06+0800\n"
+"POT-Creation-Date: 2026-12-07 11:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
 #: ../../source/controllers/stackchan.rst:3
-#: ../../source/controllers/stackchan.rst:303
-#: ../../source/refs/controllers.stackchan.ref
+#: ../../source/controllers/stackchan.rst:380
+#: ../../source/refs/controllers.stackchan.ref:0
 msgid "StackChan"
 msgstr "StackChan"
 
@@ -50,32 +50,32 @@ msgstr "`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库。"
 msgid ""
 "`Module <../module/index.html>`_: The ``module`` package for expansion "
 "modules."
-msgstr ""
-"`Module <../module/index.html>`_：用于扩展模块的 ``module`` 软件包。"
+msgstr "`Module <../module/index.html>`_：用于扩展模块的 ``module`` 软件包。"
 
 #: ../../source/controllers/stackchan.rst:18
 msgid ""
-"`Unit <../unit/index.html>`_: The ``unit`` package containing Unit "
-"drivers."
-msgstr ""
-"`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
+"`Unit <../unit/index.html>`_: The ``unit`` package containing Unit drivers."
+msgstr "`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
 
 #: ../../source/controllers/stackchan.rst:19
 msgid ""
-"`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package "
-"for HID devices."
+"`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package for "
+"HID devices."
 msgstr ""
-"`USB <../advanced/usb/device/index.html>`_：用于 HID 设备的 ``usb.device`` 软件包。"
+"`USB <../advanced/usb/device/index.html>`_：用于 HID 设备的 ``usb.device`` 软"
+"件包。"
 
 #: ../../source/controllers/stackchan.rst:20
 msgid ""
 "`M5Camera <../advanced/camera.html>`_: The frozen ``m5camera.py`` camera "
 "helper."
 msgstr ""
-"`M5Camera <../advanced/camera.html>`_：冻结的 ``m5camera.py`` 摄像头辅助模块。"
+"`M5Camera <../advanced/camera.html>`_：冻结的 ``m5camera.py`` 摄像头辅助模"
+"块。"
 
 #: ../../source/controllers/stackchan.rst:21
-msgid "`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
+msgid ""
+"`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
 msgstr "`Chain <../chain/index.html>`_：用于 Chain 设备的 ``chain`` 软件包。"
 
 #: ../../source/controllers/stackchan.rst:24
@@ -83,101 +83,234 @@ msgid "Supported Display Fonts"
 msgstr "支持的显示字体"
 
 #: ../../source/controllers/stackchan.rst:26
-msgid "The StackChan firmware includes the following Montserrat fonts for LVGL and M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, ``lv.font_montserrat_16``, ``lv.font_montserrat_18``, ``lv.font_montserrat_24``, ``lv.font_montserrat_40``, ``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
-msgstr "StackChan 固件为 LVGL 和 M5UI 提供以下 Montserrat 字体：``lv.font_montserrat_12``、``lv.font_montserrat_14``、``lv.font_montserrat_16``、``lv.font_montserrat_18``、``lv.font_montserrat_24``、``lv.font_montserrat_40``、``lv.font_montserrat_44`` 和 ``lv.font_montserrat_48``。"
+msgid ""
+"The StackChan firmware includes the following Montserrat fonts for LVGL and "
+"M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, "
+"``lv.font_montserrat_16``, ``lv.font_montserrat_18``, "
+"``lv.font_montserrat_24``, ``lv.font_montserrat_40``, "
+"``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
+msgstr ""
+"StackChan 固件为 LVGL 和 M5UI 提供以下 Montserrat 字体："
+"``lv.font_montserrat_12``、``lv.font_montserrat_14``、"
+"``lv.font_montserrat_16``、``lv.font_montserrat_18``、"
+"``lv.font_montserrat_24``、``lv.font_montserrat_40``、"
+"``lv.font_montserrat_44`` 和 ``lv.font_montserrat_48``。"
 
-#: ../../source/controllers/stackchan.rst:33
-msgid "For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, ``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and Korean text respectively."
-msgstr "对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、``AlibabaSansJA24`` 和 ``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
+#: ../../source/controllers/stackchan.rst:31
+msgid ""
+"For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, "
+"``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and "
+"Korean text respectively."
+msgstr ""
+"对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、"
+"``AlibabaSansJA24`` 和 ``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
 
-#: ../../source/controllers/stackchan.rst:38
+#: ../../source/controllers/stackchan.rst:36
 msgid "Board Features"
 msgstr "板载功能"
 
-#: ../../source/controllers/stackchan.rst:26
-msgid "StackChan supports the following built-in functions and board peripherals:"
-msgstr "StackChan 支持以下内置功能和板载外设："
-
-#: ../../source/controllers/stackchan.rst:28
-msgid "Servo head calibration, angle, torque, PWM, and servo power control."
-msgstr "舵机头校准、角度、力矩、PWM 和舵机电源控制。"
-
-#: ../../source/controllers/stackchan.rst:29
+#: ../../source/controllers/stackchan.rst:38
 msgid ""
-"RGB strip output, touch input, and battery voltage, current, and power "
-"monitoring."
-msgstr "RGB 灯带输出、触摸输入，以及电池电压、电流和功率监测。"
+"StackChan is built around the M5Stack CoreS3 controller board, so the CoreS3 "
+"peripherals are available in addition to the robot-specific hardware:"
+msgstr "StackChan 基于 M5Stack CoreS3 主控板构建，因此除机器人专用硬件外，还可使用 CoreS3 的外设："
 
-#: ../../source/controllers/stackchan.rst:30
-msgid "`NFC <../unit/nfc.html>`_ tag detection and read/write operations."
-msgstr "`NFC <../unit/nfc.html>`_ 标签检测和读写操作。"
+#: ../../source/controllers/stackchan.rst:41
+msgid ""
+"`Display <../hardware/display.html>`_: 2.0-inch, 320 x 240 color LCD "
+"(ILI9342C/ILI9342E)."
+msgstr "`显示屏 <../hardware/display.html>`_：2.0 英寸、320 x 240 彩色 LCD（ILI9342C/ILI9342E）。"
 
-#: ../../source/controllers/stackchan.rst:31
+#: ../../source/controllers/stackchan.rst:43
+msgid ""
+"`Touch <../hardware/touch.html>`_: Capacitive touch screen (FT5x06) and a "
+"three-zone head touch panel (Si12T)."
+msgstr "`触摸 <../hardware/touch.html>`_：电容触摸屏（FT5x06）以及三区头部触摸面板（Si12T）。"
+
+#: ../../source/controllers/stackchan.rst:45
+msgid ""
+"Power and reset buttons; the power button is available as ``M5.BtnPWR``."
+msgstr "电源键和复位键；电源键可通过 ``M5.BtnPWR`` 使用。"
+
+#: ../../source/controllers/stackchan.rst:46
+msgid ""
+"`IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope "
+"(``Imu.getAccel()`` and ``Imu.getGyro()``) and BMM150 magnetometer "
+"(``Imu.getMag()``)."
+msgstr "`IMU <../hardware/imu.html>`_：BMI270 加速度计和陀螺仪（``Imu.getAccel()`` 和 ``Imu.getGyro()``）以及 BMM150 磁力计（``Imu.getMag()``）。"
+
+#: ../../source/controllers/stackchan.rst:49
+msgid "`ALS <../hardware/als.html>`_: LTR-553ALS-WA ambient light sensor."
+msgstr "`环境光 <../hardware/als.html>`_：LTR-553ALS-WA 环境光传感器。"
+
+#: ../../source/controllers/stackchan.rst:50
+msgid "`Camera <../advanced/camera.html>`_: GC0308 camera."
+msgstr "`摄像头 <../advanced/camera.html>`_：GC0308 摄像头。"
+
+#: ../../source/controllers/stackchan.rst:51
+msgid ""
+"`Speaker <../hardware/speaker.html>`_ playback (AW88298, 1 W) and dual "
+"`microphone <../hardware/mic.html>`_ recording (ES7210)."
+msgstr "`扬声器 <../hardware/speaker.html>`_ 播放（AW88298，1 W）和双 `麦克风 <../hardware/mic.html>`_ 录音（ES7210）。"
+
+#: ../../source/controllers/stackchan.rst:53
+msgid "BM8563 real-time clock."
+msgstr "BM8563 实时时钟。"
+
+#: ../../source/controllers/stackchan.rst:54
+msgid ""
+"`Power <../system/power.html>`_: AXP2101 battery, charging, and output power "
+"management."
+msgstr "`电源 <../system/power.html>`_：AXP2101 电池、充电和输出电源管理。"
+
+#: ../../source/controllers/stackchan.rst:56
+msgid "microSD card access through ``hardware.SDCard``."
+msgstr "通过 ``hardware.SDCard`` 访问 microSD 卡。"
+
+#: ../../source/controllers/stackchan.rst:57
+msgid ""
+"Both head servos support angle control, torque control and zero "
+"calibration. Only the X axis supports PWM via ``set_servo_x_pwm()``."
+msgstr "头部两个舵机均支持角度控制、力矩控制和零点校准。只有 X 轴支持通过 ``set_servo_x_pwm()`` 进行 PWM 控制。"
+
+#: ../../source/controllers/stackchan.rst:59
+msgid ""
+"Two RGB strips with 12 LEDs in total, INA226 battery voltage/current/power "
+"monitoring, and M5IOE1 I/O expansion."
+msgstr "两排共 12 颗 RGB LED、INA226 电池电压/电流/功率监测以及 M5IOE1 I/O 扩展。"
+
+#: ../../source/controllers/stackchan.rst:61
+msgid ""
+"`Onboard NFC <../hardware/nfc.html>`__ (ST25R3916) for detecting, reading"
+" and writing tags."
+msgstr "`板载 NFC <../hardware/nfc.html>`__ 使用 ST25R3916 芯片，支持检测和读写标签。"
+
+#: ../../source/controllers/stackchan.rst:62
 msgid "`Infrared <../hardware/ir.html>`_ transmit and receive."
 msgstr "`红外 <../hardware/ir.html>`_ 发送与接收。"
 
-#: ../../source/controllers/stackchan.rst:34
+#: ../../source/controllers/stackchan.rst:63
+msgid "Grove (PORT.A, PORT.B, PORT.C) and M-BUS expansion interfaces."
+msgstr "Grove（PORT.A、PORT.B、PORT.C）和 M-BUS 扩展接口。"
+
+#: ../../source/controllers/stackchan.rst:66
+msgid "microSD card"
+msgstr "microSD 卡"
+
+#: ../../source/controllers/stackchan.rst:68
+msgid ""
+"Insert the card with StackChan powered off. After startup, mount the card"
+" explicitly with ``hardware.SDCard``. StackChan shares the SPI bus "
+"between the display and the card, so use the slot and pins shown below."
+msgstr ""
+"请在 StackChan 关机时插入卡片，开机后调用 ``hardware.SDCard`` 手动挂载。显示屏和卡片共用 SPI "
+"总线，请使用下例中的槽位和引脚。"
+
+#: ../../source/controllers/stackchan.rst:80
+msgid ""
+"On success, ``hardware.SDCard`` mounts the card at ``/sd`` and returns "
+"``None``. The last line lists the directory to check that the card is "
+"readable."
+msgstr "``hardware.SDCard`` 将卡片挂载到 ``/sd``，成功时返回 ``None``。最后一行列出目录内容，用于确认能否访问卡片。"
+
+#: ../../source/controllers/stackchan.rst:83
+msgid ""
+"If the card is missing, or if initialization or mounting fails, the call "
+"can raise ``OSError``. Check the card and the SPI pin settings first."
+msgstr "如果未插卡、初始化失败或挂载失败，调用时可能会抛出 ``OSError``。请先检查卡片和 SPI 引脚设置。"
+
+#: ../../source/controllers/stackchan.rst:86
+msgid "Before changing cards, close all open files on the card and unmount it."
+msgstr "换卡前，请先关闭卡片上所有已打开的文件，再卸载文件系统。"
+
+#: ../../source/controllers/stackchan.rst:94
+msgid ""
+"If unmounting fails, leave the card in place and resolve the error. After"
+" a successful unmount, power off StackChan, change the card and mount it "
+"again after startup. StackChan does not handle hot swaps automatically."
+msgstr "如果卸载失败，请保留卡片并先排查错误。卸载成功后，关闭 StackChan 电源，换卡并在开机后重新挂载。StackChan 不会自动处理热插拔。"
+
+#: ../../source/controllers/stackchan.rst:100
+msgid ""
+"Each call to ``hardware.SDCard`` first tries to unmount ``/sd``. If "
+"nothing is mounted there, it may print ``[Errno 22] EINVAL``, skip "
+"deinitializing the previous interface and still try to mount the card. "
+"This message alone does not mean the new mount failed."
+msgstr ""
+"每次调用 ``hardware.SDCard`` 时，驱动都会先尝试卸载 ``/sd``。如果该路径下没有已挂载的文件系统，驱动可能会打印 "
+"``[Errno 22] EINVAL``，跳过旧接口的反初始化，然后继续尝试挂载。仅凭这条消息无法判断本次挂载是否失败。"
+
+#: ../../source/controllers/stackchan.rst:107
+msgid ""
+"Formatting erases all data on the card. Back up your files first. If "
+"formatting is necessary, use a computer to create a FAT filesystem."
+msgstr "格式化会清除卡片上的所有数据。请先备份文件。如需格式化，请使用电脑在卡片上创建 FAT 文件系统。"
+
+#: ../../source/controllers/stackchan.rst:111
 msgid "UiFlow2 Example"
 msgstr "UiFlow2 应用示例"
 
-#: ../../source/controllers/stackchan.rst:37
-#: ../../source/controllers/stackchan.rst:171
+#: ../../source/controllers/stackchan.rst:114
+#: ../../source/controllers/stackchan.rst:248
 msgid "Servo zero calibration"
 msgstr "舵机零点校准"
 
-#: ../../source/controllers/stackchan.rst:40
-#: ../../source/controllers/stackchan.rst:174
+#: ../../source/controllers/stackchan.rst:117
+#: ../../source/controllers/stackchan.rst:251
 msgid ""
 "Mechanical assembly varies between units. After flashing new firmware, "
 "calibrate the servo zero reference manually."
-msgstr "不同设备之间的机械装配会有差异。刷入新固件后，需要手动校准舵机零点参考。"
+msgstr ""
+"不同设备之间的机械装配会有差异。刷入新固件后，需要手动校准舵机零点参考。"
 
-#: ../../source/controllers/stackchan.rst:42
+#: ../../source/controllers/stackchan.rst:119
 msgid "Open the |stackchan_servo_zero_calibrate.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_servo_zero_calibrate.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:44
-#: ../../source/controllers/stackchan.rst:176
+#: ../../source/controllers/stackchan.rst:121
+#: ../../source/controllers/stackchan.rst:253
 msgid "Run the program."
 msgstr "运行程序。"
 
-#: ../../source/controllers/stackchan.rst:45
-#: ../../source/controllers/stackchan.rst:177
+#: ../../source/controllers/stackchan.rst:122
+#: ../../source/controllers/stackchan.rst:254
 msgid ""
 "Move the head by hand: on **X**, align the display with the base "
 "orientation; on **Y**, set the display perpendicular to the base."
-msgstr "手动转动头部：在 **X** 方向上，使显示屏与底座朝向一致；在 **Y** 方向上，使显示屏与底座垂直。"
+msgstr ""
+"手动转动头部：在 **X** 方向上，使显示屏与底座朝向一致；在 **Y** 方向上，使显"
+"示屏与底座垂直。"
 
-#: ../../source/controllers/stackchan.rst:46
-#: ../../source/controllers/stackchan.rst:178
+#: ../../source/controllers/stackchan.rst:123
+#: ../../source/controllers/stackchan.rst:255
 msgid "Tap **Save** button."
 msgstr "点击 **Save** 按钮。"
 
-#: ../../source/controllers/stackchan.rst:48
-#: ../../source/controllers/stackchan.rst:66
-#: ../../source/controllers/stackchan.rst:81
-#: ../../source/controllers/stackchan.rst:96
-#: ../../source/controllers/stackchan.rst:111
-#: ../../source/controllers/stackchan.rst:126
-#: ../../source/controllers/stackchan.rst:144
-#: ../../source/controllers/stackchan.rst:159
-#: ../../source/controllers/stackchan.rst:318
-#: ../../source/controllers/stackchan.rst:334
-#: ../../source/controllers/stackchan.rst:352
-#: ../../source/controllers/stackchan.rst:369
-#: ../../source/controllers/stackchan.rst:388
-#: ../../source/controllers/stackchan.rst:408
-#: ../../source/controllers/stackchan.rst:424
-#: ../../source/controllers/stackchan.rst:444
-#: ../../source/controllers/stackchan.rst:468
-#: ../../source/controllers/stackchan.rst:486
-#: ../../source/controllers/stackchan.rst:505
+#: ../../source/controllers/stackchan.rst:125
+#: ../../source/controllers/stackchan.rst:143
+#: ../../source/controllers/stackchan.rst:158
+#: ../../source/controllers/stackchan.rst:173
+#: ../../source/controllers/stackchan.rst:188
+#: ../../source/controllers/stackchan.rst:203
+#: ../../source/controllers/stackchan.rst:221
+#: ../../source/controllers/stackchan.rst:236
+#: ../../source/controllers/stackchan.rst:395
+#: ../../source/controllers/stackchan.rst:411
+#: ../../source/controllers/stackchan.rst:429
+#: ../../source/controllers/stackchan.rst:446
+#: ../../source/controllers/stackchan.rst:465
+#: ../../source/controllers/stackchan.rst:485
+#: ../../source/controllers/stackchan.rst:501
 #: ../../source/controllers/stackchan.rst:521
-#: ../../source/controllers/stackchan.rst:537
+#: ../../source/controllers/stackchan.rst:545
+#: ../../source/controllers/stackchan.rst:563
+#: ../../source/controllers/stackchan.rst:583
+#: ../../source/controllers/stackchan.rst:600
+#: ../../source/controllers/stackchan.rst:617
 msgid "UiFlow2 Code Block:"
 msgstr "UiFlow2 代码块："
 
-#: ../../source/controllers/stackchan.rst:50
+#: ../../source/controllers/stackchan.rst:127
 msgid "|stackchan_servo_zero_calibrate.png|"
 msgstr ""
 
@@ -185,69 +318,73 @@ msgstr ""
 msgid "stackchan_servo_zero_calibrate.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:52
-#: ../../source/controllers/stackchan.rst:70
-#: ../../source/controllers/stackchan.rst:85
-#: ../../source/controllers/stackchan.rst:100
-#: ../../source/controllers/stackchan.rst:115
-#: ../../source/controllers/stackchan.rst:130
-#: ../../source/controllers/stackchan.rst:148
-#: ../../source/controllers/stackchan.rst:163
-#: ../../source/controllers/stackchan.rst:186
-#: ../../source/controllers/stackchan.rst:204
-#: ../../source/controllers/stackchan.rst:219
-#: ../../source/controllers/stackchan.rst:234
-#: ../../source/controllers/stackchan.rst:249
-#: ../../source/controllers/stackchan.rst:264
-#: ../../source/controllers/stackchan.rst:280
-#: ../../source/controllers/stackchan.rst:295
+#: ../../source/controllers/stackchan.rst:129
+#: ../../source/controllers/stackchan.rst:147
+#: ../../source/controllers/stackchan.rst:162
+#: ../../source/controllers/stackchan.rst:177
+#: ../../source/controllers/stackchan.rst:192
+#: ../../source/controllers/stackchan.rst:207
+#: ../../source/controllers/stackchan.rst:225
+#: ../../source/controllers/stackchan.rst:240
+#: ../../source/controllers/stackchan.rst:263
+#: ../../source/controllers/stackchan.rst:281
+#: ../../source/controllers/stackchan.rst:296
+#: ../../source/controllers/stackchan.rst:311
+#: ../../source/controllers/stackchan.rst:326
+#: ../../source/controllers/stackchan.rst:341
+#: ../../source/controllers/stackchan.rst:357
+#: ../../source/controllers/stackchan.rst:372
 msgid "Example output:"
 msgstr "示例输出："
 
-#: ../../source/controllers/stackchan.rst:54
-#: ../../source/controllers/stackchan.rst:72
-#: ../../source/controllers/stackchan.rst:87
-#: ../../source/controllers/stackchan.rst:102
-#: ../../source/controllers/stackchan.rst:117
-#: ../../source/controllers/stackchan.rst:132
-#: ../../source/controllers/stackchan.rst:150
-#: ../../source/controllers/stackchan.rst:165
-#: ../../source/controllers/stackchan.rst:188
-#: ../../source/controllers/stackchan.rst:206
-#: ../../source/controllers/stackchan.rst:221
-#: ../../source/controllers/stackchan.rst:236
-#: ../../source/controllers/stackchan.rst:251
-#: ../../source/controllers/stackchan.rst:266
-#: ../../source/controllers/stackchan.rst:282
-#: ../../source/controllers/stackchan.rst:297
+#: ../../source/controllers/stackchan.rst:131
+#: ../../source/controllers/stackchan.rst:149
+#: ../../source/controllers/stackchan.rst:164
+#: ../../source/controllers/stackchan.rst:179
+#: ../../source/controllers/stackchan.rst:194
+#: ../../source/controllers/stackchan.rst:209
+#: ../../source/controllers/stackchan.rst:227
+#: ../../source/controllers/stackchan.rst:242
+#: ../../source/controllers/stackchan.rst:265
+#: ../../source/controllers/stackchan.rst:283
+#: ../../source/controllers/stackchan.rst:298
+#: ../../source/controllers/stackchan.rst:313
+#: ../../source/controllers/stackchan.rst:328
+#: ../../source/controllers/stackchan.rst:343
+#: ../../source/controllers/stackchan.rst:359
+#: ../../source/controllers/stackchan.rst:374
 msgid "None"
-msgstr ""
+msgstr "None"
 
-#: ../../source/controllers/stackchan.rst:57
-#: ../../source/controllers/stackchan.rst:191
+#: ../../source/controllers/stackchan.rst:134
+#: ../../source/controllers/stackchan.rst:268
 msgid "Servo angle read"
 msgstr "舵机角度读取"
 
-#: ../../source/controllers/stackchan.rst:59
+#: ../../source/controllers/stackchan.rst:136
 msgid "Open the |stackchan_servo_read_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_servo_read_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:61
-#: ../../source/controllers/stackchan.rst:193
+#: ../../source/controllers/stackchan.rst:138
+#: ../../source/controllers/stackchan.rst:270
 msgid ""
 "This example demonstrates reading X and Y servo angles in degrees with "
 "torque disabled so the head can move freely."
-msgstr "此示例演示在关闭力矩的情况下读取 X 和 Y 舵机角度（单位：度），使头部可以自由转动。"
+msgstr ""
+"此示例演示在关闭力矩的情况下读取 X 和 Y 舵机角度（单位：度），使头部可以自由"
+"转动。"
 
-#: ../../source/controllers/stackchan.rst:64
-#: ../../source/controllers/stackchan.rst:196
+#: ../../source/controllers/stackchan.rst:141
+#: ../../source/controllers/stackchan.rst:273
 msgid ""
 "**Torque on** holds the last target and resists moving by hand. **Torque "
-"off** lets you pose the head freely while readings update—handy for "
-"checking calibration."
-msgstr "开启力矩控制时会保持上次目标位置，并阻碍手动转动。关闭力矩控制后可在角度实时更新时自由调整头部姿态，便于检查校准结果。"
+"off** lets you pose the head freely while readings update—handy for checking "
+"calibration."
+msgstr ""
+"开启力矩控制时会保持上次目标位置，并阻碍手动转动。关闭力矩控制后可在角度实时"
+"更新时自由调整头部姿态，便于检查校准结果。"
 
-#: ../../source/controllers/stackchan.rst:68
+#: ../../source/controllers/stackchan.rst:145
 msgid "|stackchan_servo_read_example.png|"
 msgstr ""
 
@@ -255,26 +392,26 @@ msgstr ""
 msgid "stackchan_servo_read_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:75
-#: ../../source/controllers/stackchan.rst:209
+#: ../../source/controllers/stackchan.rst:152
+#: ../../source/controllers/stackchan.rst:286
 msgid "Servo control"
 msgstr "舵机控制"
 
-#: ../../source/controllers/stackchan.rst:77
+#: ../../source/controllers/stackchan.rst:154
 msgid "Open the |stackchan_servo_control_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_servo_control_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:79
-#: ../../source/controllers/stackchan.rst:211
+#: ../../source/controllers/stackchan.rst:156
+#: ../../source/controllers/stackchan.rst:288
 msgid ""
 "This example demonstrates moving the servos to commanded positions and "
 "driving the X servo in PWM mode using ``set_servo_angle`` and "
 "``set_servo_x_pwm``."
 msgstr ""
-"此示例演示使用 ``set_servo_angle`` 和 ``set_servo_x_pwm`` 控制舵机移动到指定位置，并以 PWM 模式驱动"
-" X 轴舵机。"
+"此示例演示使用 ``set_servo_angle`` 和 ``set_servo_x_pwm`` 控制舵机移动到指定"
+"位置，并以 PWM 模式驱动 X 轴舵机。"
 
-#: ../../source/controllers/stackchan.rst:83
+#: ../../source/controllers/stackchan.rst:160
 msgid "|stackchan_servo_control_example.png|"
 msgstr ""
 
@@ -282,20 +419,20 @@ msgstr ""
 msgid "stackchan_servo_control_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:90
-#: ../../source/controllers/stackchan.rst:224
+#: ../../source/controllers/stackchan.rst:167
+#: ../../source/controllers/stackchan.rst:301
 msgid "Face tracking"
 msgstr "人脸跟踪"
 
-#: ../../source/controllers/stackchan.rst:92
+#: ../../source/controllers/stackchan.rst:169
 msgid "Open the |stackchan_face_tracking_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_face_tracking_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:94
+#: ../../source/controllers/stackchan.rst:171
 msgid "This demo implements face tracking."
 msgstr "此示例实现人脸跟踪。"
 
-#: ../../source/controllers/stackchan.rst:98
+#: ../../source/controllers/stackchan.rst:175
 msgid "|stackchan_face_tracking_example.png|"
 msgstr ""
 
@@ -303,21 +440,21 @@ msgstr ""
 msgid "stackchan_face_tracking_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:105
-#: ../../source/controllers/stackchan.rst:239
+#: ../../source/controllers/stackchan.rst:182
+#: ../../source/controllers/stackchan.rst:316
 msgid "Servo power info"
 msgstr "舵机电源信息"
 
-#: ../../source/controllers/stackchan.rst:107
+#: ../../source/controllers/stackchan.rst:184
 msgid "Open the |stackchan_servo_power_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_servo_power_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:109
-#: ../../source/controllers/stackchan.rst:241
+#: ../../source/controllers/stackchan.rst:186
+#: ../../source/controllers/stackchan.rst:318
 msgid "This example demonstrates read and display servo power information."
 msgstr "此示例演示读取并显示舵机电源信息。"
 
-#: ../../source/controllers/stackchan.rst:113
+#: ../../source/controllers/stackchan.rst:190
 msgid "|stackchan_servo_power_example.png|"
 msgstr ""
 
@@ -325,23 +462,24 @@ msgstr ""
 msgid "stackchan_servo_power_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:120
-#: ../../source/controllers/stackchan.rst:254
+#: ../../source/controllers/stackchan.rst:197
+#: ../../source/controllers/stackchan.rst:331
 msgid "Touch & RGB"
 msgstr "触摸与 RGB"
 
-#: ../../source/controllers/stackchan.rst:122
+#: ../../source/controllers/stackchan.rst:199
 msgid "Open the |stackchan_tp_rgb_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_tp_rgb_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:124
-#: ../../source/controllers/stackchan.rst:256
+#: ../../source/controllers/stackchan.rst:201
+#: ../../source/controllers/stackchan.rst:333
 msgid ""
-"This example demonstrates mapping touch zones to RGB strip colours (three"
-" logical touch points on two strips)."
-msgstr "此示例演示将触摸区域映射到 RGB 灯带颜色（两条灯带上的三个逻辑触摸点）。"
+"This example demonstrates mapping touch zones to RGB strip colours (three "
+"logical touch points on two strips)."
+msgstr ""
+"此示例演示将触摸区域映射到 RGB 灯带颜色（两条灯带上的三个逻辑触摸点）。"
 
-#: ../../source/controllers/stackchan.rst:128
+#: ../../source/controllers/stackchan.rst:205
 msgid "|stackchan_tp_rgb_example.png|"
 msgstr ""
 
@@ -349,26 +487,23 @@ msgstr ""
 msgid "stackchan_tp_rgb_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:137
-#: ../../source/controllers/stackchan.rst:269
+#: ../../source/controllers/stackchan.rst:214
+#: ../../source/controllers/stackchan.rst:346
 msgid "NFC"
 msgstr "NFC"
 
-#: ../../source/controllers/stackchan.rst:139
+#: ../../source/controllers/stackchan.rst:216
 msgid "Open the |stackchan_nfc_detect_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_nfc_detect_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:141
-#: ../../source/controllers/stackchan.rst:271
+#: ../../source/controllers/stackchan.rst:218
+#: ../../source/controllers/stackchan.rst:348
 msgid ""
-"This example demonstrates detecting NFC tags and displaying UID and tag "
-"type on screen. For the full **NFC Unit** API reference (``detect``, "
-"read/write, tag types, etc.), see `NFC Unit <../unit/nfc.html>`__."
-msgstr ""
-"此示例演示检测 NFC 标签，并在屏幕上显示 UID 和标签类型。完整的 **NFC Unit** API "
-"参考（``detect``、读写、标签类型等）请参见 `NFC Unit <../unit/nfc.html>`__。"
+"This example uses the `onboard NFC <../hardware/nfc.html>`__ reader to "
+"detect a tag and display its UID and type on the screen."
+msgstr "本示例使用 `板载 NFC <../hardware/nfc.html>`__ 读卡器检测标签，并在屏幕上显示标签的 UID 和类型。"
 
-#: ../../source/controllers/stackchan.rst:146
+#: ../../source/controllers/stackchan.rst:223
 msgid "|stackchan_nfc_detect_example.png|"
 msgstr ""
 
@@ -376,21 +511,21 @@ msgstr ""
 msgid "stackchan_nfc_detect_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:153
-#: ../../source/controllers/stackchan.rst:285
+#: ../../source/controllers/stackchan.rst:230
+#: ../../source/controllers/stackchan.rst:362
 msgid "Infrared (IR)"
 msgstr "红外（IR）"
 
-#: ../../source/controllers/stackchan.rst:155
+#: ../../source/controllers/stackchan.rst:232
 msgid "Open the |stackchan_ir_tx_rx_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stackchan_ir_tx_rx_example.m5f2| 项目。"
 
-#: ../../source/controllers/stackchan.rst:157
-#: ../../source/controllers/stackchan.rst:287
+#: ../../source/controllers/stackchan.rst:234
+#: ../../source/controllers/stackchan.rst:364
 msgid "This example demonstrates infrared transmit and receive in NEC style."
 msgstr "此示例演示 NEC 风格的红外发送与接收。"
 
-#: ../../source/controllers/stackchan.rst:161
+#: ../../source/controllers/stackchan.rst:238
 msgid "|stackchan_ir_tx_rx_example.png|"
 msgstr ""
 
@@ -398,85 +533,90 @@ msgstr ""
 msgid "stackchan_ir_tx_rx_example.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:168
+#: ../../source/controllers/stackchan.rst:245
 msgid "MicroPython Example"
 msgstr "MicroPython 应用示例"
 
-#: ../../source/controllers/stackchan.rst:180
-#: ../../source/controllers/stackchan.rst:198
-#: ../../source/controllers/stackchan.rst:213
-#: ../../source/controllers/stackchan.rst:228
-#: ../../source/controllers/stackchan.rst:243
-#: ../../source/controllers/stackchan.rst:258
-#: ../../source/controllers/stackchan.rst:274
-#: ../../source/controllers/stackchan.rst:289
-#: ../../source/controllers/stackchan.rst:322
-#: ../../source/controllers/stackchan.rst:338
-#: ../../source/controllers/stackchan.rst:356
-#: ../../source/controllers/stackchan.rst:373
-#: ../../source/controllers/stackchan.rst:394
-#: ../../source/controllers/stackchan.rst:412
-#: ../../source/controllers/stackchan.rst:428
-#: ../../source/controllers/stackchan.rst:452
-#: ../../source/controllers/stackchan.rst:472
-#: ../../source/controllers/stackchan.rst:492
-#: ../../source/controllers/stackchan.rst:509
-#: ../../source/controllers/stackchan.rst:525
-#: ../../source/controllers/stackchan.rst:541
+#: ../../source/controllers/stackchan.rst:257
+#: ../../source/controllers/stackchan.rst:275
+#: ../../source/controllers/stackchan.rst:290
+#: ../../source/controllers/stackchan.rst:305
+#: ../../source/controllers/stackchan.rst:320
+#: ../../source/controllers/stackchan.rst:335
+#: ../../source/controllers/stackchan.rst:351
+#: ../../source/controllers/stackchan.rst:366
+#: ../../source/controllers/stackchan.rst:399
+#: ../../source/controllers/stackchan.rst:415
+#: ../../source/controllers/stackchan.rst:433
+#: ../../source/controllers/stackchan.rst:450
+#: ../../source/controllers/stackchan.rst:471
+#: ../../source/controllers/stackchan.rst:489
+#: ../../source/controllers/stackchan.rst:505
+#: ../../source/controllers/stackchan.rst:529
+#: ../../source/controllers/stackchan.rst:549
+#: ../../source/controllers/stackchan.rst:569
+#: ../../source/controllers/stackchan.rst:587
+#: ../../source/controllers/stackchan.rst:604
+#: ../../source/controllers/stackchan.rst:621
 msgid "MicroPython Code Block:"
 msgstr "MicroPython 代码块："
 
-#: ../../source/controllers/stackchan.rst:226
+#: ../../source/controllers/stackchan.rst:303
 msgid "This example implements face tracking."
 msgstr "案例实现人脸跟踪功能"
 
-#: ../../source/controllers/stackchan.rst:300
+#: ../../source/controllers/stackchan.rst:377
 msgid "**API**"
 msgstr "API 参考"
 
-#: ../../source/controllers/stackchan.rst:307
+#: ../../source/controllers/stackchan.rst:384
 msgid ""
-"StackChan board driver: SCS serial servos on UART, RGB and servo power on"
-" M5IOE1, Si12T touch, INA226 (battery bus), and onboard NFC "
-"(``ST25R3916``) as :class:`unit.nfc.NFCUnit`."
+"The StackChan driver controls the SCS servos over UART, RGB LEDs and "
+"servo power through the M5IOE1, the Si12T touch sensor, the INA226 "
+"battery monitor and the onboard ST25R3916 NFC reader."
 msgstr ""
-"StackChan 板级驱动：包括 UART 上的 SCS 串口舵机、M5IOE1 上的 RGB 和舵机供电、Si12T "
-"触摸、INA226（电池总线），以及作为 :class:`unit.nfc.NFCUnit` 的板载 NFC（``ST25R3916``）。"
+"StackChan 驱动通过 UART 控制 SCS 舵机，通过 M5IOE1 控制 RGB 灯和舵机供电，还支持 Si12T "
+"触摸传感器、INA226 电池监测芯片和板载 ST25R3916 NFC 读卡器。"
 
-#: ../../source/controllers/stackchan.rst:309
+#: ../../source/controllers/stackchan.rst:386
 msgid ""
 "The class is a **singleton**; always construct with the same ``i2c`` and "
 "``uart`` ids."
 msgstr "该类是**单例**；请始终使用相同的 ``i2c`` 和 ``uart`` id 进行构造。"
 
-#: ../../source/controllers/stackchan.rst
+#: ../../source/controllers/stackchan.rst:0
 msgid "Parameters"
-msgstr ""
+msgstr "参数"
 
-#: ../../source/controllers/stackchan.rst:311
+#: ../../source/controllers/stackchan.rst:388
 msgid "``I2C`` peripheral id."
 msgstr "``I2C`` 外设 id。"
 
-#: ../../source/controllers/stackchan.rst:312
+#: ../../source/controllers/stackchan.rst:389
 msgid "``UART`` id for the 1 Mbaud servo bus."
 msgstr "用于 1 Mbaud 舵机总线的 ``UART`` id。"
 
-#: ../../source/controllers/stackchan.rst:314
+#: ../../source/controllers/stackchan.rst:391
 msgid ""
-"After init, the instance exposes ``nfc`` (a :class:`unit.nfc.NFCUnit`—see"
-" `NFC Unit <../unit/nfc.html>`__ for the complete API), ``touch``, "
-"``i2c``, and low-level ``servo`` (``Scscl`` instance) for advanced use."
+"After initialization, ``sc.nfc`` is a ``driver.nfc.NFCReader`` instance. "
+"Call ``sc.nfc.detect()`` to detect a tag. See `onboard NFC "
+"<../hardware/nfc.html>`__ for an example. Use ``sc.touch``, ``sc.i2c`` "
+"and ``sc.servo`` to access the touch sensor, the I2C bus and the low-"
+"level servo driver (``Scscl``)."
 msgstr ""
+"初始化后，``sc.nfc`` 是 ``driver.nfc.NFCReader`` 的实例。调用 ``sc.nfc.detect()`` "
+"可检测标签。用法示例见 `板载 NFC <../hardware/nfc.html>`__。还可以通过 "
+"``sc.touch``、``sc.i2c`` 和 ``sc.servo`` 访问触摸传感器、I2C 总线和底层舵机驱动（``Scscl``）。"
 
-#: ../../source/controllers/stackchan.rst:316
+#: ../../source/controllers/stackchan.rst:393
 msgid ""
-"Module constants include ``SERVO_ID_X`` (``1``), ``SERVO_ID_Y`` (``2``) "
-"and related limits—also available as class attributes on ``StackChan``."
+"Module constants include ``SERVO_ID_X`` (``1``), ``SERVO_ID_Y`` (``2``) and "
+"related limits—also available as class attributes on ``StackChan``."
 msgstr ""
-"模块常量包括 ``SERVO_ID_X``（``1``）、``SERVO_ID_Y``（``2``）及相关限制值；这些也可作为 "
-"``StackChan`` 的类属性使用。"
+"模块常量包括 ``SERVO_ID_X``（``1``）、``SERVO_ID_Y``（``2``）及相关限制值；这"
+"些也可作为 ``StackChan`` 的类属性使用。"
 
-#: ../../source/controllers/stackchan.rst:320
+#: ../../source/controllers/stackchan.rst:397
 msgid "|stackchan_api_init.png|"
 msgstr ""
 
@@ -484,13 +624,15 @@ msgstr ""
 msgid "stackchan_api_init.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:332
+#: ../../source/controllers/stackchan.rst:409
 msgid ""
 "Save logical **zero** for both axes into NVS (namespace ``servo``, keys "
 "``zero_pos_1`` / ``zero_pos_2``)."
-msgstr "将两个轴的逻辑**零点**保存到 NVS 中（命名空间 ``servo``，键名 ``zero_pos_1`` / ``zero_pos_2``）。"
+msgstr ""
+"将两个轴的逻辑**零点**保存到 NVS 中（命名空间 ``servo``，键名 "
+"``zero_pos_1`` / ``zero_pos_2``）。"
 
-#: ../../source/controllers/stackchan.rst:336
+#: ../../source/controllers/stackchan.rst:413
 msgid "|stackchan_api_set_servo_zero.png|"
 msgstr ""
 
@@ -498,21 +640,23 @@ msgstr ""
 msgid "stackchan_api_set_servo_zero.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:346
-msgid "Enable or disable servo rail power via the IO expander."
-msgstr "通过 IO 扩展器启用或关闭舵机供电。"
+#: ../../source/controllers/stackchan.rst:423
+msgid ""
+"Switch the shared power supply for both servos on or off through the I/O "
+"expander."
+msgstr "通过 I/O 扩展器接通或切断两个舵机的共用电源。"
 
-#: ../../source/controllers/stackchan.rst:348
+#: ../../source/controllers/stackchan.rst:425
 msgid "Power on or off."
 msgstr "打开或关闭电源。"
 
-#: ../../source/controllers/stackchan.rst:349
+#: ../../source/controllers/stackchan.rst:426
 msgid ""
-"Optional power-on wait time in milliseconds. If omitted, the default is "
-"500 ms."
-msgstr ""
+"Wait time after switching power, in milliseconds. With ``None``, the wait"
+" is 1000 ms at power-on and 200 ms at power-off."
+msgstr "切换电源后的等待时间，单位为毫秒。省略此参数或传入 ``None`` 时，上电后等待 1000 ms，断电后等待 200 ms。"
 
-#: ../../source/controllers/stackchan.rst:354
+#: ../../source/controllers/stackchan.rst:431
 msgid "|stackchan_api_set_servo_power.png|"
 msgstr ""
 
@@ -520,21 +664,21 @@ msgstr ""
 msgid "stackchan_api_set_servo_power.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:364
+#: ../../source/controllers/stackchan.rst:441
 msgid "Enable or disable torque on one servo."
 msgstr "启用或禁用单个舵机的力矩。"
 
-#: ../../source/controllers/stackchan.rst:366
-#: ../../source/controllers/stackchan.rst:383
-#: ../../source/controllers/stackchan.rst:405
+#: ../../source/controllers/stackchan.rst:443
+#: ../../source/controllers/stackchan.rst:460
+#: ../../source/controllers/stackchan.rst:482
 msgid "``SERVO_ID_X`` or ``SERVO_ID_Y``."
 msgstr "``SERVO_ID_X`` 或 ``SERVO_ID_Y``。"
 
-#: ../../source/controllers/stackchan.rst:367
+#: ../../source/controllers/stackchan.rst:444
 msgid "Torque on or off."
 msgstr "开启或关闭力矩。"
 
-#: ../../source/controllers/stackchan.rst:371
+#: ../../source/controllers/stackchan.rst:448
 msgid "|stackchan_api_set_servo_torque.png|"
 msgstr ""
 
@@ -542,32 +686,32 @@ msgstr ""
 msgid "stackchan_api_set_servo_torque.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:381
+#: ../../source/controllers/stackchan.rst:458
 msgid ""
-"Move the given servo to ``angle_deg`` (degrees). Use about **-135°~135°**"
-" for the X axis (``SERVO_ID_X`` / pan) and **0°~90°** for the Y axis "
+"Move the given servo to ``angle_deg`` (degrees). Use about **-135°~135°** "
+"for the X axis (``SERVO_ID_X`` / pan) and **0°~90°** for the Y axis "
 "(``SERVO_ID_Y`` / tilt)."
 msgstr ""
-"将指定舵机移动到 ``angle_deg``（度）。X 轴（``SERVO_ID_X`` / 平移）建议范围约为 **-135°~135°**，Y"
-" 轴（``SERVO_ID_Y`` / 俯仰）建议范围为 **0°~90°**。"
+"将指定舵机移动到 ``angle_deg``（度）。X 轴（``SERVO_ID_X`` / 平移）建议范围约"
+"为 **-135°~135°**，Y 轴（``SERVO_ID_Y`` / 俯仰）建议范围为 **0°~90°**。"
 
-#: ../../source/controllers/stackchan.rst:384
+#: ../../source/controllers/stackchan.rst:461
 msgid "Target angle in degrees (**-135~135** for X, **0~90** for Y)."
 msgstr "目标角度（X 为 **-135~135**，Y 为 **0~90**）。"
 
-#: ../../source/controllers/stackchan.rst:385
+#: ../../source/controllers/stackchan.rst:462
 msgid ""
-"Move time (ms) passed to the controller; ``0`` means the time parameter "
-"does not take effect."
+"Move time (ms) passed to the controller; ``0`` means the time parameter does "
+"not take effect."
 msgstr "传递给控制器的运动时间（毫秒）；``0`` 表示时间参数不生效。"
 
-#: ../../source/controllers/stackchan.rst:386
+#: ../../source/controllers/stackchan.rst:463
 msgid ""
-"User speed **0~100** (mapped to the bus); ``0`` means the speed parameter"
-" does not take effect."
+"User speed **0~100** (mapped to the bus); ``0`` means the speed parameter "
+"does not take effect."
 msgstr "用户速度 0~100（映射到总线）；``0`` 表示速度参数不生效。"
 
-#: ../../source/controllers/stackchan.rst:390
+#: ../../source/controllers/stackchan.rst:467
 msgid "|stackchan_api_set_servo_angle_time.png|"
 msgstr ""
 
@@ -575,7 +719,7 @@ msgstr ""
 msgid "stackchan_api_set_servo_angle_time.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:392
+#: ../../source/controllers/stackchan.rst:469
 msgid "|stackchan_api_set_servo_angle_speed.png|"
 msgstr ""
 
@@ -583,19 +727,19 @@ msgstr ""
 msgid "stackchan_api_set_servo_angle_speed.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:403
+#: ../../source/controllers/stackchan.rst:480
 msgid "Read the servo angle in degrees."
 msgstr "读取舵机角度（单位：度）。"
 
-#: ../../source/controllers/stackchan.rst
+#: ../../source/controllers/stackchan.rst:0
 msgid "Returns"
-msgstr ""
+msgstr "返回值"
 
-#: ../../source/controllers/stackchan.rst:406
+#: ../../source/controllers/stackchan.rst:483
 msgid "Angle in degrees, or ``None`` if the read failed."
-msgstr ""
+msgstr "舵机角度，单位为度。读取失败时返回 ``None``。"
 
-#: ../../source/controllers/stackchan.rst:410
+#: ../../source/controllers/stackchan.rst:487
 msgid "|stackchan_api_get_servo_angle.png|"
 msgstr ""
 
@@ -603,20 +747,22 @@ msgstr ""
 msgid "stackchan_api_get_servo_angle.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:420
+#: ../../source/controllers/stackchan.rst:497
 msgid ""
 "Run the **X** servo in PWM mode for continuous rotation. User range is "
-"**-100~100**; the sign selects rotation direction, and the magnitude sets"
-" drive strength."
-msgstr "以 PWM 模式驱动 **X** 轴舵机进行连续转动。用户范围为 **-100~100**；符号表示旋转方向，绝对值表示驱动力大小。"
+"**-100~100**; the sign selects rotation direction, and the magnitude sets "
+"drive strength."
+msgstr ""
+"以 PWM 模式驱动 **X** 轴舵机进行连续转动。用户范围为 **-100~100**；符号表示旋"
+"转方向，绝对值表示驱动力大小。"
 
-#: ../../source/controllers/stackchan.rst:422
+#: ../../source/controllers/stackchan.rst:499
 msgid ""
-"Signed PWM strength (clamped). Positive and negative values rotate in "
-"opposite directions; ``0`` stops output."
-msgstr "带符号的 PWM 强度（会被限制在范围内）。正负值表示相反的旋转方向；``0`` 表示停止输出。"
+"The driver clamps the value to the range -100 to 100. The sign selects "
+"the direction. Use ``0`` to stop output."
+msgstr "驱动将输入值限制在 -100 到 100 之间。正负号决定旋转方向。传入 ``0`` 可停止输出。"
 
-#: ../../source/controllers/stackchan.rst:426
+#: ../../source/controllers/stackchan.rst:503
 msgid "|stackchan_api_set_servo_x_pwm.png|"
 msgstr ""
 
@@ -624,33 +770,33 @@ msgstr ""
 msgid "stackchan_api_set_servo_x_pwm.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:436
+#: ../../source/controllers/stackchan.rst:513
 msgid "Set RGB LEDs on the strip."
 msgstr "设置灯带上的 RGB LED。"
 
-#: ../../source/controllers/stackchan.rst:438
+#: ../../source/controllers/stackchan.rst:515
 msgid "One argument: fill all LEDs with ``color``."
 msgstr "一个参数：将所有 LED 填充为 ``color``。"
 
-#: ../../source/controllers/stackchan.rst:439
+#: ../../source/controllers/stackchan.rst:516
 msgid ""
 "Two arguments: ``strip`` (``0`` or ``1``) and ``color`` for that logical "
 "strip."
 msgstr "两个参数：``strip``（``0`` 或 ``1``）和该逻辑灯带对应的 ``color``。"
 
-#: ../../source/controllers/stackchan.rst:440
+#: ../../source/controllers/stackchan.rst:517
 msgid ""
 "Three arguments: ``strip``, ``index``, ``color`` for a single LED (strip "
 "``1`` index order matches the driver)."
 msgstr ""
-"三个参数：``strip``、``index``、``color``，用于设置单颗 LED（``strip`` 为 ``1`` "
-"时，``index`` 顺序与驱动一致）。"
+"三个参数：``strip``、``index``、``color``，用于设置单颗 LED（``strip`` 为 "
+"``1`` 时，``index`` 顺序与驱动一致）。"
 
-#: ../../source/controllers/stackchan.rst:442
+#: ../../source/controllers/stackchan.rst:519
 msgid "``True`` on success where applicable."
-msgstr ""
+msgstr "对于有返回值的调用，设置成功时返回 ``True``。"
 
-#: ../../source/controllers/stackchan.rst:446
+#: ../../source/controllers/stackchan.rst:523
 msgid "|stackchan_api_set_rgb_color_all.png|"
 msgstr ""
 
@@ -658,7 +804,7 @@ msgstr ""
 msgid "stackchan_api_set_rgb_color_all.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:448
+#: ../../source/controllers/stackchan.rst:525
 msgid "|stackchan_api_set_rgb_color_strip.png|"
 msgstr ""
 
@@ -666,7 +812,7 @@ msgstr ""
 msgid "stackchan_api_set_rgb_color_strip.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:450
+#: ../../source/controllers/stackchan.rst:527
 msgid "|stackchan_api_set_rgb_color.png|"
 msgstr ""
 
@@ -674,23 +820,23 @@ msgstr ""
 msgid "stackchan_api_set_rgb_color.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:462
+#: ../../source/controllers/stackchan.rst:539
 msgid "Get RGB color of a single LED."
 msgstr "获取单颗 LED 的 RGB 颜色。"
 
-#: ../../source/controllers/stackchan.rst:464
+#: ../../source/controllers/stackchan.rst:541
 msgid "``0`` or ``1``."
 msgstr "``0`` 或 ``1``。"
 
-#: ../../source/controllers/stackchan.rst:465
+#: ../../source/controllers/stackchan.rst:542
 msgid "``0~5`` per logical strip."
 msgstr "每条逻辑灯带范围为 ``0~5``。"
 
-#: ../../source/controllers/stackchan.rst:466
+#: ../../source/controllers/stackchan.rst:543
 msgid "``tuple`` ``(r, g, b)``."
 msgstr "``tuple`` ``(r, g, b)``。"
 
-#: ../../source/controllers/stackchan.rst:470
+#: ../../source/controllers/stackchan.rst:547
 msgid "|stackchan_api_get_rgb_color.png|"
 msgstr ""
 
@@ -698,24 +844,25 @@ msgstr ""
 msgid "stackchan_api_get_rgb_color.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:480
+#: ../../source/controllers/stackchan.rst:557
 msgid "Read touch state (three logical slots)."
 msgstr "读取触摸状态（三个逻辑槽位）。"
 
-#: ../../source/controllers/stackchan.rst:482
-#, fuzzy
+#: ../../source/controllers/stackchan.rst:559
 msgid ""
-"If ``None``, return a list of three levels; if ``0``, ``1``, or ``2``, "
-"return that slot's level."
-msgstr "如果为 ``None``，返回包含三个电平值的列表；如果为 ``0``、``1`` 或 ``2``，则返回对应槽位的电平值。"
+"With ``None``, return a list of levels for all three touch zones. Use "
+"``0``, ``1`` or ``2`` to read a single zone."
+msgstr "省略此参数或传入 ``None`` 时，以列表形式返回三个触摸区的等级。传入 ``0``、``1`` 或 ``2`` 时，返回对应触摸区的等级。"
 
-#: ../../source/controllers/stackchan.rst:483
+#: ../../source/controllers/stackchan.rst:560
 msgid ""
-"``OUTPUT_NONE``...``OUTPUT_HIGH`` style values. A read failure returns "
-"``OUTPUT_NONE`` values so examples can safely index the result."
+"Touch levels range from ``OUTPUT_NONE`` to ``OUTPUT_HIGH``. If the read "
+"fails, each requested zone reports ``OUTPUT_NONE``."
 msgstr ""
+"触摸等级从 ``OUTPUT_NONE`` 到 ``OUTPUT_HIGH``。读取失败时，所查询的每个触摸区均返回 "
+"``OUTPUT_NONE``。"
 
-#: ../../source/controllers/stackchan.rst:488
+#: ../../source/controllers/stackchan.rst:565
 msgid "|stackchan_api_get_touch_all.png|"
 msgstr ""
 
@@ -723,7 +870,7 @@ msgstr ""
 msgid "stackchan_api_get_touch_all.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:490
+#: ../../source/controllers/stackchan.rst:567
 msgid "|stackchan_api_get_touch.png|"
 msgstr ""
 
@@ -731,15 +878,25 @@ msgstr ""
 msgid "stackchan_api_get_touch.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:501
+#: ../../source/controllers/stackchan.rst:578
 msgid "Bus voltage from the INA226 (volts)."
 msgstr "来自 INA226 的总线电压（伏特）。"
 
-#: ../../source/controllers/stackchan.rst:503
-msgid "``float`` or ``None`` if unavailable."
-msgstr ""
+#: ../../source/controllers/stackchan.rst:580
+msgid "The bus voltage in volts as a ``float``."
+msgstr "以 ``float`` 类型返回总线电压（伏特）。"
 
-#: ../../source/controllers/stackchan.rst:507
+#: ../../source/controllers/stackchan.rst:0
+msgid "Raises"
+msgstr "异常"
+
+#: ../../source/controllers/stackchan.rst:581
+#: ../../source/controllers/stackchan.rst:598
+#: ../../source/controllers/stackchan.rst:615
+msgid "If the I2C read fails."
+msgstr "I2C 读取失败时抛出。"
+
+#: ../../source/controllers/stackchan.rst:585
 msgid "|stackchan_api_get_battery_voltage.png|"
 msgstr ""
 
@@ -747,16 +904,15 @@ msgstr ""
 msgid "stackchan_api_get_battery_voltage.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:517
+#: ../../source/controllers/stackchan.rst:595
 msgid "Current from the INA226 (A)."
 msgstr "来自 INA226 的电流（安培）。"
 
-#: ../../source/controllers/stackchan.rst:519
-#: ../../source/controllers/stackchan.rst:535
-msgid "``float`` or ``None``."
-msgstr ""
+#: ../../source/controllers/stackchan.rst:597
+msgid "The current in amperes as a ``float``."
+msgstr "以 ``float`` 类型返回电流（安培）。"
 
-#: ../../source/controllers/stackchan.rst:523
+#: ../../source/controllers/stackchan.rst:602
 msgid "|stackchan_api_get_battery_current.png|"
 msgstr ""
 
@@ -764,11 +920,15 @@ msgstr ""
 msgid "stackchan_api_get_battery_current.png"
 msgstr ""
 
-#: ../../source/controllers/stackchan.rst:533
-msgid "Power from the INA226 (W), when both voltage and current are valid."
-msgstr "当电压和电流都有效时，返回 INA226 的功率（瓦特）。"
+#: ../../source/controllers/stackchan.rst:612
+msgid "Power from the INA226 (W)."
+msgstr "读取 INA226 测得的功率（瓦特）。"
 
-#: ../../source/controllers/stackchan.rst:539
+#: ../../source/controllers/stackchan.rst:614
+msgid "The power in watts as a ``float``."
+msgstr "以 ``float`` 类型返回功率（瓦特）。"
+
+#: ../../source/controllers/stackchan.rst:619
 msgid "|stackchan_api_get_battery_power.png|"
 msgstr ""
 
@@ -776,5 +936,21 @@ msgstr ""
 msgid "stackchan_api_get_battery_power.png"
 msgstr ""
 
-#~ msgid "``OUTPUT_NONE``…``OUTPUT_HIGH`` style values, or ``None`` on failure."
+#~ msgid ""
+#~ "StackChan supports the following built-in functions and board peripherals:"
+#~ msgstr "StackChan 支持以下内置功能和板载外设："
+
+#~ msgid "Servo head calibration, angle, torque, PWM, and servo power control."
+#~ msgstr "舵机头校准、角度、力矩、PWM 和舵机电源控制。"
+
+#~ msgid ""
+#~ "RGB strip output, touch input, and battery voltage, current, and power "
+#~ "monitoring."
+#~ msgstr "RGB 灯带输出、触摸输入，以及电池电压、电流和功率监测。"
+
+#~ msgid "`NFC <../unit/nfc.html>`_ tag detection and read/write operations."
+#~ msgstr "`NFC <../unit/nfc.html>`_ 标签检测和读写操作。"
+
+#~ msgid ""
+#~ "``OUTPUT_NONE``…``OUTPUT_HIGH`` style values, or ``None`` on failure."
 #~ msgstr "返回 ``OUTPUT_NONE``…``OUTPUT_HIGH`` 这类值；失败时返回 ``None``。"
