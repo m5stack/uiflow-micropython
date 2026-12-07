@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-16 15:35+0800\n"
+"POT-Creation-Date: 2026-12-07 11:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,249 +20,316 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/system/audio.recorder.rst:4 a38a55977913418e85ab03cd2f7c3e1a
+#: ../../source/system/audio.recorder.rst:4
 msgid "class Recorder"
-msgstr "class Recorder"
+msgstr "Recorder 类"
 
-#: ../../en/system/audio.recorder.rst:8 8ad638c068184af08e4767827ac937a7
+#: ../../source/system/audio.recorder.rst:8
 msgid ""
 "The recorder can record audio from the microphone and encode the audio "
 "into wav or amr format."
 msgstr "录音器可以从麦克风录制音频，并将音频编码为 wav 或 amr 格式。"
 
-#: ../../en/system/audio.recorder.rst:12 507b87e343d04e9b98b1e850766e50d7
+#: ../../source/system/audio.recorder.rst:12
 msgid "class audio.Recorder"
-msgstr "class audio.Recorder"
+msgstr "audio.Recorder 类"
 
-#: ../../en/system/audio.recorder.rst:15 712fe124574d4025b6c0d37d3dd31e3a
+#: ../../source/system/audio.recorder.rst:15
 msgid "Constructors"
 msgstr "构造函数"
 
-#: ../../en/system/audio.recorder.rst:19 fe34ab6b3b0d482f87d5b7b4ebcfd048
+#: ../../source/system/audio.recorder.rst:19
 msgid "Create a Recorder object."
 msgstr "创建一个 Recorder 对象。"
 
-#: ../../en/system/audio.recorder.rst 0cabc66970fe46778c44c15e37c35cab
-#: 1fb4a2ebc2514810affbf13d54cd4dc2 326be48b93d24235a96d4600b3e41855
-#: 723dc7d936b84843b16999ea0d364550 f2df1b973dd84a2287aceb2bbd530c84
+#: ../../source/system/audio.recorder.rst
 msgid "Parameters"
-msgstr ""
+msgstr "参数"
 
-#: ../../en/system/audio.recorder.rst:21 ../../en/system/audio.recorder.rst:67
-#: ../../en/system/audio.recorder.rst:141 2c8dcbddbde94115858592090ea9af41
-#: b21a8485ab26487b895a15de0680b6af be9a14738bce43e3b29bd24145c4b368
+#: ../../source/system/audio.recorder.rst:21
+#: ../../source/system/audio.recorder.rst:174
 msgid "The sample rate of the audio data. The range is 8000-96000."
 msgstr "音频数据的采样率。范围为 8000-96000。"
 
-#: ../../en/system/audio.recorder.rst:22 ../../en/system/audio.recorder.rst:68
-#: ../../en/system/audio.recorder.rst:142 0b549a66bf4247eca799885f63866c68
-#: 2b500ff15fe74d3586021f21750a8f97 df96627058ec42b780cd5da1752e95e3
-msgid "The bits of the audio data."
-msgstr "音频数据的位数。"
+#: ../../source/system/audio.recorder.rst:22
+#: ../../source/system/audio.recorder.rst:175
+msgid "The bits of the audio data. Only ``16`` is supported."
+msgstr "音频数据的位数。仅支持 ``16``。"
 
-#: ../../en/system/audio.recorder.rst:23 ../../en/system/audio.recorder.rst:69
-#: ../../en/system/audio.recorder.rst:143 9048977226864ed4bdc100ff12b91d39
-#: a06eb17f6d104ab6a2f64b1e70bd9837 d9cbbbbceef74745aa0cda8dd160610d
-msgid "Whether the audio data is stereo."
-msgstr "音频数据是否为立体声。"
+#: ../../source/system/audio.recorder.rst:23
+#: ../../source/system/audio.recorder.rst:176
+msgid "Whether to record stereo."
+msgstr "是否录制立体声。"
 
-#: ../../en/system/audio.recorder.rst:25 ../../en/system/audio.recorder.rst:41
-#: ../../en/system/audio.recorder.rst:57 ../../en/system/audio.recorder.rst:72
-#: ../../en/system/audio.recorder.rst:81 ../../en/system/audio.recorder.rst:90
-#: ../../en/system/audio.recorder.rst:99 ../../en/system/audio.recorder.rst:110
-#: ../../en/system/audio.recorder.rst:121
-#: ../../en/system/audio.recorder.rst:132
-#: ../../en/system/audio.recorder.rst:145 1e49ae9f15c24c889302cc9e6cefc79e
-#: 2d3b0ca356514fe986c6fc7dad9b3c0f 382b6016cbde4069a10979a274c64bad
-#: 43b9ab27cd424b0fb9c9ba1ed9f5a0e0 4aed5e13807148a398ed4d3a1a026ea8
-#: 8727ede38c8f472ea480bed71047f711 a4be2d0f44294a7e96d00e1dbca14e49
-#: a620047c87d048aba146eaf3d5fe7219 d78a5af3999b47dda6318be5352eed4d
-#: e17d930826744a21b7aefa01d8334992 e2a1a93c2d1d43548b0a314919db0247
+#: ../../source/system/audio.recorder.rst:25
+#: ../../source/system/audio.recorder.rst:52
+#: ../../source/system/audio.recorder.rst:70
+#: ../../source/system/audio.recorder.rst:92
+#: ../../source/system/audio.recorder.rst:101
+#: ../../source/system/audio.recorder.rst:110
+#: ../../source/system/audio.recorder.rst:119
+#: ../../source/system/audio.recorder.rst:134
+#: ../../source/system/audio.recorder.rst:149
+#: ../../source/system/audio.recorder.rst:165
+#: ../../source/system/audio.recorder.rst:184
 msgid "UIFLOW2:"
 msgstr "UiFlow2："
 
-#: ../../en/system/audio.recorder.rst:27 e6da34b2ccd74723b18b011c8c105dfb
+#: ../../source/system/audio.recorder.rst:27
 msgid "|init.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:1 d49ba24b768f48e1946de670482103a5
+#: ../../source/refs/system.audio.recorder.ref:1
 msgid "init.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:31 16e1aa27e68d4571a555ce156be41376
+#: ../../source/system/audio.recorder.rst:31
 msgid "Methods"
-msgstr "Methods"
+msgstr "方法"
 
-#: ../../en/system/audio.recorder.rst:35 99ad680f3eff4b019a8a3e779a523fb1
-msgid "Record audio from microphone to file."
+#: ../../source/system/audio.recorder.rst:35
+msgid "Record audio from the microphone to a file."
 msgstr "从麦克风录制音频到文件。"
 
-#: ../../en/system/audio.recorder.rst:37 561207f0ea2043b99924643baa949e0c
+#: ../../source/system/audio.recorder.rst:37
 msgid ""
 "The uri of the audio file. e.g. \"file://flash/test.amr\", "
-"\"file://sd/test.wav\"."
-msgstr "音频文件的 URI。例如：\"file://flash/test.amr\"、\"file://sd/test.wav\"。"
+"\"file://sd/test.wav\". The suffix selects the format; ``.wav`` and "
+"``.amr`` are supported."
+msgstr "音频文件的 URI。例如：\"file://flash/test.amr\"、\"file://sd/test.wav\"。后缀决定格式；支持 ``.wav`` 和 ``.amr``。"
 
-#: ../../en/system/audio.recorder.rst:38 ../../en/system/audio.recorder.rst:53
-#: 22a43402e602470991022395ccc18cf5 3e8b55ce67b44fabbe68e2ced41b2ebd
+#: ../../source/system/audio.recorder.rst:39
+#: ../../source/system/audio.recorder.rst:65
 msgid "The duration of the recording, The unit is seconds."
 msgstr "录音的持续时间，单位为秒。"
 
-#: ../../en/system/audio.recorder.rst:39 ../../en/system/audio.recorder.rst:70
-#: 0c4c32212fbd4835bca4661bc80122c5 3fc462099ef3445791cd95a2812026be
+#: ../../source/system/audio.recorder.rst:40
 msgid "Whether to record synchronously."
 msgstr "是否同步录制。"
 
-#: ../../en/system/audio.recorder.rst:43 7a4fa7edee4f47ecb685fbf78f8d31a8
+#: ../../source/system/audio.recorder.rst:42
+msgid ""
+"With ``sync=True`` the call blocks for ``time`` seconds. With "
+"``sync=False`` the call returns immediately: if ``time`` is greater than "
+"``0``, recording stops after ``time`` seconds; if ``time`` is ``0``, "
+"recording continues until :meth:`Recorder.stop` is called. There is no "
+"completion callback, so poll :meth:`Recorder.is_recording` to detect that"
+" recording has stopped."
+msgstr "``sync=True`` 时，调用会阻塞 ``time`` 秒。``sync=False`` 时，调用立即返回：如果 ``time`` 大于 ``0``，则在 ``time`` 秒后停止录制；如果 ``time`` 为 ``0``，则持续录制，直到调用 :meth:`Recorder.stop`。没有完成回调，请轮询 :meth:`Recorder.is_recording` 判断录制是否已停止。"
+
+#: ../../source/system/audio.recorder.rst
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../source/system/audio.recorder.rst:49
+#: ../../source/system/audio.recorder.rst:89
+msgid "``True`` if the recording pipeline started, ``False`` otherwise."
+msgstr "录制管线已启动时返回 ``True``，否则返回 ``False``。"
+
+#: ../../source/system/audio.recorder.rst
+msgid "Return type"
+msgstr "返回类型"
+
+#: ../../source/system/audio.recorder.rst:54
 msgid "|record_local_file.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:2 c72a80265cc84e96a63dce6d32f24ec8
+#: ../../source/refs/system.audio.recorder.ref:2
 msgid "record_local_file.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:45 c7b1fd84c6024089a80ff235e064153f
+#: ../../source/system/audio.recorder.rst:56
 msgid "|record_sdcard_file.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:3 4d93a7cf103c4bdbb6545ee5f20b000a
+#: ../../source/refs/system.audio.recorder.ref:3
 msgid "record_sdcard_file.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:49 3d69f6f44a8d4b71be4f1af3489a5958
+#: ../../source/system/audio.recorder.rst:60
 msgid "Create a buffer to store the audio data. The audio data is in PCM format."
 msgstr "创建一个缓冲区来存储音频数据。音频数据为 PCM 格式。"
 
-#: ../../en/system/audio.recorder.rst:51 b7bc4db342f444d6945a61b9b1030e80
-msgid "The length of the data buffer is :math:`sample * bits * time / 8`"
-msgstr "数据缓冲区的长度为：:math:`sample * bits * time / 8`。"
+#: ../../source/system/audio.recorder.rst:62
+msgid ""
+"The length of the data buffer is :math:`sample * bits / 8 * channels * "
+"time`, where ``channels`` is 1 for mono and 2 for stereo."
+msgstr "数据缓冲区的长度为：:math:`sample * bits / 8 * channels * time`，其中 ``channels`` 在单声道时为 1，立体声时为 2。"
 
-#: ../../en/system/audio.recorder.rst 16d19045b5f14052815c348d2c8e5691
-#: 36ea6ff84c9b45869faa9b3c1d62c3b5 62d7b80e5239480289b2de56a3ef9e39
-#: 6378923e32044f1aacba109279f7d533
-msgid "Returns"
-msgstr ""
-
-#: ../../en/system/audio.recorder.rst:55 dacfc972545d4e018ef4b9b75692c906
+#: ../../source/system/audio.recorder.rst:67
 msgid "The buffer to store the audio data."
 msgstr "用于存储音频数据的缓冲区。"
 
-#: ../../en/system/audio.recorder.rst:59 4f1b3b29dad5488dbfc83999f2daafab
+#: ../../source/system/audio.recorder.rst:72
 msgid "|create_pcm_buf.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:4 6c8830dee7bb457abe06b3786720dc8a
+#: ../../source/refs/system.audio.recorder.ref:4
 msgid "create_pcm_buf.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:64 3894289c182148f4ade78f89f6bbefdc
-msgid "Play the raw audio data."
-msgstr "播放原始音频数据。"
+#: ../../source/system/audio.recorder.rst:77
+msgid "Record raw audio from the microphone into a buffer."
+msgstr "从麦克风录制原始音频到缓冲区。"
 
-#: ../../en/system/audio.recorder.rst:66 786b96b90c6a4344959837e95062ea98
-msgid "Read into buf from the microphone."
-msgstr "从麦克风读取数据到 buf 中。"
+#: ../../source/system/audio.recorder.rst:79
+msgid ""
+"The sample rate, bit depth and channel count come from the constructor or"
+" :meth:`Recorder.config`, and recording continues until ``buf`` is full."
+msgstr "采样率、位深和声道数来自构造函数或 :meth:`Recorder.config`，录制会持续到 ``buf`` 被填满。"
 
-#: ../../en/system/audio.recorder.rst:74 7ed68ffd96a04da0b1254de7b45854c7
+#: ../../source/system/audio.recorder.rst:82
+msgid ""
+"A writable buffer for PCM data. Use :meth:`Recorder.create_pcm_buf` to "
+"allocate a suitable buffer."
+msgstr "用于接收 PCM 数据的可写缓冲区。建议使用 :meth:`Recorder.create_pcm_buf` 分配合适的缓冲区。"
+
+#: ../../source/system/audio.recorder.rst:84
+msgid ""
+"Whether to record synchronously. With ``False``, the call returns "
+"immediately. Keep a reference to ``buf`` and do not overwrite or resize "
+"it until :meth:`Recorder.is_recording` returns ``False``."
+msgstr ""
+"是否同步录音。传入 ``False`` 时调用立即返回。在 :meth:`Recorder.is_recording` 返回 ``False`` "
+"之前，请保留对 ``buf`` 的引用，不要改写缓冲区或调整其长度。"
+
+#: ../../source/system/audio.recorder.rst:94
 msgid "|record_into.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:5 61adece5fe654c239331e5fbb8e7b8aa
+#: ../../source/refs/system.audio.recorder.ref:5
 msgid "record_into.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:79 dc895641681a442e8d150059beae0325
+#: ../../source/system/audio.recorder.rst:99
 msgid "Pause the Recorder."
 msgstr "暂停录制器。"
 
-#: ../../en/system/audio.recorder.rst:83 c717a4834dfb4be0ae2ad1045a54e5d8
+#: ../../source/system/audio.recorder.rst:103
 msgid "|pause.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:6 0c25f41feef2459cac49ef480d4cb496
+#: ../../source/refs/system.audio.recorder.ref:6
 msgid "pause.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:88 31d72f2cbb2249a8834038585afaeb21
+#: ../../source/system/audio.recorder.rst:108
 msgid "Resume the Recorder."
 msgstr "恢复录音器。"
 
-#: ../../en/system/audio.recorder.rst:92 973b5fb5c12f4bfba2ddb200f8bdc811
+#: ../../source/system/audio.recorder.rst:112
 msgid "|resume.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:7 8b54909bb0f0438db41ff551b712e20f
+#: ../../source/refs/system.audio.recorder.ref:7
 msgid "resume.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:97 ca3e6f1b4fb4496ea13c2cd4a67a41bf
+#: ../../source/system/audio.recorder.rst:117
 msgid "Stop the Recorder."
 msgstr "停止录制器。"
 
-#: ../../en/system/audio.recorder.rst:101 deb71dfff3524150b5e4ada7b8228027
+#: ../../source/system/audio.recorder.rst:121
 msgid "|stop.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:8 82cf5a4c12d34323be0db3546a4ee759
+#: ../../source/refs/system.audio.recorder.ref:8
 msgid "stop.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:106 6ef6308ed95f488699b893bcc8722750
+#: ../../source/system/audio.recorder.rst:126
 msgid "Get the root mean square of the audio data."
 msgstr "获取音频数据的均方根值。"
 
-#: ../../en/system/audio.recorder.rst:108 cc396d283a8041cca7af31ba0d27050a
+#: ../../source/system/audio.recorder.rst:128
+#: ../../source/system/audio.recorder.rst:143
+msgid ""
+"This method first stops any recording in progress, then captures a short "
+"sample to measure."
+msgstr "该方法会先停止正在进行的录制，再采集一小段音频进行测量。"
+
+#: ../../source/system/audio.recorder.rst:131
 msgid "The root mean square of the audio data. The unit is dB."
 msgstr "音频数据的均方根值。单位为 dB。"
 
-#: ../../en/system/audio.recorder.rst:112 26a4154085874ef1beba0c70c7559bac
+#: ../../source/system/audio.recorder.rst:136
 msgid "|rms.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:9 6ca99c6bb7e44f529a269319aa80dea3
+#: ../../source/refs/system.audio.recorder.ref:9
 msgid "rms.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:117 a24c08c6aeed4077915d0b4f82746bed
+#: ../../source/system/audio.recorder.rst:141
 msgid "Get the volume of the audio data."
 msgstr "获取音频数据的音量。"
 
-#: ../../en/system/audio.recorder.rst:119 df3b66f70ae744a28ca60458fe2f2769
+#: ../../source/system/audio.recorder.rst:146
 msgid "The volume of the audio data. The range is 0-100."
 msgstr "音频数据的音量。范围为 0-100。"
 
-#: ../../en/system/audio.recorder.rst:123 5a07a17fb578440eb10d4d9a2c90d2e5
+#: ../../source/system/audio.recorder.rst:151
 msgid "|volume.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:10 b67afbe34db24598831fb71705bbcf3c
+#: ../../source/refs/system.audio.recorder.ref:10
 msgid "volume.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:128 07a03e7cc0e441079dc8cfead3534455
-msgid "Check if the Recorder is recording."
-msgstr "检查 Recorder 是否正在录制。"
+#: ../../source/system/audio.recorder.rst:156
+msgid "Check whether the recording pipeline exists."
+msgstr "检查录音管线是否存在。"
 
-#: ../../en/system/audio.recorder.rst:130 c10fa001b77342a2ad6bf8462c2c2467
-msgid "True if the Recorder is recording, False otherwise."
-msgstr "如果 Recorder 正在录制，则返回 True，否则返回 False。"
+#: ../../source/system/audio.recorder.rst:158
+msgid ""
+"``is_running()`` is an alias for this method. Pausing a recording keeps "
+"the pipeline in place, so the result can still be ``True`` while "
+"recording is paused."
+msgstr "``is_running()`` 是此方法的别名。暂停录音时会保留录音管线，因此暂停期间仍可能返回 ``True``。"
 
-#: ../../en/system/audio.recorder.rst:134 2456ec0f3e7841ceaa37c62b47b646c0
+#: ../../source/system/audio.recorder.rst:162
+msgid "``True`` if the recording pipeline exists, ``False`` otherwise."
+msgstr "录音管线存在时返回 ``True``，否则返回 ``False``。"
+
+#: ../../source/system/audio.recorder.rst:167
 msgid "|is_recording.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:11 c32eff2e7b884e02b0b25b9486fe2627
+#: ../../source/refs/system.audio.recorder.ref:11
 msgid "is_recording.png"
 msgstr ""
 
-#: ../../en/system/audio.recorder.rst:139 061332b8651241eebd5ab662e5174b64
-msgid "Configure the Recorder."
-msgstr "配置 Recorder。"
+#: ../../source/system/audio.recorder.rst:172
+msgid "Configure the Recorder for the following recordings."
+msgstr "为后续录制配置 Recorder。"
 
-#: ../../en/system/audio.recorder.rst:147 0f2fb2340f8d423fbc31b42b4e8e5f95
+#: ../../source/system/audio.recorder.rst:178
+msgid ""
+"The new settings apply to later :meth:`Recorder.record` and "
+":meth:`Recorder.record_into` calls. A recording that is already running "
+"keeps its current settings."
+msgstr "新设置应用于之后调用的 :meth:`Recorder.record` 和 :meth:`Recorder.record_into`。已经开始进行的录制保持当前设置不变。"
+
+#: ../../source/system/audio.recorder.rst:182
+msgid "``None``"
+msgstr "``None``"
+
+#: ../../source/system/audio.recorder.rst:186
 msgid "|config.png|"
 msgstr ""
 
-#: ../../en/refs/system.audio.recorder.ref:12 a05b58d1effd4504954ff9fb41dd7551
+#: ../../source/refs/system.audio.recorder.ref:12
 msgid "config.png"
 msgstr ""
+
+#~ msgid "Whether the audio data is stereo."
+#~ msgstr "音频数据是否为立体声。"
+
+#~ msgid "Play the raw audio data."
+#~ msgstr "播放原始音频数据。"
+
+#~ msgid "Read into buf from the microphone."
+#~ msgstr "从麦克风读取数据到 buf 中。"
+
+#~ msgid "Configure the Recorder."
+#~ msgstr "配置 Recorder。"
