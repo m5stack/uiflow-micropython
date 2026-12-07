@@ -34,6 +34,29 @@ For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``,
 ``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and Korean
 text respectively.
 
+Board Features
+--------------
+
+Tab5X shares the following peripherals with Tab5 and adds a separate power
+output for the bottom Hat.
+
+* Display, touch, IMU, RTC, speaker, microphone, microSD, PWR485, Grove, and
+  M-BUS with the Port C UART pair (GPIO6 TX, GPIO7 RX).
+* `Power <../system/power.html>`_ controls charging, the shared 5 V supply for
+  PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery voltage
+  and current.
+* Wi-Fi 6 (2.4 GHz) and Bluetooth LE through the onboard ESP32-C6
+  co-processor. Use the standard ``network.WLAN`` and ``bluetooth`` modules.
+* `USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID
+  input.
+
+After ``M5.begin()``, call ``M5.Power.setExtOutput(True, M5.Power.PORT.EXT)``
+to power the bottom Hat. Pass ``False`` with the same mask to turn it off. The
+default mask ``0xFF`` leaves this output unchanged.
+
+See :doc:`Tab5 <tab5>` for battery measurements, charging controls and the
+Module LLM UART wiring example.
+
 UiFlow2 Example
 ---------------
 

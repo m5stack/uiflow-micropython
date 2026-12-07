@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-16 15:01+0800\n"
+"POT-Creation-Date: 2026-12-07 15:32+0800\n"
 "PO-Revision-Date: 2026-10-16 07:02+0000\n"
 "Last-Translator: M5Stack\n"
 "Language: zh_CN\n"
@@ -19,65 +19,68 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../../source/controllers/tab5.rst:3
-#: ../../../source/refs/controllers.tab5.ref
+#: ../../source/controllers/tab5.rst:3 ../../source/refs/controllers.tab5.ref
 msgid "Tab5"
 msgstr "Tab5"
 
-#: ../../../source/controllers/tab5.rst:7
+#: ../../source/controllers/tab5.rst:7
 msgid "Support the following products:"
 msgstr "支持以下产品："
 
-#: ../../../source/controllers/tab5.rst:9
+#: ../../source/controllers/tab5.rst:9
 msgid "|Tab5|"
 msgstr "|Tab5|"
 
-#: ../../../source/controllers/tab5.rst:12
+#: ../../source/controllers/tab5.rst:12
 msgid "Supported Components"
 msgstr "支持的组件"
 
-#: ../../../source/controllers/tab5.rst:14
+#: ../../source/controllers/tab5.rst:14
 msgid "Tab5 includes these user-facing packages:"
 msgstr "Tab5 固件包含以下面向用户的软件包："
 
-#: ../../../source/controllers/tab5.rst:16
+#: ../../source/controllers/tab5.rst:16
 msgid ""
-"`M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, including"
-" ``m5ui.M5Keyboard``."
+"`M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, "
+"including ``m5ui.M5Keyboard``."
 msgstr "`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库，包含 ``m5ui.M5Keyboard``。"
 
-#: ../../../source/controllers/tab5.rst:17
+#: ../../source/controllers/tab5.rst:17
 msgid ""
-"`Module <../module/index.html>`_: The ``module`` package for M-BUS expansion"
-" modules."
+"`Module <../module/index.html>`_: The ``module`` package for M-BUS "
+"expansion modules."
 msgstr "`Module <../module/index.html>`_：用于 M-BUS 扩展模块的 ``module`` 软件包。"
 
-#: ../../../source/controllers/tab5.rst:18
+#: ../../source/controllers/tab5.rst:18
 msgid "`Unit <../unit/index.html>`_: The ``unit`` package for Unit drivers."
 msgstr "`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
 
-#: ../../../source/controllers/tab5.rst:19
+#: ../../source/controllers/tab5.rst:19
 msgid ""
 "`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, "
 "including HID, mouse, and keyboard support."
-msgstr "`USB <../advanced/usb/device/index.html>`_：``usb.device`` 软件包，支持 HID、鼠标和键盘。"
+msgstr ""
+"`USB <../advanced/usb/device/index.html>`_：``usb.device`` 软件包，支持 "
+"HID、鼠标和键盘。"
 
-#: ../../../source/controllers/tab5.rst:20
+#: ../../source/controllers/tab5.rst:20
 msgid "`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
 msgstr "`Chain <../chain/index.html>`_：用于 Chain 设备的 ``chain`` 软件包。"
 
-#: ../../../source/controllers/tab5.rst:21
-msgid "`Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 keyboard support."
+#: ../../source/controllers/tab5.rst:21
+msgid ""
+"`Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 keyboard "
+"support."
 msgstr "`Tab5 <../tab5/index.html>`_：用于支持 Tab5 键盘的 ``tab5`` 软件包。"
 
-#: ../../../source/controllers/tab5.rst:24
+#: ../../source/controllers/tab5.rst:24
 msgid "Supported Display Fonts"
 msgstr "支持的显示字体"
 
-#: ../../../source/controllers/tab5.rst:26
+#: ../../source/controllers/tab5.rst:26
 msgid ""
-"The Tab5 firmware includes the following Montserrat fonts for LVGL and M5UI:"
-" ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, "
+"The Tab5 firmware includes the following Montserrat fonts for LVGL and "
+"M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, "
 "``lv.font_montserrat_16``, ``lv.font_montserrat_18``, "
 "``lv.font_montserrat_20``, ``lv.font_montserrat_22``, "
 "``lv.font_montserrat_24``, ``lv.font_montserrat_30``, "
@@ -88,7 +91,7 @@ msgstr ""
 "字体：``lv.font_montserrat_12``、``lv.font_montserrat_14``、``lv.font_montserrat_16``、``lv.font_montserrat_18``、``lv.font_montserrat_20``、``lv.font_montserrat_22``、``lv.font_montserrat_24``、``lv.font_montserrat_30``、``lv.font_montserrat_36``、``lv.font_montserrat_40``、``lv.font_montserrat_44``"
 " 和 ``lv.font_montserrat_48``。"
 
-#: ../../../source/controllers/tab5.rst:33
+#: ../../source/controllers/tab5.rst:33
 msgid ""
 "For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, "
 "``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and "
@@ -97,52 +100,145 @@ msgstr ""
 "对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、``AlibabaSansJA24`` 和 "
 "``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
 
-#: ../../../source/controllers/tab5.rst:38
+#: ../../source/controllers/tab5.rst:38
 msgid "Board Features"
 msgstr "板载功能"
 
-#: ../../../source/controllers/tab5.rst:40
+#: ../../source/controllers/tab5.rst:40
 msgid "Tab5 supports the following built-in functions and board peripherals:"
 msgstr "Tab5 支持以下内置功能和板载外设："
 
-#: ../../../source/controllers/tab5.rst:42
+#: ../../source/controllers/tab5.rst:42
 msgid ""
 "`Display <../hardware/display.html>`_: 5-inch, 1280 x 720 MIPI-DSI "
 "touchscreen display."
 msgstr "`显示屏 <../hardware/display.html>`_：5 英寸、1280 x 720 分辨率的 MIPI-DSI 触摸显示屏。"
 
-#: ../../../source/controllers/tab5.rst:43
+#: ../../source/controllers/tab5.rst:43
 msgid "`Touch <../hardware/touch.html>`_: Capacitive touch input."
 msgstr "`触摸 <../hardware/touch.html>`_：电容式触摸输入。"
 
-#: ../../../source/controllers/tab5.rst:44
-msgid "`IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope readings."
+#: ../../source/controllers/tab5.rst:44
+msgid ""
+"`IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope "
+"readings."
 msgstr "`IMU <../hardware/imu.html>`_：读取 BMI270 加速度计和陀螺仪数据。"
 
-#: ../../../source/controllers/tab5.rst:45
+#: ../../source/controllers/tab5.rst:45
 msgid ""
 "`Speaker <../hardware/speaker.html>`_ playback and `microphone "
 "<../hardware/mic.html>`_ recording."
 msgstr "`扬声器 <../hardware/speaker.html>`_ 播放和 `麦克风 <../hardware/mic.html>`_ 录音。"
 
-#: ../../../source/controllers/tab5.rst:46
+#: ../../source/controllers/tab5.rst:46
 msgid "RX8130CE real-time clock for date and time keeping."
 msgstr "RX8130CE 实时时钟，用于保持日期和时间。"
 
-#: ../../../source/controllers/tab5.rst:47
+#: ../../source/controllers/tab5.rst:47
 msgid ""
-"`Power <../system/power.html>`_: Battery monitoring, charging, PORT.A "
-"output, and USB Type-A output control."
-msgstr "`电源 <../system/power.html>`_：电池监测、充电、PORT.A 输出和 USB Type-A 输出控制。"
+"`Power <../system/power.html>`_ controls charging, the shared 5 V supply "
+"for PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery "
+"voltage and current."
+msgstr ""
+"`电源 <../system/power.html>`_ 接口可控制充电、PORT.A 与 M-BUS 共用的 5 V 电源以及 USB "
+"Type-A 供电。INA226 用于监测电池电压和电流。"
 
-#: ../../../source/controllers/tab5.rst:48
+#: ../../source/controllers/tab5.rst:50
 msgid "microSD card access through ``hardware.SDCard``."
 msgstr "通过 ``hardware.SDCard`` 访问 microSD 卡。"
 
-#: ../../../source/controllers/tab5.rst:49
+#: ../../source/controllers/tab5.rst:51
 msgid "`PWR485 <../hardware/pwr485.html>`_: RS485 communication."
 msgstr "`PWR485 <../hardware/pwr485.html>`_：RS485 通信。"
 
-#: ../../../source/controllers/tab5.rst:50
-msgid "Grove and M-BUS expansion interfaces."
-msgstr "Grove 和 M-BUS 扩展接口。"
+#: ../../source/controllers/tab5.rst:52
+msgid "Grove and M-BUS expansion interfaces, including the Port C UART pair."
+msgstr "Grove 与 M-BUS 扩展接口，包含 Port C UART 引脚对。"
+
+#: ../../source/controllers/tab5.rst:53
+msgid ""
+"Wi-Fi 6 (2.4 GHz) and Bluetooth LE through the onboard ESP32-C6 co-"
+"processor, which is connected to the ESP32-P4 over SDIO. Use the standard"
+" ``network.WLAN`` and ``bluetooth`` modules."
+msgstr ""
+"通过板载 ESP32-C6 协处理器提供 2.4 GHz Wi-Fi 6 和 Bluetooth LE，该协处理器通过 SDIO 与 "
+"ESP32-P4 连接。使用标准的 ``network.WLAN`` 和 ``bluetooth`` 模块。"
+
+#: ../../source/controllers/tab5.rst:56
+msgid ""
+"`USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID "
+"keyboards and mice."
+msgstr "`USB Host <../hardware/usbhost.html>`_：USB Type-A 端口支持 HID 键盘和鼠标。"
+
+#: ../../source/controllers/tab5.rst:60
+msgid "Battery and Charging"
+msgstr "电池与充电"
+
+#: ../../source/controllers/tab5.rst:62
+msgid ""
+"``M5.Power.getBatteryVoltage()`` returns the total voltage of the two "
+"cells in series, in millivolts. ``M5.Power.getBatteryLevel()`` divides "
+"the pack voltage by two and estimates the battery level from 0% at 3.30 V"
+" per cell to 100% at 4.10 V per cell."
+msgstr ""
+"``M5.Power.getBatteryVoltage()`` "
+"返回两节串联电池的总电压，单位为毫伏。``M5.Power.getBatteryLevel()`` 将总电压除以 2，按单节电压估算电量。单节 "
+"3.30 V 对应 0%，4.10 V 对应 100%。"
+
+#: ../../source/controllers/tab5.rst:67
+msgid ""
+"``M5.Power.isCharging()`` returns ``True`` when the measured current into"
+" the battery exceeds 10 mA. ``M5.Power.setChargeCurrent(0)`` selects the "
+"500 mA setting. To stop charging, call "
+"``M5.Power.setBatteryCharge(False)``. See :doc:`Power <../system/power>` "
+"for both current settings."
+msgstr ""
+"测得的充电电流大于 10 mA 时，``M5.Power.isCharging()`` 返回 ``True``。调用 "
+"``M5.Power.setChargeCurrent(0)`` 会选择 500 mA 档。要停止充电，请调用 "
+"``M5.Power.setBatteryCharge(False)``。两档充电电流的选择规则见 :doc:`电源 "
+"<../system/power>`。"
+
+#: ../../source/controllers/tab5.rst:73
+msgid "Module LLM"
+msgstr "Module LLM"
+
+#: ../../source/controllers/tab5.rst:75
+msgid ""
+"The ``module`` package includes ``LlmModule``, which communicates over "
+"UART at 115200 baud (8N1) by default. The driver defaults to UART1, TX "
+"GPIO17 and RX GPIO16. It does not select pins based on the host board."
+msgstr ""
+"``module`` 软件包内置 ``LlmModule``。该类默认使用 UART1，波特率为 115200，帧格式为 8N1，TX 为 "
+"GPIO17，RX 为 GPIO16。驱动不会根据主机型号自动选择引脚。"
+
+#: ../../source/controllers/tab5.rst:79
+msgid ""
+"If the Module LLM adapter uses M-BUS pins 15 and 16, use the Port C UART "
+"pins on Tab5 or Tab5X. The host receives on GPIO7 (pin 15) and transmits "
+"on GPIO6 (pin 16). If the adapter uses different pins, set ``tx`` and "
+"``rx`` to match the wiring."
+msgstr ""
+"如果 Module LLM 转接板使用 M-BUS 的第 15、16 脚，请选用 Tab5 或 Tab5X 的 Port C 串口引脚。主机通过 "
+"GPIO7（第 15 脚）接收数据，通过 GPIO6（第 16 脚）发送数据。如果转接板使用其他引脚，请按实际接线设置 ``tx`` 和 "
+"``rx``。"
+
+#: ../../source/controllers/tab5.rst:84
+msgid ""
+"This example enables the shared 5 V supply for PORT.A and M-BUS before "
+"opening UART1."
+msgstr "此示例先开启 PORT.A 与 M-BUS 共用的 5 V 电源，再初始化 UART1。"
+
+#: ../../source/controllers/tab5.rst:97
+msgid ""
+"``LlmModule`` supports UART only. See :doc:`Module LLM <../module/llm>` "
+"for the driver API."
+msgstr "``LlmModule`` 仅支持 UART 通信。驱动接口见 :doc:`Module LLM <../module/llm>`。"
+
+#~ msgid ""
+#~ "`Power <../system/power.html>`_: Battery monitoring,"
+#~ " charging, PORT.A output, and USB "
+#~ "Type-A output control."
+#~ msgstr "`电源 <../system/power.html>`_：电池监测、充电、PORT.A 输出和 USB Type-A 输出控制。"
+
+#~ msgid "Grove and M-BUS expansion interfaces."
+#~ msgstr "Grove 和 M-BUS 扩展接口。"

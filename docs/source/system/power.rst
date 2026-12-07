@@ -40,6 +40,12 @@ Methods
     ``port_mask`` selects external outputs using :ref:`class PORT` masks.
     Individual port selection depends on the controller.
 
+    On Tab5 and Tab5X, ``M5.Power.PORT.A`` controls the shared 5 V supply for
+    PORT.A and M-BUS. ``M5.Power.PORT.USB`` controls USB Type-A power. Let the
+    USB Host driver manage this supply while it is active. On Tab5X, use
+    ``M5.Power.PORT.EXT`` (bit 8) for the bottom Hat. The default mask
+    ``0xFF`` does not include bit 8.
+
     UIFLOW2:
 
         |setExtOutput1.png|
@@ -124,6 +130,9 @@ Methods
     Returns ``True`` if the power output of the external ports is in output
     mode. Returns ``False`` if the power output of the external ports is in
     input mode.
+
+    On Tab5, this reads the PORT.A and M-BUS power setting. On Tab5X, it reads
+    the bottom Hat power setting.
 
     UIFLOW2:
 
@@ -229,6 +238,11 @@ Methods
 
     Get the remaining battery power percentage. Returns a value between 0-100.
 
+    On Tab5 and Tab5X, the driver divides the measured pack voltage by two to
+    estimate the voltage per cell. The estimate rises linearly from 0% at 3.30
+    V to 100% at 4.10 V and stays within 0% to 100%. These values describe the
+    displayed percentage only.
+
     UIFLOW2:
 
         |getBatteryLevel.png|
@@ -248,6 +262,11 @@ Methods
     Set battery charge current.
 
     ``ma``: Requested charge current in milliamps. Supported values depend on the controller.
+
+    On Tab5 and Tab5X, requests from 0 to 999 mA select 500 mA. Requests of
+    1000 mA or more select 1000 mA. Selecting a current leaves the charging
+    switch unchanged. To stop charging, call
+    ``M5.Power.setBatteryCharge(False)``.
 
     UIFLOW2:
 
@@ -269,6 +288,10 @@ Methods
 
     Get whether the battery is currently charging or not.
 
+    On Tab5 and Tab5X, this returns ``True`` only when the INA226 reading
+    shows more than 10 mA flowing into the battery. A failed current reading
+    returns ``False``.
+
     UIFLOW2:
 
         |isCharging.png|
@@ -277,6 +300,9 @@ Methods
 .. method:: Power.getBatteryVoltage() -> int
 
     Get battery voltage. Unit is millivolts.
+
+    On Tab5 and Tab5X, the INA226 measures the total voltage of the two cells
+    in series.
 
     UIFLOW2:
 

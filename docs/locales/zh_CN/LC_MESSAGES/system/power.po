@@ -4,14 +4,13 @@
 # Guide package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 12:35+0800\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-07 15:32+0800\n"
+"PO-Revision-Date: 2026-12-07 16:00+0800\n"
+"Last-Translator: M5Stack\n"
 "Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -20,30 +19,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/system/power.rst:2 bf2502c6df274a0b878c86e196073262
+#: ../../source/system/power.rst:2
 msgid "Power"
 msgstr "Power"
 
-#: ../../source/system/power.rst:8 4afb67ab47894c0c8f06f5ff06c05597
+#: ../../source/system/power.rst:8
 msgid "class Power"
 msgstr "class Power"
 
-#: ../../source/system/power.rst:12 cfe1fe5dd85d4477846ad225c901b3fc
+#: ../../source/system/power.rst:12
 msgid "Methods of the Power Class depend on ``M5.begin()`` |M5.begin.png|."
 msgstr "Power Class 的方法依赖于 ``M5.begin()`` |M5.begin.png|。"
 
-#: ../../source/refs/system.ref:1 1f49da1debfa46c5af074be0ad400632
-#: 36f7b64f6b834bd48f3e164d2f130305
+#: ../../source/refs/system.ref:1
 msgid "M5.begin.png"
 msgstr ""
 
-#: ../../source/system/power.rst:14 3cd50356281b429a93632fa8151fe0c0
+#: ../../source/system/power.rst:14
 msgid ""
 "All methods calling the Power object need to be placed after "
 "``M5.begin()`` |M5.begin.png|."
 msgstr "所有调用 Power 对象的方法都需要放在 ``M5.begin()`` 之后 |M5.begin.png|。"
 
-#: ../../source/system/power.rst:18 081a825a8af147708887e557af3cccbb
+#: ../../source/system/power.rst:18
 msgid ""
 "The Power class manages the **built-in** power monitoring chip (INA226, "
 "INA3221, AXP192, etc.) on the host device's internal I2C bus. If your "
@@ -51,23 +49,23 @@ msgid ""
 "battery voltage/current — do **not** initialize I2C manually or "
 "instantiate an external ``INA226Unit``, as this will conflict with the "
 "system driver and may cause crashes."
-msgstr ""
+msgstr "Power 类管理主机设备内部 I2C 总线上的内置电源监测芯片（INA226、INA3221、AXP192 等）。如果你的设备带有内置电源监测芯片，请使用下面的 Power API 读取电池电压/电流——不要手动初始化 I2C，也不要实例化外部 ``INA226Unit``，否则会与系统驱动冲突并可能导致崩溃。"
 
-#: ../../source/system/power.rst:25 085a6ca9dd7543c189bff771c90dcea4
+#: ../../source/system/power.rst:25
 msgid ""
 "External (Grove-connected) power monitor units should still be "
 "initialized via ``from unit import INA226Unit`` with user-created I2C."
-msgstr ""
+msgstr "外部（通过 Grove 连接）的电源监测单元仍应使用用户创建的 I2C，通过 ``from unit import INA226Unit`` 初始化。"
 
-#: ../../source/system/power.rst:30 4515000dfaa84086805b28b3d3f4c8b4
+#: ../../source/system/power.rst:30
 msgid "Methods"
-msgstr ""
+msgstr "方法"
 
-#: ../../source/system/power.rst:34 4f252a5c05d549a9946ed9426219c9fe
+#: ../../source/system/power.rst:34
 msgid "Set power output of the external ports."
 msgstr "设置外部端口的电源输出。"
 
-#: ../../source/system/power.rst:36 0bffd59d48e1456f807a638a759c0118
+#: ../../source/system/power.rst:36
 msgid ""
 "When ``enable`` is True, the power output of the external ports is in "
 "output mode. When ``enable`` is False, the power output of the external "
@@ -76,69 +74,201 @@ msgstr ""
 "当 ``enable`` 为 True 时，外部端口的电源输出为输出模式。当 ``enable`` 为 False "
 "时，外部端口的电源输出为输入模式。"
 
-#: ../../source/system/power.rst:40 4b244d41c0b440859bfc6014f70d3c02
+#: ../../source/system/power.rst:40
 msgid ""
-"``port`` is the port number, optional values are available in :ref:`class"
-" PORT`, only valid for M5Stack Station."
-msgstr "``port`` 是端口号，可选值见 :ref:`class PORT`，仅对 M5Stack Station 有效。"
+"``port_mask`` selects external outputs using :ref:`class PORT` masks. "
+"Individual port selection depends on the controller."
+msgstr "``port_mask`` 使用 :ref:`class PORT` 掩码选择外部输出。具体可选的端口取决于控制器。"
 
-#: ../../source/system/power.rst:43 ../../source/system/power.rst:57
-#: ../../source/system/power.rst:70 ../../source/system/power.rst:82
-#: ../../source/system/power.rst:94 ../../source/system/power.rst:103
-#: ../../source/system/power.rst:124 ../../source/system/power.rst:139
-#: ../../source/system/power.rst:152 ../../source/system/power.rst:161
-#: ../../source/system/power.rst:170 ../../source/system/power.rst:181
-#: ../../source/system/power.rst:192 ../../source/system/power.rst:201
-#: ../../source/system/power.rst:210 ../../source/system/power.rst:219
-#: ../../source/system/power.rst:228 ../../source/system/power.rst:238
-#: 0b9f832e724e49348272c964b9c75a30 0eb2d98828604f2eb722bd747d45f175
-#: 31cdf2d454cc4395b79d5532a7c75890 3f12a2074cac4b448ef89d7587addf06
-#: 48a92fc4e96142abac87f8859bcb0e32 50c3596f2a9b4610a42fafc31c0ed219
-#: 7bbf0c6f96f8408597defd55a156ee2c 88c6656ffa25440aa2ae1f20d4604e2d
-#: 8c7a08bb891e400b9ad43135def359e0 a79b8d1933de43caa6c9866ad8c95bb2
-#: af7c5b48ba704f22abb92a033de011e2 b7fc8ec1fd124fb2904cc50b1b6aab4e
-#: bbb67476fd3541d7a10f2bf4805017bc c89de676fc5f4dc9b78186bb05ed7622
-#: cf7bb70f971b4dfbb1f0c7193a629b2b e17e9b40f0404445999d9af12ba35ccb
-#: eb05bb467dbd43139b764fa236e00c76 ed3fa721210a4cdb9f8e0ab62f2b1663
+#: ../../source/system/power.rst:43
+msgid ""
+"On Tab5 and Tab5X, ``M5.Power.PORT.A`` controls the shared 5 V supply for"
+" PORT.A and M-BUS. ``M5.Power.PORT.USB`` controls USB Type-A power. Let "
+"the USB Host driver manage this supply while it is active. On Tab5X, use "
+"``M5.Power.PORT.EXT`` (bit 8) for the bottom Hat. The default mask "
+"``0xFF`` does not include bit 8."
+msgstr ""
+"在 Tab5 和 Tab5X 上，``M5.Power.PORT.A`` 控制 PORT.A 与 M-BUS 共用的 5 V "
+"电源，``M5.Power.PORT.USB`` 控制 USB Type-A 供电。使用 USB Host 时，请让驱动管理 USB Type-A"
+" 供电。在 Tab5X 上，使用 ``M5.Power.PORT.EXT`` 控制底部 Hat 供电。该掩码使用第 8 位，默认掩码 "
+"``0xFF`` 不包含该位。"
+
+#: ../../source/system/power.rst:49 ../../source/system/power.rst:137
+#: ../../source/system/power.rst:150 ../../source/system/power.rst:162
+#: ../../source/system/power.rst:174 ../../source/system/power.rst:183
+#: ../../source/system/power.rst:204 ../../source/system/power.rst:219
+#: ../../source/system/power.rst:232 ../../source/system/power.rst:246
+#: ../../source/system/power.rst:255 ../../source/system/power.rst:271
+#: ../../source/system/power.rst:282 ../../source/system/power.rst:295
+#: ../../source/system/power.rst:307 ../../source/system/power.rst:318
+#: ../../source/system/power.rst:327 ../../source/system/power.rst:337
 msgid "UIFLOW2:"
 msgstr "UIFLOW2："
 
-#: ../../source/system/power.rst:45 a8003749093c48ee9d484112b180df70
+#: ../../source/system/power.rst:51
 msgid "|setExtOutput1.png| |setExtOutput2.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:1 12eced6bf6984e3bb46a93b235664e84
+#: ../../source/refs/system.power.ref:1
 msgid "setExtOutput1.png"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:2 01c35dbe98204107abbbf75751971691
+#: ../../source/refs/system.power.ref:2
 msgid "setExtOutput2.png"
 msgstr ""
 
-#: ../../source/system/power.rst:51 c7833dcd4f024369819061f19d373d23
+#: ../../source/system/power.rst:57
+msgid "Return the power-management type as an integer."
+msgstr "以整数形式返回电源管理类型。"
+
+#: ../../source/system/power.rst:62
+msgid "Value"
+msgstr "值"
+
+#: ../../source/system/power.rst:63
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/system/power.rst:64
+msgid "0"
+msgstr "0"
+
+#: ../../source/system/power.rst:65
+msgid "Unknown"
+msgstr "未知"
+
+#: ../../source/system/power.rst:66
+msgid "1"
+msgstr "1"
+
+#: ../../source/system/power.rst:67
+msgid "ADC"
+msgstr "ADC"
+
+#: ../../source/system/power.rst:68
+msgid "2"
+msgstr "2"
+
+#: ../../source/system/power.rst:69
+msgid "AXP192"
+msgstr "AXP192"
+
+#: ../../source/system/power.rst:70
+msgid "3"
+msgstr "3"
+
+#: ../../source/system/power.rst:71
+msgid "IP5306"
+msgstr "IP5306"
+
+#: ../../source/system/power.rst:72
+msgid "4"
+msgstr "4"
+
+#: ../../source/system/power.rst:73
+msgid "AXP2101"
+msgstr "AXP2101"
+
+#: ../../source/system/power.rst:74
+msgid "5"
+msgstr "5"
+
+#: ../../source/system/power.rst:75
+msgid "AW32001"
+msgstr "AW32001"
+
+#: ../../source/system/power.rst:76
+msgid "6"
+msgstr "6"
+
+#: ../../source/system/power.rst:77
+msgid "M5PM1"
+msgstr "M5PM1"
+
+#: ../../source/system/power.rst:82
+msgid "Return the USB VBUS voltage in millivolts, or ``-1`` when unsupported."
+msgstr "返回 USB VBUS 电压（毫伏）；不支持时返回 ``-1``。"
+
+#: ../../source/system/power.rst:87
+msgid ""
+"Return the external-port voltage in millivolts. ``ext_port`` is a "
+":ref:`class PORT` mask. Unsupported measurements return ``0.0``."
+msgstr "返回外部端口电压（毫伏）。``ext_port`` 是 :ref:`class PORT` 掩码。不支持的测量返回 ``0.0``。"
+
+#: ../../source/system/power.rst:93
+msgid ""
+"Return the external-port current in milliamps. ``ext_port`` is a "
+":ref:`class PORT` mask. Unsupported measurements return ``0.0``. "
+"StopWatch, StickS3 and StampS3Bat have no external-current measurement; "
+"their ``0.0`` result does not indicate a measured zero current."
+msgstr "返回外部端口电流（毫安）。``ext_port`` 是 :ref:`class PORT` 掩码。不支持的测量返回 ``0.0``。StopWatch、StickS3 和 StampS3Bat 没有外部电流测量；其 ``0.0`` 结果并不表示实测电流为零。"
+
+#: ../../source/system/power.rst:101
+msgid ""
+"Return an INA3221 channel voltage in volts on M5Station. ``port`` is a "
+"channel index from 0 to 5, independent of :ref:`class PORT` masks. "
+"ESP32-S3 and other non-ESP32 targets return ``None``."
+msgstr "在 M5Station 上返回 INA3221 通道电压（伏）。``port`` 是 0 到 5 的通道索引，与 :ref:`class PORT` 掩码无关。ESP32-S3 及其他非 ESP32 目标返回 ``None``。"
+
+#: ../../source/system/power.rst:108
+msgid ""
+"Return an INA3221 channel current in amperes on M5Station. ``port`` is a "
+"channel index from 0 to 5, independent of :ref:`class PORT` masks. "
+"ESP32-S3 and other non-ESP32 targets return ``None``."
+msgstr "在 M5Station 上返回 INA3221 通道电流（安）。``port`` 是 0 到 5 的通道索引，与 :ref:`class PORT` 掩码无关。ESP32-S3 及其他非 ESP32 目标返回 ``None``。"
+
+#: ../../source/system/power.rst:115
+msgid "Configure the M5PowerHub external CAN power bus."
+msgstr "配置 M5PowerHub 的外部 CAN 电源总线。"
+
+#: ../../source/system/power.rst:117
+msgid "``direction``: ``0`` for input, ``1`` for output."
+msgstr "``direction``：``0`` 表示输入，``1`` 表示输出。"
+
+#: ../../source/system/power.rst:119
+msgid "``output_enable``: ``0`` to disable output, ``1`` to enable output."
+msgstr "``output_enable``：``0`` 禁用输出，``1`` 启用输出。"
+
+#: ../../source/system/power.rst:121
+msgid ""
+"``voltage``: Output voltage in millivolts, from 3000 to 20000 in steps of"
+" 20."
+msgstr "``voltage``：输出电压（毫伏），范围 3000 到 20000，步进 20。"
+
+#: ../../source/system/power.rst:123
+msgid "``current_limit``: Output current limit in milliamps, from 0 to 232."
+msgstr "``current_limit``：输出电流限制（毫安），范围 0 到 232。"
+
+#: ../../source/system/power.rst:128
 msgid "Get power output of the external ports."
 msgstr "获取外部端口的电源输出。"
 
-#: ../../source/system/power.rst:53 04f2d8b5d6ea43b9b43d0128816c2fd2
+#: ../../source/system/power.rst:130
 msgid ""
 "Returns ``True`` if the power output of the external ports is in output "
 "mode. Returns ``False`` if the power output of the external ports is in "
 "input mode."
 msgstr "如果外部端口的电源输出处于输出模式，则返回 ``True``。如果外部端口的电源输出处于输入模式，则返回 ``False``。"
 
-#: ../../source/system/power.rst:59 036b722087dc4c1daf9b8886979ff547
+#: ../../source/system/power.rst:134
+msgid ""
+"On Tab5, this reads the PORT.A and M-BUS power setting. On Tab5X, it "
+"reads the bottom Hat power setting."
+msgstr "在 Tab5 上，此方法读取 PORT.A 与 M-BUS 共用电源的开关状态。在 Tab5X 上，此方法读取底部 Hat 的供电开关状态。"
+
+#: ../../source/system/power.rst:139
 msgid "|getExtOutput.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:4 79f51715d5ed40ac9a898574e1ed57f1
+#: ../../source/refs/system.power.ref:4
 msgid "getExtOutput.png"
 msgstr ""
 
-#: ../../source/system/power.rst:64 764707fcef1b4e2cadb822e1d0735bc2
+#: ../../source/system/power.rst:144
 msgid "Set power output of the main USB port."
 msgstr "设置主 USB 端口的电源输出。"
 
-#: ../../source/system/power.rst:66 6a1532789880473785bff997029a935f
+#: ../../source/system/power.rst:146
 msgid ""
 "When ``enable`` is True, the power output of the main USB port is in "
 "output mode. When ``enable`` is False, the power output of the main USB "
@@ -147,296 +277,353 @@ msgstr ""
 "当 ``enable`` 为 True 时，主 USB 口的电源输出处于输出模式。当 ``enable`` 为 False 时，主 USB "
 "口的电源输出处于输入模式。"
 
-#: ../../source/system/power.rst:72 bb36ab1f3e5744d78843e8f75570e825
+#: ../../source/system/power.rst:152
 msgid "|setUsbOutput.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:6 c48ad1e7ae984267b7b37f8d23b38fcd
+#: ../../source/refs/system.power.ref:6
 msgid "setUsbOutput.png"
 msgstr ""
 
-#: ../../source/system/power.rst:77 76c79a780b644fd894b5bd6f5be552e3
+#: ../../source/system/power.rst:157
 msgid "Get power output of the main USB port."
 msgstr "获取主 USB 端口的电源输出。"
 
-#: ../../source/system/power.rst:79 cf68cfdc2c5f42e4b132dba1dfac9045
+#: ../../source/system/power.rst:159
 msgid ""
 "Returns ``True`` if the power output of the main USB port is in output "
 "mode. Returns ``False`` if the power output of the main USB port is in "
 "input mode."
 msgstr "如果主 USB 端口的电源输出处于输出模式，则返回 ``True``。如果主 USB 端口的电源输出处于输入模式，则返回 ``False``。"
 
-#: ../../source/system/power.rst:84 6fadbc36d6774e13b039bc47ae54eaaa
+#: ../../source/system/power.rst:164
 msgid "|getUsbOutput.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:8 40fab202bdec4beba71e808873e6c3e0
+#: ../../source/refs/system.power.ref:8
 msgid "getUsbOutput.png"
 msgstr ""
 
-#: ../../source/system/power.rst:89 5c155ec9cff4498fabc355ccf5ca1f09
+#: ../../source/system/power.rst:169
 msgid "Turn on/off the power LED."
 msgstr "打开或关闭电源 LED。"
 
-#: ../../source/system/power.rst:91 3433d7a4750e4c198b8bd545f72031ee
+#: ../../source/system/power.rst:171
 msgid ""
-"``brightness`` is the brightness value, ranging from 0 to 255. 0 is off, "
-"255 is the maximum brightness."
-msgstr "``brightness`` 是亮度值，范围为 0 到 255。0 表示关闭，255 表示最大亮度。"
+"``br`` is the brightness value, ranging from 0 to 255. 0 is off, 255 is "
+"the maximum brightness."
+msgstr "``br`` 是亮度值，范围为 0 到 255。0 表示关闭，255 表示最大亮度。"
 
-#: ../../source/system/power.rst:96 c0b4def84f314bcbbd529be6651ac7ae
+#: ../../source/system/power.rst:176
 msgid "|setLed.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:10 d191a3fd1bce49779f5459fb479d2015
+#: ../../source/refs/system.power.ref:10
 msgid "setLed.png"
 msgstr ""
 
-#: ../../source/system/power.rst:101 1959a9f8cebf4900a634ced8a9f3e0ff
+#: ../../source/system/power.rst:181
 msgid "Turn off all power."
 msgstr "关闭所有电源。"
 
-#: ../../source/system/power.rst:105 212702eba31445d7b17d2d36f9769c32
+#: ../../source/system/power.rst:185
 msgid "|powerOff.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:12 4dbb1a20a9b441cab92491e26ae6de3f
+#: ../../source/refs/system.power.ref:12
 msgid "powerOff.png"
 msgstr ""
 
-#: ../../source/system/power.rst:112 d8e6e961d29a43aa9ca49c770f1cd869
+#: ../../source/system/power.rst:192
 msgid "sleep and timer boot. The boot condition can be specified by the argument."
 msgstr "睡眠与定时器启动。启动条件可通过参数指定。"
 
-#: ../../source/system/power.rst:114 4b7f8cc22d494f248b9d0eb592fbb05f
+#: ../../source/system/power.rst:194
 msgid "``seconds``: Range is 1 - 15300, in seconds."
 msgstr "``seconds``：范围为 1 - 15300，单位为秒。"
 
-#: ../../source/system/power.rst:116 74541df5ad0d4e8ea4f076fa5cb0c857
+#: ../../source/system/power.rst:196
 msgid "``minutes``: Range is 0 - 59, in minutes."
 msgstr "``minutes``：范围为 0 - 59，单位为分钟。"
 
-#: ../../source/system/power.rst:118 cd9f0ea2e4314ac7913ce6221dd52025
+#: ../../source/system/power.rst:198
 msgid "``hours``: Range is 0 - 23, in hours."
 msgstr "``hours``：范围为 0 - 23，单位为小时。"
 
-#: ../../source/system/power.rst:120 800db03fc90e4acd96d9da3fbe21df29
+#: ../../source/system/power.rst:200
 msgid "``date``: Range is 1 - 31, in days."
 msgstr "``date``：范围为 1 - 31，单位为天。"
 
-#: ../../source/system/power.rst:122 0cbdf4ba7785459a82c1820540ab8f2d
+#: ../../source/system/power.rst:202
 msgid "``weekDay``: Range is 0 - 6."
 msgstr "``weekDay``：范围为 0 - 6。"
 
-#: ../../source/system/power.rst:126 e809f2197e8c48568d647589e23389ba
+#: ../../source/system/power.rst:206
 msgid "|timerSleep1.png| |timerSleep2.png| |timerSleep3.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:14 d271d53aa57145ee9496e10a7bfa62b9
+#: ../../source/refs/system.power.ref:14
 msgid "timerSleep1.png"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:15 57c2b6e5c785458c812244f7d29d8729
+#: ../../source/refs/system.power.ref:15
 msgid "timerSleep2.png"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:16 7704577d69834dfdaa9f1338ee385b00
+#: ../../source/refs/system.power.ref:16
 msgid "timerSleep3.png"
 msgstr ""
 
-#: ../../source/system/power.rst:133 5d48b7691ab64164a7e758e0a0b879c3
+#: ../../source/system/power.rst:213
 msgid "ESP32 deepsleep."
 msgstr "ESP32 深度睡眠。"
 
-#: ../../source/system/power.rst:135 ../../source/system/power.rst:148
-#: 5396c3d55ceb4ce4b21746ba15234e16 69931a1a4d8d457cbc9f65f3b95e9612
+#: ../../source/system/power.rst:215 ../../source/system/power.rst:228
 msgid "``micro_seconds``: Number of micro seconds to wakeup."
 msgstr "``micro_seconds``：唤醒所需的微秒数。"
 
-#: ../../source/system/power.rst:137 ../../source/system/power.rst:150
-#: 5f7e8db841b5461ea213aa264a27cf7c 8ec3f34a1c8140879a8b1a822ea47214
-msgid "``wakeup``: Whether to wake up."
-msgstr "``wakeup``：是否唤醒。"
+#: ../../source/system/power.rst:217 ../../source/system/power.rst:230
+msgid ""
+"``touch_wakeup``: Whether to enable touch wake-up on supported "
+"controllers."
+msgstr "``touch_wakeup``：是否在支持的控制器上启用触摸唤醒。"
 
-#: ../../source/system/power.rst:141 4771c9d705bd4e219f689ec8db2cef45
+#: ../../source/system/power.rst:221
 msgid "|deepSleep.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:19 d7aa82acc3ef495a99b82760e3420678
+#: ../../source/refs/system.power.ref:19
 msgid "deepSleep.png"
 msgstr ""
 
-#: ../../source/system/power.rst:146 b9751c9be7fc4affb859e452b0ed5e54
+#: ../../source/system/power.rst:226
 msgid "ESP32 lightsleep."
 msgstr "ESP32 lightsleep。"
 
-#: ../../source/system/power.rst:154 157e2984c0dc4978ab0363a613aa49d5
+#: ../../source/system/power.rst:234
 msgid "|lightSleep.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:21 3abb9cda507045b78ebc471447f697ff
+#: ../../source/refs/system.power.ref:21
 msgid "lightSleep.png"
 msgstr ""
 
-#: ../../source/system/power.rst:159 270e535a38db473fb1698255a06cd7e8
+#: ../../source/system/power.rst:239
 msgid "Get the remaining battery power percentage. Returns a value between 0-100."
 msgstr "获取剩余电池电量百分比。返回一个介于 0-100 之间的值。"
 
-#: ../../source/system/power.rst:163 0839096b258f4a3db54baa15f9fee1ec
+#: ../../source/system/power.rst:241
+msgid ""
+"On Tab5 and Tab5X, the driver divides the measured pack voltage by two to"
+" estimate the voltage per cell. The estimate rises linearly from 0% at "
+"3.30 V to 100% at 4.10 V and stays within 0% to 100%. These values "
+"describe the displayed percentage only."
+msgstr ""
+"在 Tab5 和 Tab5X 上，驱动将测得的电池组总电压除以 2，估算单节电压。电量按单节电压从 3.30 V 到 4.10 V "
+"线性估算，显示范围为 0% 到 100%。这些电压值仅用于估算显示电量。"
+
+#: ../../source/system/power.rst:248
 msgid "|getBatteryLevel.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:23 a09daae6356b41b3976888a6352fb745
+#: ../../source/refs/system.power.ref:23
 msgid "getBatteryLevel.png"
 msgstr ""
 
-#: ../../source/system/power.rst:168 512e60b0aeaf4e88ac2f8cce1ab99d11
+#: ../../source/system/power.rst:253
 msgid "Set battery charging enable."
 msgstr "设置电池充电使能。"
 
-#: ../../source/system/power.rst:172 b7ca418637ba421cbafe2627e565fc48
+#: ../../source/system/power.rst:257
 msgid "|setBatteryCharge.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:25 8852fbb4b8f2452da0ee6aba845795ff
+#: ../../source/refs/system.power.ref:25
 msgid "setBatteryCharge.png"
 msgstr ""
 
-#: ../../source/system/power.rst:177 46c7d8440d414e23901d8f1416474338
+#: ../../source/system/power.rst:262
 msgid "Set battery charge current."
 msgstr "设置电池充电电流。"
 
-#: ../../source/system/power.rst:179 fb2ffab740d8494486c7468b287e5961
-msgid "``max_mA``: Range is 0-2000, in milliamps."
-msgstr "``max_mA``：范围为 0-2000，单位为毫安。"
+#: ../../source/system/power.rst:264
+msgid ""
+"``ma``: Requested charge current in milliamps. Supported values depend on"
+" the controller."
+msgstr "``ma``：请求的充电电流（毫安）。支持的值取决于控制器。"
 
-#: ../../source/system/power.rst:183 00ef668f8733477d888ea3a903c247a4
+#: ../../source/system/power.rst:266
+msgid ""
+"On Tab5 and Tab5X, requests from 0 to 999 mA select 500 mA. Requests of "
+"1000 mA or more select 1000 mA. Selecting a current leaves the charging "
+"switch unchanged. To stop charging, call "
+"``M5.Power.setBatteryCharge(False)``."
+msgstr ""
+"在 Tab5 和 Tab5X 上，请求值为 0 至 999 mA 时选择 500 mA 档，达到或超过 1000 mA 时选择 1000 mA "
+"档。选择电流档位不会改变充电开关状态。要停止充电，请调用 ``M5.Power.setBatteryCharge(False)``。"
+
+#: ../../source/system/power.rst:273
 msgid "|setChargeCurrent.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:27 208e2956985b4f85add1913e78c5a8d1
+#: ../../source/refs/system.power.ref:27
 msgid "setChargeCurrent.png"
 msgstr ""
 
-#: ../../source/system/power.rst:188 35ef2a03354e4ad0ae866014c7b65cf4
+#: ../../source/system/power.rst:278
 msgid "Set battery charge voltage."
 msgstr "设置电池充电电压。"
 
-#: ../../source/system/power.rst:190 4a1343b5813d40d28cecb89eb4a594e8
-msgid "``max_mV``: Range is 4100-4600, in millivolts."
-msgstr "``max_mV``：范围为 4100-4600，单位为毫伏。"
+#: ../../source/system/power.rst:280
+msgid ""
+"``max_mv``: Requested charge voltage in millivolts. Supported values "
+"depend on the controller."
+msgstr "``max_mv``：请求的充电电压（毫伏）。支持的值取决于控制器。"
 
-#: ../../source/system/power.rst:194 607a51ac0d8f481f8ca6659a9153ca1c
+#: ../../source/system/power.rst:284
 msgid "|setChargeVoltage.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:29 3c219f0d546845669d30765347194729
+#: ../../source/refs/system.power.ref:29
 msgid "setChargeVoltage.png"
 msgstr ""
 
-#: ../../source/system/power.rst:199 4f19e479f8d24618b96dd85d770b69d5
+#: ../../source/system/power.rst:289
 msgid "Get whether the battery is currently charging or not."
 msgstr "获取当前电池是否正在充电。"
 
-#: ../../source/system/power.rst:203 641f4ff8552a48038d2e261991f6c933
+#: ../../source/system/power.rst:291
+msgid ""
+"On Tab5 and Tab5X, this returns ``True`` only when the INA226 reading "
+"shows more than 10 mA flowing into the battery. A failed current reading "
+"returns ``False``."
+msgstr ""
+"在 Tab5 和 Tab5X 上，仅当 INA226 测得流入电池的电流大于 10 mA 时，此方法才返回 ``True``。读取电流失败时返回 "
+"``False``。"
+
+#: ../../source/system/power.rst:297
 msgid "|isCharging.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:31 351668d452df4add95d7302d0e86a15d
+#: ../../source/refs/system.power.ref:31
 msgid "isCharging.png"
 msgstr ""
 
-#: ../../source/system/power.rst:208 0d2bf08c51404427a46b95b4a5e073ea
+#: ../../source/system/power.rst:302
 msgid "Get battery voltage. Unit is millivolts."
 msgstr "获取电池电压。单位为毫伏。"
 
-#: ../../source/system/power.rst:212 80c36629c0f3412b8f30e888d547e0a1
+#: ../../source/system/power.rst:304
+msgid ""
+"On Tab5 and Tab5X, the INA226 measures the total voltage of the two cells"
+" in series."
+msgstr "在 Tab5 和 Tab5X 上，INA226 测量的是两节串联电池的总电压。"
+
+#: ../../source/system/power.rst:309
 msgid "|getBatteryVoltage.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:33 6db8dba5682b44c5a9296c07bd896a2c
+#: ../../source/refs/system.power.ref:33
 msgid "getBatteryVoltage.png"
 msgstr ""
 
-#: ../../source/system/power.rst:217 6679bb842c474d22b287c2f8d96ac5e9
-msgid "Get battery current. Unit is milliamps."
-msgstr "获取电池电流。单位为毫安。"
+#: ../../source/system/power.rst:314
+msgid ""
+"Get battery current in milliamps. Positive values indicate charging and "
+"negative values indicate discharging. Controllers without a current "
+"measurement return ``0``."
+msgstr "获取电池电流（毫安）。正值表示充电，负值表示放电。没有电流测量的控制器返回 ``0``。"
 
-#: ../../source/system/power.rst:221 4c38828acfbd4e21a90412dcc1068f13
+#: ../../source/system/power.rst:320
 msgid "|getBatteryCurrent.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:35 e3e711589f984069b1c377ae50b0d2a3
+#: ../../source/refs/system.power.ref:35
 msgid "getBatteryCurrent.png"
 msgstr ""
 
-#: ../../source/system/power.rst:226 ab500d63acf74f80ab4d8f23c74f8f81
+#: ../../source/system/power.rst:325
 msgid "Get Power Key Press condition."
 msgstr "获取电源键按下状态条件。"
 
-#: ../../source/system/power.rst:230 9cdba74e08f14b66a426a3559749b82b
+#: ../../source/system/power.rst:329
 msgid "|getKeyState.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:37 dad546e6237246bbbf6e729a9301c89b
+#: ../../source/refs/system.power.ref:37
 msgid "getKeyState.png"
 msgstr ""
 
-#: ../../source/system/power.rst:234 c882f30352d846538d1ef7dd4493e5e8
+#: ../../source/system/power.rst:333
 msgid "Operate the vibration motor."
 msgstr "操作振动电机。"
 
-#: ../../source/system/power.rst:236 b32b07ae03934f1ea0007d1bc7c33d2f
+#: ../../source/system/power.rst:335
 msgid "``level``: Vibration intensity, ranging from 0-255."
 msgstr "``level``：振动强度，范围为 0-255。"
 
-#: ../../source/system/power.rst:240 7a0bf2f66ea24058997970cc545c3d56
+#: ../../source/system/power.rst:339
 msgid "|setVibration.png|"
 msgstr ""
 
-#: ../../source/refs/system.power.ref:39 d48e56d7298344788b9c29811636bbe6
+#: ../../source/refs/system.power.ref:39
 msgid "setVibration.png"
 msgstr ""
 
-#: ../../source/system/power.rst:246 a9fc3eccfc8f4d8593e90ed0851381e9
+#: ../../source/system/power.rst:345
 msgid "class PORT"
 msgstr "class PORT"
 
-#: ../../source/system/power.rst:249 f0b6ed5e2c09445ab29a0f6e68d7b760
+#: ../../source/system/power.rst:348
 msgid "Constants"
 msgstr "Constants"
 
-#: ../../source/system/power.rst:253 8390532caec34befaf77cdab0a13a1d4
+#: ../../source/system/power.rst:350
+msgid ""
+"Access these masks through ``M5.Power.PORT``. Physical port support "
+"depends on the controller. ``PORT.HAT`` and ``PORT.ALL`` are not exported"
+" by UiFlow2; do not use them as masks."
+msgstr "通过 ``M5.Power.PORT`` 访问这些掩码。物理端口支持取决于控制器。UiFlow2 未导出 ``PORT.HAT`` 和 ``PORT.ALL``；请勿将它们用作掩码。"
+
+#: ../../source/system/power.rst:356
 msgid "Port A."
 msgstr "A 口。"
 
-#: ../../source/system/power.rst:258 1396d41335a74792b02a8f52086395eb
+#: ../../source/system/power.rst:361
 msgid "Port B1."
 msgstr "B1 端口。"
 
-#: ../../source/system/power.rst:263 e895f9772aa24ab18227bab169c3ed66
+#: ../../source/system/power.rst:366
 msgid "Port B2."
 msgstr "B2 端口。"
 
-#: ../../source/system/power.rst:268 12f0b80ff23d4b2595ad1c69c91de430
+#: ../../source/system/power.rst:371
 msgid "Port C1."
 msgstr "C1 端口。"
 
-#: ../../source/system/power.rst:273 cafea2cb1228414095cb31d2a33d97ea
+#: ../../source/system/power.rst:376
 msgid "Port C2."
 msgstr "C2 端口。"
 
-#: ../../source/system/power.rst:278 f753a43766bc40d383506a966a8242ec
+#: ../../source/system/power.rst:381
 msgid "USB Port."
 msgstr "USB 端口。"
 
-#: ../../source/system/power.rst:283 1f71be0a8ede47b38968c3120a60b72a
-msgid "HAT Port."
-msgstr "HAT 端口。"
+#: ../../source/system/power.rst:386
+msgid "External RS485 power on M5PowerHub."
+msgstr "M5PowerHub 的外部 RS485 电源。"
 
-#: ../../source/system/power.rst:288 ebb76eeb119644fbada3830ceab70a39
-msgid "All Ports."
-msgstr "所有端口。"
+#: ../../source/system/power.rst:391
+msgid "External CAN power on M5PowerHub."
+msgstr "M5PowerHub 的外部 CAN 电源。"
+
+#: ../../source/system/power.rst:396
+msgid "External power port on supported controllers."
+msgstr "支持的控制器上的外部电源端口。"
+
+#: ../../source/system/power.rst:401
+msgid "Main power port on supported controllers."
+msgstr "支持的控制器上的主电源端口。"
 
 #~ msgid "Methods of the Power Class depend on ``M5.begin()`` |M5.begin.svg|."
 #~ msgstr ""
@@ -566,3 +753,27 @@ msgstr "所有端口。"
 
 #~ msgid "setVibration.svg"
 #~ msgstr ""
+
+#~ msgid ""
+#~ "``port`` is the port number, optional"
+#~ " values are available in :ref:`class "
+#~ "PORT`, only valid for M5Stack Station."
+#~ msgstr "``port`` 是端口号，可选值见 :ref:`class PORT`，仅对 M5Stack Station 有效。"
+
+#~ msgid "``wakeup``: Whether to wake up."
+#~ msgstr "``wakeup``：是否唤醒。"
+
+#~ msgid "``max_mA``: Range is 0-2000, in milliamps."
+#~ msgstr "``max_mA``：范围为 0-2000，单位为毫安。"
+
+#~ msgid "``max_mV``: Range is 4100-4600, in millivolts."
+#~ msgstr "``max_mV``：范围为 4100-4600，单位为毫伏。"
+
+#~ msgid "Get battery current. Unit is milliamps."
+#~ msgstr "获取电池电流。单位为毫安。"
+
+#~ msgid "HAT Port."
+#~ msgstr "HAT 端口。"
+
+#~ msgid "All Ports."
+#~ msgstr "所有端口。"
