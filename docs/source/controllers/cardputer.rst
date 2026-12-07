@@ -80,10 +80,20 @@ APP.LIST
 
 |applist.png|
 
-``FN`` + ``UP` and ``FN`` + ``DOWN`` key cycle through the available applications.
+``FN`` + ``UP`` and ``FN`` + ``DOWN`` cycle through the available applications.
 
 ``Enter`` key runs the application once.
 
 ``A`` key runs the application always.
 
 ``BtnA`` quits the application.
+
+
+********
+Keyboard
+********
+
+Use ``hardware.MatrixKeyboard`` to read the built-in keyboard. Call
+``tick()`` in each loop to scan the keys before reading. See
+:ref:`cardputer-adv-key-codes` for the key codes and modifier sequences on
+both models.

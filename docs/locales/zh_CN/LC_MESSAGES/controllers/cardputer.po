@@ -9,176 +9,182 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-03-11 15:31+0800\n"
+"POT-Creation-Date: 2026-12-07 10:46+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/controllers/cardputer.rst:3 f1113987195b48f29b7639f7bff08374
+#: ../../source/controllers/cardputer.rst:3
 msgid "Cardputer"
 msgstr "Cardputer"
 
-#: ../../en/refs/controllers.cardputer.ref:1 d360c70c2a6248ca90b570c5e46780cb
-#: f12b9952b80d46b89da5151e1f821a04
-msgid "applist.png"
-msgstr ""
-
-#: ../../en/refs/controllers.cardputer.ref:3 78cef3240fb74bbfbcfa955483a6b6f3
-#: 9710956069ec4f6bb5c7cd9aa42da245
-msgid "apprun.png"
-msgstr ""
-
-#: ../../en/refs/controllers.cardputer.ref:5 02d4acf6af874f948849343df14c8b2c
-#: 23896529a69f4e88aa93f72c3f657722
-msgid "develop.png"
-msgstr ""
-
-#: ../../en/refs/controllers.cardputer.ref:7 e4f837b9e8dc469ebee2e75ba706e6c3
-#: fad06a1049c54aa0ba6581aefa03e439
-msgid "launcher.png"
-msgstr ""
-
-#: ../../en/refs/controllers.cardputer.ref:9 4c6d42cacd734c33af0708fc02f06876
-#: f14874c3be974dad96d35da6b6e76eda
-msgid "setting.png"
-msgstr ""
-
-#: ../../en/refs/controllers.cardputer.ref:11 7aba8c031772463daba52a89a6b76e26
-#: 9fd84c970868444aa9f834845b814f54
-msgid "wlan.png"
-msgstr ""
-
-#: ../../en/refs/controllers.cardputer.ref:13 505ab397fab14242b5a10652fd68bb8d
-#: b6c6eba9ee9b49c9a1bb1608dbb6cd88
-msgid "general.png"
-msgstr ""
-
-#: ../../en/controllers/cardputer.rst:9 4702016564c44d2c9fb8f2e26c2b345c
+#: ../../source/controllers/cardputer.rst:10
 msgid "Startup UI"
 msgstr "启动界面"
 
-#: ../../en/controllers/cardputer.rst:12 5211d5892d65427db0d7262b7d30cd5c
+#: ../../source/controllers/cardputer.rst:13
 msgid "Launcher"
 msgstr "启动器"
 
-#: ../../en/controllers/cardputer.rst:14 dd030848b1ac40a8b3e812f68b06b7c0
+#: ../../source/controllers/cardputer.rst:15
 msgid "|launcher.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:16 ../../en/controllers/cardputer.rst:25
-#: 3adafdb375d14ccea755d542b0f9c2a3 f77b27a7167847c3849a71a4ceb2744d
+#: ../../source/refs/controllers.cardputer.ref:7
+msgid "launcher.png"
+msgstr ""
+
+#: ../../source/controllers/cardputer.rst:17
+#: ../../source/controllers/cardputer.rst:27
 msgid ""
 "``FN`` + ``LEFT`` and ``FN`` + ``RIGHT`` key cycle through the available "
 "applications."
 msgstr "``FN`` + ``左`` 和 ``FN`` + ``右`` 键循环浏览可用的应用程序。"
 
-#: ../../en/controllers/cardputer.rst:18 ../../en/controllers/cardputer.rst:27
-#: 9a5dcfffbd3d453a80a86aff3b87aacb a70c17fad0554a708d3342f4b7e6ba32
+#: ../../source/controllers/cardputer.rst:19
+#: ../../source/controllers/cardputer.rst:29
 msgid "``Enter`` launches the selected application."
 msgstr "``Enter`` 启动选定的应用程序。"
 
-#: ../../en/controllers/cardputer.rst:21 f885a26af46a411f84a2bc82199490e8
+#: ../../source/controllers/cardputer.rst:23
 msgid "Setting"
 msgstr "Setting"
 
-#: ../../en/controllers/cardputer.rst:23 1225882dc1094ea39cc3c25ef8501005
+#: ../../source/controllers/cardputer.rst:25
 msgid "|setting.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:29 ../../en/controllers/cardputer.rst:40
-#: ../../en/controllers/cardputer.rst:51 ../../en/controllers/cardputer.rst:58
-#: ../../en/controllers/cardputer.rst:69 ../../en/controllers/cardputer.rst:82
-#: 2a15d31aa3b349c28799b3e4ee0db31d 2ca6fe5785014fe7aa0864e51358ee59
-#: 3745384c7be94a8391715c31a8fac17f 64c3c9c5cb684029809ed40fb002cd8b
-#: bb554ad709cd4527b0a5d9063e6ac6d2 cdaeea95c50b42ad9dc79a9c19b27c27
+#: ../../source/refs/controllers.cardputer.ref:9
+msgid "setting.png"
+msgstr ""
+
+#: ../../source/controllers/cardputer.rst:31
+#: ../../source/controllers/cardputer.rst:43
+#: ../../source/controllers/cardputer.rst:55
+#: ../../source/controllers/cardputer.rst:63
+#: ../../source/controllers/cardputer.rst:75
+#: ../../source/controllers/cardputer.rst:89
 msgid "``BtnA`` quits the application."
 msgstr "``BtnA`` 退出应用程序。"
 
-#: ../../en/controllers/cardputer.rst:32 afdfc621634f41469be0b512c35b3dba
+#: ../../source/controllers/cardputer.rst:35
 msgid "WLAN"
 msgstr "WLAN"
 
-#: ../../en/controllers/cardputer.rst:34 f2284ff27f9f4d2caa96563e80fba56a
+#: ../../source/controllers/cardputer.rst:37
 msgid "|wlan.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:36 acabcf02d9964e66ae341d50b016d717
+#: ../../source/refs/controllers.cardputer.ref:11
+msgid "wlan.png"
+msgstr ""
+
+#: ../../source/controllers/cardputer.rst:39
 msgid ""
-"``FN`` + ``UP`` and ``FN`` + ``DOWN`` keys select the corresponding input"
-" box or button."
+"``FN`` + ``UP`` and ``FN`` + ``DOWN`` keys select the corresponding input "
+"box or button."
 msgstr "``FN`` + ``上`` 和 ``FN`` + ``下`` 键选择对应的输入框或者按键。"
 
-#: ../../en/controllers/cardputer.rst:38 c289e5ccd77f44168788899522245b20
+#: ../../source/controllers/cardputer.rst:41
 msgid "``Enter`` performs the corresponding action."
 msgstr "``Enter`` 执行相应的动作。"
 
-#: ../../en/controllers/cardputer.rst:43 e1eaddf2f3db4b46b5066bf348c92bc8
+#: ../../source/controllers/cardputer.rst:47
 msgid "Gerneral"
 msgstr "Gerneral"
 
-#: ../../en/controllers/cardputer.rst:45 efb87cdbbf31497a945c6c539c888070
+#: ../../source/controllers/cardputer.rst:49
 msgid "|general.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:47 7b5feafc3ba44be79dc91d285623ad66
+#: ../../source/refs/controllers.cardputer.ref:13
+msgid "general.png"
+msgstr ""
+
+#: ../../source/controllers/cardputer.rst:51
 msgid "The ``FN`` + ``UP`` and ``FN`` + ``DOWN`` keys select menus."
 msgstr "``FN`` + ``上`` 和 ``FN`` + ``下`` 键选择菜单。"
 
-#: ../../en/controllers/cardputer.rst:49 00673286e19447ba94ec03d5fcb2a827
+#: ../../source/controllers/cardputer.rst:53
 msgid "``Enter`` set."
 msgstr "``Enter`` 设置。"
 
-#: ../../en/controllers/cardputer.rst:54 e3b153684a714d6ab8f60398367b090f
+#: ../../source/controllers/cardputer.rst:59
 msgid "Develop"
 msgstr "开发"
 
-#: ../../en/controllers/cardputer.rst:56 59c36f70405e4fa484451ca1000b8411
+#: ../../source/controllers/cardputer.rst:61
 msgid "|develop.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:61 d9f4ec89752f4f4b8e3db87a762b33b3
+#: ../../source/refs/controllers.cardputer.ref:5
+msgid "develop.png"
+msgstr ""
+
+#: ../../source/controllers/cardputer.rst:67
 msgid "APP.RUN"
 msgstr "APP.RUN"
 
-#: ../../en/controllers/cardputer.rst:63 6a5e63b8e8a04560b19c75141798ccdc
+#: ../../source/controllers/cardputer.rst:69
 msgid "|apprun.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:65 ab596b474f7543898017137b037fd97a
+#: ../../source/refs/controllers.cardputer.ref:3
+msgid "apprun.png"
+msgstr ""
+
+#: ../../source/controllers/cardputer.rst:71
 msgid ""
 "``FN`` + ``LEFT`` and ``FN`` + ``RIGHT`` keys select the corresponding "
 "execution action."
 msgstr "``FN`` + ``左`` 和 ``FN`` + ``右`` 键选择对应的执行动作。"
 
-#: ../../en/controllers/cardputer.rst:67 8ba09673ccf14225b7efc100c6c9aa42
+#: ../../source/controllers/cardputer.rst:73
 msgid "``Enter`` runs main.py according to the corresponding action."
 msgstr "``Enter`` 按照对应的动作运行 main.py 。"
 
-#: ../../en/controllers/cardputer.rst:72 b93f72e5158a42969800b257b40e192f
+#: ../../source/controllers/cardputer.rst:79
 msgid "APP.LIST"
 msgstr "APP.LIST"
 
-#: ../../en/controllers/cardputer.rst:74 de199484371b412999644b4c4642bf07
+#: ../../source/controllers/cardputer.rst:81
 msgid "|applist.png|"
 msgstr ""
 
-#: ../../en/controllers/cardputer.rst:76 dd90d031d799437d8d6cc03f85d22fab
-msgid ""
-"``FN`` + ``UP` and ``FN`` + ``DOWN`` key cycle through the available "
-"applications."
-msgstr "``FN`` + ``上`` 和 ``FN`` + ``下`` 键在可用的应用程序之间循环。"
+#: ../../source/refs/controllers.cardputer.ref:1
+msgid "applist.png"
+msgstr ""
 
-#: ../../en/controllers/cardputer.rst:78 c5b07f02ea754f7da8df44f901c345c3
+#: ../../source/controllers/cardputer.rst:83
+msgid ""
+"``FN`` + ``UP`` and ``FN`` + ``DOWN`` cycle through the available "
+"applications."
+msgstr "按 ``FN`` + ``上`` 或 ``FN`` + ``下`` 可在应用程序之间循环切换。"
+
+#: ../../source/controllers/cardputer.rst:85
 msgid "``Enter`` key runs the application once."
 msgstr "``Enter`` 键运行应用程序一次。"
 
-#: ../../en/controllers/cardputer.rst:80 7e4be8c70c56463a827d9067dd859e9a
+#: ../../source/controllers/cardputer.rst:87
 msgid "``A`` key runs the application always."
 msgstr "``A`` 键始终运行应用程序。"
 
+#: ../../source/controllers/cardputer.rst:94
+msgid "Keyboard"
+msgstr "键盘"
+
+#: ../../source/controllers/cardputer.rst:96
+msgid ""
+"Use ``hardware.MatrixKeyboard`` to read the built-in keyboard. Call "
+"``tick()`` in each loop to scan the keys before reading. See :ref"
+":`cardputer-adv-key-codes` for the key codes and modifier sequences on "
+"both models."
+msgstr ""
+"使用 ``hardware.MatrixKeyboard`` 读取内置键盘。在每次循环中，先调用 ``tick()`` "
+"扫描键盘，再读取按键码。两款机型的按键码和组合键序列见 :ref:`cardputer-adv-key-codes`。"

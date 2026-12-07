@@ -196,28 +196,44 @@ Built-in Cardputer keyboards
 a ``Point2D`` argument. It returns a mapped integer character/special-key
 value; it is not a USB HID key reader or the no-argument queue API below.
 
-``hardware.MatrixKeyboard.get_key()`` reads the built-in keyboard on
-Cardputer or Cardputer Adv and returns an integer, or ``None`` when no key
-is queued. Printable values can be converted with ``chr(value)``. These
-values are not USB HID usage IDs. In the current implementation:
+``hardware.MatrixKeyboard.get_key()`` returns the next code in the queue. An
+empty queue returns ``None``. The integer ``0`` is a valid result. Check for
+``None`` before interpreting a code.
 
-* Cardputer: Enter is 13 (0x0D); Escape is 27, Backspace is 8, and the
-  Fn-arrow values are Left 180, Up 181, Down 182 and Right 183.
-* Cardputer Adv: Enter is 10 (0x0A), matching
-  ``CardKBKeyCode.KEYCODE_ENTER``; the Fn-arrow values are also 180--183.
+On both models, Enter is ``10`` (0x0A), matching
+``CardKBKeyCode.KEYCODE_ENTER``. Backspace is ``8`` and Space is ``32``. The
+codes for Esc, Left, Up, Down and Right are ``27``, ``180``, ``181``,
+``182`` and ``183``, respectively. Use these values with ``MatrixKeyboard``,
+independently of the USB HID constants.
 
-Check for ``None`` before numeric comparisons. For an Enter test intended
-to accept both built-in keyboards, compare with both character codes:
+On Cardputer, call ``tick()`` before reading. Tab returns ``9``. Holding
+``Ctrl`` has the same effect on printable characters as holding ``Shift``.
+``FN`` + ``Tab`` returns ``9``, while ``FN`` + ``Backspace`` queues nothing.
+
+On Cardputer Adv, Tab returns ``43`` (0x2B), so ``get_string()`` returns
+``"+"``. Pressing ``Ctrl`` queues ``128`` and leaves the next character
+unchanged. Pressing ``FN`` first queues ``0``. Hold it and press
+``Backspace`` or ``2`` to read ``127`` or ``50`` next.
+
+See :ref:`cardputer-adv-key-codes` for the full sequences. The following
+loop works on both models and prints every code, including ``0``. It prints
+``Enter`` for ``0x0A``.
 
 .. code-block:: python
 
-    key = kb.get_key()  # kb is an initialized hardware.MatrixKeyboard
-    if key is None:
-        pass
-    elif key in (0x0A, 0x0D):
-        print("Enter")
-    elif 0x20 <= key <= 0x7E:
-        print(chr(key))
+    import time
+    import M5
+    from hardware import MatrixKeyboard
+
+    M5.begin()
+    kb = MatrixKeyboard()
+
+    while True:
+        kb.tick()
+        key = kb.get_key()
+        if key is not None:
+            print("Enter" if key == 0x0A else key)
+        time.sleep_ms(20)
 
 The `LoRa1262 Cap <../cap/lora1262.html>`_ sender uses the Cardputer Adv character path,
 so ``from unit import KeyCode`` resolves to the CardKB constants. To

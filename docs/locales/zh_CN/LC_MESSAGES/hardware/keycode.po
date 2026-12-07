@@ -1,0 +1,562 @@
+# Chinese translations for UIFlow2 Programming Guide package.
+# Copyright (C) 2016 - 2026 M5Stack Technology Co., Ltd
+# This file is distributed under the same license as the UIFlow2 Programming Guide package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: UIFlow2 Programming Guide \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 10:46+0800\n"
+"PO-Revision-Date: 2026-12-07 10:46+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+
+#: ../../source/hardware/keycode.rst:2
+msgid "Keyboard key codes"
+msgstr "键盘按键码"
+
+#: ../../source/hardware/keycode.rst:4
+msgid "UiFlow2 contains two different classes named ``KeyCode``. Select the import for the keyboard API being used; their names and integer values are not interchangeable. No keyboard object is needed to read these constants."
+msgstr "UiFlow2 包含两个同名为 ``KeyCode`` 的类。请根据所用的键盘 API 选择导入；两者的名称和整数值不能互换。读取这些常量不需要键盘对象。"
+
+#: ../../source/hardware/keycode.rst:8
+msgid "``usb.device.hid.KeyCode``: USB HID usage IDs and modifier masks for sending reports to a USB host."
+msgstr "``usb.device.hid.KeyCode``：用于向 USB 主机发送报告的 USB HID 用途 ID 和修饰键掩码。"
+
+#: ../../source/hardware/keycode.rst:10
+msgid "``unit.cardkb.KeyCode`` (also exported as ``unit.KeyCode``): CardKB legacy character and special-key values, including ``KEYCODE_ENTER``."
+msgstr "``unit.cardkb.KeyCode`` （也导出为 ``unit.KeyCode`` ）：CardKB 旧版字符和特殊键值，包括 ``KEYCODE_ENTER``。"
+
+#: ../../source/hardware/keycode.rst:13
+msgid "For example, HID ``ENTER`` is 40 (0x28), CardKB ``KEYCODE_ENTER`` is 10 (0x0A), and the character ``\"(\"`` is also 40 in ASCII. Comparing a character code with a HID usage ID can therefore match an unrelated key."
+msgstr "例如，HID ``ENTER`` 为 40（0x28），CardKB ``KEYCODE_ENTER`` 为 10（0x0A），而字符 ``\"(\"`` 在 ASCII 中也是 40。因此，将字符码与 HID 用途 ID 比较可能匹配到无关按键。"
+
+#: ../../source/hardware/keycode.rst:18
+msgid "USB HID KeyCode"
+msgstr "USB HID KeyCode"
+
+#: ../../source/hardware/keycode.rst:22
+msgid "A constant namespace; use the class attributes without instantiating it. It is used by `USB device keyboard <../advanced/usb/device/keyboard.html>`_. Sending USB reports requires a controller and firmware with runtime USB device support; this list alone does not establish that a board supports USB HID."
+msgstr "一个常量命名空间；直接使用类属性，不要实例化。它供 `USB device keyboard <../advanced/usb/device/keyboard.html>`_ 使用。发送 USB 报告需要控制器以及支持运行时 USB 设备功能的固件；仅凭此列表不能说明某块板卡支持 USB HID。"
+
+#: ../../source/hardware/keycode.rst:34
+msgid "Use nonnegative usage IDs with ``keyboard.set_keys()`` and then call ``keyboard.send_report()``. Negative modifier values below are for ``keyboard.send_keys()``; with ``set_keys()``, set modifiers separately using ``keyboard.set_modifiers()``. A modifier mask is not an ordinary key-array entry."
+msgstr "将非负用途 ID 传给 ``keyboard.set_keys()``，然后调用 ``keyboard.send_report()``。下面的负值修饰键用于 ``keyboard.send_keys()``；使用 ``set_keys()`` 时，请通过 ``keyboard.set_modifiers()`` 单独设置修饰键。修饰键掩码不是普通的按键数组项。"
+
+#: ../../source/hardware/keycode.rst:40
+#: ../../source/hardware/keycode.rst:169
+msgid "The complete exported constant list is:"
+msgstr "导出的完整常量列表如下："
+
+#: ../../source/hardware/keycode.rst:42
+msgid "``A = 4`` (0x04)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:43
+msgid "``B = 5`` (0x05)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:44
+msgid "``C = 6`` (0x06)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:45
+msgid "``D = 7`` (0x07)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:46
+msgid "``E = 8`` (0x08)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:47
+msgid "``F = 9`` (0x09)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:48
+msgid "``G = 10`` (0x0A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:49
+msgid "``H = 11`` (0x0B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:50
+msgid "``I = 12`` (0x0C)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:51
+msgid "``J = 13`` (0x0D)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:52
+msgid "``K = 14`` (0x0E)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:53
+msgid "``L = 15`` (0x0F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:54
+msgid "``M = 16`` (0x10)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:55
+msgid "``N = 17`` (0x11)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:56
+msgid "``O = 18`` (0x12)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:57
+msgid "``P = 19`` (0x13)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:58
+msgid "``Q = 20`` (0x14)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:59
+msgid "``R = 21`` (0x15)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:60
+msgid "``S = 22`` (0x16)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:61
+msgid "``T = 23`` (0x17)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:62
+msgid "``U = 24`` (0x18)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:63
+msgid "``V = 25`` (0x19)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:64
+msgid "``W = 26`` (0x1A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:65
+msgid "``X = 27`` (0x1B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:66
+msgid "``Y = 28`` (0x1C)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:67
+msgid "``Z = 29`` (0x1D)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:68
+msgid "``N1 = 30`` (0x1E)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:69
+msgid "``N2 = 31`` (0x1F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:70
+msgid "``N3 = 32`` (0x20)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:71
+msgid "``N4 = 33`` (0x21)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:72
+msgid "``N5 = 34`` (0x22)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:73
+msgid "``N6 = 35`` (0x23)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:74
+msgid "``N7 = 36`` (0x24)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:75
+msgid "``N8 = 37`` (0x25)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:76
+msgid "``N9 = 38`` (0x26)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:77
+msgid "``N0 = 39`` (0x27)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:78
+msgid "``ENTER = 40`` (0x28)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:79
+msgid "``ESCAPE = 41`` (0x29)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:80
+msgid "``BACKSPACE = 42`` (0x2A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:81
+msgid "``TAB = 43`` (0x2B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:82
+msgid "``SPACE = 44`` (0x2C)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:83
+msgid "``MINUS = 45`` (0x2D)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:84
+msgid "``EQUAL = 46`` (0x2E)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:85
+msgid "``OPEN_BRACKET = 47`` (0x2F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:86
+msgid "``CLOSE_BRACKET = 48`` (0x30)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:87
+msgid "``BACKSLASH = 49`` (0x31)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:88
+msgid "``HASH = 50`` (0x32)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:89
+msgid "``SEMICOLON = 51`` (0x33)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:90
+msgid "``QUOTE = 52`` (0x34)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:91
+msgid "``GRAVE = 53`` (0x35)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:92
+msgid "``COMMA = 54`` (0x36)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:93
+msgid "``DOT = 55`` (0x37)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:94
+msgid "``SLASH = 56`` (0x38)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:95
+msgid "``CAPS_LOCK = 57`` (0x39)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:96
+msgid "``F1 = 58`` (0x3A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:97
+msgid "``F2 = 59`` (0x3B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:98
+msgid "``F3 = 60`` (0x3C)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:99
+msgid "``F4 = 61`` (0x3D)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:100
+msgid "``F5 = 62`` (0x3E)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:101
+msgid "``F6 = 63`` (0x3F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:102
+msgid "``F7 = 64`` (0x40)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:103
+msgid "``F8 = 65`` (0x41)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:104
+msgid "``F9 = 66`` (0x42)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:105
+msgid "``F10 = 67`` (0x43)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:106
+msgid "``F11 = 68`` (0x44)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:107
+msgid "``F12 = 69`` (0x45)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:108
+msgid "``PRINTSCREEN = 70`` (0x46)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:109
+msgid "``SCROLL_LOCK = 71`` (0x47)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:110
+msgid "``PAUSE = 72`` (0x48)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:111
+msgid "``INSERT = 73`` (0x49)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:112
+msgid "``HOME = 74`` (0x4A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:113
+msgid "``PAGEUP = 75`` (0x4B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:114
+msgid "``DELETE = 76`` (0x4C)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:115
+msgid "``END = 77`` (0x4D)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:116
+msgid "``PAGEDOWN = 78`` (0x4E)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:117
+msgid "``RIGHT = 79`` (0x4F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:118
+msgid "``LEFT = 80`` (0x50)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:119
+msgid "``DOWN = 81`` (0x51)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:120
+msgid "``UP = 82`` (0x52)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:121
+msgid "``KP_NUM_LOCK = 83`` (0x53)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:122
+msgid "``KP_DIVIDE = 84`` (0x54)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:123
+msgid "``KP_AT = 85`` (0x55)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:124
+msgid "``KP_MULTIPLY = 85`` (0x55)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:125
+msgid "``KP_MINUS = 86`` (0x56)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:126
+msgid "``KP_PLUS = 87`` (0x57)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:127
+msgid "``KP_ENTER = 88`` (0x58)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:128
+msgid "``KP_1 = 89`` (0x59)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:129
+msgid "``KP_2 = 90`` (0x5A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:130
+msgid "``KP_3 = 91`` (0x5B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:131
+msgid "``KP_4 = 92`` (0x5C)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:132
+msgid "``KP_5 = 93`` (0x5D)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:133
+msgid "``KP_6 = 94`` (0x5E)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:134
+msgid "``KP_7 = 95`` (0x5F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:135
+msgid "``KP_8 = 96`` (0x60)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:136
+msgid "``KP_9 = 97`` (0x61)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:137
+msgid "``KP_0 = 98`` (0x62)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:138
+msgid "``LEFT_CTRL = -1`` (-0x01)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:139
+msgid "``LEFT_SHIFT = -2`` (-0x02)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:140
+msgid "``LEFT_ALT = -4`` (-0x04)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:141
+msgid "``LEFT_UI = -8`` (-0x08)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:142
+msgid "``RIGHT_CTRL = -16`` (-0x10)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:143
+msgid "``RIGHT_SHIFT = -32`` (-0x20)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:144
+msgid "``RIGHT_ALT = -64`` (-0x40)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:145
+msgid "``RIGHT_UI = -128`` (-0x80)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:148
+msgid "``ESCAPE``, ``PAGEUP``, ``PAGEDOWN``, ``LEFT_UI`` and ``RIGHT_UI`` are the actual exported spellings. ``KP_AT`` and ``KP_MULTIPLY`` are aliases with the same value. Do not invent alternative names such as ``ESC`` or ``KEYCODE_ENTER`` in this namespace."
+msgstr "``ESCAPE``、``PAGEUP``、``PAGEDOWN``、``LEFT_UI`` 和 ``RIGHT_UI`` 是实际导出的拼写。``KP_AT`` 和 ``KP_MULTIPLY`` 是值相同的别名。不要在此命名空间中使用 ``ESC`` 或 ``KEYCODE_ENTER`` 等替代名称。"
+
+#: ../../source/hardware/keycode.rst:154
+msgid "CardKB KeyCode"
+msgstr "CardKB KeyCode"
+
+#: ../../source/hardware/keycode.rst:158
+msgid "A constant namespace also available through ``from unit import KeyCode``. These ``KEYCODE_*`` names exist in UiFlow2; they are not USB HID usage IDs. Use them for the character values returned by CardKB in I2C mode."
+msgstr "一个也可通过 ``from unit import KeyCode`` 使用的常量命名空间。这些 ``KEYCODE_*`` 名称存在于 UiFlow2 中；它们不是 USB HID 用途 ID。请将它们用于 CardKB 在 I2C 模式下返回的字符值。"
+
+#: ../../source/hardware/keycode.rst:171
+msgid "``KEYCODE_UNKNOWN = 0`` (0x00)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:172
+msgid "``KEYCODE_BACKSPACE = 8`` (0x08)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:173
+msgid "``KEYCODE_TAB = 9`` (0x09)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:174
+msgid "``KEYCODE_ENTER = 10`` (0x0A)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:175
+msgid "``KEYCODE_ESC = 27`` (0x1B)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:176
+msgid "``KEYCODE_SPACE = 32`` (0x20)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:177
+msgid "``KEYCODE_DEL = 127`` (0x7F)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:178
+msgid "``KEYCODE_LEFT = 180`` (0xB4)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:179
+msgid "``KEYCODE_UP = 181`` (0xB5)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:180
+msgid "``KEYCODE_DOWN = 182`` (0xB6)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:181
+msgid "``KEYCODE_RIGHT = 183`` (0xB7)"
+msgstr ""
+
+#: ../../source/hardware/keycode.rst:184
+msgid "The `CardKB Unit <../unit/cardkb.html>`_ I2C driver returns an integer or ``None`` when the queue is empty. Printable keys use character values, for example ``ord(\"a\") == 97``. UART and ESP-NOW ``get_key()`` return ``(key_id, key_state)`` tuples or ``None`` instead. The V2 report protocol uses HID usage IDs in those tuples and in ``get_report()``; the I2C driver converts V2 key presses to character values. Do not compare a tuple or an unconverted HID ID directly with a CardKB character constant."
+msgstr "`CardKB Unit <../unit/cardkb.html>`_ 的 I2C 驱动在队列为空时返回整数或 ``None``。可打印按键使用字符值，例如 ``ord(\"a\") == 97``。UART 和 ESP-NOW 的 ``get_key()`` 则返回 ``(key_id, key_state)`` 元组或 ``None``。V2 报告协议在这些元组和 ``get_report()`` 中使用 HID 用途 ID；I2C 驱动会把 V2 按键转换为字符值。不要将元组或未转换的 HID ID 直接与 CardKB 字符常量比较。"
+
+#: ../../source/hardware/keycode.rst:193
+msgid "Built-in Cardputer keyboards"
+msgstr "Cardputer 内置键盘"
+
+#: ../../source/hardware/keycode.rst:195
+msgid "``hardware.Keyboard.get_key(point)`` is a low-level key-map lookup requiring a ``Point2D`` argument. It returns a mapped integer character/special-key value; it is not a USB HID key reader or the no-argument queue API below."
+msgstr "``hardware.Keyboard.get_key(point)`` 是需要 ``Point2D`` 参数的低级键位映射查询。它返回映射后的整数（字符或特殊键值）；它不是 USB HID 按键读取器，也不是下文所述的无参数队列 API。"
+
+#: ../../source/hardware/keycode.rst:199
+msgid "``hardware.MatrixKeyboard.get_key()`` returns the next code in the queue. An empty queue returns ``None``. The integer ``0`` is a valid result. Check for ``None`` before interpreting a code."
+msgstr "``hardware.MatrixKeyboard.get_key()`` 返回队列中的下一个按键码。队列为空时返回 ``None``。整数 ``0`` 是有效的返回值，解析按键码前请先判断是否为 ``None``。"
+
+#: ../../source/hardware/keycode.rst:203
+msgid "On both models, Enter is ``10`` (0x0A), matching ``CardKBKeyCode.KEYCODE_ENTER``. Backspace is ``8`` and Space is ``32``. The codes for Esc, Left, Up, Down and Right are ``27``, ``180``, ``181``, ``182`` and ``183``, respectively. Use these values with ``MatrixKeyboard``, independently of the USB HID constants."
+msgstr "两款机型的 Enter 都是 ``10`` （0x0A），与 ``CardKBKeyCode.KEYCODE_ENTER`` 相同。Backspace 为 ``8``，空格为 ``32``。Esc、左、上、下、右的按键码依次为 ``27``、``180``、``181``、``182``、``183``。这些值用于 ``MatrixKeyboard``，与 USB HID 常量分属不同的编码体系。"
+
+#: ../../source/hardware/keycode.rst:209
+msgid "On Cardputer, call ``tick()`` before reading. Tab returns ``9``. Holding ``Ctrl`` has the same effect on printable characters as holding ``Shift``. ``FN`` + ``Tab`` returns ``9``, while ``FN`` + ``Backspace`` queues nothing."
+msgstr "在 Cardputer 上，读取前请调用 ``tick()``。Tab 返回 ``9``。对于可打印字符，按住 ``Ctrl`` 的效果与按住 ``Shift`` 相同。``FN`` + ``Tab`` 返回 ``9``，``FN`` + ``Backspace`` 不产生按键码。"
+
+#: ../../source/hardware/keycode.rst:213
+msgid "On Cardputer Adv, Tab returns ``43`` (0x2B), so ``get_string()`` returns ``\"+\"``. Pressing ``Ctrl`` queues ``128`` and leaves the next character unchanged. Pressing ``FN`` first queues ``0``. Hold it and press ``Backspace`` or ``2`` to read ``127`` or ``50`` next."
+msgstr "在 Cardputer Adv 上，Tab 返回 ``43`` （0x2B），因此 ``get_string()`` 返回 ``\"+\"``。按下 ``Ctrl`` 会产生 ``128``，随后按下的字符保持不变。先按下 ``FN`` 会读到 ``0``。按住它再按 ``Backspace`` 或 ``2``，接下来会分别读到 ``127`` 或 ``50``。"
+
+#: ../../source/hardware/keycode.rst:218
+msgid "See :ref:`cardputer-adv-key-codes` for the full sequences. The following loop works on both models and prints every code, including ``0``. It prints ``Enter`` for ``0x0A``."
+msgstr "完整的按键序列见 :ref:`cardputer-adv-key-codes`。以下循环适用于两款机型，可以打印包括 ``0`` 在内的按键码。读到 ``0x0A`` 时会打印 ``Enter``。"
+
+#: ../../source/hardware/keycode.rst:238
+msgid "The `LoRa1262 Cap <../cap/lora1262.html>`_ sender uses the Cardputer Adv character path, so ``from unit import KeyCode`` resolves to the CardKB constants. To send that character through USB, translate it to the corresponding HID usage ID or pass a supported character string to ``keyboard.input()``. Neither operation is a direct identity mapping of integer codes."
+msgstr "`LoRa1262 Cap <../cap/lora1262.html>`_ 的发送端使用 Cardputer Adv 字符路径，因此 ``from unit import KeyCode`` 解析为 CardKB 常量。要通过 USB 发送该字符，请将其转换为对应的 HID 用途 ID，或向 ``keyboard.input()`` 传入支持的字符串。这两种操作都不是整数值的直接恒等映射。"

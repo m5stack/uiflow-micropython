@@ -9,109 +9,648 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-06 00:00+0800\n"
+"POT-Creation-Date: 2026-12-07 11:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/controllers/cardputer-adv.rst
+#: ../../source/controllers/cardputer-adv.rst:3
+#: ../../source/controllers/cardputer-adv.rst:156
+#: ../../source/controllers/cardputer-adv.rst:207
+#: ../../source/refs/controllers.cardputer_adv.ref:0
 msgid "Cardputer Adv"
 msgstr "Cardputer Adv"
 
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Cardputer Adv provides a built-in I2C keyboard controller. In UiFlow2 MicroPython, use ``MatrixKeyboard`` as the high-level keyboard interface. It automatically selects the correct keyboard backend for Cardputer and Cardputer Adv."
-msgstr "Cardputer Adv 提供内置 I2C 键盘控制器。在 UiFlow2 MicroPython 中，使用 ``MatrixKeyboard`` 作为高级键盘接口。它会自动为 Cardputer 和 Cardputer Adv 选择正确的键盘后端。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "MicroPython Example"
-msgstr "MicroPython 示例"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "polling keyboard input"
-msgstr "轮询键盘输入"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "This example reads one key event at a time. ``get_key()`` and ``get_string()`` both consume a pending key event, so use one of them for each read."
-msgstr "该示例每次读取一个按键事件。``get_key()`` 和 ``get_string()`` 都会消耗一个待处理按键事件，因此每次读取时二者选择其一即可。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "callback keyboard input"
-msgstr "回调键盘输入"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "This example registers a callback and then reads the pending key code from the ``MatrixKeyboard`` instance."
-msgstr "该示例注册一个回调函数，然后从 ``MatrixKeyboard`` 实例读取待处理的按键码。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "**API**"
-msgstr "**API**"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "MatrixKeyboard"
-msgstr "MatrixKeyboard"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Create the built-in keyboard interface for the current host. On Cardputer Adv, the keyboard is connected through the internal I2C keyboard controller."
-msgstr "创建当前主机的内置键盘接口。在 Cardputer Adv 上，键盘通过内部 I2C 键盘控制器连接。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Return the next pressed key code, or ``None`` when no key event is pending."
-msgstr "返回下一个按下按键的按键码；没有待处理按键事件时返回 ``None``。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Printable keys return ASCII key codes. Use this method for non-printable keys and navigation keys."
-msgstr "可打印按键返回 ASCII 按键码。对于不可打印按键和导航按键，请使用此方法。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Return the next pressed key as a one-character string, or ``None`` when no key event is pending."
-msgstr "将下一个按下的按键作为单字符字符串返回；没有待处理按键事件时返回 ``None``。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "This method converts the value returned by ``get_key()`` with ``chr()``. Use ``get_key()`` instead when the key code is more useful than a string."
-msgstr "此方法会用 ``chr()`` 转换 ``get_key()`` 返回的值。当按键码比字符串更有用时，请改用 ``get_key()``。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Return ``True`` when at least one key event is waiting to be read."
-msgstr "当至少有一个按键事件等待读取时返回 ``True``。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Return ``True`` when the specified key code is currently pressed."
-msgstr "当指定按键码当前处于按下状态时返回 ``True``。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "On Cardputer Adv, ``FN`` + ````` reports ``ESC`` and can be checked with ``0x1B``."
-msgstr "在 Cardputer Adv 上，``FN`` + ````` 会报告 ``ESC``，可使用 ``0x1B`` 检测。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Register a callback for key press events."
-msgstr "注册按键按下事件的回调函数。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "The callback receives the active keyboard object as its only argument. For portable Cardputer and Cardputer Adv code, read the pending event from your ``MatrixKeyboard`` instance inside the callback."
-msgstr "回调函数会接收当前活动键盘对象作为唯一参数。为了让代码在 Cardputer 和 Cardputer Adv 上保持兼容，请在回调函数中从你的 ``MatrixKeyboard`` 实例读取待处理事件。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Update the scanned keyboard state."
-msgstr "更新扫描式键盘状态。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Cardputer Adv receives key events from the I2C keyboard controller, so this method is not required for polling on Cardputer Adv. It can remain in shared Cardputer/Cardputer Adv loops."
-msgstr "Cardputer Adv 从 I2C 键盘控制器接收按键事件，因此在 Cardputer Adv 上轮询时不需要调用此方法。它可以保留在 Cardputer/Cardputer Adv 共用的循环中。"
-
-#: ../../en/controllers/cardputer-adv.rst
-msgid "Release the keyboard resources and clear pending key events."
-msgstr "释放键盘资源并清除待处理按键事件。"
-
-#: ../../en/controllers/cardputer-adv.rst
+#: ../../source/controllers/cardputer-adv.rst:7
 msgid "Support the following products:"
 msgstr "支持以下产品："
 
-#: ../../en/controllers/cardputer-adv.rst
+#: ../../source/controllers/cardputer-adv.rst:9
 msgid "|Cardputer Adv|"
 msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:13
+msgid ""
+"Cardputer Adv provides a built-in I2C keyboard controller. In UiFlow2 "
+"MicroPython, use ``MatrixKeyboard`` as the high-level keyboard interface. It "
+"automatically selects the correct keyboard backend for Cardputer and "
+"Cardputer Adv."
+msgstr ""
+"Cardputer Adv 提供内置 I2C 键盘控制器。在 UiFlow2 MicroPython 中，使用 "
+"``MatrixKeyboard`` 作为高级键盘接口。它会自动为 Cardputer 和 Cardputer Adv 选"
+"择正确的键盘后端。"
+
+#: ../../source/controllers/cardputer-adv.rst:20
+msgid "MicroPython Example"
+msgstr "MicroPython 示例"
+
+#: ../../source/controllers/cardputer-adv.rst:23
+msgid "polling keyboard input"
+msgstr "轮询键盘输入"
+
+#: ../../source/controllers/cardputer-adv.rst:25
+msgid ""
+"Call ``kb.tick()`` in each loop to scan the Cardputer keyboard. On "
+"Cardputer Adv the I2C controller supplies key events automatically, so "
+"the same loop works on both models."
+msgstr ""
+"在每次循环中调用 ``kb.tick()`` 扫描 Cardputer 键盘。Cardputer Adv 通过 I2C "
+"控制器自动接收按键事件，因此两款机型都可以使用下面的循环。"
+
+#: ../../source/controllers/cardputer-adv.rst:29
+msgid ""
+"Use ``key is not None`` so the example also prints ``0``. Both "
+"``get_key()`` and ``get_string()`` consume one queued value per call."
+msgstr ""
+"用 ``key is not None`` 判断是否读到按键码，这样也能打印 ``0``。``get_key()`` 和 "
+"``get_string()`` 每次调用都会从队列中取走一个待读取的值。"
+
+#: ../../source/controllers/cardputer-adv.rst:49
+msgid "callback keyboard input"
+msgstr "回调键盘输入"
+
+#: ../../source/controllers/cardputer-adv.rst:51
+msgid ""
+"Read the queued codes from ``kb`` in the callback. Use ``repr()`` to make"
+" control characters visible. For example, pressing Enter prints ``10`` "
+"followed by the representation of a newline."
+msgstr ""
+"在回调中通过 ``kb`` 读取队列中的按键码。用 ``repr()`` 显示控制字符。例如，按下 Enter 时会打印 ``10`` "
+"和换行符的转义表示。"
+
+#: ../../source/controllers/cardputer-adv.rst:79
+msgid "Key codes"
+msgstr "按键码"
+
+#: ../../source/controllers/cardputer-adv.rst:81
+msgid ""
+"``MatrixKeyboard.get_key()`` returns the next integer in the queue, or "
+"``None`` if the queue is empty. These codes are distinct from USB HID "
+"usage IDs."
+msgstr ""
+"``MatrixKeyboard.get_key()`` 返回队列中的下一个整数，队列为空时返回 ``None``。这些按键码与 USB HID "
+"用途 ID 的含义不同。"
+
+#: ../../source/controllers/cardputer-adv.rst:85
+msgid ""
+"Cardputer scans the keyboard when you call ``tick()``. When the number of"
+" held keys changes, it can queue a key that is still down. For example, "
+"hold ``Ctrl``, press ``A``, then release ``Ctrl`` while holding ``A``. "
+"With a scan after each step, you read ``65`` (A) and then ``97`` (a)."
+msgstr ""
+"Cardputer 在调用 ``tick()`` 时扫描键盘。当按住的按键数量发生变化时，仍按住的键可能再次入队。例如，先按住 "
+"``Ctrl``，再按下 ``A``，保持 ``A`` 按下并松开 ``Ctrl``。每步都扫描一次，就会先读到大写 A 的按键码 "
+"``65``，再读到小写 a 的按键码 ``97``。"
+
+#: ../../source/controllers/cardputer-adv.rst:90
+msgid ""
+"Cardputer Adv queues each press, including modifier keys, and skips "
+"releases. The same sequence gives ``128`` for ``Ctrl`` and ``97`` for "
+"``A``. Releasing ``Ctrl`` adds no code."
+msgstr ""
+"Cardputer Adv 会将每次按下的按键码放入队列，包括修饰键。按上述顺序操作时，先读到 ``Ctrl`` 的 ``128``，再读到 "
+"``A`` 的 ``97``。松开 ``Ctrl`` 时没有新的按键码入队。"
+
+#: ../../source/controllers/cardputer-adv.rst:95
+msgid "Printable keys"
+msgstr "可打印按键"
+
+#: ../../source/controllers/cardputer-adv.rst:97
+msgid ""
+"The table shows the code for the printable key itself. On Cardputer Adv, "
+"pressing ``Shift`` first queues ``129`` before the code in the last "
+"column."
+msgstr ""
+"下表列出可打印按键本身的按键码。在 Cardputer Adv 上，先按下 ``Shift`` 会先读到 "
+"``129``，随后才是最后一列对应的字符码。"
+
+#: ../../source/controllers/cardputer-adv.rst:100
+msgid "Printable key codes"
+msgstr "可打印按键码"
+
+#: ../../source/controllers/cardputer-adv.rst:104
+msgid "Keys"
+msgstr "按键"
+
+#: ../../source/controllers/cardputer-adv.rst:105
+msgid "No modifier"
+msgstr "无修饰键"
+
+#: ../../source/controllers/cardputer-adv.rst:106
+msgid "With ``Shift``"
+msgstr "按住 ``Shift``"
+
+#: ../../source/controllers/cardputer-adv.rst:107
+msgid "``A``--``Z``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:108
+msgid "97--122 (0x61--0x7A)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:109
+msgid "65--90 (0x41--0x5A)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:110
+msgid "``1``--``9``, ``0``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:111
+msgid "49--57, 48 (0x31--0x39, 0x30)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:112
+msgid "``!`` ``@`` ``#`` ``$`` ``%`` ``^`` ``&`` ``*`` ``(`` ``)``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:113
+msgid ":literal:`\\``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:114
+msgid "96 (0x60)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:115
+msgid "126 (0x7E, ``~``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:116
+msgid "``-``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:117
+msgid "45 (0x2D)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:118
+msgid "95 (0x5F, ``_``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:119
+msgid "``=``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:120
+msgid "61 (0x3D)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:121
+msgid "43 (0x2B, ``+``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:122
+msgid "``[``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:123
+msgid "91 (0x5B)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:124
+msgid "123 (0x7B, ``{``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:125
+msgid "``]``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:126
+msgid "93 (0x5D)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:127
+msgid "125 (0x7D, ``}``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:128
+msgid "``\\``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:129
+msgid "92 (0x5C)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:130
+msgid "124 (0x7C, ``|``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:131
+msgid "``;``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:132
+msgid "59 (0x3B)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:133
+msgid "58 (0x3A, ``:``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:134
+msgid "``'``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:135
+msgid "39 (0x27)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:136
+msgid "34 (0x22, ``\"``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:137
+msgid "``,``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:138
+msgid "44 (0x2C)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:139
+msgid "60 (0x3C, ``<``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:140
+msgid "``.``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:141
+msgid "46 (0x2E)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:142
+msgid "62 (0x3E, ``>``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:143
+msgid "``/``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:144
+msgid "47 (0x2F)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:145
+msgid "63 (0x3F, ``?``)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:148
+msgid "Special keys and modifiers"
+msgstr "特殊按键与修饰键"
+
+#: ../../source/controllers/cardputer-adv.rst:150
+msgid "Special key codes"
+msgstr "特殊按键码"
+
+#: ../../source/controllers/cardputer-adv.rst:154
+msgid "Key"
+msgstr "按键"
+
+#: ../../source/controllers/cardputer-adv.rst:155
+#: ../../source/controllers/cardputer-adv.rst:206
+msgid "Cardputer"
+msgstr "Cardputer"
+
+#: ../../source/controllers/cardputer-adv.rst:157
+msgid "``Enter``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:158
+#: ../../source/controllers/cardputer-adv.rst:159
+msgid "10 (0x0A)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:160
+#: ../../source/controllers/cardputer-adv.rst:223
+msgid "``Backspace``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:161
+#: ../../source/controllers/cardputer-adv.rst:162
+msgid "8 (0x08)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:163
+msgid "``Space``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:164
+#: ../../source/controllers/cardputer-adv.rst:165
+msgid "32 (0x20)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:166
+#: ../../source/controllers/cardputer-adv.rst:226
+msgid "``Tab``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:167
+msgid "9 (0x09)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:168
+msgid "43 (0x2B)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:169
+msgid "``FN`` alone"
+msgstr "仅按 ``FN``"
+
+#: ../../source/controllers/cardputer-adv.rst:170
+#: ../../source/controllers/cardputer-adv.rst:173
+#: ../../source/controllers/cardputer-adv.rst:176
+#: ../../source/controllers/cardputer-adv.rst:179
+#: ../../source/controllers/cardputer-adv.rst:182
+#: ../../source/controllers/cardputer-adv.rst:224
+#: ../../source/controllers/cardputer-adv.rst:230
+#: ../../source/controllers/cardputer-adv.rst:233
+msgid "no event"
+msgstr "无事件"
+
+#: ../../source/controllers/cardputer-adv.rst:171
+msgid "0 (0x00)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:172
+msgid "``Shift`` alone"
+msgstr "仅按 ``Shift``"
+
+#: ../../source/controllers/cardputer-adv.rst:174
+msgid "129 (0x81)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:175
+msgid "``Ctrl`` alone"
+msgstr "仅按 ``Ctrl``"
+
+#: ../../source/controllers/cardputer-adv.rst:177
+msgid "128 (0x80)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:178
+msgid "``Opt`` alone"
+msgstr "仅按 ``Opt``"
+
+#: ../../source/controllers/cardputer-adv.rst:180
+msgid "254 (0xFE)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:181
+msgid "``Alt`` alone"
+msgstr "仅按 ``Alt``"
+
+#: ../../source/controllers/cardputer-adv.rst:183
+msgid "130 (0x82)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:185
+msgid ""
+"Use ``is_key_pressed()`` to check whether a key is held, even after "
+"reading its code. Both models accept ``0x80`` for Ctrl, ``0x81`` for "
+"Shift, ``0x82`` for Alt and ``0xFE`` for Opt."
+msgstr ""
+"读取按键码后，仍可用 ``is_key_pressed()`` 检查按键是否按住。两款机型都可以用 ``0x80`` 检测 "
+"Ctrl、``0x81`` 检测 Shift、``0x82`` 检测 Alt、``0xFE`` 检测 Opt。"
+
+#: ../../source/controllers/cardputer-adv.rst:189
+msgid ""
+"On Cardputer, ``is_key_pressed(0xFF)`` detects ``FN`` after a scan. On "
+"Cardputer Adv it returns ``False`` even while ``FN`` is held. Other "
+"combinations also queue ``0``, so this value alone cannot identify "
+"``FN``."
+msgstr ""
+"在 Cardputer 上，扫描后可用 ``is_key_pressed(0xFF)`` 检测 ``FN``。在 Cardputer Adv "
+"上，即使按住 ``FN``，这个调用也返回 ``False``。其他组合键也可能产生 ``0``，不能仅凭这个值识别 ``FN``。"
+
+#: ../../source/controllers/cardputer-adv.rst:194
+msgid "FN combinations"
+msgstr "FN 组合键"
+
+#: ../../source/controllers/cardputer-adv.rst:196
+msgid ""
+"Start with an empty queue. Hold ``FN``, then press the second key. On "
+"Cardputer, call ``tick()`` after each press. Arrows show the values "
+"returned by successive calls to ``get_key()``, including the initial "
+"``0`` for ``FN`` on Cardputer Adv."
+msgstr ""
+"从空队列开始，先按住 ``FN``，再按下第二个键。在 Cardputer 上，每次按下后都调用一次 ``tick()``。箭头表示连续调用 "
+"``get_key()`` 时读到的先后顺序，其中包括 Cardputer Adv 按下 ``FN`` 时产生的第一个 ``0``。"
+
+#: ../../source/controllers/cardputer-adv.rst:201
+msgid "Queued codes with FN"
+msgstr "按住 FN 时的按键码序列"
+
+#: ../../source/controllers/cardputer-adv.rst:205
+msgid "Second key"
+msgstr "第二个键"
+
+#: ../../source/controllers/cardputer-adv.rst:208
+msgid ":literal:`\\`` (Esc)"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:209
+msgid "27"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:210
+msgid "0 → 27"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:211
+msgid "``;`` (Up)"
+msgstr "``;`` （上）"
+
+#: ../../source/controllers/cardputer-adv.rst:212
+msgid "181"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:213
+msgid "0 → 181"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:214
+msgid "``,`` (Left)"
+msgstr "``,`` （左）"
+
+#: ../../source/controllers/cardputer-adv.rst:215
+msgid "180"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:216
+msgid "0 → 180"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:217
+msgid "``.`` (Down)"
+msgstr "``.`` （下）"
+
+#: ../../source/controllers/cardputer-adv.rst:218
+msgid "182"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:219
+msgid "0 → 182"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:220
+msgid "``/`` (Right)"
+msgstr "``/`` （右）"
+
+#: ../../source/controllers/cardputer-adv.rst:221
+msgid "183"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:222
+msgid "0 → 183"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:225
+msgid "0 → 127"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:227
+msgid "9"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:228
+#: ../../source/controllers/cardputer-adv.rst:234
+msgid "0 → 0"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:229
+msgid "``2``"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:231
+msgid "0 → 50"
+msgstr ""
+
+#: ../../source/controllers/cardputer-adv.rst:232
+msgid "Any other second key"
+msgstr "其他按键"
+
+#: ../../source/controllers/cardputer-adv.rst:237
+msgid "Modifier combinations"
+msgstr "修饰键组合"
+
+#: ../../source/controllers/cardputer-adv.rst:239
+msgid ""
+"On Cardputer, ``Ctrl`` acts like ``Shift`` on letters, digits and "
+"punctuation. For example, ``Ctrl`` + ``A`` gives ``65`` (A) and ``Ctrl`` "
+"+ ``1`` gives ``33`` (!). On Cardputer Adv, ``Ctrl`` queues ``128`` and "
+"leaves the next character unchanged. The same combinations give ``128 → "
+"97`` and ``128 → 49``."
+msgstr ""
+"在 Cardputer 上，``Ctrl`` 与 ``Shift`` 对字母、数字和标点的作用相同。例如，``Ctrl`` + ``A`` "
+"得到大写 A 的按键码 ``65``，``Ctrl`` + ``1`` 得到感叹号的按键码 ``33``。在 Cardputer Adv 上，按下"
+" ``Ctrl`` 会产生 ``128``，随后按下的字符保持不变。这两个组合分别得到 ``128 → 97`` 和 ``128 → 49``。"
+
+#: ../../source/controllers/cardputer-adv.rst:245
+msgid ""
+"``Opt`` and ``Alt`` leave the next character unchanged on both models. On"
+" Cardputer Adv, you also receive the modifier code first."
+msgstr "在两款机型上，``Opt`` 和 ``Alt`` 都不会改变随后按下的字符。在 Cardputer Adv 上，还会先读到修饰键本身的按键码。"
+
+#: ../../source/controllers/cardputer-adv.rst:250
+msgid "**API**"
+msgstr "**API**"
+
+#: ../../source/controllers/cardputer-adv.rst:253
+msgid "MatrixKeyboard"
+msgstr "MatrixKeyboard"
+
+#: ../../source/controllers/cardputer-adv.rst:257
+msgid ""
+"Create the built-in keyboard interface for the current host. On Cardputer "
+"Adv, the keyboard is connected through the internal I2C keyboard controller."
+msgstr ""
+"创建当前主机的内置键盘接口。在 Cardputer Adv 上，键盘通过内部 I2C 键盘控制器"
+"连接。"
+
+#: ../../source/controllers/cardputer-adv.rst:263
+msgid ""
+"Return the next queued code, including ``0``, or ``None`` if the queue is"
+" empty."
+msgstr "返回队列中的下一个按键码，可能为 ``0``。队列为空时返回 ``None``。"
+
+#: ../../source/controllers/cardputer-adv.rst:266
+msgid ""
+"Printable keys return ASCII key codes. Use this method for non-printable "
+"keys and navigation keys. See :ref:`cardputer-adv-key-codes` for the full "
+"key-code tables, including the values that differ between Cardputer and "
+"Cardputer Adv."
+msgstr ""
+"可打印按键返回 ASCII 按键码。对于不可打印按键和导航按键，请使用此方法。完整的"
+"按键码表（包括 Cardputer 与 Cardputer Adv 的差异值）见 :ref:`cardputer-adv-"
+"key-codes`。"
+
+#: ../../source/controllers/cardputer-adv.rst:274
+msgid ""
+"Return the next pressed key as a one-character string, or ``None`` when no "
+"key event is pending."
+msgstr ""
+"将下一个按下的按键作为单字符字符串返回；没有待处理按键事件时返回 ``None``。"
+
+#: ../../source/controllers/cardputer-adv.rst:277
+msgid ""
+"This method converts the value returned by ``get_key()`` with ``chr()``. Use "
+"``get_key()`` instead when the key code is more useful than a string. On "
+"Cardputer Adv, ``Tab`` returns ``\"+\"`` because its key code is 43."
+msgstr ""
+"此方法会用 ``chr()`` 转换 ``get_key()`` 返回的值。当按键码比字符串更有用时，"
+"请改用 ``get_key()``。在 Cardputer Adv 上，``Tab`` 的按键码为 43，因此返回 "
+"``\"+\"``。"
+
+#: ../../source/controllers/cardputer-adv.rst:284
+msgid "Return ``True`` when at least one key event is waiting to be read."
+msgstr "当至少有一个按键事件等待读取时返回 ``True``。"
+
+#: ../../source/controllers/cardputer-adv.rst:289
+msgid "Return ``True`` when the specified key code is currently pressed."
+msgstr "当指定按键码当前处于按下状态时返回 ``True``。"
+
+#: ../../source/controllers/cardputer-adv.rst:291
+msgid ""
+"On Cardputer Adv, ``is_key_pressed(0x1B)`` detects Esc while you hold "
+"both ``FN`` and the grave accent key (:literal:`\\``)."
+msgstr ""
+"在 Cardputer Adv 上，同时按住 ``FN`` "
+"和反引号键（:literal:`\\``）时，``is_key_pressed(0x1B)`` 会检测到 Esc。"
+
+#: ../../source/controllers/cardputer-adv.rst:297
+msgid "Register a callback to read queued key codes."
+msgstr "注册回调函数，用于读取队列中的按键码。"
+
+#: ../../source/controllers/cardputer-adv.rst:299
+msgid ""
+"The handler receives a ``MatrixKeyboard`` instance on Cardputer and a "
+"``KeyboardI2C`` instance on Cardputer Adv. To share a handler between "
+"models, read from the ``MatrixKeyboard`` instance you created."
+msgstr ""
+"回调参数在 Cardputer 上是 ``MatrixKeyboard`` 实例，在 Cardputer Adv 上是 "
+"``KeyboardI2C`` 实例。要让两款机型共用同一个回调函数，请从自己创建的 ``MatrixKeyboard`` 实例读取按键码。"
+
+#: ../../source/controllers/cardputer-adv.rst:306
+msgid "Update the scanned keyboard state."
+msgstr "更新扫描式键盘状态。"
+
+#: ../../source/controllers/cardputer-adv.rst:308
+msgid ""
+"Cardputer Adv receives key events from the I2C keyboard controller, so this "
+"method is not required for polling on Cardputer Adv. It can remain in shared "
+"Cardputer/Cardputer Adv loops."
+msgstr ""
+"Cardputer Adv 从 I2C 键盘控制器接收按键事件，因此在 Cardputer Adv 上轮询时不"
+"需要调用此方法。它可以保留在 Cardputer/Cardputer Adv 共用的循环中。"
+
+#: ../../source/controllers/cardputer-adv.rst:315
+msgid "Release the keyboard resources and clear pending key events."
+msgstr "释放键盘资源并清除待处理按键事件。"
