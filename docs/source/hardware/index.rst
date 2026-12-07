@@ -22,6 +22,7 @@ Hardware
     rotary.rst
     rtc.rst
     scd40.rst
+    sdcard.rst
     sen55.rst
     sht30.rst
     sht4x.rst

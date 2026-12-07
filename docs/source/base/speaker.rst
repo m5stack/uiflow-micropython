@@ -42,6 +42,11 @@ Below is the detailed support for Speaker on the host:
 
 |O|: Optional, It conflicts with some internal resource of the host.
 
+Before running either example, download
+:download:`66.wav <../../../examples/module/audio/66.wav>`. Save a copy
+as ``/flash/res/audio/66.wav`` on the board and another as ``/sd/66.wav``
+in the root directory of the microSD card. Insert the card before
+powering on the board.
 
 Micropython Example:
 
@@ -92,35 +97,10 @@ Constructors
     SpeakerBase class inherits M5.Speaker class, See :ref:`hardware.Speaker.Methods <hardware.Speaker.Methods>` for more details.
 
 
-class SDCard
-------------
+SDCard
+------
 
-Constructors
-------------
-
-.. class:: SDCard(slot=2, width=1, sck=None, miso=None, mosi=None, cs=None, freq=20000000)
-
-    Create an SDCard object.
-
-    :param int slot: The slot number of the SD card. Default is 2.
-    :param int width: width selects the bus width for the SD/MMC interface.
-    :param int sck: sck can be used to specify an SPI clock pin.
-    :param int miso: miso can be used to specify an SPI miso pin.
-    :param int mosi: mosi can be used to specify an SPI mosi pin.
-    :param int cs: cs can be used to specify an SPI chip select pin.
-    :param int freq: freq selects the SD/MMC interface frequency in Hz.
-
-    UIFLOW2:
-
-        |SDCard.png|
-
-    Micropython::
-
-        from hardware import sdcard
-
-        # atoms lite / atom martrix / atom echo: SPI2
-        sd = sdcard.SDCard(slot=3, width=1, sck=23, miso=33, mosi=19, cs=None, freq=20000000)
-
-        # atoms3 / atoms3 lite / atoms3r / atoms3r-cam / atoms3-ext: SPI2
-        sd = SDCard(slot=3, width=1, sck=7, miso=8, mosi=6, cs=None, freq=20000000)
-
+The examples mount the card using ``hardware.SDCard``, then play the
+WAV file from flash first and the copy on the card second. See
+:doc:`../hardware/sdcard` for the mounting function, interface selection
+and built-in microSD pin assignments.

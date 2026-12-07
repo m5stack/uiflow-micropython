@@ -22,17 +22,19 @@ def setup():
     base_tfcard = AtomicTFCardBase(slot=3, width=1, sck=7, miso=8, mosi=6, freq=1000000)
     os.chdir("/sd")
     print((str("Current dir:") + str((os.getcwd()))))
-    print((str("list /sd/dir: ") + str((os.listdir("/sd/")))))
-    if not ("sdcard_test" in os.listdir("/sd/")):  # noqa: E713
-        print("Try create 'sdcard_test' directory in /sd/")
+    print(str("Files in /sd/: ") + str(os.listdir("/sd/")))
+    if "sdcard_test" not in os.listdir("/sd/"):
+        print("Creating 'sdcard_test' in /sd/")
         os.mkdir("/sd/sdcard_test")
-    print((str("'sdcard_test' is directory?:") + str((os.stat("/sd/sdcard_test")[0] == 0x4000))))
-    print((str("'sdcard_test' is file?:") + str((os.stat("/sd/sdcard_test")[0] == 0x8000))))
-    print("Delay 1s to delete 'sdcard_test' directory")
-    time.sleep(1)
-    os.rmdir("/sd/sdcard_test")
-    if not ("sdcard_test" in os.listdir("/sd/")):  # noqa: E713
-        print("Directory 'sdcard_test' deleted successfully")
+        print(str("'sdcard_test' is a directory: ") + str(os.stat("/sd/sdcard_test")[0] == 0x4000))
+        print(str("'sdcard_test' is a file: ") + str(os.stat("/sd/sdcard_test")[0] == 0x8000))
+        print("Removing the new directory in 1 second")
+        time.sleep(1)
+        os.rmdir("/sd/sdcard_test")
+        if "sdcard_test" not in os.listdir("/sd/"):
+            print("Directory 'sdcard_test' deleted successfully")
+    else:
+        print("Skipping /sd/sdcard_test: the name is already in use")
 
 
 def loop():

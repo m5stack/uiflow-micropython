@@ -5,7 +5,8 @@ Atomic TFCard Base
 
 .. include:: ../refs/base.tfcard.ref
 
-This is the driver library for the Atomic TFCard Base, which is used to mount TFCard.
+``AtomicTFCardBase`` mounts a microSD card in the Atomic TFCard Base
+at ``/sd``.
 
 Support the following products:
 
@@ -20,9 +21,25 @@ UiFlow2 Example
 TFCard mount
 ^^^^^^^^^^^^^^^^^
 
-Open the |atoms3r_tfcard_example.m5f2| project in UiFlow2.
+To use the version shown here, download
+:download:`atoms3r_tfcard_example.m5f2 <../../../examples/base/tfcard/atoms3r_tfcard_example.m5f2>`
+and import it into UiFlow2.
 
-This example demonstrates how to read/create a directory using Atomic TFCard Base.
+The example lists ``/sd`` and checks for an entry named ``sdcard_test``.
+If a file or directory with that name already exists, the example
+prints a message and skips the test. Otherwise, it creates the
+directory, checks its type and removes the new empty directory after
+one second.
+
+.. warning::
+
+    Before running an older project, check that both the create and
+    remove blocks are inside the branch for a missing directory. An
+    older example may remove an existing empty ``/sd/sdcard_test``
+    directory.
+
+You can also open |atoms3r_tfcard_example.m5f2| in UiFlow2.
+The online project may differ from the download above.
 
 UiFlow2 Code Block:
 
@@ -30,8 +47,8 @@ UiFlow2 Code Block:
 
 Example output:
 
-    Files in the /sd directory.
-
+    The list of entries in ``/sd``, followed by the test results or a
+    message that the name is already in use.
 
 MicroPython Example
 -------------------
@@ -39,7 +56,11 @@ MicroPython Example
 TFCard mount
 ^^^^^^^^^^^^^^^^^^
 
-This example demonstrates how to read/create a directory using Atomic TFCard Base.
+The example lists ``/sd`` and checks for an entry named ``sdcard_test``.
+If a file or directory with that name already exists, the example
+prints a message and skips the test. Otherwise, it creates the
+directory, checks its type and removes the new empty directory after
+one second.
 
 MicroPython Code Block:
 
@@ -49,21 +70,21 @@ MicroPython Code Block:
 
 Example output:
 
-    Files in the /sd directory.
-
+    The list of entries in ``/sd``, followed by the test results or a
+    message that the name is already in use.
 
 **API**
 -------
 
-function AtomicTFCardBase
-^^^^^^^^^^^^^^^^^^^^^^^^^
+AtomicTFCardBase
+^^^^^^^^^^^^^^^^
 
 .. function:: AtomicTFCardBase(slot=1, width=1, cd=None, wp=None, sck=None, miso=None, mosi=None, cs=None, freq=20000000)
 
-    This function is only used to initialize and mount the SD card to
-    the /sd directory, and to try to unmount the existing SD card before
-    mounting it. Other file operations (such as reading/writing files,
-    creating directories, etc.) need to be performed by the os module.
+    This function is an alias of :func:`hardware.SDCard <SDCard>`.
+    It mounts the card and returns ``None``. Use ``open()`` to read and
+    write files and ``os`` for directory operations. See
+    :doc:`../hardware/sdcard` for pin selection and how to change cards.
 
     :param int slot: Which of the available interfaces to use. The default value is 1.
     :param int width: The bus width for the SD/MMC interface. The default value is 1.
@@ -81,11 +102,15 @@ function AtomicTFCardBase
 
         |init.png|
 
+    Mount a card on AtomS3R with the same SPI settings as the example
+    above.
+
     MicroPython Code Block:
 
         .. code-block:: python
 
             from base import AtomicTFCardBase
-            base_tfcard = AtomicTFCardBase(slot=3, width=1, sck=7, miso=8, mosi=6, freq=20000000)
+            import os
 
-    See :mod:`micropython:os` -- basic "operating system" for more details.
+            AtomicTFCardBase(slot=3, width=1, sck=7, miso=8, mosi=6, freq=1000000)
+            print(os.listdir("/sd"))

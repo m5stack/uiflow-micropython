@@ -1,0 +1,613 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016 - 2026 M5Stack Technology Co., Ltd
+# This file is distributed under the same license as the UIFlow2 Programming
+# Guide package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: UIFlow2 Programming Guide \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 11:00+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: ../../source/hardware/sdcard.rst:2
+msgid "SDCard"
+msgstr "SDCard"
+
+#: ../../source/hardware/sdcard.rst:6
+msgid ""
+"UiFlow2 does not automatically mount the built-in microSD card at boot. "
+"Mount the card at ``/sd`` before accessing it. This mount is separate "
+"from ``/flash/res``. Use ``open()`` to read and write files and :mod:`os "
+"<micropython:os>` to manage directories."
+msgstr ""
+"UiFlow2 启动时不会自动挂载内置卡槽中的 microSD 卡。请先将卡挂载到 ``/sd`` 再访问。该挂载点独立于 "
+"``/flash/res``。使用 ``open()`` 读写文件，使用 :mod:`os <micropython:os>` 管理目录。"
+
+#: ../../source/hardware/sdcard.rst:11
+msgid ""
+"``hardware.SDCard`` configures the interface, mounts the card and returns"
+" ``None``. It does not detect the board or choose its pins. For SDMMC "
+"connections that need custom ``cmd`` or ``data`` pins, use "
+":class:`machine.SDCard <micropython:machine.SDCard>` and mount the card "
+"yourself. The wrapper does not accept these two arguments."
+msgstr ""
+"``hardware.SDCard`` 配置接口、挂载卡片并返回 ``None``。该函数不会自动识别主机或选择引脚。若 SDMMC 需要自定义 "
+"``cmd`` 或 ``data`` 引脚，请使用 :class:`machine.SDCard "
+"<micropython:machine.SDCard>` 并自行挂载。封装函数不接受这两个参数。"
+
+#: ../../source/hardware/sdcard.rst:18
+msgid "Built-in microSD slots"
+msgstr "内置 microSD 卡槽"
+
+#: ../../source/hardware/sdcard.rst:20
+msgid ""
+"The pin numbers below are GPIO numbers. ``slot`` is the argument to pass "
+"to the driver. Use the table for your board's interface."
+msgstr "下表中的引脚编号均为 GPIO 编号，``slot`` 是传给驱动的参数。请根据主机使用的接口查表。"
+
+#: ../../source/hardware/sdcard.rst:23
+msgid "**SPI connections**"
+msgstr "**SPI 接线**"
+
+#: ../../source/hardware/sdcard.rst:29 ../../source/hardware/sdcard.rst:102
+msgid "Controller"
+msgstr "控制器"
+
+#: ../../source/hardware/sdcard.rst:30 ../../source/hardware/sdcard.rst:103
+msgid "``slot``"
+msgstr "``slot``"
+
+#: ../../source/hardware/sdcard.rst:31
+msgid "SCK"
+msgstr "SCK"
+
+#: ../../source/hardware/sdcard.rst:32
+msgid "MOSI"
+msgstr "MOSI"
+
+#: ../../source/hardware/sdcard.rst:33
+msgid "MISO"
+msgstr "MISO"
+
+#: ../../source/hardware/sdcard.rst:34
+msgid "CS"
+msgstr "CS"
+
+#: ../../source/hardware/sdcard.rst:35
+msgid "Basic / Gray / Fire"
+msgstr "Basic / Gray / Fire"
+
+#: ../../source/hardware/sdcard.rst:36 ../../source/hardware/sdcard.rst:42
+#: ../../source/hardware/sdcard.rst:48 ../../source/hardware/sdcard.rst:84
+#: ../../source/hardware/sdcard.rst:90
+msgid "2"
+msgstr "2"
+
+#: ../../source/hardware/sdcard.rst:37 ../../source/hardware/sdcard.rst:43
+msgid "18"
+msgstr "18"
+
+#: ../../source/hardware/sdcard.rst:38 ../../source/hardware/sdcard.rst:44
+msgid "23"
+msgstr "23"
+
+#: ../../source/hardware/sdcard.rst:39
+msgid "19"
+msgstr "19"
+
+#: ../../source/hardware/sdcard.rst:40 ../../source/hardware/sdcard.rst:46
+#: ../../source/hardware/sdcard.rst:52 ../../source/hardware/sdcard.rst:58
+#: ../../source/hardware/sdcard.rst:113 ../../source/hardware/sdcard.rst:140
+msgid "4"
+msgstr "4"
+
+#: ../../source/hardware/sdcard.rst:41
+msgid "Core2, Tough"
+msgstr "Core2、Tough"
+
+#: ../../source/hardware/sdcard.rst:45 ../../source/hardware/sdcard.rst:74
+msgid "38"
+msgstr "38"
+
+#: ../../source/hardware/sdcard.rst:47
+msgid "Paper"
+msgstr "Paper"
+
+#: ../../source/hardware/sdcard.rst:49 ../../source/hardware/sdcard.rst:69
+#: ../../source/hardware/sdcard.rst:124 ../../source/hardware/sdcard.rst:132
+msgid "14"
+msgstr "14"
+
+#: ../../source/hardware/sdcard.rst:50 ../../source/hardware/sdcard.rst:133
+#: ../../source/hardware/sdcard.rst:142
+msgid "12"
+msgstr "12"
+
+#: ../../source/hardware/sdcard.rst:51 ../../source/hardware/sdcard.rst:68
+#: ../../source/hardware/sdcard.rst:141
+msgid "13"
+msgstr "13"
+
+#: ../../source/hardware/sdcard.rst:53
+msgid "CoreS3, CoreS3-SE, StackChan"
+msgstr "CoreS3、CoreS3-SE、StackChan"
+
+#: ../../source/hardware/sdcard.rst:54 ../../source/hardware/sdcard.rst:60
+#: ../../source/hardware/sdcard.rst:66 ../../source/hardware/sdcard.rst:72
+#: ../../source/hardware/sdcard.rst:78
+msgid "3"
+msgstr "3"
+
+#: ../../source/hardware/sdcard.rst:55
+msgid "36"
+msgstr "36"
+
+#: ../../source/hardware/sdcard.rst:56
+msgid "37"
+msgstr "37"
+
+#: ../../source/hardware/sdcard.rst:57
+msgid "35"
+msgstr "35"
+
+#: ../../source/hardware/sdcard.rst:59
+msgid "StamPLC"
+msgstr "StamPLC"
+
+#: ../../source/hardware/sdcard.rst:61 ../../source/hardware/sdcard.rst:80
+#: ../../source/hardware/sdcard.rst:86
+msgid "7"
+msgstr "7"
+
+#: ../../source/hardware/sdcard.rst:62 ../../source/hardware/sdcard.rst:81
+#: ../../source/hardware/sdcard.rst:87 ../../source/hardware/sdcard.rst:146
+msgid "8"
+msgstr "8"
+
+#: ../../source/hardware/sdcard.rst:63 ../../source/hardware/sdcard.rst:85
+#: ../../source/hardware/sdcard.rst:145
+msgid "9"
+msgstr "9"
+
+#: ../../source/hardware/sdcard.rst:64 ../../source/hardware/sdcard.rst:79
+#: ../../source/hardware/sdcard.rst:88 ../../source/hardware/sdcard.rst:144
+msgid "10"
+msgstr "10"
+
+#: ../../source/hardware/sdcard.rst:65
+msgid "PaperColor"
+msgstr "PaperColor"
+
+#: ../../source/hardware/sdcard.rst:67
+msgid "15"
+msgstr "15"
+
+#: ../../source/hardware/sdcard.rst:70 ../../source/hardware/sdcard.rst:76
+msgid "47"
+msgstr "47"
+
+#: ../../source/hardware/sdcard.rst:71
+msgid "PaperS3, PaperDIY"
+msgstr "PaperS3、PaperDIY"
+
+#: ../../source/hardware/sdcard.rst:73 ../../source/hardware/sdcard.rst:116
+#: ../../source/hardware/sdcard.rst:125 ../../source/hardware/sdcard.rst:134
+msgid "39"
+msgstr "39"
+
+#: ../../source/hardware/sdcard.rst:75 ../../source/hardware/sdcard.rst:117
+#: ../../source/hardware/sdcard.rst:123
+msgid "40"
+msgstr "40"
+
+#: ../../source/hardware/sdcard.rst:77
+msgid "CoreP4X"
+msgstr "CoreP4X"
+
+#: ../../source/hardware/sdcard.rst:82
+msgid "50"
+msgstr "50"
+
+#: ../../source/hardware/sdcard.rst:83
+msgid "ToughC5"
+msgstr "ToughC5"
+
+#: ../../source/hardware/sdcard.rst:89
+msgid "CoreMatrix"
+msgstr "CoreMatrix"
+
+#: ../../source/hardware/sdcard.rst:91
+msgid "25"
+msgstr "25"
+
+#: ../../source/hardware/sdcard.rst:92
+msgid "27"
+msgstr "27"
+
+#: ../../source/hardware/sdcard.rst:93
+msgid "26"
+msgstr "26"
+
+#: ../../source/hardware/sdcard.rst:94
+msgid "28"
+msgstr "28"
+
+#: ../../source/hardware/sdcard.rst:96
+msgid "**SDMMC connections**"
+msgstr "**SDMMC 接线**"
+
+#: ../../source/hardware/sdcard.rst:104
+msgid "``width``"
+msgstr "``width``"
+
+#: ../../source/hardware/sdcard.rst:105
+msgid "CLK"
+msgstr "CLK"
+
+#: ../../source/hardware/sdcard.rst:106
+msgid "CMD"
+msgstr "CMD"
+
+#: ../../source/hardware/sdcard.rst:107
+msgid "D0"
+msgstr "D0"
+
+#: ../../source/hardware/sdcard.rst:108
+msgid "D1"
+msgstr "D1"
+
+#: ../../source/hardware/sdcard.rst:109
+msgid "D2"
+msgstr "D2"
+
+#: ../../source/hardware/sdcard.rst:110
+msgid "D3"
+msgstr "D3"
+
+#: ../../source/hardware/sdcard.rst:111
+msgid "Tab5, Tab5X"
+msgstr "Tab5、Tab5X"
+
+#: ../../source/hardware/sdcard.rst:112
+msgid "0"
+msgstr "0"
+
+#: ../../source/hardware/sdcard.rst:114
+msgid "43"
+msgstr "43"
+
+#: ../../source/hardware/sdcard.rst:115
+msgid "44"
+msgstr "44"
+
+#: ../../source/hardware/sdcard.rst:118
+msgid "41"
+msgstr "41"
+
+#: ../../source/hardware/sdcard.rst:119
+msgid "42"
+msgstr "42"
+
+#: ../../source/hardware/sdcard.rst:120
+msgid "Cardputer, Cardputer-Adv"
+msgstr "Cardputer、Cardputer-Adv"
+
+#: ../../source/hardware/sdcard.rst:121 ../../source/hardware/sdcard.rst:122
+#: ../../source/hardware/sdcard.rst:130 ../../source/hardware/sdcard.rst:131
+#: ../../source/hardware/sdcard.rst:139
+msgid "1"
+msgstr "1"
+
+#: ../../source/hardware/sdcard.rst:126 ../../source/hardware/sdcard.rst:127
+#: ../../source/hardware/sdcard.rst:128 ../../source/hardware/sdcard.rst:135
+#: ../../source/hardware/sdcard.rst:136 ../../source/hardware/sdcard.rst:137
+msgid "—"
+msgstr "—"
+
+#: ../../source/hardware/sdcard.rst:129
+msgid "Capsule"
+msgstr "Capsule"
+
+#: ../../source/hardware/sdcard.rst:138
+msgid "PaperMono"
+msgstr "PaperMono"
+
+#: ../../source/hardware/sdcard.rst:143
+msgid "11"
+msgstr "11"
+
+#: ../../source/hardware/sdcard.rst:148
+msgid ""
+"For SDMMC, pass the clock pin as ``sck``. List the data pins in order "
+"from D0, with exactly ``width`` entries. A dash marks a line unused in "
+"the mode shown. A 1-bit connection uses only D0. For example, pass "
+"``data=(39,)`` for Cardputer. For 4-bit mode, use ``data=(39, 40, 41, "
+"42)`` on Tab5 and Tab5X or ``data=(11, 10, 9, 8)`` on PaperMono. Do not "
+"pass SPI arguments ``miso``, ``mosi`` or ``cs`` in SDMMC mode."
+msgstr ""
+"配置 SDMMC 时，用 ``sck`` 指定时钟引脚。数据引脚从 D0 开始依次填写，数量必须与 ``width`` "
+"一致。表中的横线表示当前模式未使用该数据线。1 位模式只使用 D0，例如 Cardputer 传入 ``data=(39,)``。4 "
+"位模式下，Tab5 和 Tab5X 使用 ``data=(39, 40, 41, 42)``，PaperMono 使用 ``data=(11, "
+"10, 9, 8)``。SDMMC 模式下请勿传入 SPI 参数 ``miso``、``mosi`` 或 ``cs``。"
+
+#: ../../source/hardware/sdcard.rst:156
+msgid "Mounting a card"
+msgstr "挂载存储卡"
+
+#: ../../source/hardware/sdcard.rst:158
+msgid ""
+"Insert the card with the board powered off. Start with ``/sd`` unmounted "
+"and run only the example for your interface."
+msgstr "请在主机关机时插卡。运行示例前，确保 ``/sd`` 尚未挂载。只运行适用于当前接口的示例。"
+
+#: ../../source/hardware/sdcard.rst:161
+msgid "**SPI on CoreS3, CoreS3-SE or StackChan**"
+msgstr "**CoreS3、CoreS3-SE 或 StackChan 的 SPI 示例**"
+
+#: ../../source/hardware/sdcard.rst:171
+msgid ""
+"The directory listing confirms that the card is readable. The card stays "
+"mounted after this example."
+msgstr "列出目录内容可以确认卡片可读。此示例执行完毕后，卡片仍处于挂载状态。"
+
+#: ../../source/hardware/sdcard.rst:176
+msgid ""
+"On each call, ``hardware.SDCard`` tries to unmount ``/sd`` and then "
+"deinitialize the interface it previously created. If unmounting fails, it"
+" skips deinitialization. It prints any error from these two steps and "
+"still attempts a new mount. On the first call you may see ``[Errno 22] "
+"EINVAL`` because nothing was mounted. Check whether the new mount "
+"succeeded before using the card."
+msgstr ""
+"每次调用 ``hardware.SDCard`` 时，函数都会先尝试卸载 "
+"``/sd``，然后释放之前由它创建的接口。若卸载失败，就会跳过释放步骤。这两步中出现的异常会被打印，随后函数仍会尝试重新挂载。首次调用时，因尚未挂载卡片，可能会打印"
+" ``[Errno 22] EINVAL``。使用卡片前，请检查本次挂载是否成功。"
+
+#: ../../source/hardware/sdcard.rst:183
+msgid "**1-bit SDMMC on Cardputer or Cardputer-Adv**"
+msgstr "**Cardputer 或 Cardputer-Adv 的 1 位 SDMMC 示例**"
+
+#: ../../source/hardware/sdcard.rst:185
+msgid ""
+"Keep a reference to the card object. This example lists the root "
+"directory, unmounts the card and then releases the interface."
+msgstr "请保留对卡对象的引用。以下示例列出卡片根目录的内容，然后卸载卡片并释放接口。"
+
+#: ../../source/hardware/sdcard.rst:208
+msgid "Changing cards"
+msgstr "更换存储卡"
+
+#: ../../source/hardware/sdcard.rst:210
+msgid ""
+"Close all open files on the card and change to a directory outside "
+"``/sd``. If the card is still mounted, as in the SPI example, unmount it "
+"before removing it."
+msgstr "关闭卡片上所有已打开的文件，切换到 ``/sd`` 之外的目录。若卡片仍处于挂载状态（如上面的 SPI 示例），请先卸载再取出。"
+
+#: ../../source/hardware/sdcard.rst:221
+msgid ""
+"If unmounting fails, leave the card in place and resolve the error. After"
+" a successful unmount, power off the board, change the card, then mount "
+"the new card after startup."
+msgstr "如果卸载失败，请保留卡片并先解决错误。卸载成功后，关闭主机电源再换卡，重新开机后挂载新卡。"
+
+#: ../../source/hardware/sdcard.rst:226
+msgid "**API**"
+msgstr "**API**"
+
+#: ../../source/hardware/sdcard.rst:230
+msgid "Initialize the interface and mount the card at ``/sd``."
+msgstr "初始化接口并将卡片挂载到 ``/sd``。"
+
+#: ../../source/hardware/sdcard.rst:0
+msgid "Parameters"
+msgstr "参数"
+
+#: ../../source/hardware/sdcard.rst:232
+msgid ""
+"Select the interface. On ESP32-S3 and ESP32-P4, ``0`` and ``1`` select "
+"SDMMC. On ESP32, only ``1`` selects SDMMC. Use ``2`` or ``3`` for SPI. On"
+" ESP32-C5, ESP32-C6 and ESP32-C61 with SD card support, only ``2`` is "
+"available. The default is ``1``."
+msgstr ""
+"选择接口。ESP32-S3 和 ESP32-P4 上的 ``0`` 和 ``1`` 选择 SDMMC，ESP32 上只有 ``1`` 选择 "
+"SDMMC。SPI 使用 ``2`` 或 ``3``。对于启用了 SD 卡支持的 ESP32-C5、ESP32-C6 和 "
+"ESP32-C61，仅可使用 ``2``。默认值为 ``1``。"
+
+#: ../../source/hardware/sdcard.rst:236
+msgid ""
+"SDMMC bus width in bits. Use ``1`` (default) or ``4`` for the cards "
+"above. The driver accepts ``8`` only with ``slot=0``. SPI ignores this "
+"argument."
+msgstr ""
+"SDMMC 总线位宽。表中各主机按接线使用 ``1`` 或 ``4``，默认值为 ``1``。仅当 ``slot=0`` 时驱动才接受 "
+"``8``。SPI 模式忽略此参数。"
+
+#: ../../source/hardware/sdcard.rst:239
+msgid "The card-detect pin to use. The default value is None."
+msgstr "卡检测引脚。默认值为 None。"
+
+#: ../../source/hardware/sdcard.rst:240
+msgid "The write-protect pin to use. The default value is None."
+msgstr "写保护引脚。默认值为 None。"
+
+#: ../../source/hardware/sdcard.rst:241
+msgid ""
+"SPI clock pin, or the SDMMC clock pin on chips that support remapping. "
+"The default is ``None``."
+msgstr "SPI 时钟引脚。在支持引脚重映射的芯片上也可用于指定 SDMMC 时钟引脚。默认值为 ``None``。"
+
+#: ../../source/hardware/sdcard.rst:243
+msgid "The SPI miso pin. The default value is None."
+msgstr "SPI miso 引脚。默认值为 None。"
+
+#: ../../source/hardware/sdcard.rst:244
+msgid "The SPI mosi pin. The default value is None."
+msgstr "SPI mosi 引脚。默认值为 None。"
+
+#: ../../source/hardware/sdcard.rst:245
+msgid "The SPI chip-select pin. The default value is None."
+msgstr "SPI 片选引脚。默认值为 None。"
+
+#: ../../source/hardware/sdcard.rst:246
+msgid "The interface frequency in Hz. The default value is 20000000."
+msgstr "接口频率，单位为 Hz。默认值为 20000000。"
+
+#: ../../source/hardware/sdcard.rst:0
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../source/hardware/sdcard.rst:249
+msgid "None"
+msgstr "None"
+
+#: ../../source/hardware/sdcard.rst:0
+msgid "Raises"
+msgstr "异常"
+
+#: ../../source/hardware/sdcard.rst:251
+msgid ""
+"The slot is out of range for the chip, the pin arguments do not match the "
+"selected interface, or a required SPI pin is missing."
+msgstr ""
+"槽位超出芯片支持范围、引脚参数与所选接口不匹配，或缺少必需的 SPI 引脚。"
+
+#: ../../source/hardware/sdcard.rst:254
+msgid "The card cannot be initialized or mounted."
+msgstr "卡片无法初始化或挂载。"
+
+#: ../../source/hardware/sdcard.rst:256
+msgid "UiFlow2 Code Block:"
+msgstr "UiFlow2 代码块："
+
+#: ../../source/hardware/sdcard.rst:258
+msgid "|SDCard.png|"
+msgstr ""
+
+#: ../../source/refs/hardware.sdcard.ref:1
+msgid "SDCard.png"
+msgstr ""
+
+#~ msgid ""
+#~ "Tab5 and Tab5X use the 4-bit SDMMC bus. Besides the pins above, D1 is "
+#~ "GPIO40 and D2 is GPIO41; pass ``width=4``."
+#~ msgstr ""
+#~ "Tab5 和 Tab5X 使用 4 位 SDMMC 总线。除上表引脚外，D1 为 GPIO40，D2 为 "
+#~ "GPIO41；请传入 ``width=4``。"
+
+#~ msgid "PaperMono can use 4-bit SDMMC. D1 is GPIO10 and D2 is GPIO9."
+#~ msgstr "PaperMono 可使用 4 位 SDMMC。D1 为 GPIO10，D2 为 GPIO9。"
+
+#~ msgid ""
+#~ "The ESP32-C61 has no SDMMC host, so CoreMatrix uses its SD slot in SPI "
+#~ "mode even though the board description names the bus ``sdmmc``."
+#~ msgstr ""
+#~ "ESP32-C61 没有 SDMMC 主机，因此 CoreMatrix 的 SD 卡槽使用 SPI 模式，尽管板"
+#~ "卡描述将该总线标记为 ``sdmmc``。"
+
+#~ msgid ""
+#~ "Cardputer, Cardputer-Adv, Capsule and PaperMono route SDMMC to pins that "
+#~ "differ from the SoC defaults. Mount them with :class:`machine.SDCard "
+#~ "<micropython:machine.SDCard>` and pass ``cmd`` and ``data`` explicitly."
+#~ msgstr ""
+#~ "Cardputer、Cardputer-Adv、Capsule 和 PaperMono 的 SDMMC 引脚与 SoC 默认引"
+#~ "脚不同。请使用 :class:`machine.SDCard <micropython:machine.SDCard>` 挂载，"
+#~ "并显式传入 ``cmd`` 和 ``data``。"
+
+#~ msgid ""
+#~ "``base.AtomicTFCardBase`` is the same function, re-exported "
+#~ "from :mod:`hardware`; see :doc:`../base/tfcard` for the Atomic TFCard "
+#~ "Base hardware."
+#~ msgstr ""
+#~ "``base.AtomicTFCardBase`` 是同一函数，由 :mod:`hardware` 重新导出；Atomic "
+#~ "TFCard Base 硬件说明见 :doc:`../base/tfcard`。"
+
+#~ msgid ""
+#~ "The following table lists the built-in microSD wiring of UIFlow "
+#~ "controllers. Pin numbers follow the board descriptions in ``m5stack/"
+#~ "components/M5Unified/M5GFX/extras/board_spec``. Confirm them against your "
+#~ "board revision before reusing the signals for an external socket. Slot "
+#~ "values follow the host mapping used by ``machine.SDCard``; verify them on "
+#~ "hardware before relying on a specific configuration."
+#~ msgstr ""
+#~ "下表列出 UIFlow 控制器内置 microSD 卡槽的接线。引脚编号来自 ``m5stack/"
+#~ "components/M5Unified/M5GFX/extras/board_spec`` 中的板卡描述。将信号复用于"
+#~ "外部卡座前，请先对照实际板卡版本确认。``slot`` 值遵循 ``machine.SDCard`` "
+#~ "使用的主机映射；依赖特定配置前，请先在硬件上验证。"
+
+#~ msgid "SDMMC pin assignment"
+#~ msgstr "SDMMC 引脚分配"
+
+#~ msgid ""
+#~ "``machine.SDCard`` accepts ``cmd`` and ``data`` in addition to ``sck``:"
+#~ msgstr "``machine.SDCard`` 除 ``sck`` 外还接受 ``cmd`` 和 ``data``："
+
+#~ msgid "``sck`` is the card CLK signal."
+#~ msgstr "``sck`` 是卡片的 CLK 信号。"
+
+#~ msgid "``cmd`` is the card CMD signal."
+#~ msgstr "``cmd`` 是卡片的 CMD 信号。"
+
+#~ msgid ""
+#~ "``data`` is a list of D0 to D3 pins whose length must match ``width``."
+#~ msgstr "``data`` 是 D0 到 D3 的引脚列表，长度必须与 ``width`` 一致。"
+
+#~ msgid ""
+#~ "``hardware.SDCard`` does not forward these arguments, so use "
+#~ "``machine.SDCard`` when the board's SDMMC pins differ from the SoC "
+#~ "defaults."
+#~ msgstr ""
+#~ "``hardware.SDCard`` 不会转发这些参数，因此当板卡的 SDMMC 引脚与 SoC 默认引"
+#~ "脚不同时，请使用 ``machine.SDCard``。"
+
+#~ msgid "MicroPython Example"
+#~ msgstr "MicroPython 示例"
+
+#~ msgid "Mount a built-in card"
+#~ msgstr "挂载内置卡"
+
+#~ msgid "Tab5 and Tab5X use the default SDMMC pins in 4-bit mode:"
+#~ msgstr "Tab5 和 Tab5X 使用默认 SDMMC 引脚并工作在 4 位模式："
+
+#~ msgid "CoreS3, CoreS3-SE and StackChan use SPI:"
+#~ msgstr "CoreS3、CoreS3-SE 和 StackChan 使用 SPI："
+
+#~ msgid ""
+#~ "Cardputer and Cardputer-Adv connect the card to SDMMC on non-default "
+#~ "pins, so use ``machine.SDCard``:"
+#~ msgstr ""
+#~ "Cardputer 和 Cardputer-Adv 将卡片连接到非默认引脚的 SDMMC，因此请使用 "
+#~ "``machine.SDCard``："
+
+#~ msgid "Unmount and remount"
+#~ msgstr "卸载与重新挂载"
+
+#~ msgid ""
+#~ "``os.umount`` removes the mount point but keeps the card object. Always "
+#~ "unmount before removing the card, and call ``SDCard()`` again after "
+#~ "inserting a card to reinitialize the interface:"
+#~ msgstr ""
+#~ "``os.umount`` 会移除挂载点，但保留卡对象。取出卡片前应先卸载；重新插入卡片"
+#~ "后，应再次调用 ``SDCard()`` 以重新初始化接口："
+
+#~ msgid "Format a card"
+#~ msgstr "格式化卡片"
+
+#~ msgid ""
+#~ "``hardware.SDCard`` always mounts the card, so formatting requires "
+#~ "``machine.SDCard`` and ``os.VfsFat``. Formatting erases all data on the "
+#~ "card:"
+#~ msgstr ""
+#~ "``hardware.SDCard`` 总会挂载卡片，因此格式化需要使用 ``machine.SDCard`` "
+#~ "和 ``os.VfsFat``。格式化会擦除卡上的全部数据："

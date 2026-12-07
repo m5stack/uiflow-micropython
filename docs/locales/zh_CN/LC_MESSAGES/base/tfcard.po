@@ -9,171 +9,205 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-20 10:02+0800\n"
+"POT-Creation-Date: 2026-12-07 10:59+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/base/tfcard.rst:2 ../../en/refs/base.tfcard.ref
-#: 53e706bccbfb4d3e8bf4f932d7826b2b eae765a617a845cc85f7120d60949b75
+#: ../../source/base/tfcard.rst:2 ../../source/refs/base.tfcard.ref:0
 msgid "Atomic TFCard Base"
 msgstr "Atomic TFCard Base"
 
-#: ../../en/base/tfcard.rst:8 315ca7c8bc4840be8a14d40b6523756f
+#: ../../source/base/tfcard.rst:8
 msgid ""
-"This is the driver library for the Atomic TFCard Base, which is used to "
-"mount TFCard."
-msgstr "这是 Atomic TFCard Base 的驱动程序库，用于挂载TF卡。"
+"``AtomicTFCardBase`` mounts a microSD card in the Atomic TFCard Base at "
+"``/sd``."
+msgstr "``AtomicTFCardBase`` 将 Atomic TFCard Base 中的 microSD 卡挂载到 ``/sd``。"
 
-#: ../../en/base/tfcard.rst:10 3df6cc370d0c4564a4a21c7b051d104e
+#: ../../source/base/tfcard.rst:11
 msgid "Support the following products:"
 msgstr "支持以下产品："
 
-#: ../../en/base/tfcard.rst:13 bf49c52891e44f75bd5beb91e2a1cae8
+#: ../../source/base/tfcard.rst:14
 msgid "|Atom TFCard|"
 msgstr ""
 
-#: ../../en/refs/base.tfcard.ref 12e9de2f9c204f16bdc3d28b168e9c04
+#: ../../source/refs/base.tfcard.ref:0
 msgid "Atom TFCard"
 msgstr "Atom TFCard"
 
-#: ../../en/base/tfcard.rst:13 6fcf0d24183c4d3992e538f8ac2b172a
+#: ../../source/base/tfcard.rst:14
 msgid "|Atomic TFCard Base|"
 msgstr ""
 
-#: ../../en/base/tfcard.rst:18 26ac04b8ab8a4d8dbcd1b892ef921e0f
+#: ../../source/base/tfcard.rst:19
 msgid "UiFlow2 Example"
 msgstr "UIFLOW2 应用示例："
 
-#: ../../en/base/tfcard.rst:21 ../../en/base/tfcard.rst:40
-#: 86974b2090f94483b498583be026e8e6 eaa59298d6e742a9a2ce85642c740694
+#: ../../source/base/tfcard.rst:22 ../../source/base/tfcard.rst:57
 msgid "TFCard mount"
 msgstr "TFCard 挂载"
 
-#: ../../en/base/tfcard.rst:23 d173dc7fcd6242caab91a8bf42fa3f8b
-msgid "Open the |atoms3r_tfcard_example.m5f2| project in UiFlow2."
-msgstr "在UiFlow2 中打开 |atoms3r_tfcard_example.m5f2| 项目。"
-
-#: ../../en/base/tfcard.rst:25 ../../en/base/tfcard.rst:42
-#: 528bddcb47ec4b349968a512418f5a0c 587d76e1f74d4fb7a4c5ee2f06c061cc
+#: ../../source/base/tfcard.rst:24
 msgid ""
-"This example demonstrates how to read/create a directory using Atomic "
-"TFCard Base."
-msgstr "本示例演示如何使用 Atomic TFCard Base 读取/创建目录。"
+"To use the version shown here, download "
+":download:`atoms3r_tfcard_example.m5f2 "
+"<../../../examples/base/tfcard/atoms3r_tfcard_example.m5f2>` and import "
+"it into UiFlow2."
+msgstr ""
+"如需使用本页对应的版本，请下载 :download:`atoms3r_tfcard_example.m5f2 "
+"<../../../examples/base/tfcard/atoms3r_tfcard_example.m5f2>` 并导入 UiFlow2。"
 
-#: ../../en/base/tfcard.rst:27 ../../en/base/tfcard.rst:80
-#: 8cf893b763a44469990a875ab73c43a4 ea6b80daa04d4ddeb5e2a2084627262c
+#: ../../source/base/tfcard.rst:28 ../../source/base/tfcard.rst:59
+msgid ""
+"The example lists ``/sd`` and checks for an entry named ``sdcard_test``. "
+"If a file or directory with that name already exists, the example prints "
+"a message and skips the test. Otherwise, it creates the directory, checks"
+" its type and removes the new empty directory after one second."
+msgstr ""
+"示例列出 ``/sd`` 的内容，检查是否存在名为 ``sdcard_test`` "
+"的条目。如果已有同名文件或目录，示例会打印提示并跳过测试。否则，示例会创建目录、检查类型，并在一秒后删除本次新建的空目录。"
+
+#: ../../source/base/tfcard.rst:36
+msgid ""
+"Before running an older project, check that both the create and remove "
+"blocks are inside the branch for a missing directory. An older example "
+"may remove an existing empty ``/sd/sdcard_test`` directory."
+msgstr "运行旧版工程前，请确认创建和删除目录的积木都位于目录不存在的条件分支内。旧版示例可能会删除原有的空目录 ``/sd/sdcard_test``。"
+
+#: ../../source/base/tfcard.rst:41
+msgid ""
+"You can also open |atoms3r_tfcard_example.m5f2| in UiFlow2. The online "
+"project may differ from the download above."
+msgstr "也可以在 UiFlow2 中打开 |atoms3r_tfcard_example.m5f2|。在线工程可能与上方下载的版本不同。"
+
+#: ../../source/base/tfcard.rst:44 ../../source/base/tfcard.rst:101
 msgid "UiFlow2 Code Block:"
 msgstr "UiFlow2 代码块："
 
-#: ../../en/base/tfcard.rst:29 e8d262155bbf4cfb9e9474117d2581ad
+#: ../../source/base/tfcard.rst:46
 msgid "|example.png|"
 msgstr ""
 
-#: ../../en/refs/base.tfcard.ref:13 ccb3e3eaffc1457ba421d3a8ea46cded
+#: ../../source/refs/base.tfcard.ref:13
 msgid "example.png"
 msgstr ""
 
-#: ../../en/base/tfcard.rst:31 ../../en/base/tfcard.rst:50
-#: 17d34608e4a1415093ac666622731de4 e2efdd7dc8ee48f7a7bd53ef44c77b09
+#: ../../source/base/tfcard.rst:48 ../../source/base/tfcard.rst:71
 msgid "Example output:"
 msgstr "示例输出："
 
-#: ../../en/base/tfcard.rst:33 ../../en/base/tfcard.rst:52
-#: 1fe50c13ec1d49a5bae98e060894cd84 a8fd600917a74531bd099fcb115d2b30
-msgid "Files in the /sd directory."
-msgstr "/sd 目录下的文件。"
+#: ../../source/base/tfcard.rst:50 ../../source/base/tfcard.rst:73
+msgid ""
+"The list of entries in ``/sd``, followed by the test results or a message"
+" that the name is already in use."
+msgstr "先列出 ``/sd`` 中的条目，然后输出测试结果，或提示该名称已被占用。"
 
-#: ../../en/base/tfcard.rst:37 a89b210eee09404587e5704576c69488
+#: ../../source/base/tfcard.rst:54
 msgid "MicroPython Example"
 msgstr "MicroPython 应用示例："
 
-#: ../../en/base/tfcard.rst:44 ../../en/base/tfcard.rst:84
-#: 53214d60887f4e51859466470d9c7b5d 9320435d91b54526a7d527c80b94fb2f
+#: ../../source/base/tfcard.rst:65 ../../source/base/tfcard.rst:108
 msgid "MicroPython Code Block:"
 msgstr "MicroPython 代码块："
 
-#: ../../en/base/tfcard.rst:56 748bddc7df6c444ea0f4370328481104
+#: ../../source/base/tfcard.rst:77
 msgid "**API**"
 msgstr "API参考"
 
-#: ../../en/base/tfcard.rst:59 c6b1a4d3e78a4f4c9f9b182a8976423e
-msgid "function AtomicTFCardBase"
-msgstr "function AtomicTFCardBase"
+#: ../../source/base/tfcard.rst:80
+msgid "AtomicTFCardBase"
+msgstr "AtomicTFCardBase"
 
-#: ../../en/base/tfcard.rst:63 1c23c31b6e52411493f66f44d0a0ce93
+#: ../../source/base/tfcard.rst:84
 msgid ""
-"This function is only used to initialize and mount the SD card to the /sd"
-" directory, and to try to unmount the existing SD card before mounting "
-"it. Other file operations (such as reading/writing files, creating "
-"directories, etc.) need to be performed by the os module."
+"This function is an alias of :func:`hardware.SDCard <SDCard>`. It mounts "
+"the card and returns ``None``. Use ``open()`` to read and write files and"
+" ``os`` for directory operations. See :doc:`../hardware/sdcard` for pin "
+"selection and how to change cards."
 msgstr ""
-"该函数仅用于初始化并挂载 SD 卡到 /sd 目录下，同时在挂载前尝试卸载已有的 SD 卡。其他文件操作（如读写文件、创建目录等）需要通过 os "
-"模块来实现。"
+"此函数是 :func:`hardware.SDCard <SDCard>` 的别名。挂载成功后返回 ``None``。使用 ``open()`` "
+"读写文件，使用 ``os`` 操作目录。引脚选择和换卡步骤见 :doc:`../hardware/sdcard`。"
 
-#: ../../en/base/tfcard.rst 07af9d0299c94d5e800e2d173dde5651
+#: ../../source/base/tfcard.rst:0
 msgid "Parameters"
-msgstr ""
+msgstr "参数"
 
-#: ../../en/base/tfcard.rst:68 e57365d0e7c648dd9ebf5e4114c09329
+#: ../../source/base/tfcard.rst:89
 msgid "Which of the available interfaces to use. The default value is 1."
 msgstr "使用哪个可用接口。默认值为 1。"
 
-#: ../../en/base/tfcard.rst:69 7f8671f0edb14e3d86ac162ddd21e978
+#: ../../source/base/tfcard.rst:90
 msgid "The bus width for the SD/MMC interface. The default value is 1."
 msgstr "SD/MMC 接口的总线宽度。默认值为 1。"
 
-#: ../../en/base/tfcard.rst:70 ad7df43ca75b431aa8c8c950d2f2f44c
+#: ../../source/base/tfcard.rst:91
 msgid "The card-detect pin to use. The default value is None."
 msgstr "要使用的卡检测引脚。默认值为 None。"
 
-#: ../../en/base/tfcard.rst:71 7cf9949d365849e794393c4c6af121e3
+#: ../../source/base/tfcard.rst:92
 msgid "The write-protect pin to use. The default value is None."
 msgstr "要使用的写保护引脚。默认值为 None。"
 
-#: ../../en/base/tfcard.rst:72 783b69aa004c432aa2ebf85878e00a26
+#: ../../source/base/tfcard.rst:93
 msgid "The SPI clock pin to use. The default value is None."
 msgstr "要使用的 SPI 时钟引脚。默认值为 None。"
 
-#: ../../en/base/tfcard.rst:73 ca16fa63befd41fb9f0fbe313c0e4314
+#: ../../source/base/tfcard.rst:94
 msgid "The SPI miso pin to use. The default value is None."
 msgstr "要使用的 SPI miso 引脚。默认值为 None。"
 
-#: ../../en/base/tfcard.rst:74 99ab603b78024aceba13430a0a17b817
+#: ../../source/base/tfcard.rst:95
 msgid "The SPI mosi pin to use. The default value is None."
 msgstr "要使用的 SPI mosi 引脚。默认值为 None。"
 
-#: ../../en/base/tfcard.rst:75 8f3d00b4996e4edcba93d3b706c0009d
+#: ../../source/base/tfcard.rst:96
 msgid "The SPI chip select pin to use. The default value is None."
 msgstr "要使用的 SPI 芯片选择引脚。默认值为 None。"
 
-#: ../../en/base/tfcard.rst:76 36ed3823e19f421486ef2d4d750b360a
+#: ../../source/base/tfcard.rst:97
 msgid "The SD/MMC interface frequency in Hz. The default value is 20000000."
 msgstr "SD/MMC 接口频率（单位：Hz）。默认值为 20000000。"
 
-#: ../../en/base/tfcard.rst 13476fb53d0245c7bdf5f22b6a05c4ac
+#: ../../source/base/tfcard.rst:0
 msgid "Returns"
-msgstr ""
+msgstr "返回值"
 
-#: ../../en/base/tfcard.rst:78 aa69052037b74e4cbda196f027dc101b
+#: ../../source/base/tfcard.rst:99
 msgid "None"
-msgstr ""
+msgstr "None"
 
-#: ../../en/base/tfcard.rst:82 7620886067e841e1bdbf20db45f8ae6c
+#: ../../source/base/tfcard.rst:103
 msgid "|init.png|"
 msgstr ""
 
-#: ../../en/refs/base.tfcard.ref:11 82ff98f445ae4215836eae9704e458f6
+#: ../../source/refs/base.tfcard.ref:11
 msgid "init.png"
 msgstr ""
 
-#: ../../en/base/tfcard.rst:91 d8bcb83b58cb489c9b98d3e082ecbca6
-msgid "See :mod:`micropython:os` -- basic \"operating system\" for more details."
-msgstr "详情请参见 :mod:`micropython:os` -- 基本操作系统服务。"
+#: ../../source/base/tfcard.rst:105
+msgid "Mount a card on AtomS3R with the same SPI settings as the example above."
+msgstr "在 AtomS3R 上使用与上方示例相同的 SPI 配置挂载卡片。"
 
+#~ msgid ""
+#~ "See :mod:`micropython:os` -- basic \"operating system\" for more details."
+#~ msgstr "详情请参见 :mod:`micropython:os` -- 基本操作系统服务。"
+
+#~ msgid ""
+#~ "``base.AtomicTFCardBase`` is an alias of :func:`hardware.SDCard "
+#~ "<SDCard>`. Both names call the same function with the same defaults. "
+#~ "Built-in microSD slots and the complete interface description are "
+#~ "documented in :doc:`../hardware/sdcard`."
+#~ msgstr ""
+#~ "``base.AtomicTFCardBase`` 是 :func:`hardware.SDCard <SDCard>` 的别名，两个"
+#~ "名称调用同一函数且默认值相同。内置 microSD 卡槽和完整接口说明见 :doc:`../"
+#~ "hardware/sdcard`。"
+
+#~ msgid "function AtomicTFCardBase"
+#~ msgstr "function AtomicTFCardBase"
