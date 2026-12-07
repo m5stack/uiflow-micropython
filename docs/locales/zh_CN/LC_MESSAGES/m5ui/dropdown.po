@@ -9,719 +9,699 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 13:57+0800\n"
+"POT-Creation-Date: 2026-12-07 16:32+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/m5ui/dropdown.rst:4 ../../source/m5ui/dropdown.rst:58
-#: aef913fcb4b8402693de378b44ad00be c2119ffc463c4aceb2cf5d961b2a9352
+#: ../../source/m5ui/dropdown.rst:4 ../../source/m5ui/dropdown.rst:95
 msgid "M5Dropdown"
 msgstr "M5Dropdown"
 
-#: ../../source/m5ui/dropdown.rst:8 c6a60b5578174554a7803dfaafd9bc7d
+#: ../../source/m5ui/dropdown.rst:8
 msgid ""
-"M5Dropdown is a widget that can be used to create dropdown menus in the "
-"user interface. It allows users to select one option from a list of "
-"available options with a compact dropdown interface."
-msgstr "M5Dropdown是一个可以在用户界面中创建下拉菜单的控件。它允许用户通过紧凑的下拉界面从可用选项列表中选择一个选项。"
+"M5Dropdown is a widget that can be used to create dropdown menus in the user "
+"interface. It allows users to select one option from a list of available "
+"options with a compact dropdown interface."
+msgstr ""
+"M5Dropdown是一个可以在用户界面中创建下拉菜单的控件。它允许用户通过紧凑的下拉"
+"界面从可用选项列表中选择一个选项。"
 
-#: ../../source/m5ui/dropdown.rst:14 4e3d2436e4e94af5b7d5629744e7605e
+#: ../../source/m5ui/dropdown.rst:14
 msgid ""
 "**Available Fonts**: For ``m5ui`` widgets, use LVGL fonts such as "
 "``lv.font_montserrat_12``, ``14``, ``16``, ``18``, ``24``, ``40``, "
 "``44``, and ``48``. Some builds, such as Tab5, also include ``20``, "
-"``22``, ``30``, and ``36``. The Alibaba CJK fonts are ``M5.Lcd.FONTS`` "
-"fonts for ``M5.Lcd`` / ``M5.Widgets`` drawing."
+"``22``, ``30``, and ``36``. Check with ``hasattr(lv, "
+"\"font_montserrat_20\")`` before using an optional size in cross-board "
+"examples."
 msgstr ""
 "**可用字体**：``m5ui`` 组件使用 LVGL 字体，例如 ``lv.font_montserrat_12`` 以及字号为 "
 "``14``、``16``、``18``、``24``、``40``、``44``、``48`` 的同系列字体。部分固件（如 Tab5）还提供 "
-"``20``、``22``、``30``、``36`` 字号。Alibaba 中日韩字体属于 ``M5.Lcd.FONTS``，用于 "
-"``M5.Lcd`` / ``M5.Widgets`` 绘制。"
+"``20``、``22``、``30``、``36`` 字号。跨主机示例在使用可选字号前，应先通过 ``hasattr(lv, "
+"\"font_montserrat_20\")`` 检查。"
 
-#: ../../source/m5ui/dropdown.rst:17 81e583ac79ab42129a6180c451fd38e5
+#: ../../source/m5ui/dropdown.rst:20
+msgid ""
+"For 24 px text, set ``font`` to ``lv.AlibabaPuHuiTi_CN24`` for Simplified"
+" Chinese, ``lv.AlibabaSans_JP24`` for Japanese, or "
+"``lv.AlibabaSans_KR24`` for Korean. Check font availability first with a "
+"call such as ``hasattr(lv, \"AlibabaPuHuiTi_CN24\")``. ``M5.Lcd`` and "
+"``M5.Widgets`` use separate font objects from ``M5.Lcd.FONTS``."
+msgstr ""
+"要显示 24 px 的文字，请为 ``font`` 选择对应的 LVGL 字体。简体中文用 "
+"``lv.AlibabaPuHuiTi_CN24``，日文用 ``lv.AlibabaSans_JP24``，韩文用 "
+"``lv.AlibabaSans_KR24``。使用前请先检查固件是否提供所需字体，例如调用 ``hasattr(lv, "
+"\"AlibabaPuHuiTi_CN24\")``。``M5.Lcd`` 和 ``M5.Widgets`` 使用 "
+"``M5.Lcd.FONTS`` 中的另一组字体对象。"
+
+#: ../../source/m5ui/dropdown.rst:26
+msgid ""
+"The ``font`` argument sets the font of the selected text on the button. "
+"The popup list is a separate object. Apply the same font to the list "
+"returned by ``get_list()`` so the options also display correctly. Use "
+"Montserrat for ``lv.PART.INDICATOR`` because it includes the arrow "
+"symbols."
+msgstr ""
+"``font`` 参数设置下拉框按钮上已选文本的字体。展开后的选项列表是独立对象，请为 ``get_list()`` "
+"返回的列表设置相同的字体。箭头图标由 ``lv.PART.INDICATOR`` 绘制，请为它设置包含箭头字形的 Montserrat 字体。"
+
+#: ../../source/m5ui/dropdown.rst:54
 msgid "UiFlow2 Example"
 msgstr "UiFlow2 示例"
 
-#: ../../source/m5ui/dropdown.rst:20 ../../source/m5ui/dropdown.rst:39
-#: 0958b9ab28a34f428bcb92a6f2256c96 d16f9477f42d4f0ca755ca608714c259
+#: ../../source/m5ui/dropdown.rst:57 ../../source/m5ui/dropdown.rst:76
 msgid "Drop down in four directions"
 msgstr "四个方向的下拉菜单"
 
-#: ../../source/m5ui/dropdown.rst:22 198743431c90413689ca058ebe2f7005
+#: ../../source/m5ui/dropdown.rst:59
 msgid "Open the |cores3_dropdown_directions_example.m5f2| project in UiFlow2."
 msgstr "在UiFlow2中打开 |cores3_dropdown_directions_example.m5f2| 项目。"
 
-#: ../../source/m5ui/dropdown.rst:24 ../../source/m5ui/dropdown.rst:41
-#: 0fe0a03a4d724e7387f3bfc095b596f4 e562f29790ea4f138c4398dd3024aa57
+#: ../../source/m5ui/dropdown.rst:61 ../../source/m5ui/dropdown.rst:78
 msgid "This example creates a drop down, up, left and right menus."
 msgstr "此示例创建了向下、向上、向左和向右的下拉菜单。"
 
-#: ../../source/m5ui/dropdown.rst:26 ../../source/m5ui/dropdown.rst:71
-#: ../../source/m5ui/dropdown.rst:89 ../../source/m5ui/dropdown.rst:108
+#: ../../source/m5ui/dropdown.rst:63 ../../source/m5ui/dropdown.rst:108
 #: ../../source/m5ui/dropdown.rst:126 ../../source/m5ui/dropdown.rst:145
-#: ../../source/m5ui/dropdown.rst:163 ../../source/m5ui/dropdown.rst:181
-#: ../../source/m5ui/dropdown.rst:199 ../../source/m5ui/dropdown.rst:217
-#: ../../source/m5ui/dropdown.rst:235 ../../source/m5ui/dropdown.rst:253
-#: ../../source/m5ui/dropdown.rst:273 ../../source/m5ui/dropdown.rst:291
-#: ../../source/m5ui/dropdown.rst:309 ../../source/m5ui/dropdown.rst:327
-#: ../../source/m5ui/dropdown.rst:345 ../../source/m5ui/dropdown.rst:367
-#: ../../source/m5ui/dropdown.rst:386 ../../source/m5ui/dropdown.rst:406
-#: 21418d2188f34046bdf74b551e10e1a2 224ec15867294b29b3d2715700085511
-#: 23766e298cfb4d43a7757e3bb913661c 2f70fb2f02994f17a05ae09cced98381
-#: 4210e495c6264923b706122c7ceb8754 460f830095ec4b4fac82b8739ad4db2c
-#: 55edec3d035c488a81ad600051b6fe06 57bca64991a64cdcb0b9ef0b44b6a1f3
-#: 5dad5493141346d6ae0139714ee07f3e 6462bf8c8a05437d856e258c84ddd13a
-#: 68bfce18967f434f8b9515c2f5068953 7e4578381073404ead690dac37cb46bd
-#: 8bec52fa493643ca94762585e8ae9644 9feaa91a2dac453aa33e2c1f34d0bc76
-#: a25da98e1956493dbdeb81282a61669e ae412f39b0f346f492df85e705716ccb
-#: bd8d6d5d8a8f44778d6d8db135384598 c3fb666ced2c4a45bc0380ddf5faa676
-#: c7b7864d9d754fa8a0dd3aa7faf57d38 c8d616d30ed44ce786b41acb5a2a687d
-#: ca5fc397b2c24bde90a95659c8ae495b cf51e4364ee544078ade8e2fb111fc40
-#: d277fda5845f407e976181aeb6e46806 de03a16c1f8c47f3beaf9a4abf3b9658
-#: df7bddd5033141c9be0094e6f32325a4 e9276e259555480a8e5f91a4635b8cea
-#: f61e32a1dfe14601880575cd26397452 m5ui.dropdown.M5Dropdown.add_option:6
+#: ../../source/m5ui/dropdown.rst:163 ../../source/m5ui/dropdown.rst:182
+#: ../../source/m5ui/dropdown.rst:200 ../../source/m5ui/dropdown.rst:218
+#: ../../source/m5ui/dropdown.rst:236 ../../source/m5ui/dropdown.rst:254
+#: ../../source/m5ui/dropdown.rst:272 ../../source/m5ui/dropdown.rst:290
+#: ../../source/m5ui/dropdown.rst:310 ../../source/m5ui/dropdown.rst:328
+#: ../../source/m5ui/dropdown.rst:346 ../../source/m5ui/dropdown.rst:364
+#: ../../source/m5ui/dropdown.rst:382 ../../source/m5ui/dropdown.rst:404
+#: ../../source/m5ui/dropdown.rst:423 ../../source/m5ui/dropdown.rst:443
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:6
 #: m5ui.dropdown.M5Dropdown.clear_options:3
 #: m5ui.dropdown.M5Dropdown.get_selected_str:5
 #: m5ui.dropdown.M5Dropdown.set_dir:5 m5ui.dropdown.M5Dropdown.set_options:5
 #: m5ui.dropdown.M5Dropdown.set_size:6
-#: m5ui.dropdown.M5Dropdown.set_style_radius:6 of
+#: m5ui.dropdown.M5Dropdown.set_style_radius:6
 msgid "UiFlow2 Code Block:"
 msgstr "UiFlow2 代码块："
 
-#: ../../source/m5ui/dropdown.rst:28 c023aeae2dc44190a85fd0fbc782ac58
+#: ../../source/m5ui/dropdown.rst:65
 msgid "|cores3_dropdown_directions_example.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:1 f92f5bf202f143658ea4c4a4fa402e8c
+#: ../../source/refs/m5ui.dropdown.ref:1
 msgid "cores3_dropdown_directions_example.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:30 ../../source/m5ui/dropdown.rst:49
-#: 0bae3f27303c4ab59e9ffbfa35248c98 548cb52170244cf29832985ee030cfda
+#: ../../source/m5ui/dropdown.rst:67 ../../source/m5ui/dropdown.rst:86
 msgid "Example output:"
 msgstr "示例输出："
 
-#: ../../source/m5ui/dropdown.rst:32 ../../source/m5ui/dropdown.rst:51
-#: ../../source/m5ui/dropdown.rst:69 ../../source/m5ui/dropdown.rst:87
+#: ../../source/m5ui/dropdown.rst:69 ../../source/m5ui/dropdown.rst:88
 #: ../../source/m5ui/dropdown.rst:106 ../../source/m5ui/dropdown.rst:124
 #: ../../source/m5ui/dropdown.rst:143 ../../source/m5ui/dropdown.rst:161
-#: ../../source/m5ui/dropdown.rst:179 ../../source/m5ui/dropdown.rst:197
-#: ../../source/m5ui/dropdown.rst:233 ../../source/m5ui/dropdown.rst:271
-#: ../../source/m5ui/dropdown.rst:307 ../../source/m5ui/dropdown.rst:384
-#: ../../source/m5ui/dropdown.rst:404 0aca41568c9c4078881f9115595960bd
-#: 1be00f8587a24ba9a4afeebf4a4d6395 241f287cbb474042afbc0815908d192c
-#: 449c7dbfafa2441c97aead7cb8e5dc1b 538c81b5434e4127864a8f7495b0178b
-#: 5d836afc85ae46e2baca583548915416 78b75a42619d4030a98482dc66167a05
-#: 85d375648f394f05b2e72ead11a6d46f 8e1b5f4248244b13851c2f93354c387d
-#: a40ed34b81604c829f94144e0e39f794 a87220f8302b47b687bae43988600151
-#: cad0650d5ccf43bba27c3f8b9e994f50 de85b3d90027477f83691f6ae15b74e7
-#: e96a105acd3a434e9e78056448729238 e97f2ea5bcc143dc9c9553f135b89969
-#: f2c2a9da653646b09b1dd6c362d2ef9e m5ui.dropdown.M5Dropdown.set_style_radius:8
-#: of
+#: ../../source/m5ui/dropdown.rst:180 ../../source/m5ui/dropdown.rst:198
+#: ../../source/m5ui/dropdown.rst:216 ../../source/m5ui/dropdown.rst:234
+#: ../../source/m5ui/dropdown.rst:270 ../../source/m5ui/dropdown.rst:308
+#: ../../source/m5ui/dropdown.rst:344 ../../source/m5ui/dropdown.rst:421
+#: ../../source/m5ui/dropdown.rst:441
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_style_radius:8
 msgid "None"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:36 e63400e42a904265819994ba11472bfc
+#: ../../source/m5ui/dropdown.rst:73
 msgid "MicroPython Example"
 msgstr "MicroPython 示例"
 
-#: ../../source/m5ui/dropdown.rst:43 ../../source/m5ui/dropdown.rst:75
-#: ../../source/m5ui/dropdown.rst:93 ../../source/m5ui/dropdown.rst:112
+#: ../../source/m5ui/dropdown.rst:80 ../../source/m5ui/dropdown.rst:112
 #: ../../source/m5ui/dropdown.rst:130 ../../source/m5ui/dropdown.rst:149
-#: ../../source/m5ui/dropdown.rst:167 ../../source/m5ui/dropdown.rst:185
-#: ../../source/m5ui/dropdown.rst:203 ../../source/m5ui/dropdown.rst:221
-#: ../../source/m5ui/dropdown.rst:239 ../../source/m5ui/dropdown.rst:257
-#: ../../source/m5ui/dropdown.rst:277 ../../source/m5ui/dropdown.rst:295
-#: ../../source/m5ui/dropdown.rst:313 ../../source/m5ui/dropdown.rst:331
-#: ../../source/m5ui/dropdown.rst:349 ../../source/m5ui/dropdown.rst:371
-#: ../../source/m5ui/dropdown.rst:390 ../../source/m5ui/dropdown.rst:410
-#: 1773846860dd4277bc9e9ec5b4dbba47 1cc04651a7574020a3ced84cf857c114
-#: 1ea3549ee46f47f5a0fa142a051b0d25 22bb1eb3bf3d45a9992af3197ca2a513
-#: 2a67f755fcc44979960785658abf0958 39d7f4fabaf24630bf55971fc404c057
-#: 47f948d2181c482d96daabc4b49178f1 49771977c4204e6b91a703377a2e08a1
-#: 55a058dfaf744f288ffef4bf737b47e8 5cec435d53734076baf46bd9e41960d6
-#: 61067cff693c487094ced2deb382fa47 6330be4df67148768cbf4286d45a86c5
-#: 6882da18a0404e169e654e445003c437 6cf7706ed29f41cca7654d0c15e519bd
-#: 73c91b81a75a45588e69e146f49f1c7b 751aaffb72b241e591a7f9853b9b7d84
-#: 81f1ca77f3574ef696076c9b9e54c519 a02dc71459c0489baba72a76d086e174
-#: a0fdc3bd0cc840f98401d8147caeab42 bcbfdfa899c2457a97dfc9d71770971d
-#: c178ca51bcee407682742788468183b1 c881048f3d6442dd88dce5325d765036
-#: d5f1b3b5eebb454783402f2e1a96dc7b deb66dccf7494da4be8be97053dc2926
-#: e6791591a1fd482f8fd046c1a87db07d edb37712bb4641dfaf9a73ac3d74e75a
-#: f27d5eb0890d45229aeed4d958fef62c m5ui.dropdown.M5Dropdown.add_option:10
+#: ../../source/m5ui/dropdown.rst:167 ../../source/m5ui/dropdown.rst:186
+#: ../../source/m5ui/dropdown.rst:204 ../../source/m5ui/dropdown.rst:222
+#: ../../source/m5ui/dropdown.rst:240 ../../source/m5ui/dropdown.rst:258
+#: ../../source/m5ui/dropdown.rst:276 ../../source/m5ui/dropdown.rst:294
+#: ../../source/m5ui/dropdown.rst:314 ../../source/m5ui/dropdown.rst:332
+#: ../../source/m5ui/dropdown.rst:350 ../../source/m5ui/dropdown.rst:368
+#: ../../source/m5ui/dropdown.rst:386 ../../source/m5ui/dropdown.rst:408
+#: ../../source/m5ui/dropdown.rst:427 ../../source/m5ui/dropdown.rst:447
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:10
 #: m5ui.dropdown.M5Dropdown.clear_options:7
 #: m5ui.dropdown.M5Dropdown.get_selected_str:9
 #: m5ui.dropdown.M5Dropdown.set_dir:9 m5ui.dropdown.M5Dropdown.set_options:9
 #: m5ui.dropdown.M5Dropdown.set_size:10
-#: m5ui.dropdown.M5Dropdown.set_style_radius:10 of
+#: m5ui.dropdown.M5Dropdown.set_style_radius:10
 msgid "MicroPython Code Block:"
 msgstr "MicroPython 代码块："
 
-#: ../../source/m5ui/dropdown.rst:55 bea64174dfcb4cb098752d91acf62bb0
+#: ../../source/m5ui/dropdown.rst:92
 msgid "**API**"
 msgstr "API参考"
 
-#: 92512bec9f2e4eb493e1171e196616d6 m5ui.dropdown.M5Dropdown:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:1
 msgid "Bases: :py:class:`~lvgl.dropdown`"
 msgstr "继承自：:py:class:`~lvgl.dropdown`"
 
-#: 65ad12b7864d43c6af72f20eaa6fc9a1 m5ui.dropdown.M5Dropdown:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:1
 msgid "Create a dropdown object."
 msgstr "创建一个下拉菜单对象。"
 
-#: ../../source/m5ui/dropdown.rst 033657d8e8b040258ba78baa842247d5
-#: 1b5f7ddf68374e28ba1a7848362c4796 20c1cf7fd69d4c30be06b3a4d3c890f6
-#: 25a734f8c210422dbf87389986d208e1 25f276722581477998d26de64cd40355
-#: 3541785f3363472b9c5eefe5c68a447a 3818808340bc4d1dbecae7f537593c92
-#: 417843530d4e4652852dafabefd68b2c 4a1da2eaf7ae47049e2ae12465f19fb8
-#: 583df7c22ef74427a650813feb51aceb 5a60ba5d627d4506960247529a930507
-#: 6a50d18321a345088d9c4cab65fa91a8 72d908b43e46481591c4dce5ecf5da30
-#: 736695fbb59343ad921feb77afc7e8fc 849cd1f33da24b76b3c2181b11536a65
-#: 8cf32abad10741bdbf8e99dabaddb9a1 917e56a53c0948b3923d0303fe70a4c4
-#: ba7ef8825ed449149b24c50d78926ba7 bff1a99fbd3e4a46886e305c3ebfbf75
-#: cfa12eb6730c4b9ba107976d37cb695b m5ui.dropdown.M5Dropdown.add_option
-#: m5ui.dropdown.M5Dropdown.set_dir m5ui.dropdown.M5Dropdown.set_options
-#: m5ui.dropdown.M5Dropdown.set_size m5ui.dropdown.M5Dropdown.set_style_radius
-#: of
+#: ../../source/m5ui/dropdown.rst:0
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:0 m5ui.dropdown.M5Dropdown.set_dir:0
+#: m5ui.dropdown.M5Dropdown.set_options:0 m5ui.dropdown.M5Dropdown.set_size:0
+#: m5ui.dropdown.M5Dropdown.set_style_radius:0
 msgid "Parameters"
 msgstr "参数"
 
-#: 3698b89ca790483899f22732bc632f35 m5ui.dropdown.M5Dropdown:3 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:3
 msgid "The x position of the dropdown."
 msgstr "下拉菜单的X坐标位置。"
 
-#: f1e8e9cde2604c87b1c390d64dfa341a m5ui.dropdown.M5Dropdown:4 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:4
 msgid "The y position of the dropdown."
 msgstr "下拉菜单的Y坐标位置。"
 
-#: ../../source/m5ui/dropdown.rst:196 ../../source/m5ui/dropdown.rst:214
-#: 10fd44598a5b4cecb71b94d0b4cada69 488d2a329265454ea55bad2c6a9ae58c
-#: ba6e7ac9d6d74b659f9afd8fca984c5a eced6eae668b435c8e9850e16ff8508c
-#: m5ui.dropdown.M5Dropdown:5 m5ui.dropdown.M5Dropdown.set_size:3 of
+#: ../../source/m5ui/dropdown.rst:233 ../../source/m5ui/dropdown.rst:251
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:5 m5ui.dropdown.M5Dropdown.set_size:3
 msgid "The width of the dropdown."
 msgstr "下拉菜单的宽度。"
 
-#: 9073dfb47d88417a87291541c7fce9d4 m5ui.dropdown.M5Dropdown:6 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:6
 msgid "The height of the dropdown, default is `lv.SIZE_CONTENT`."
 msgstr "下拉菜单的高度，默认为 `lv.SIZE_CONTENT`。"
 
-#: 1228cd75b570434f8923db8fd9bfd237 bcf8f2e3372844ebb433d0255b675248
-#: m5ui.dropdown.M5Dropdown:7 m5ui.dropdown.M5Dropdown.set_options:3 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:7 m5ui.dropdown.M5Dropdown.set_options:3
 msgid "A list of options to display in the dropdown."
 msgstr "在下拉菜单中显示的选项列表。"
 
-#: 7cf03ec830964366acf8332ef7a8283a c56beefe4b634d089e1bdeba8e72d44b
-#: m5ui.dropdown.M5Dropdown:8 m5ui.dropdown.M5Dropdown.set_dir:3 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:8 m5ui.dropdown.M5Dropdown.set_dir:3
 msgid ""
 "The direction of the dropdown, can be `lv.DIR.LEFT`, `lv.DIR.RIGHT`, "
 "`lv.DIR.TOP`, or `lv.DIR.BOTTOM`."
-msgstr "下拉菜单的方向，可以是 `lv.DIR.LEFT`、`lv.DIR.RIGHT`、`lv.DIR.TOP` 或 `lv.DIR.BOTTOM`。"
+msgstr ""
+"下拉菜单的方向，可以是 `lv.DIR.LEFT`、`lv.DIR.RIGHT`、`lv.DIR.TOP` 或 "
+"`lv.DIR.BOTTOM`。"
 
-#: 836bf2b760634d2f91deb8460456e58a m5ui.dropdown.M5Dropdown:9 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:9
 msgid "Whether to highlight the selected option, default is `True`."
 msgstr "是否高亮显示选中的选项，默认为 `True`。"
 
-#: 1bac0e0c45f1422aa429b099e938e4ed m5ui.dropdown.M5Dropdown:10 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:10
 msgid ""
 "The font used for the text in the dropdown, default is "
 "`lv.font_montserrat_14`."
 msgstr "下拉菜单中文本使用的字体，默认为 `lv.font_montserrat_14`。"
 
-#: 5e3397e493a34ff19f5a43bb5ff6a53c m5ui.dropdown.M5Dropdown:11 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown:11
 msgid "The parent object for this dropdown, default is the active screen."
 msgstr "此下拉菜单的父对象，默认为当前活动屏幕。"
 
-#: ../../source/m5ui/dropdown.rst:65 ca4b5b89bdcd4a1089e6f6dbfe747c3a
+#: ../../source/m5ui/dropdown.rst:102
 msgid ""
-"Set a flag on the object. If ``value`` is True, the flag is added; if "
-"False, the flag is removed."
-msgstr "为对象设置标志。如果 ``value`` 为True，则添加标志；如果为False，则移除标志。"
+"Set a flag on the object. If ``value`` is True, the flag is added; if False, "
+"the flag is removed."
+msgstr ""
+"为对象设置标志。如果 ``value`` 为True，则添加标志；如果为False，则移除标志。"
 
-#: ../../source/m5ui/dropdown.rst:67 b373f3cfd0444205b1208fc3d67be116
+#: ../../source/m5ui/dropdown.rst:104
 msgid "The flag to set."
 msgstr "要设置的标志。"
 
-#: ../../source/m5ui/dropdown.rst:68 36e830fb6a324c65873c0bcfe01e42ef
+#: ../../source/m5ui/dropdown.rst:105
 msgid "If True, the flag is added; if False, the flag is removed."
 msgstr "如果为True，则添加标志；如果为False，则移除标志。"
 
-#: ../../source/m5ui/dropdown.rst 05438e89f5d242f68046a0c2eab30cca
-#: 07f99e1b038d423b8f0e8bf28b928e4d 13e844b5577748c391b0efe8306bc345
-#: 27ecebbb68774f358ce66716019fa5ba 2b5015d0143e413e8daa7a0391124cfd
-#: 4789944b810b4e44a49089ae44a7979c 4dce7d7829c846689a37a287a27d8d23
-#: 7ec4e3e1a5ce45f4b302e53ad27b9e4e 85db4d32f8694b428f55a3f8e7a8e21d
-#: 8b37174e2dab437a82338d9fc75a284d 8dde9876fc6d4473ab19adfba1deecf1
-#: 994a4fc06ea3424eb3a316623b3437a6 9faca7d6cd484cc185d59b9ff6880ce3
-#: b5229471542b4a07976c465e9cfb6e3f c3e650150ecc48209ce6bd504cd6322c
-#: c4fbd0ff56a74c98a834ebfea49dab57 cc7733fd32dd45fbb1b21c1f6ceca56c
-#: df305e45ca004c9fa05d18987b4b0d5e e411be6c8fdd45a686d7b088f898555f
-#: f5d0ebc20f314f2e9d7cbad928254601 fda3c521de7e4f9eb3e801190166f400
-#: m5ui.dropdown.M5Dropdown.get_selected_str of
+#: ../../source/m5ui/dropdown.rst:0
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.get_selected_str:0
 msgid "Returns"
 msgstr "返回值"
 
-#: ../../source/m5ui/dropdown.rst:73 0b80e4ca36cd4164af4a757c1010bc82
+#: ../../source/m5ui/dropdown.rst:110
 msgid "|set_flag.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:17 39a0032194b74ab9a355e33b94899f63
+#: ../../source/refs/m5ui.dropdown.ref:17
 msgid "set_flag.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:84 df8b0a92f2da47c5b601cc9d0aeca655
+#: ../../source/m5ui/dropdown.rst:121
 msgid ""
-"Toggle a flag on the object. If the flag is set, it is removed; if not "
-"set, it is added."
+"Toggle a flag on the object. If the flag is set, it is removed; if not set, "
+"it is added."
 msgstr "切换对象的标志。如果标志已设置，则将其移除；如果未设置，则将其添加。"
 
-#: ../../source/m5ui/dropdown.rst:86 4813f15cfbab4c97ad31cb815f09c440
+#: ../../source/m5ui/dropdown.rst:123
 msgid "The flag to toggle."
 msgstr "要切换的标志。"
 
-#: ../../source/m5ui/dropdown.rst:91 67c8ea39348947aaa7a4d24949e19a2b
+#: ../../source/m5ui/dropdown.rst:128
 msgid "|toggle_flag.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:28 f20382daa74c418fafba2c02c739f7d9
+#: ../../source/refs/m5ui.dropdown.ref:28
 msgid "toggle_flag.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:102 4c79bd1191f6453ead23b162b862fee5
+#: ../../source/m5ui/dropdown.rst:139
 msgid ""
-"Set the state of the dropdown. If ``value`` is True, the state is set; if"
-" False, the state is unset."
-msgstr "设置下拉菜单的状态。如果 ``value`` 为True，则设置状态；如果为False，则取消设置状态。"
+"Set the state of the dropdown. If ``value`` is True, the state is set; if "
+"False, the state is unset."
+msgstr ""
+"设置下拉菜单的状态。如果 ``value`` 为True，则设置状态；如果为False，则取消设"
+"置状态。"
 
-#: ../../source/m5ui/dropdown.rst:104 7902b4c1449a4dfa98d949779ef6097f
+#: ../../source/m5ui/dropdown.rst:141
 msgid "The state to set."
 msgstr "要设置的状态。"
 
-#: ../../source/m5ui/dropdown.rst:105 e7eca57caac94275958e63bd73c6762f
+#: ../../source/m5ui/dropdown.rst:142
 msgid "If True, the state is set; if False, the state is unset."
 msgstr "如果为True，则设置状态；如果为False，则取消设置状态。"
 
-#: ../../source/m5ui/dropdown.rst:110 e156e6703372401da1431257b2385ed9
+#: ../../source/m5ui/dropdown.rst:147
 msgid "|set_state.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:23 aba064e20e424ab3a25ceecb31f0be64
+#: ../../source/refs/m5ui.dropdown.ref:23
 msgid "set_state.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:121 69699bab0beb4162920fa322c590869a
+#: ../../source/m5ui/dropdown.rst:158
 msgid ""
-"Toggle the state of the dropdown. If the state is set, it is unset; if "
-"not set, it is set."
+"Toggle the state of the dropdown. If the state is set, it is unset; if not "
+"set, it is set."
 msgstr "切换下拉框的状态。如果状态已设置，则取消设置；如果未设置，则设置。"
 
-#: ../../source/m5ui/dropdown.rst:123 8742a5ba8ca44407baa6a69bb23f3407
+#: ../../source/m5ui/dropdown.rst:160
 msgid "The state to toggle."
 msgstr "要切换的状态。"
 
-#: ../../source/m5ui/dropdown.rst:128 82f0ba6edfe34001ac0ff68a384d4bba
+#: ../../source/m5ui/dropdown.rst:165
 msgid "|toggle_state.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:29 68e93b939ee243e4a3df4417736e29db
+#: ../../source/refs/m5ui.dropdown.ref:29
 msgid "toggle_state.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:139 28c65c96ab134400886059d6a214402a
+#: ../../source/m5ui/dropdown.rst:176
 msgid "Set the position of the dropdown."
 msgstr "设置下拉菜单的位置。"
 
-#: ../../source/m5ui/dropdown.rst:141 ../../source/m5ui/dropdown.rst:160
-#: 321a91659c3e4c9c83cd710b0563bcf0 52239871c53a45b5a7649a4e44b90fde
+#: ../../source/m5ui/dropdown.rst:178 ../../source/m5ui/dropdown.rst:197
 msgid "The x-coordinate of the dropdown."
 msgstr "下拉菜单的X坐标。"
 
-#: ../../source/m5ui/dropdown.rst:142 ../../source/m5ui/dropdown.rst:178
-#: 24af1029766e44218c92e5c31cb7ab17 770f9546ccda46189706a340e5babded
+#: ../../source/m5ui/dropdown.rst:179 ../../source/m5ui/dropdown.rst:215
 msgid "The y-coordinate of the dropdown."
 msgstr "下拉菜单的Y坐标。"
 
-#: ../../source/m5ui/dropdown.rst:147 4e5724a4c27f4a8d8c87c65de6a6a2eb
+#: ../../source/m5ui/dropdown.rst:184
 msgid "|set_pos.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:20 0553fa0bb5db42eb89fc5eba5afce093
+#: ../../source/refs/m5ui.dropdown.ref:20
 msgid "set_pos.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:158 973021533ecb439e97b699f11cdd639b
+#: ../../source/m5ui/dropdown.rst:195
 msgid "Set the x-coordinate of the dropdown."
 msgstr "设置下拉菜单的X坐标。"
 
-#: ../../source/m5ui/dropdown.rst:165 268da2efd8da4a0bb334460193b35ef5
+#: ../../source/m5ui/dropdown.rst:202
 msgid "|set_x.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:26 0ffecc71b71a49b1805d044eec448664
+#: ../../source/refs/m5ui.dropdown.ref:26
 msgid "set_x.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:176 bbadc108198a4d47a964baaec9b382b1
+#: ../../source/m5ui/dropdown.rst:213
 msgid "Set the y-coordinate of the dropdown."
 msgstr "设置下拉菜单的Y坐标。"
 
-#: ../../source/m5ui/dropdown.rst:183 0ee9397842134f48b510e9871fe00401
+#: ../../source/m5ui/dropdown.rst:220
 msgid "|set_y.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:27 496f898925874b18bcd313e0fc0d7e26
+#: ../../source/refs/m5ui.dropdown.ref:27
 msgid "set_y.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:194 362711a7f0434e58a7ba41a43e6c9305
+#: ../../source/m5ui/dropdown.rst:231
 msgid "Set the width of the dropdown."
 msgstr "设置下拉菜单的宽度。"
 
-#: ../../source/m5ui/dropdown.rst:201 7124a640f22045b9a6990cf7b7d031a7
+#: ../../source/m5ui/dropdown.rst:238
 msgid "|set_width.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:25 bde5321fa43d4d2e909fdfebca28e6de
+#: ../../source/refs/m5ui.dropdown.ref:25
 msgid "set_width.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:212 c51e6dd7f4d74d23abef3cd881786392
+#: ../../source/m5ui/dropdown.rst:249
 msgid "Get the width of the dropdown."
 msgstr "获取下拉菜单的宽度。"
 
-#: ../../source/m5ui/dropdown.rst 4a659863c98a4e8f8fcbe14fa5afd14c
-#: 5057c38b67f9420d83f06c4da4b6384f 588c04844b144d658614225eb09f04d0
-#: 5a512ec55fa04ae6bd01ec75a86639e1 68f3d8241d9444a385967427686c1cfe
-#: 73db2925459047d38b9f617c57f35c4c 81a2af3dbadb4f74a006989d882f7ff8
-#: 867e79fb01784387a62df6725a05ae28 b5b41105a5574487aa6329e45d29359c
-#: bc5280a27cbd49b79eeba376808e1750 d8fe95e48af4420680655235fe32cb12
-#: e25681fb346241eebd6c0f97964d164a e3c3d34533c94d5781a06cf914c887f6
-#: m5ui.dropdown.M5Dropdown.add_option m5ui.dropdown.M5Dropdown.clear_options
-#: m5ui.dropdown.M5Dropdown.get_selected_str m5ui.dropdown.M5Dropdown.set_dir
-#: m5ui.dropdown.M5Dropdown.set_size m5ui.dropdown.M5Dropdown.set_style_radius
-#: of
+#: ../../source/m5ui/dropdown.rst:0
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:0
+#: m5ui.dropdown.M5Dropdown.clear_options:0
+#: m5ui.dropdown.M5Dropdown.get_selected_str:0
+#: m5ui.dropdown.M5Dropdown.set_dir:0 m5ui.dropdown.M5Dropdown.set_size:0
+#: m5ui.dropdown.M5Dropdown.set_style_radius:0
 msgid "Return type"
 msgstr "返回类型"
 
-#: ../../source/m5ui/dropdown.rst:219 ffb2340fa4a343d38cb6cfb86ea1b8a1
+#: ../../source/m5ui/dropdown.rst:256
 msgid "|get_width.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:14 88ebc1d1050b49208695c732cb44aee9
+#: ../../source/refs/m5ui.dropdown.ref:14
 msgid "get_width.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:230 2b55976d71a94ef89af5a3f0604a437f
+#: ../../source/m5ui/dropdown.rst:267
 msgid "Set the height of the dropdown."
 msgstr "设置下拉菜单的高度。"
 
-#: ../../source/m5ui/dropdown.rst:232 ../../source/m5ui/dropdown.rst:250
-#: 33cdc9907ec04026b7447560768b49c0 50553a4e90ba4185ae3dff281451b2f4
-#: 7b558652634549cd8845a7c8c1e8fcdf m5ui.dropdown.M5Dropdown.set_size:4 of
+#: ../../source/m5ui/dropdown.rst:269 ../../source/m5ui/dropdown.rst:287
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_size:4
 msgid "The height of the dropdown."
 msgstr "下拉菜单的高度。"
 
-#: ../../source/m5ui/dropdown.rst:237 cfbf077cdc1d4a3eb961750cc774e29a
+#: ../../source/m5ui/dropdown.rst:274
 msgid "|set_height.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:18 d21aa7fa9d4749b3b73e8a869b0c8039
+#: ../../source/refs/m5ui.dropdown.ref:18
 msgid "set_height.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:248 9e201d4db91f43bda444eae733e7de75
+#: ../../source/m5ui/dropdown.rst:285
 msgid "Get the height of the dropdown."
 msgstr "获取下拉菜单的高度。"
 
-#: ../../source/m5ui/dropdown.rst:255 7da99a619809439fb934a45add5a9957
+#: ../../source/m5ui/dropdown.rst:292
 msgid "|get_height.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:7 f9b4afefe2ae4e8a924cc9ee920ae3b8
+#: ../../source/refs/m5ui.dropdown.ref:7
 msgid "get_height.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:265 724137a6a24f470494ce2a638a898355
+#: ../../source/m5ui/dropdown.rst:302
 msgid "Align the dropdown to another object."
 msgstr "将下拉菜单对齐到另一个对象。"
 
-#: ../../source/m5ui/dropdown.rst:267 a2cb7ebc4c6c42c892ce247c7c175ed3
+#: ../../source/m5ui/dropdown.rst:304
 msgid "The object to align to."
 msgstr "要对齐到的对象。"
 
-#: ../../source/m5ui/dropdown.rst:268 44f930f35d934eb38fd1d25a1b2b9821
+#: ../../source/m5ui/dropdown.rst:305
 msgid "The alignment type."
 msgstr "对齐类型。"
 
-#: ../../source/m5ui/dropdown.rst:269 8a91a45a88b44159860f0188da586bf3
+#: ../../source/m5ui/dropdown.rst:306
 msgid "The x-offset from the aligned object."
 msgstr "相对于对齐对象的X偏移量。"
 
-#: ../../source/m5ui/dropdown.rst:270 e5aaac06b91a4bb3a027fd9e21c98b81
+#: ../../source/m5ui/dropdown.rst:307
 msgid "The y-offset from the aligned object."
 msgstr "相对于对齐对象的Y偏移量。"
 
-#: ../../source/m5ui/dropdown.rst:275 7a77af3214b0406b83a39bc697ad03ef
+#: ../../source/m5ui/dropdown.rst:312
 msgid "|align_to.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:4 27e14c78612b4610aff1a28192a83e3f
+#: ../../source/refs/m5ui.dropdown.ref:4
 msgid "align_to.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:286 6cd854f9b77e4afbb668166c2d9bb312
+#: ../../source/m5ui/dropdown.rst:323
 msgid "Get the index of the currently selected option."
 msgstr "获取当前选中选项的索引。"
 
-#: ../../source/m5ui/dropdown.rst:288 02d319106c0646a382b69b60ff2f037a
+#: ../../source/m5ui/dropdown.rst:325
 msgid "The index of the selected option."
 msgstr "选中选项的索引。"
 
-#: ../../source/m5ui/dropdown.rst:293 9bbc952908e24af48417cc9cc1efe92c
+#: ../../source/m5ui/dropdown.rst:330
 msgid "|get_selected.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:11 a84bdea263cc4e0da4d46f5d2f79e95a
+#: ../../source/refs/m5ui.dropdown.ref:11
 msgid "get_selected.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:304 30452d6a04924be4afb659be1a7f9a19
+#: ../../source/m5ui/dropdown.rst:341
 msgid "Enable or disable highlighting of the selected option."
 msgstr "启用或禁用选中选项的高亮显示。"
 
-#: ../../source/m5ui/dropdown.rst:306 12bab88fcb6e49c198f861ebd84458be
+#: ../../source/m5ui/dropdown.rst:343
 msgid "True to enable highlighting, False to disable."
 msgstr "True表示启用高亮显示，False表示禁用。"
 
-#: ../../source/m5ui/dropdown.rst:311 bf2bb68c253246a08d8fd1417b539dc3
+#: ../../source/m5ui/dropdown.rst:348
 msgid "|set_selected_highlight.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:21 cf7615560cf24ae492b6c30cca067c14
+#: ../../source/refs/m5ui.dropdown.ref:21
 msgid "set_selected_highlight.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:322 4052d772f9d9450eb11a656f566cef86
+#: ../../source/m5ui/dropdown.rst:359
 msgid "Clear all options in a drop-down list."
 msgstr "清除下拉列表中的所有选项。"
 
-#: ../../source/m5ui/dropdown.rst:324 2c65b1af8aac44f08f817c2bd27e27d0
+#: ../../source/m5ui/dropdown.rst:361
 msgid "The number of options in the dropdown."
 msgstr "下拉菜单中的选项数量。"
 
-#: ../../source/m5ui/dropdown.rst:329 a546f091d2104346b2cf9b5c14c085f7
+#: ../../source/m5ui/dropdown.rst:366
 msgid "|get_option_count.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:8 51709cbfbda54f2a81735dd8249bc658
+#: ../../source/refs/m5ui.dropdown.ref:8
 msgid "get_option_count.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:339 2345ef346f024cf78b55688488cc74bd
+#: ../../source/m5ui/dropdown.rst:376
 msgid "Get the index of an option."
 msgstr "获取选项的索引。"
 
-#: ../../source/m5ui/dropdown.rst:341 d15291eedbf2456290f07a5f83556b3c
+#: ../../source/m5ui/dropdown.rst:378
 msgid "The option to find."
 msgstr "要查找的选项。"
 
-#: ../../source/m5ui/dropdown.rst:342 23bbb30782144917aa128f1d4232533b
+#: ../../source/m5ui/dropdown.rst:379
 msgid "The index of the option, or -1 if not found."
 msgstr "选项的索引，如果未找到则返回-1。"
 
-#: ../../source/m5ui/dropdown.rst:347 7b0abcced5f5489ba9869f1faf76f009
+#: ../../source/m5ui/dropdown.rst:384
 msgid "|get_option_index.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:9 cb08dc1dabef4972855a7a408bd99bfc
+#: ../../source/refs/m5ui.dropdown.ref:9
 msgid "get_option_index.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:362 4d85037c5b6946e898ac3fe25288ed36
+#: ../../source/m5ui/dropdown.rst:399
 msgid "Get text of the drop-down list's button."
 msgstr "获取下拉列表按钮的文本。"
 
-#: ../../source/m5ui/dropdown.rst:364 7e8f2ff2a7724e70a444e83c61f7dbb5
+#: ../../source/m5ui/dropdown.rst:401
 msgid "The text of the dropdown button."
 msgstr "下拉菜单按钮的文本。"
 
-#: ../../source/m5ui/dropdown.rst:369 25c2fd228adf44a88bd3cd5955680787
+#: ../../source/m5ui/dropdown.rst:406
 msgid "|get_text.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:13 bda9ec3848e04d0ba6210bd87262cb86
+#: ../../source/refs/m5ui.dropdown.ref:13
 msgid "get_text.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:381 8d7b713ae503477d824dba6471972587
+#: ../../source/m5ui/dropdown.rst:418
 msgid "Set text of the drop-down list's button."
 msgstr "设置下拉列表按钮的文本。"
 
-#: ../../source/m5ui/dropdown.rst:383 ed0ec075527a46209edba2704fdd3711
+#: ../../source/m5ui/dropdown.rst:420
 msgid "The text to set for the dropdown button."
 msgstr "为下拉按钮设置的文本。"
 
-#: ../../source/m5ui/dropdown.rst:388 70ec2d13762847ff9f46750de847f812
+#: ../../source/m5ui/dropdown.rst:425
 msgid "|set_text.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:24 e7633127c04841c6ab52f26389261ae4
+#: ../../source/refs/m5ui.dropdown.ref:24
 msgid "set_text.png"
 msgstr ""
 
-#: ../../source/m5ui/dropdown.rst:399 4e7cfdf26bef4e558f9c51c68459dd68
+#: ../../source/m5ui/dropdown.rst:436
 msgid ""
-"Add an event callback to the dropdown. The callback will be called when "
-"the specified event occurs."
+"Add an event callback to the dropdown. The callback will be called when the "
+"specified event occurs."
 msgstr "为下拉菜单添加事件回调。当指定事件发生时将调用回调函数。"
 
-#: ../../source/m5ui/dropdown.rst:401 e7cd2cfe6c8547299801b1194cf24515
+#: ../../source/m5ui/dropdown.rst:438
 msgid "The callback function to call."
 msgstr "要调用的回调函数。"
 
-#: ../../source/m5ui/dropdown.rst:402 252f1fee4f0240fb9ae7ae15a70099e4
+#: ../../source/m5ui/dropdown.rst:439
 msgid "The event to listen for."
 msgstr "要监听的事件。"
 
-#: ../../source/m5ui/dropdown.rst:403 c6e13401844141b3be47906e63c11027
+#: ../../source/m5ui/dropdown.rst:440
 msgid "Optional user data to pass to the callback."
 msgstr "要传递给回调函数的可选用户数据。"
 
-#: ../../source/m5ui/dropdown.rst:408 0a1d357a150842cebd20c94fdb682de0
+#: ../../source/m5ui/dropdown.rst:445
 msgid "|event.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:6 b2cdc17cdb874dc6bb0abae12534a34b
+#: ../../source/refs/m5ui.dropdown.ref:6
 msgid "event.png"
 msgstr ""
 
-#: 0f31cff2cacd4acda609effb689a3f30 m5ui.dropdown.M5Dropdown.set_options:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_options:1
 msgid "Set the options for the dropdown."
 msgstr "设置下拉菜单的选项。"
 
-#: b561d32648e041439018a92d2e5e0513 m5ui.dropdown.M5Dropdown.set_options:7 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_options:7
 msgid "|set_options.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:19 523c0e82b8f24f11ad56e8baf780e8fe
+#: ../../source/refs/m5ui.dropdown.ref:19
 msgid "set_options.png"
 msgstr ""
 
-#: f0c28706b2484a50b3ac6612ea50cdda m5ui.dropdown.M5Dropdown.get_options:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.get_options:1
 msgid "Get the list of options in the dropdown."
 msgstr "获取下拉菜单中的选项列表。"
 
-#: 8b6801a018634b3fba78335d4ed7c673 m5ui.dropdown.M5Dropdown.get_options:3 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.get_options:3
 msgid "The list of options."
 msgstr "选项列表。"
 
-#: fa187db274a1485389122c6caa3bf842 m5ui.dropdown.M5Dropdown.add_option:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:1
 msgid "Add an option to the dropdown at a specific position."
 msgstr "在特定位置的下拉菜单中添加一个选项。"
 
-#: 42897a0ae0db45c6be6f5bdf74e9bd4f m5ui.dropdown.M5Dropdown.add_option:3 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:3
 msgid "The option to add."
 msgstr "要添加的选项。"
 
-#: d6a78d49e81b4f5d9bdedef2e5a489dc m5ui.dropdown.M5Dropdown.add_option:4 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:4
 msgid "The position to insert the option at."
 msgstr "要插入选项的位置。"
 
-#: 6c7d9478acf1494ab322ccf8a365ac03 m5ui.dropdown.M5Dropdown.add_option:8 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.add_option:8
 msgid "|add_option.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:3 5b10c56995d64f0ca70421f6c4249362
+#: ../../source/refs/m5ui.dropdown.ref:3
 msgid "add_option.png"
 msgstr ""
 
-#: 7c91bd1167ed486ba9ccc216e2c32477 m5ui.dropdown.M5Dropdown.clear_options:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.clear_options:1
 msgid "Clear all options in the dropdown."
 msgstr "清空下拉菜单中的所有选项。"
 
-#: ff26e60c2f67431fbe5552946e54d61d m5ui.dropdown.M5Dropdown.clear_options:5 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.clear_options:5
 msgid "|clear_options.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:5 69dc22234d204e298407cc64234b4dc2
+#: ../../source/refs/m5ui.dropdown.ref:5
 msgid "clear_options.png"
 msgstr ""
 
-#: a5d9aad5a29e48bf9fc6e06122efaf5b m5ui.dropdown.M5Dropdown.get_selected_str:1
-#: of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.get_selected_str:1
 msgid "Get the currently selected option as a string."
 msgstr "以字符串形式获取当前选中的选项。"
 
-#: ce5c2bece49243c6a1789a97f2c793e5 m5ui.dropdown.M5Dropdown.get_selected_str:3
-#: of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.get_selected_str:3
 msgid "The selected option as a string."
 msgstr "选中的选项（字符串形式）。"
 
-#: 3cd8adb0870f435dbd27cd89731ee561 m5ui.dropdown.M5Dropdown.get_selected_str:7
-#: of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.get_selected_str:7
 msgid "|get_selected_str.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:12 529a5bb53f5341709a515a27bf0d6daf
+#: ../../source/refs/m5ui.dropdown.ref:12
 msgid "get_selected_str.png"
 msgstr ""
 
-#: c66f5b29539e4f7eba4f5fc98cd2de43 m5ui.dropdown.M5Dropdown.set_dir:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_dir:1
 msgid "Set the direction of the dropdown."
 msgstr "设置下拉菜单的方向。"
 
-#: ed8724063b1846a2954b985531929e41 m5ui.dropdown.M5Dropdown.set_dir:7 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_dir:7
 msgid "|set_dir.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:16 a261699b139f47fd86d2b4ca3168c4c5
+#: ../../source/refs/m5ui.dropdown.ref:16
 msgid "set_dir.png"
 msgstr ""
 
-#: 51d8681b398b48bcb4b112b135d61c17 m5ui.dropdown.M5Dropdown.set_style_radius:1
-#: of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_style_radius:1
 msgid "Set the radius of the dropdown's corners."
 msgstr "设置下拉菜单角的半径。"
 
-#: 227564777130488f9fea8d15c6c94ea2 m5ui.dropdown.M5Dropdown.set_style_radius:3
-#: of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_style_radius:3
 msgid "The radius of the corners in pixels."
 msgstr "角的半径（以像素为单位）。"
 
-#: 61e5a9bce1e443c6bf0bb368583fdde6 m5ui.dropdown.M5Dropdown.set_style_radius:4
-#: of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_style_radius:4
 msgid "The part of the dropdown to apply the radius to, e.g., `lv.PART.MAIN`."
 msgstr "下拉菜单中应用半径的部分，例如“lv.PART.MAIN”。"
 
-#: dd6632cf64384977aef632e8e1b8f3bb m5ui.dropdown.M5Dropdown.set_size:1 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_size:1
 msgid "Set the size of the dropdown."
 msgstr "设置下拉菜单的尺寸。"
 
-#: aec9a76c233f4b60b74ed63d7affae4e m5ui.dropdown.M5Dropdown.set_size:8 of
+#: ../../../m5stack/libs/m5ui/dropdown.py:docstring of
+#: m5ui.dropdown.M5Dropdown.set_size:8
 msgid "|set_size.png|"
 msgstr ""
 
-#: ../../source/refs/m5ui.dropdown.ref:22 7e53a697294742a8912bd5307b1cf18d
+#: ../../source/refs/m5ui.dropdown.ref:22
 msgid "set_size.png"
 msgstr ""
-
-#~ msgid ""
-#~ "**Available Fonts**: Only ``lv.font_montserrat_14``,"
-#~ " ``lv.font_montserrat_16``, and "
-#~ "``lv.font_montserrat_24`` are available."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "**Available Fonts**: Most firmware builds "
-#~ "include ``lv.font_montserrat_12``, ``14``, ``16``,"
-#~ " ``18``, ``24``, ``40``, ``44``, and "
-#~ "``48``. Some builds, such as Tab5, "
-#~ "also include ``20``, ``22``, ``30``, and"
-#~ " ``36``."
-#~ msgstr ""

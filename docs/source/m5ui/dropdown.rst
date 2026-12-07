@@ -11,7 +11,44 @@ with a compact dropdown interface.
 
 .. important::
 
-    **Available Fonts**: For ``m5ui`` widgets, use LVGL fonts such as ``lv.font_montserrat_12``, ``14``, ``16``, ``18``, ``24``, ``40``, ``44``, and ``48``. Some builds, such as Tab5, also include ``20``, ``22``, ``30``, and ``36``. The Alibaba CJK fonts are ``M5.Lcd.FONTS`` fonts for ``M5.Lcd`` / ``M5.Widgets`` drawing.
+    **Available Fonts**: For ``m5ui`` widgets, use LVGL fonts such as
+    ``lv.font_montserrat_12``, ``14``, ``16``, ``18``, ``24``, ``40``, ``44``,
+    and ``48``. Some builds, such as Tab5, also include ``20``, ``22``, ``30``,
+    and ``36``. Check with ``hasattr(lv, "font_montserrat_20")`` before using
+    an optional size in cross-board examples.
+
+    For 24 px text, set ``font`` to ``lv.AlibabaPuHuiTi_CN24`` for Simplified
+    Chinese, ``lv.AlibabaSans_JP24`` for Japanese, or ``lv.AlibabaSans_KR24``
+    for Korean. Check font availability first with a call such as
+    ``hasattr(lv, "AlibabaPuHuiTi_CN24")``. ``M5.Lcd`` and ``M5.Widgets`` use
+    separate font objects from ``M5.Lcd.FONTS``.
+
+The ``font`` argument sets the font of the selected text on the button. The
+popup list is a separate object. Apply the same font to the list returned by
+``get_list()`` so the options also display correctly. Use Montserrat for
+``lv.PART.INDICATOR`` because it includes the arrow symbols.
+
+.. code-block:: python
+
+    import m5ui
+    import lvgl as lv
+
+    m5ui.init()
+    page0 = m5ui.M5Page()
+    if hasattr(lv, "AlibabaPuHuiTi_CN24"):
+        font = lv.AlibabaPuHuiTi_CN24
+        options = ["开", "关"]
+    else:
+        font = lv.font_montserrat_14
+        options = ["On", "Off"]
+
+    dropdown_0 = m5ui.M5Dropdown(
+        x=10, y=10, w=110, options=options, direction=lv.DIR.BOTTOM,
+        font=font, parent=page0,
+    )
+    dropdown_0.get_list().set_style_text_font(font, lv.PART.MAIN)
+    dropdown_0.set_style_text_font(lv.font_montserrat_14, lv.PART.INDICATOR)
+    page0.screen_load()
 
 UiFlow2 Example
 ---------------

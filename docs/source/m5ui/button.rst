@@ -13,7 +13,17 @@ M5Button creates buttons that trigger actions when clicked.
 
 .. important::
 
-    **Available Fonts**: For ``m5ui`` widgets, use LVGL fonts such as ``lv.font_montserrat_12``, ``14``, ``16``, ``18``, ``24``, ``40``, ``44``, and ``48``. Some builds, such as Tab5, also include ``20``, ``22``, ``30``, and ``36``. Check optional sizes with ``hasattr()`` before using them in cross-board examples. The Alibaba CJK fonts are ``M5.Lcd.FONTS`` fonts for ``M5.Lcd`` / ``M5.Widgets`` drawing.
+    **Available Fonts**: For ``m5ui`` widgets, use LVGL fonts such as
+    ``lv.font_montserrat_12``, ``14``, ``16``, ``18``, ``24``, ``40``, ``44``,
+    and ``48``. Some builds, such as Tab5, also include ``20``, ``22``, ``30``,
+    and ``36``. Check with ``hasattr(lv, "font_montserrat_20")`` before using
+    an optional size in cross-board examples.
+
+    For 24 px text, set ``font`` to ``lv.AlibabaPuHuiTi_CN24`` for Simplified
+    Chinese, ``lv.AlibabaSans_JP24`` for Japanese, or ``lv.AlibabaSans_KR24``
+    for Korean. Check font availability first with a call such as
+    ``hasattr(lv, "AlibabaPuHuiTi_CN24")``. ``M5.Lcd`` and ``M5.Widgets`` use
+    separate font objects from ``M5.Lcd.FONTS``.
 
 UiFlow2 Example
 ---------------

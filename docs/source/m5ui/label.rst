@@ -14,10 +14,16 @@ M5Label is a widget that can be used to create labels in the user interface. It 
     ``lv.font_montserrat_12``, ``14``, ``16``, ``18``, ``24``, ``40``, ``44``,
     and ``48``. Some builds, such as Tab5, also include ``20``, ``22``, ``30``,
     and ``36``. Check with ``hasattr(lv, "font_montserrat_20")`` before using
-    an optional size in cross-board examples. The Alibaba CJK fonts are
-    ``M5.Lcd.FONTS`` fonts for ``M5.Lcd`` / ``M5.Widgets`` drawing, not
-    ``lv.font_montserrat_*`` objects.
+    an optional size in cross-board examples.
 
+    For 24 px text, set ``font`` to ``lv.AlibabaPuHuiTi_CN24`` for Simplified
+    Chinese, ``lv.AlibabaSans_JP24`` for Japanese, or ``lv.AlibabaSans_KR24``
+    for Korean. Check font availability first with a call such as
+    ``hasattr(lv, "AlibabaPuHuiTi_CN24")``. ``M5.Lcd`` and ``M5.Widgets`` use
+    separate font objects from ``M5.Lcd.FONTS``.
+
+    To change the font of an existing label, call ``set_style_text_font()``
+    with an LVGL font and ``lv.PART.MAIN``.
 
 Width, Wrapping and Changing Text
 ---------------------------------
@@ -31,6 +37,30 @@ or placing another widget below it. Verify the bottom edge against the
 parent's content area and the visible screen. See
 `Text Layout <../quick-reference/text-layout.html>`_ for complete examples
 and 135 x 240 / 320 x 240 viewport guidance.
+
+Call ``page0.screen_load()`` to display the new page. The example updates the
+same label with ``set_text()`` and prints its final text with ``get_text()``.
+If the Chinese font is unavailable, it uses English text and Montserrat.
+
+.. code-block:: python
+
+    import m5ui
+    import lvgl as lv
+
+    m5ui.init()
+    page0 = m5ui.M5Page()
+    if hasattr(lv, "AlibabaPuHuiTi_CN24"):
+        font = lv.AlibabaPuHuiTi_CN24
+        initial, status = "状态", "运行中"
+    else:
+        font = lv.font_montserrat_14
+        initial, status = "Status", "Running"
+
+    label_0 = m5ui.M5Label(initial, x=10, y=10, font=font, parent=page0)
+    page0.screen_load()
+    label_0.set_text(status)
+    label_0.update_layout()
+    print(label_0.get_text())
 
 UiFlow2 Example
 ---------------
@@ -158,7 +188,9 @@ M5Label
 
     .. py:method:: set_style_text_font(font, part)
 
-        Set the font of the label text.
+        Set the font of the label text. For Chinese, Japanese, or Korean text,
+        pass ``lv.AlibabaPuHuiTi_CN24``, ``lv.AlibabaSans_JP24``, or
+        ``lv.AlibabaSans_KR24`` when the firmware provides them.
 
         :param lv.lv_font_t font: The font to set.
         :param int part: The part of the object to apply the style to (e.g., lv.PART.MAIN).
@@ -173,6 +205,47 @@ M5Label
             .. code-block:: python
 
                 label_0.set_style_text_font(lv.font_montserrat_14, lv.PART.MAIN | lv.STATE.DEFAULT)
+
+
+    .. py:method:: set_text(text)
+
+        Set the text displayed by the label. Call ``update_layout()`` after
+        changing the text before reading the new height.
+
+        If the label has a shadow, call ``set_shadow()`` again with the same
+        arguments after ``set_text()``. The shadow keeps a copy of the
+        previous text until you refresh it.
+
+        :param str text: The new text to display.
+        :return: None
+
+        UiFlow2 Code Block:
+
+            |set_text.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                label_0.set_text("Running")
+
+
+    .. py:method:: get_text()
+
+        Get the text displayed by the label.
+
+        :return: The text displayed by the label.
+        :rtype: str
+
+        UiFlow2 Code Block:
+
+            |get_text.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                print(label_0.get_text())
 
 
     .. py:method:: set_text_color(color, opa, part)
