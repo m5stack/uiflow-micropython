@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-16 15:35+0800\n"
+"POT-Creation-Date: 2026-12-07 15:49+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,282 +20,609 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/software/requests2.rst:2 8d4f0c0c62d04ec79418303e49525d32
+#: ../../source/software/requests2.rst:2
 msgid ":mod:`requests2` --- Network Request Module"
 msgstr ":mod:`requests2` --- 网络请求模块"
 
-#: ../../en/software/requests2.rst:9 78e6c464fd254b9ea11949eef2715809
+#: ../../source/software/requests2.rst:9
 msgid ""
-"requests2 is based on urequests and supports Streaming Uploads and x-www-"
-"form-urlencoded."
-msgstr "requests2 基于 urequests，并支持 Streaming Uploads 和 x-www-form-urlencoded。"
+"``requests2`` is M5Stack's HTTP client for MicroPython. It is based on "
+"``urequests`` and adds streaming uploads and the :func:`requests2.urlencode`"
+" helper."
+msgstr ""
+"``requests2`` 是 M5Stack 为 MicroPython 提供的 HTTP 客户端。它基于 "
+"``urequests``，并增加了流式上传和 :func:`requests2.urlencode` 辅助函数。"
 
-#: ../../en/software/requests2.rst:11 54d2f6ac74754ee9bd0a3cb39e9b0588
-msgid "The main functionality and function of the ``requests2`` module."
-msgstr "``requests2`` 模块的主要功能与作用。"
+#: ../../source/software/requests2.rst:14
+msgid "HTTPS and certificates"
+msgstr "HTTPS 与证书"
 
-#: ../../en/software/requests2.rst:14 9c30d6f812db4c5eb36522c221eb00e0
-msgid "Micropython Example:"
-msgstr "MicroPython 应用示例："
+#: ../../source/software/requests2.rst:16
+msgid ""
+"``requests2`` accepts ``http://`` and ``https://`` URLs. For ``https://``, "
+"it wraps the connection with MicroPython's ``ssl`` module."
+msgstr ""
+"``requests2`` 接受 ``http://`` 和 ``https://`` URL。对于 ``https://``，它会使用 "
+"MicroPython 的 ``ssl`` 模块包装连接。"
 
-#: ../../en/software/requests2.rst:21 5ff4029bac0446d7a77b7810e371a7ce
-msgid "UIFLOW2 Example:"
-msgstr "UiFlow2 应用示例："
+#: ../../source/software/requests2.rst:21
+msgid ""
+"``requests2`` calls ``ssl.wrap_socket()`` with the default "
+"``cert_reqs=ssl.CERT_NONE``. HTTPS encrypts the connection, but this "
+"client does not verify the server certificate or use the firmware CA "
+"bundle. For sensitive data, use a client that verifies the server "
+"certificate and hostname."
+msgstr ""
+"``requests2`` 调用 ``ssl.wrap_socket()`` 时使用默认设置 "
+"``cert_reqs=ssl.CERT_NONE``。HTTPS 会加密连接，但此客户端不会校验服务器证书，也不会使用固件中的 CA "
+"证书包。传输敏感数据时，请使用会校验服务器证书和主机名的客户端。"
 
-#: ../../en/software/requests2.rst:23 a69fb2d1f64647d58132661788e25437
+#: ../../source/software/requests2.rst:27
+msgid ""
+"A server that requires a client certificate or has no compatible TLS "
+"cipher suite may cause the handshake to fail with ``OSError``."
+msgstr "如果服务器要求提供客户端证书，或双方没有共同支持的 TLS 密码套件，握手可能失败并抛出 ``OSError``。"
+
+#: ../../source/software/requests2.rst:30
+msgid ""
+"Connect the device to the network before running these examples. The "
+"first reads the response body as text. Always close the response when "
+"finished, even if you only check the status code."
+msgstr "运行示例前，请先让设备联网。第一个示例以文本形式读取响应正文。即使只查看状态码，也请在使用完响应后关闭它。"
+
+#: ../../source/software/requests2.rst:45
+msgid ""
+"To send JSON, pass an object with ``json=``. The client sets ``Content-"
+"Type: application/json`` automatically."
+msgstr "发送 JSON 时，用 ``json=`` 传入对象。客户端会自动设置 ``Content-Type: application/json``。"
+
+#: ../../source/software/requests2.rst:64
+msgid ""
+"For a form, ``urlencode()`` joins the ``key=value`` pairs with ``&``. "
+"Percent-encode special characters in keys and values before calling it."
+msgstr ""
+"发送表单时，``urlencode()`` 用 ``&`` 连接各组 "
+"``key=value``。如果键或值中含有特殊字符，请先对这些字符进行百分号编码。"
+
+#: ../../source/software/requests2.rst:86
+msgid "Timeouts"
+msgstr "超时"
+
+#: ../../source/software/requests2.rst:88
+msgid ""
+"All request helpers accept ``timeout`` in seconds. The default, ``None``,"
+" leaves the socket in blocking mode. Set a positive timeout to limit how "
+"long an individual socket operation can wait."
+msgstr ""
+"所有请求函数都接受以秒为单位的 ``timeout`` 参数。默认值 ``None`` "
+"会让套接字保持阻塞模式。请设置正数超时值，限制单次套接字操作的等待时间。"
+
+#: ../../source/software/requests2.rst:92
+msgid ""
+"The client calls ``getaddrinfo()`` before ``socket.settimeout()``. DNS "
+"resolution is outside this timeout. Connecting and reading or writing "
+"data can each take time. A TLS handshake can involve several reads and "
+"writes, so the whole request can take longer than ``timeout``."
+msgstr ""
+"客户端先调用 ``getaddrinfo()``，再调用 ``socket.settimeout()``，因此超时设置不覆盖 DNS "
+"解析。建立连接和每次读写都可能耗时。一次 TLS 握手可能包含多次读写，所以整个请求的耗时可能超过 ``timeout``。"
+
+#: ../../source/software/requests2.rst:97
+msgid ""
+"On UiFlow2 ESP32 builds, a socket timeout typically raises ``OSError`` "
+"with error number ``116``. Compare the error code with "
+"``errno.ETIMEDOUT`` because its numeric value varies by platform."
+msgstr ""
+"在 UiFlow2 的 ESP32 固件上，套接字超时通常会抛出错误码为 ``116`` 的 "
+"``OSError``。不同平台的数值可能不同，判断超时时请与 ``errno.ETIMEDOUT`` 比较。"
+
+#: ../../source/software/requests2.rst:121
+msgid ""
+"Use the final URL directly, especially for webhooks. When ``requests2`` "
+"follows a redirect, the next request uses the defaults ``timeout=None`` "
+"and ``parse_headers=True``. Even with ``timeout=5`` on the first request,"
+" the next connection can block indefinitely."
+msgstr ""
+"请直接使用最终 URL，尤其是发送 Webhook 时。``requests2`` 跟随重定向后，下一次请求会使用默认值 "
+"``timeout=None`` 和 ``parse_headers=True``。即使首次请求设置了 "
+"``timeout=5``，后续连接仍可能一直阻塞。"
+
+#: ../../source/software/requests2.rst:126
+msgid ""
+"For an absolute ``Location`` URL, ``301``, ``302`` and ``303`` switch the"
+" request to ``GET`` and discard the body. ``307`` and ``308`` keep the "
+"method. An upload stream may already be exhausted. The client does not "
+"resolve relative locations such as ``/next``."
+msgstr ""
+"当 ``Location`` 为绝对 URL 时，状态码 ``301``、``302`` 和 ``303`` 会让客户端改用 ``GET`` "
+"并丢弃请求正文。``307`` 和 ``308`` 会保留原请求方法，但上传流可能已经读完。客户端不会解析 ``/next`` 这样的相对地址。"
+
+#: ../../source/software/requests2.rst:131
+msgid ""
+"The CoreS3 example below uses the default blocking mode. Add "
+"``timeout=5`` to its ``requests2.get()`` call to limit socket waits. "
+"Reading ``http_req.text`` consumes the body and closes the connection."
+msgstr ""
+"下方的 CoreS3 示例使用默认阻塞模式。可以在调用 ``requests2.get()`` 时加入 "
+"``timeout=5``，限制套接字等待时间。读取 ``http_req.text`` 会读完整个响应正文并关闭连接。"
+
+#: ../../source/software/requests2.rst:136
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
+
+#: ../../source/software/requests2.rst:143
+msgid "UiFlow2 Example"
+msgstr "UiFlow2 应用示例"
+
+#: ../../source/software/requests2.rst:145
 msgid "|example.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:14 02cfc55d76634807bd678a388b0c556b
+#: ../../source/refs/software.requests2.ref:14
 msgid "example.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:28 0404400ed95f4a7ab735f420088f0ed7
+#: ../../source/software/requests2.rst:150
 msgid "|cores3_http_get_example.m5f2|"
 msgstr ""
 
-#: ../../en/software/requests2.rst:32 68193db145b241a085d8a84399df3c63
+#: ../../source/software/requests2.rst:154
 msgid "Function"
-msgstr "Function"
+msgstr "函数"
 
-#: ../../en/software/requests2.rst:36 aa9f3c90b0a3414ea90a74370562be91
+#: ../../source/software/requests2.rst:158
 msgid ""
-"Send a network request, it will block the response data returned to the "
-"network, parameters:"
-msgstr "发送网络请求，将阻塞直到网络返回响应数据，参数："
+"Send the request and return a ``Response`` after reading the status line "
+"and headers. The body is read on first access."
+msgstr "发送请求，读完状态行和响应头后返回 ``Response``。首次访问正文时才会读取正文内容。"
 
-#: ../../en/software/requests2.rst 100849136c0446639e8830ca8a1d3990
-#: 594718ec8c694a6cb9a15cce60dccf36 646b6db6e4764f7ebc041e25900d65c3
-#: 8f54e3ad22734565a9cdd33e5162af56 b656699593474eb0bb364bdd7762c3f1
-#: de2f60ac321246c9bb05e74ff2cf7c85 f4d1201a7b8a4a9aba0038c151f669e0
+#: ../../source/software/requests2.rst
 msgid "Parameters"
-msgstr ""
+msgstr "参数"
 
-#: ../../en/software/requests2.rst:38 b923d2fa75b24197a99cd3f03359c7ad
-msgid ""
-"method of establishing a network request. e.g. "
-"``HEAD``,``GET``,``POST``,``PUT``,``PATCH``, ``DELETE``."
-msgstr "建立网络请求的方法，例如 ``HEAD``、``GET``、``POST``、``PUT``、``PATCH``、``DELETE``。"
+#: ../../source/software/requests2.rst:161
+msgid "HTTP method, such as ``GET``, ``POST`` or ``HEAD``."
+msgstr "HTTP 请求方法，例如 ``GET``、``POST`` 或 ``HEAD``。"
 
-#: ../../en/software/requests2.rst:39 ../../en/software/requests2.rst:49
-#: ../../en/software/requests2.rst:57 ../../en/software/requests2.rst:69
-#: ../../en/software/requests2.rst:80 ../../en/software/requests2.rst:91
-#: ../../en/software/requests2.rst:103 3f1b402f7b5b49e1bcc922c4c3e2075f
-#: 59196381dd624b04ba0c8d8d6f8481bc 8d36c450aa5f4abb92fd1b3f331d2dde
-#: 9382386c58ef4839a2b4a46a573ac037 a6001dbf886c4ada8e905f7417891ec0
-#: a9296eafa00044c8a4a2eead7853d3a0 b56954085a3644f2ae75c11ea5505fc7
+#: ../../source/software/requests2.rst:162
+#: ../../source/software/requests2.rst:201
+#: ../../source/software/requests2.rst:209
+#: ../../source/software/requests2.rst:221
+#: ../../source/software/requests2.rst:232
+#: ../../source/software/requests2.rst:243
+#: ../../source/software/requests2.rst:255
 msgid "URL of the network request."
 msgstr "网络请求的 URL。"
 
-#: ../../en/software/requests2.rst:40 cd972f222974436f9f29e40a8bc1f2dd
+#: ../../source/software/requests2.rst:163
 msgid ""
-"(optional), a dictionary, tuple list [(key, value)] (will be form coded),"
-" byte or class file object sent in the request body."
-msgstr "（可选）字典、元组列表 [(key, value)]（将进行表单编码）、byte 或 class file 对象，将在请求正文中发送。"
+"Request body. Use ``bytes`` for binary data or UTF-8 text and ``str`` for"
+" ASCII text. For form data, prepare the body with "
+":func:`requests2.urlencode`. Dictionaries and lists are not encoded "
+"automatically."
+msgstr ""
+"请求正文。二进制数据或 UTF-8 文本请传入 ``bytes``，ASCII 文本可以传入 ``str``。发送表单时请先用 "
+":func:`requests2.urlencode` 构建正文。客户端不会自动编码字典或列表。"
 
-#: ../../en/software/requests2.rst:41 721ecb8e60414d9bb60d7d65d0e8ead2
-msgid "(optional), json data sent in the request body."
-msgstr "（可选）请求正文中发送的 JSON 数据。"
-
-#: ../../en/software/requests2.rst:42 4506f4a97f9e475abf2fc46aee7847a3
-msgid "(optional), HTTP header dictionary to be sent with the request."
-msgstr "（可选），随请求发送的 HTTP 头字典。"
-
-#: ../../en/software/requests2.rst:47 2376a95c829047a9b3df53aed8ae567c
+#: ../../source/software/requests2.rst:167
 msgid ""
-"Send a ``HEAD`` request, the return type is the response of the request, "
-"parameters："
-msgstr "发送 ``HEAD`` 请求，返回类型为该请求的响应，参数："
+"Object to serialize with ``ujson.dumps()``. The client sets ``Content-"
+"Type: application/json``. Use only one of ``json`` and ``data``."
+msgstr ""
+"用 ``ujson.dumps()`` 序列化的对象。客户端会设置 ``Content-Type: "
+"application/json``。``json`` 和 ``data`` 只能选用一个。"
 
-#: ../../en/software/requests2.rst:50 ../../en/software/requests2.rst:58
-#: ../../en/software/requests2.rst:70 ../../en/software/requests2.rst:81
-#: ../../en/software/requests2.rst:92 ../../en/software/requests2.rst:104
-#: a02e643c5cf9422dbd5eb085b075abff bb94398af2e14049b919d5903c145d35
-#: c799d7bdcab146b780c40946651775d3 d4aa0cefab6b45e8b0111558a8c321d8
-#: f56af1f8d41e438c911e93d22fb8dd03 fa751e689695450191fa700e3cdfc004
-msgid "request optional parameters."
-msgstr "请求可选参数。"
-
-#: ../../en/software/requests2.rst:55 6a096f1df69c4f4bac98935bc49acc04
+#: ../../source/software/requests2.rst:170
 msgid ""
-"Send a ``GET`` request, the return type is the response of the request, "
-"parameters："
-msgstr "发送一个 ``GET`` 请求，返回类型为该请求的响应，参数："
+"HTTP headers to send. If you use ``json=``, omit the ``Content-Type`` "
+"header to avoid sending it twice."
+msgstr "要发送的 HTTP 请求头。使用 ``json=`` 时请省略 ``Content-Type`` 请求头，避免重复发送。"
 
-#: ../../en/software/requests2.rst:60 ../../en/software/requests2.rst:72
-#: ../../en/software/requests2.rst:83 ../../en/software/requests2.rst:94
-#: ../../en/software/requests2.rst:106 ../../en/software/requests2.rst:123
-#: ../../en/software/requests2.rst:134 ../../en/software/requests2.rst:143
-#: ../../en/software/requests2.rst:154 ../../en/software/requests2.rst:165
-#: ../../en/software/requests2.rst:174 007216feb6934744912b00f6137e941e
-#: 045d016271a74f61947287999dbdcc1a 12c90facac564b5a95b2ca23951f80e4
-#: 1b9b1154998442ce94478031901a1737 26779fd21e334e19846b4800be05ef17
-#: 30e5628744a0413396d976bada19b1ce 427511e9f886403091e76d5b41b8572f
-#: 7ab0cd3934f44c6798598b3e04827d69 91417bfabb1846baac09c0f764a24fa7
-#: 9523d59e03e344bf8777480b6be56fec f3e5703ec2394f82971e30c6ba58c288
+#: ../../source/software/requests2.rst:172
+msgid "Reserved for compatibility. The client currently ignores it."
+msgstr "为兼容现有接口保留，客户端目前会忽略它。"
+
+#: ../../source/software/requests2.rst:174
+msgid "(optional) ``(username, password)`` tuple for HTTP Basic authentication."
+msgstr "（可选）用于 HTTP Basic 认证的 ``(username, password)`` 元组。"
+
+#: ../../source/software/requests2.rst:176
+msgid ""
+"Socket timeout in seconds for the initial request. See "
+":ref:`requests2-timeouts`."
+msgstr "首次请求的套接字超时时间，单位为秒。详见 :ref:`requests2-timeouts`。"
+
+#: ../../source/software/requests2.rst:178
+msgid ""
+"Set to ``False`` to omit ``Response.headers``. Redirects and chunked "
+"responses are still checked."
+msgstr "设为 ``False`` 时，响应对象没有 ``Response.headers`` 属性。客户端仍会检查重定向和分块响应。"
+
+#: ../../source/software/requests2.rst:181
+msgid ""
+"For non-ASCII text, pass ``data=text.encode(\"utf-8\")`` so ``Content-"
+"Length`` counts bytes. For JSON containing non-ASCII characters, pass "
+"``data=ujson.dumps(obj).encode(\"utf-8\")`` and set ``Content-Type: "
+"application/json`` in ``headers``."
+msgstr ""
+"发送非 ASCII 文本时，请传入 ``data=text.encode(\"utf-8\")``，让 ``Content-Length`` "
+"按字节计数。如果 JSON 含有非 ASCII 字符，请传入 "
+"``data=ujson.dumps(obj).encode(\"utf-8\")``，并在 ``headers`` 中设置 ``Content-"
+"Type: application/json``。"
+
+#: ../../source/software/requests2.rst:186
+msgid ""
+"For streaming uploads, an iterator without a length, such as a binary "
+"file opened with ``open(path, \"rb\")`` on MicroPython, uses chunked "
+"transfer. The server must accept chunked uploads. The caller must close "
+"the file. Use ``with open(path, \"rb\") as f:`` and pass ``data=f`` "
+"inside the block."
+msgstr ""
+"流式上传时，没有长度信息的迭代器会使用分块传输，例如在 MicroPython 上用 ``open(path, \"rb\")`` "
+"打开的二进制文件。服务器需要支持分块上传。文件由调用方关闭，建议用 ``with open(path, \"rb\") as f:`` "
+"打开文件，并在代码块内传入 ``data=f``。"
+
+#: ../../source/software/requests2.rst:191
+msgid ""
+"A non-iterable file-like object with ``readinto()`` can raise "
+"``TypeError`` when the client calculates its length from ``seek()``. For "
+"small files, passing the file contents as ``bytes`` avoids this "
+"limitation."
+msgstr ""
+"如果类文件对象支持 ``readinto()`` 但无法迭代，客户端根据 ``seek()`` 返回值计算长度时可能抛出 "
+"``TypeError``。对于小文件，可以直接传入 ``bytes`` 类型的文件内容。"
+
+#: ../../source/software/requests2.rst:199
+msgid "Send a ``HEAD`` request and return a ``Response``."
+msgstr "发送 ``HEAD`` 请求并返回 ``Response`` 对象。"
+
+#: ../../source/software/requests2.rst:202
+#: ../../source/software/requests2.rst:210
+#: ../../source/software/requests2.rst:222
+#: ../../source/software/requests2.rst:233
+#: ../../source/software/requests2.rst:244
+#: ../../source/software/requests2.rst:256
+msgid "request optional parameters, including ``timeout``."
+msgstr "请求可选参数，包括 ``timeout``。"
+
+#: ../../source/software/requests2.rst:207
+msgid "Send a ``GET`` request and return a ``Response``."
+msgstr "发送 ``GET`` 请求并返回 ``Response`` 对象。"
+
+#: ../../source/software/requests2.rst:212
+#: ../../source/software/requests2.rst:224
+#: ../../source/software/requests2.rst:235
+#: ../../source/software/requests2.rst:246
+#: ../../source/software/requests2.rst:258
+#: ../../source/software/requests2.rst:290
+#: ../../source/software/requests2.rst:301
+#: ../../source/software/requests2.rst:311
+#: ../../source/software/requests2.rst:323
+#: ../../source/software/requests2.rst:334
+#: ../../source/software/requests2.rst:345
 msgid "UIFLOW2:"
 msgstr "UiFlow2："
 
-#: ../../en/software/requests2.rst:62 8b353839db654ba29393f33765626566
+#: ../../source/software/requests2.rst:214
 msgid "|get.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:1 558a8511289c494aad39c64939f18eae
+#: ../../source/refs/software.requests2.ref:1
 msgid "get.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:67 94a010bb85074f7e9f74ccf393865a41
-msgid ""
-"Send a ``POST`` request, the return type is the response of the request, "
-"parameters："
-msgstr "发送 ``POST`` 请求，返回类型为该请求的响应，参数："
+#: ../../source/software/requests2.rst:219
+msgid "Send a ``POST`` request and return a ``Response``."
+msgstr "发送 ``POST`` 请求并返回 ``Response`` 对象。"
 
-#: ../../en/software/requests2.rst:74 f683785b07a245888b587b2d1001420f
+#: ../../source/software/requests2.rst:226
 msgid "|post.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:2 962ab5f18922416f9ded03488778915e
+#: ../../source/refs/software.requests2.ref:2
 msgid "post.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:78 67cfe4ccdd2243b4a5dbc8ac94ca7a88
-msgid ""
-"Send a ``PUT`` request, the return type is the response of the request, "
-"parameters："
-msgstr "发送 ``PUT`` 请求，返回类型为请求的响应，参数："
+#: ../../source/software/requests2.rst:230
+msgid "Send a ``PUT`` request and return a ``Response``."
+msgstr "发送 ``PUT`` 请求并返回 ``Response`` 对象。"
 
-#: ../../en/software/requests2.rst:85 870527ea87004f67b45aa662719b53a9
+#: ../../source/software/requests2.rst:237
 msgid "|put.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:3 364a59d5aa7f414b8063884c229a7585
+#: ../../source/refs/software.requests2.ref:3
 msgid "put.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:89 a9da021faee3447189af4f160b9b94e5
-msgid ""
-"Send a ``PATCH`` request, the return type is the response of the request,"
-" parameters:"
-msgstr "发送 ``PATCH`` 请求，返回类型为请求的响应，参数："
+#: ../../source/software/requests2.rst:241
+msgid "Send a ``PATCH`` request and return a ``Response``."
+msgstr "发送 ``PATCH`` 请求并返回 ``Response`` 对象。"
 
-#: ../../en/software/requests2.rst:96 202cb78d79004d8d9b8fcd5bd0621292
+#: ../../source/software/requests2.rst:248
 msgid "|patch.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:4 a2fbdc1e49ef4045abe8db1ca24b884c
+#: ../../source/refs/software.requests2.ref:4
 msgid "patch.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:101 63ad2afb9b664e2bb20aaabee4bd6dd8
-msgid ""
-"Send a ``DELETE`` request, the return type is the response of the "
-"request, parameters："
-msgstr "发送 ``DELETE`` 请求，返回类型为请求响应，参数："
+#: ../../source/software/requests2.rst:253
+msgid "Send a ``DELETE`` request and return a ``Response``."
+msgstr "发送 ``DELETE`` 请求并返回 ``Response`` 对象。"
 
-#: ../../en/software/requests2.rst:108 85c7549064544106aac9175a3fb9de92
+#: ../../source/software/requests2.rst:260
 msgid "|delete.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:5 09adc09d494b49e7a5559472410fd496
+#: ../../source/refs/software.requests2.ref:5
 msgid "delete.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:112 1b68b5ef761d4d71af069083b23d5e5c
+#: ../../source/software/requests2.rst:265
+msgid ""
+"Join a dictionary into a ``key=value&key=value`` string for an "
+"``application/x-www-form-urlencoded`` request body."
+msgstr ""
+"将字典连接为 ``key=value&key=value`` 字符串，用作 ``application/x-www-form-urlencoded`` "
+"请求正文。"
+
+#: ../../source/software/requests2.rst:268
+msgid ""
+"keys and values to encode. ``bytes`` and ``bytearray`` keys and values are "
+"decoded as UTF-8; other values are converted with ``str()``."
+msgstr "要编码的键和值。``bytes`` 和 ``bytearray`` 类型的键和值会按 UTF-8 解码；其他值使用 ``str()`` 转换。"
+
+#: ../../source/software/requests2.rst:272
+msgid ""
+"This helper does not percent-encode keys or values. Encode spaces, ``&``,"
+" ``=``, ``%``, ``+``, non-ASCII characters and other reserved characters "
+"before calling ``urlencode()``."
+msgstr ""
+"此函数不会对键或值进行百分号编码。请在调用 ``urlencode()`` 前处理空格、``&``、``=``、``%``、``+``、非 "
+"ASCII 字符和其他保留字符。"
+
+#: ../../source/software/requests2.rst:278
 msgid "class Response"
-msgstr ""
+msgstr "Response 类"
 
-#: ../../en/software/requests2.rst:115 87909ff7c8464d54b66f78531c259ecf
+#: ../../source/software/requests2.rst:281
 msgid "Methods"
-msgstr ""
+msgstr "方法"
 
-#: ../../en/software/requests2.rst 1f4275ad82aa48188f8a0f983921a441
-#: 2946e2ad2e3343bb8be09c39e6910cd8 4f90e01292324bd2be1ab1eb4b0f7a4a
-#: efcf6cc109164b5288d4f7656e2aa4e0
+#: ../../source/software/requests2.rst
 msgid "type"
-msgstr "type"
+msgstr "类型"
 
-#: ../../en/software/requests2.rst:119 ../../en/software/requests2.rst:150
-#: a21ab0b595bc4199b7678fcfff0b34ec c5e1f4ab6f8949f5820c644d719426aa
+#: ../../source/software/requests2.rst:285
 msgid "dict"
 msgstr "dict"
 
-#: ../../en/software/requests2.rst:121 9dad594ca476463e9e2ca236f52e02de
-msgid "Return the response header."
-msgstr "Return the response header."
+#: ../../source/software/requests2.rst:287
+msgid ""
+"Response headers as a dictionary. This attribute is absent if the request"
+" that produced the response used ``parse_headers=False``."
+msgstr "以字典形式保存的响应头。如果产生该响应的请求使用了 ``parse_headers=False``，响应对象便没有这个属性。"
 
-#: ../../en/software/requests2.rst:125 7ae84188dab24491a3bacbeb541c7d7c
+#: ../../source/software/requests2.rst:292
 msgid "|headers.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:8 94cc61deef4c48d1ad1a637074c22be4
+#: ../../source/refs/software.requests2.ref:8
 msgid "headers.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:130 1030f36c722e464e91a5f8f4d7c8ee56
+#: ../../source/software/requests2.rst:297
 msgid "int"
 msgstr "int"
 
-#: ../../en/software/requests2.rst:132 4e957bb457f046cda2668f982d07fb91
+#: ../../source/software/requests2.rst:299
 msgid "Return the status code of the response."
 msgstr "返回响应的状态码。"
 
-#: ../../en/software/requests2.rst:136 f8246c5ef31d469db6428ad31f0b5d91
+#: ../../source/software/requests2.rst:303
 msgid "|status_code.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:11 59e879ccbe2942c08057a762ca60b5fa
+#: ../../source/refs/software.requests2.ref:11
 msgid "status_code.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:141 f5cd14e5fe264a2caa2fdabaacdbfda7
-msgid "Close the connection and release resources."
-msgstr "关闭连接并释放资源。"
+#: ../../source/software/requests2.rst:308
+msgid ""
+"Close the connection and clear the cached body. Read any data you need "
+"before calling ``close()``."
+msgstr "关闭连接并清除缓存的正文。请在调用 ``close()`` 前读取需要的数据。"
 
-#: ../../en/software/requests2.rst:145 083694e18be74ad7b78ddbaa2cd6fd5a
+#: ../../source/software/requests2.rst:313
 msgid "|close.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:6 fd7c6d0d73a14c2fac4113de1998ac99
+#: ../../source/refs/software.requests2.ref:6
 msgid "close.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:152 625e9413c8bf4665ad257ca176ed1c1a
-msgid "Return the content of the response, in bytes."
-msgstr "以字节（bytes）形式返回响应内容。"
+#: ../../source/software/requests2.rst:318
+msgid "bytes"
+msgstr "bytes"
 
-#: ../../en/software/requests2.rst:156 689a6e0986ba4b289563e896eec64f05
+#: ../../source/software/requests2.rst:320
+msgid ""
+"Read the entire body as ``bytes``, cache it and close the connection. "
+"Accessing ``text`` or calling ``json()`` uses the same cached body."
+msgstr "以 ``bytes`` 形式读完整个正文，缓存数据并关闭连接。访问 ``text`` 或调用 ``json()`` 时会使用同一份缓存。"
+
+#: ../../source/software/requests2.rst:325
 msgid "|content.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:7 690510e5674c4c398ebfa83be1d49640
+#: ../../source/refs/software.requests2.ref:7
 msgid "content.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:161 10e4dcd08a03436787042a0fef18e68a
+#: ../../source/software/requests2.rst:330
 msgid "str"
 msgstr "str"
 
-#: ../../en/software/requests2.rst:163 a35ed1bb88804c329dd14d18d4e47d9d
-msgid "Return the content of the response, in str."
-msgstr "返回响应内容，类型为 `str`。"
+#: ../../source/software/requests2.rst:332
+msgid "Decode the body using ``response.encoding``, which defaults to UTF-8."
+msgstr "使用 ``response.encoding`` 解码正文，默认编码为 UTF-8。"
 
-#: ../../en/software/requests2.rst:167 41355ed9da0646dfa657f940cba4dc8a
+#: ../../source/software/requests2.rst:336
 msgid "|text.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:12 56859f4a59204b27ace82f2fb8918f7a
+#: ../../source/refs/software.requests2.ref:12
 msgid "text.png"
 msgstr ""
 
-#: ../../en/software/requests2.rst:172 f412240a592b45f29c40f959a190a6df
-msgid "Return the content of the response, in dict."
-msgstr "{}"
+#: ../../source/software/requests2.rst:341
+msgid ""
+"Parse the body with ``ujson.loads()``. A JSON object returns a ``dict`` "
+"and an array returns a ``list``. A JSON scalar returns a string, number, "
+"boolean or ``None``. Invalid JSON raises ``ValueError``."
+msgstr ""
+"使用 ``ujson.loads()`` 解析正文。JSON 对象返回 ``dict``，数组返回 "
+"``list``，标量返回字符串、数字、布尔值或 ``None``。如果 JSON 无效，会抛出 ``ValueError``。"
 
-#: ../../en/software/requests2.rst:176 838cb04f6b144821985eee2f0b0d3eb4
+#: ../../source/software/requests2.rst:347
 msgid "|json.png|"
 msgstr ""
 
-#: ../../en/refs/software.requests2.ref:9 ccfa2748fc434b12b85aee42c68351e3
+#: ../../source/refs/software.requests2.ref:9
 msgid "json.png"
 msgstr ""
 
+#: ../../source/software/requests2.rst:351
+msgid "Troubleshooting requests"
+msgstr "请求故障排查"
+
+#: ../../source/software/requests2.rst:353
+msgid ""
+"Check ``response.status_code`` for HTTP errors such as ``400`` or "
+"``403``. Read ``response.text`` for details before closing the response. "
+"DNS, connection and TLS failures can raise ``OSError`` before a response "
+"is available."
+msgstr ""
+"请通过 ``response.status_code`` 检查 ``400``、``403`` 等 HTTP 错误，并在关闭响应前读取 "
+"``response.text`` 了解详情。如果 DNS 解析、建立连接或 TLS 握手失败，可能在得到响应前就抛出 ``OSError``。"
+
+#: ../../source/software/requests2.rst:362
+msgid "Exception"
+msgstr "异常"
+
+#: ../../source/software/requests2.rst:363
+msgid "Likely cause"
+msgstr "可能原因"
+
+#: ../../source/software/requests2.rst:364
+msgid "What to check"
+msgstr "检查项"
+
+#: ../../source/software/requests2.rst:365
+msgid "``OSError: [Errno -2] Name or service not known``"
+msgstr "``OSError: [Errno -2] Name or service not known``"
+
+#: ../../source/software/requests2.rst:366
+msgid "The host name could not be resolved."
+msgstr "无法解析主机名。"
+
+#: ../../source/software/requests2.rst:367
+msgid ""
+"Check the network connection, host name and DNS settings. For Wi-Fi, call"
+" ``isconnected()`` on the active WLAN interface."
+msgstr "检查网络连接、主机名和 DNS 设置。如果使用 Wi-Fi，请在当前 WLAN 实例上调用 ``isconnected()``。"
+
+#: ../../source/software/requests2.rst:369
+msgid "``OSError: [Errno 113] ECONNABORTED`` or ``[Errno 104] ECONNRESET``"
+msgstr "``OSError: [Errno 113] ECONNABORTED`` 或 ``[Errno 104] ECONNRESET``"
+
+#: ../../source/software/requests2.rst:370
+msgid "The connection was aborted or reset."
+msgstr "连接被中止或重置。"
+
+#: ../../source/software/requests2.rst:371
+msgid ""
+"Check the URL and port. The client sends HTTP/1.0 with ``Connection: "
+"close``. Confirm that the server accepts this request format."
+msgstr "检查 URL 和端口。客户端使用 HTTP/1.0 并发送 ``Connection: close``，请确认服务器支持这种请求格式。"
+
+#: ../../source/software/requests2.rst:374
+msgid "``OSError: [Errno 116] ETIMEDOUT`` (ESP32)"
+msgstr "``OSError: [Errno 116] ETIMEDOUT`` （ESP32）"
+
+#: ../../source/software/requests2.rst:375
+msgid "The server is unreachable or too slow, or the TLS handshake did not finish."
+msgstr "服务器不可达或响应过慢，或者 TLS 握手未完成。"
+
+#: ../../source/software/requests2.rst:377
+msgid ""
+"Check connectivity and the final URL. Increase ``timeout`` for slow "
+"operations. Before retrying a ``POST``, check whether the server already "
+"processed it."
+msgstr "检查网络连接和最终 URL。操作较慢时可以增大 ``timeout``。重试 ``POST`` 前，请先确认服务器是否已经处理了请求。"
+
+#: ../../source/software/requests2.rst:380
+msgid "``ValueError: Unsupported Transfer-Encoding: chunked``"
+msgstr "``ValueError: Unsupported Transfer-Encoding: chunked``"
+
+#: ../../source/software/requests2.rst:381
+msgid "The server returned a chunked response, which the client does not decode."
+msgstr "服务器返回了分块（chunked）响应，而客户端不会解码这种响应。"
+
+#: ../../source/software/requests2.rst:383
+msgid ""
+"Use an endpoint that returns an unchunked response, for example one with "
+"``Content-Length``."
+msgstr "请选择返回非分块响应的接口，例如使用 ``Content-Length`` 的接口。"
+
+#: ../../source/software/requests2.rst:385
+msgid "``ValueError: HTTP error: BadStatusLine``"
+msgstr "``ValueError: HTTP error: BadStatusLine``"
+
+#: ../../source/software/requests2.rst:386
+msgid "The peer did not return an HTTP status line."
+msgstr "对端未返回 HTTP 状态行。"
+
+#: ../../source/software/requests2.rst:387
+msgid ""
+"Check the URL, scheme and port. A captive portal or a service that does "
+"not speak HTTP may have replied."
+msgstr "核对 URL、协议和端口。返回数据的可能是需要登录的网络门户，也可能是其他协议的服务。"
+
+#: ../../source/software/requests2.rst:389
+msgid "``ValueError: Unsupported protocol: ...``"
+msgstr "``ValueError: Unsupported protocol: ...``"
+
+#: ../../source/software/requests2.rst:390
+msgid "The URL uses an unsupported scheme."
+msgstr "URL 使用了不支持的协议。"
+
+#: ../../source/software/requests2.rst:391
+msgid ""
+"Use a complete ``http://`` or ``https://`` URL. A missing scheme or "
+"relative redirect can also cause a URL parsing error."
+msgstr "请使用完整的 ``http://`` 或 ``https://`` URL。缺少协议或重定向地址为相对路径时，也可能发生 URL 解析错误。"
+
+#: ../../source/software/requests2.rst:393
+msgid "``NotImplementedError: Redirect ... not yet supported``"
+msgstr "``NotImplementedError: Redirect ... not yet supported``"
+
+#: ../../source/software/requests2.rst:394
+msgid ""
+"A non-2xx response includes ``Location`` with a status other than 301, "
+"302, 303, 307 or 308."
+msgstr "响应状态码不属于 2xx，响应头包含 ``Location``，且状态码不在 301、302、303、307、308 之列。"
+
+#: ../../source/software/requests2.rst:396
+msgid "Request the final URL directly."
+msgstr "直接请求最终 URL。"
+
+#: ../../source/software/requests2.rst:398
+msgid ""
+"For ``ECONNABORTED``, compare the request with a test from a PC using the"
+" same URL, method and body. For webhooks, confirm that the final URL "
+"accepts ``POST`` and check the service rate limits."
+msgstr ""
+"遇到 ``ECONNABORTED`` 时，可在电脑上用相同的 URL、请求方法和正文进行对比测试。对于 Webhook，请确认最终 URL 接受"
+" ``POST`` 请求，并检查服务的频率限制。"
