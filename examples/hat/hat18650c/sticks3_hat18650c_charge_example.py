@@ -20,7 +20,8 @@ i2c0 = None
 hat_18650c_v11_0 = None
 
 
-iset = None
+charge_steps = None
+charge_step = None
 last_time = None
 bat_voltage = None
 bat_current = None
@@ -35,7 +36,8 @@ def btna_was_clicked_event(state):
         label_ctrl, \
         i2c0, \
         hat_18650c_v11_0, \
-        iset, \
+        charge_steps, \
+        charge_step, \
         last_time, \
         bat_voltage, \
         bat_current
@@ -56,15 +58,14 @@ def btnb_was_clicked_event(state):
         label_ctrl, \
         i2c0, \
         hat_18650c_v11_0, \
-        iset, \
+        charge_steps, \
+        charge_step, \
         last_time, \
         bat_voltage, \
         bat_current
-    iset = iset + 500
-    if iset > 2500:
-        iset = 500
-    hat_18650c_v11_0.set_charge_current(iset)
-    label_iset.setText(str((str("ISET: ") + str((str(iset) + str(" mA"))))))
+    charge_step = charge_step % len(charge_steps) + 1
+    hat_18650c_v11_0.set_charge_current(charge_steps[charge_step - 1])
+    label_iset.setText("ISET: {} mA".format(hat_18650c_v11_0.get_charge_current()))
 
 
 def setup():
@@ -76,7 +77,8 @@ def setup():
         label_ctrl, \
         i2c0, \
         hat_18650c_v11_0, \
-        iset, \
+        charge_steps, \
+        charge_step, \
         last_time, \
         bat_voltage, \
         bat_current
@@ -94,7 +96,7 @@ def setup():
         "Cur:", 3, 70, 1.0, 0xFFFFFF, 0x000000, Widgets.FONTS.Montserrat18
     )
     label_iset = Widgets.Label(
-        "ISET: 500mA", 3, 179, 1.0, 0xFFFFFF, 0x000000, Widgets.FONTS.Montserrat18
+        "ISET: 496 mA", 3, 179, 1.0, 0xFFFFFF, 0x000000, Widgets.FONTS.Montserrat18
     )
     label_ctrl = Widgets.Label(
         "CHG: ON", 26, 214, 1.0, 0xFFFFFF, 0x000000, Widgets.FONTS.Montserrat18
@@ -106,8 +108,11 @@ def setup():
     i2c0 = I2C(0, scl=Pin(0), sda=Pin(8), freq=100000)
     hat_18650c_v11_0 = HAT18650CHat(i2c0)
     hat_18650c_v11_0.set_charge_enable(True)
-    iset = 500
+    # AW32257 current steps up to the default 1116 mA safety limit.
+    charge_steps = [496, 620, 868, 992, 1116]
+    charge_step = 1
     hat_18650c_v11_0.set_charge_voltage(4.2)
+    last_time = time.ticks_ms()
 
 
 def loop():
@@ -119,7 +124,8 @@ def loop():
         label_ctrl, \
         i2c0, \
         hat_18650c_v11_0, \
-        iset, \
+        charge_steps, \
+        charge_step, \
         last_time, \
         bat_voltage, \
         bat_current

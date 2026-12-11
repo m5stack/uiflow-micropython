@@ -893,6 +893,20 @@ msgstr ""
 msgid "get_battery_power.png"
 msgstr ""
 
+#: ../../source/hat/hat18650c.rst
+msgid ""
+"Charging defaults to 4.20 V and 496 mA, with automatic charge "
+"termination enabled at a 124 mA threshold."
+msgstr "默认充电电压为 4.20 V，充电电流为 496 mA。自动终止充电功能默认开启，终止电流阈值为 124 mA。"
+
+#: ../../source/hat/hat18650c.rst
+msgid "Disable Boost/OTG before charging through the Hat USB-C port."
+msgstr "通过 HAT 的 USB-C 接口充电前，请先关闭升压输出（Boost/OTG）。"
+
+#: ../../source/hat/hat18650c.rst
+msgid "The HAT uses both the OTG pin enable and the boost mode settings."
+msgstr "该 HAT 同时控制 OTG 引脚使能位和升压模式。"
+
 #~ msgid "|get_charge_fault_code.png|"
 #~ msgstr ""
 

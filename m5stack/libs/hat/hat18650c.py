@@ -18,6 +18,9 @@ class HAT18650CHat:
     The AW32257 controls battery charging and Boost/OTG output. The INA226
     measures battery bus voltage, current, and power.
 
+    Charging defaults to 4.20 V and 496 mA, with automatic charge termination
+    enabled at a 124 mA threshold.
+
     :param I2C i2c: I2C bus.
     :param int charger_address: AW32257 I2C address. Default is 0x6A.
     :param int monitor_address: INA226 I2C address. Default is 0x41.
@@ -98,11 +101,14 @@ class HAT18650CHat:
         self.charger.set_charge_voltage(self.DEFAULT_CHARGE_VOLTAGE)
         self.charger.set_charge_current(self.DEFAULT_CHARGE_CURRENT)
         self.charger.set_termination_current(self.DEFAULT_TERMINATION_CURRENT)
-        self.charger.set_boost_enable(False)
+        self.set_boost_enable(False)
+        self.charger.set_charge_termination_enable(True)
         self.charger.set_charge_enable(True)
 
     def set_charge_enable(self, enable: bool) -> None:
         """Enable or disable battery charging.
+
+        Disable Boost/OTG before charging through the Hat USB-C port.
 
         :param enable: True to enable charging, False to disable charging.
         :type enable: bool
@@ -501,6 +507,8 @@ class HAT18650CHat:
     def set_boost_enable(self, enable: bool) -> None:
         """Enable or disable AW32257 Boost/OTG mode.
 
+        The HAT uses both the OTG pin enable and the boost mode settings.
+
         :param enable: True to enable Boost/OTG mode, False to disable it.
         :type enable: bool
 
@@ -515,6 +523,7 @@ class HAT18650CHat:
                 hat18650c.set_boost_enable(True)
                 hat18650c.set_boost_enable(False)
         """
+        self.charger.set_otg_pin_enable(enable)
         self.charger.set_boost_enable(enable)
 
     def get_boost_enable(self) -> bool:
