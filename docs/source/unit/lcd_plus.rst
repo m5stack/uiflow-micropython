@@ -1,81 +1,66 @@
-*************
-Unit LCD Plus
-*************
+LCD Plus Unit
+=============
 
 .. sku: U242
 
 .. include:: ../refs/unit.lcd_plus.ref
 
-Unit LCD Plus (U242) combines a 135 × 240 color screen with a rotary knob and
-push button. This driver supports Unit firmware 1.2.
+Unit LCD Plus (U242) is a 135 × 240 color LCD with a push-button rotary encoder.
+The display and encoder share the same I2C bus. This driver supports Unit firmware 1.2.
 
-|LCDPlusUnit|
+Support the following products:
 
-Initialization and display
-==========================
+    |LCDPlusUnit|
 
-On CoreS3 or StackChan, connect the Unit to PORT.A and use hardware I²C bus 0
-with SCL on GPIO1 and SDA on GPIO2. This example uses 100 kHz and the default
-address ``0x3E``.
+UiFlow2 Example
+---------------
 
-Follow the :doc:`Unit LCD <lcd>` drawing example. Create ``LCDPlusUnit`` and
-use ``lcd_0.display`` as the Widgets target.
+Read the Encoder and Button
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code-block:: python
+Open the |cores3_lcd_plus_encoder.m5f2| project in UiFlow2.
 
-    import M5
-    from M5 import Widgets
-    from hardware import I2C, Pin
-    from unit import LCDPlusUnit
+Connect Unit LCD Plus to **Port A** on **CoreS3** (SCL on GPIO1, SDA on GPIO2).
+The example uses I2C at 100 kHz with the default address ``0x3E``.
 
-    M5.begin()
-    i2c0 = I2C(0, scl=Pin(1), sda=Pin(2), freq=100000)
-    lcd_0 = LCDPlusUnit(i2c0, address=0x3E)
-    Widgets.fillScreen(0x222222, lcd_0.display)
-    label0 = Widgets.Label(
-        "LCD", 48, 109, 1.0, 0xFFFFFF, 0x222222,
-        Widgets.FONTS.DejaVu18, parent=lcd_0.display
-    )
+Turn the knob to change the count. Click once to reset it to zero, or double-click
+to switch the long-press time between 500 and 1000 ms.
 
-Read the knob and handle a click
-================================
+UiFlow2 Code Block:
 
-Read the current count with ``get_encoder_position()``. Each detent moves it
-by two counts. Use ``set_encoder_position(0)`` to zero it. Setting the
-position also clears any input events still waiting to be read.
+    |cores3_lcd_plus_encoder.png|
 
-Call ``read_event()`` to read and remove the next input event. It returns
-``None`` when no event is waiting. Use the event's ``type`` to identify a turn,
-press, release, single click, double click or long press. A single click is
-reported after the double-click window closes.
+Example output:
 
-.. code-block:: python
+    The Unit displays the count (``Position``), the last button action (``Action``)
+    and the long-press time (``Hold``). Hold the knob down for the time shown
+    to see ``Long press``.
 
-    event = lcd_0.read_event()
-    if event is not None and event["type"] == LCDPlusUnit.EVENT_SINGLE_CLICK:
-        lcd_0.set_encoder_position(0)
+MicroPython Example
+-------------------
 
-Adjust how long a press takes
-=============================
+Read the Encoder and Button
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-For a hold of one second, call ``set_long_press_ms(1000)``. Use
-``get_long_press_ms()`` to check the setting. The range is 500 to 5000 ms.
-A new setting applies on the next press, and the Unit returns to 500 ms
-after a reset.
+This example uses ``Widgets.Label`` to display the encoder position and button
+events on Unit LCD Plus. Only the labels whose text changes are refreshed.
 
-Complete MicroPython example
-============================
+MicroPython Code Block:
 
-The example draws each Widgets.Label on a small canvas and sends only the
-label's rectangle when its text changes. A single click zeros the count.
-A double click switches the hold time between 500 and 1000 ms. Turn the knob
-to update the count label.
+    .. literalinclude:: ../../../examples/unit/lcd_plus/cores3_lcd_plus_encoder.py
+        :language: python
+        :linenos:
 
-.. literalinclude:: ../../../examples/unit/lcd_plus/cores3_lcd_plus_encoder.py
-    :language: python
+Example output:
 
-API reference
-=============
+    Each turn of one detent increases or decreases ``Position`` by two.
+    A single click sets ``Position`` to zero and displays ``Single click`` under ``Action``.
+
+**API**
+-------
+
+LCDPlusUnit
+^^^^^^^^^^^
 
 .. autoclass:: unit.lcd_plus.LCDPlusUnit
     :members: display, get_encoder_position, set_encoder_position, read_event, get_long_press_ms, set_long_press_ms, EVENT_ROTATE, EVENT_PRESS, EVENT_RELEASE, EVENT_SINGLE_CLICK, EVENT_DOUBLE_CLICK, EVENT_LONG_PRESS

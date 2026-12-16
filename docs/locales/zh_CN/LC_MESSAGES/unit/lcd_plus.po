@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:03+0800\n"
+"POT-Creation-Date: 2026-12-16 13:59+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,17 +19,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/unit/lcd_plus.rst:3
-msgid "Unit LCD Plus"
-msgstr "Unit LCD Plus"
+#: ../../source/unit/lcd_plus.rst:2
+msgid "LCD Plus Unit"
+msgstr "LCD Plus Unit"
 
-#: ../../source/unit/lcd_plus.rst:9
+#: ../../source/unit/lcd_plus.rst:8
 msgid ""
-"Unit LCD Plus (U242) combines a 135 × 240 color screen with a rotary knob and push "
-"button. This driver supports Unit firmware 1.2."
-msgstr "Unit LCD Plus（U242）把 135 × 240 彩屏、旋钮和按键装在一起。本驱动适用于内置固件 1.2。"
+"Unit LCD Plus (U242) is a 135 × 240 color LCD with a push-button rotary encoder. The "
+"display and encoder share the same I2C bus. This driver supports Unit firmware 1.2."
+msgstr ""
+"Unit LCD Plus（U242）是一款带可按压旋钮的彩色 LCD 扩展屏，分辨率为 135 × 240。屏幕和旋钮共用一条 I²C 总线。本驱动支持 U242 "
+"内置固件 1.2。"
 
-#: ../../source/unit/lcd_plus.rst:12
+#: ../../source/unit/lcd_plus.rst:11
+msgid "Support the following products:"
+msgstr "支持以下产品："
+
+#: ../../source/unit/lcd_plus.rst:13
 msgid "|LCDPlusUnit|"
 msgstr "|LCDPlusUnit|"
 
@@ -37,271 +43,283 @@ msgstr "|LCDPlusUnit|"
 msgid "Unit LCD Plus (U242)"
 msgstr "Unit LCD Plus（U242）"
 
-#: ../../source/unit/lcd_plus.rst:15
-msgid "Initialization and display"
-msgstr "初始化和显示"
+#: ../../source/unit/lcd_plus.rst:16
+msgid "UiFlow2 Example"
+msgstr "UiFlow2 应用示例"
 
-#: ../../source/unit/lcd_plus.rst:17
-msgid ""
-"On CoreS3 or StackChan, connect the Unit to PORT.A and use hardware I²C bus 0 with SCL "
-"on GPIO1 and SDA on GPIO2. This example uses 100 kHz and the default address ``0x3E``."
-msgstr ""
-"将 U242 接到 CoreS3 或 StackChan 的 PORT.A。使用硬件 I²C 总线 0，SCL 对应 GPIO1，SDA 对应 GPIO2。示例使用 100 "
-"kHz 和默认地址 ``0x3E``。"
+#: ../../source/unit/lcd_plus.rst:19 ../../source/unit/lcd_plus.rst:43
+msgid "Read the Encoder and Button"
+msgstr "读取旋钮位置和按键事件"
 
 #: ../../source/unit/lcd_plus.rst:21
+msgid "Open the |cores3_lcd_plus_encoder.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |cores3_lcd_plus_encoder.m5f2| 项目。"
+
+#: ../../source/unit/lcd_plus.rst:23
 msgid ""
-"Follow the :doc:`Unit LCD <lcd>` drawing example. Create ``LCDPlusUnit`` and use "
-"``lcd_0.display`` as the Widgets target."
+"Connect Unit LCD Plus to **Port A** on **CoreS3** (SCL on GPIO1, SDA on GPIO2). The "
+"example uses I2C at 100 kHz with the default address ``0x3E``."
 msgstr ""
-"沿用 :doc:`Unit LCD <lcd>` 的绘图写法。创建 ``LCDPlusUnit`` 后，将 ``lcd_0.display`` 传给 Widgets "
-"作为显示目标。"
+"将 Unit LCD Plus 接到 **CoreS3** 的 **Port A** （SCL 为 GPIO1，SDA 为 GPIO2）。示例使用默认地址 "
+"``0x3E``，I²C 频率为 100 kHz。"
 
-#: ../../source/unit/lcd_plus.rst:41
-msgid "Read the knob and handle a click"
-msgstr "转动旋钮，单击清零"
-
-#: ../../source/unit/lcd_plus.rst:43
+#: ../../source/unit/lcd_plus.rst:26
 msgid ""
-"Read the current count with ``get_encoder_position()``. Each detent moves it by two "
-"counts. Use ``set_encoder_position(0)`` to zero it. Setting the position also clears "
-"any input events still waiting to be read."
-msgstr ""
-"用 ``get_encoder_position()`` 读当前计数。旋钮每过一格，计数变化 2。用 ``set_encoder_position(0)`` "
-"清零。设置位置也会丢弃此前还未处理的动作。"
+"Turn the knob to change the count. Click once to reset it to zero, or double-click to"
+" switch the long-press time between 500 and 1000 ms."
+msgstr "转动旋钮可改变计数，单击旋钮可将计数清零。双击旋钮可在 500 ms 和 1000 ms 之间切换长按时间。"
 
-#: ../../source/unit/lcd_plus.rst:47
+#: ../../source/unit/lcd_plus.rst:29 of unit.lcd_plus.LCDPlusUnit:11
+#: unit.lcd_plus.LCDPlusUnit.get_encoder_position:7
+#: unit.lcd_plus.LCDPlusUnit.get_long_press_ms:7 unit.lcd_plus.LCDPlusUnit.read_event:12
+#: unit.lcd_plus.LCDPlusUnit.set_encoder_position:8
+#: unit.lcd_plus.LCDPlusUnit.set_long_press_ms:8
+msgid "UiFlow2 Code Block:"
+msgstr "UiFlow2 代码块："
+
+#: ../../source/unit/lcd_plus.rst:31
+msgid "|cores3_lcd_plus_encoder.png|"
+msgstr "|cores3_lcd_plus_encoder.png|"
+
+#: ../../source/refs/unit.lcd_plus.ref:14
+msgid "cores3_lcd_plus_encoder.png"
+msgstr "cores3_lcd_plus_encoder.png"
+
+#: ../../source/unit/lcd_plus.rst:33 ../../source/unit/lcd_plus.rst:54
+msgid "Example output:"
+msgstr "示例输出："
+
+#: ../../source/unit/lcd_plus.rst:35
 msgid ""
-"Call ``read_event()`` to read and remove the next input event. It returns ``None`` when"
-" no event is waiting. Use the event's ``type`` to identify a turn, press, release, "
-"single click, double click or long press. A single click is reported after the double-"
-"click window closes."
+"The Unit displays the count (``Position``), the last button action (``Action``) and "
+"the long-press time (``Hold``). Hold the knob down for the time shown to see ``Long "
+"press``."
 msgstr ""
-"调用 ``read_event()`` 取出一条输入事件。无待处理事件时返回 ``None``。用事件的 ``type`` "
-"区分转动、按下、松开、单击、双击和长按。单击在双击判定时间结束后才上报。"
+"屏幕显示当前计数（``Position``）、最近一次按键动作（``Action``）和长按时间（``Hold``）。按住旋钮，达到设定时间后，``Action`` 显示"
+" ``Long press``。"
 
-#: ../../source/unit/lcd_plus.rst:59
-msgid "Adjust how long a press takes"
-msgstr "调整长按时间"
+#: ../../source/unit/lcd_plus.rst:40
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
 
-#: ../../source/unit/lcd_plus.rst:61
+#: ../../source/unit/lcd_plus.rst:45
 msgid ""
-"For a hold of one second, call ``set_long_press_ms(1000)``. Use ``get_long_press_ms()``"
-" to check the setting. The range is 500 to 5000 ms. A new setting applies on the next "
-"press, and the Unit returns to 500 ms after a reset."
-msgstr ""
-"想让按住一秒才算长按，就调用 ``set_long_press_ms(1000)``。用 ``get_long_press_ms()`` 查看当前设置，范围为 "
-"500~5000 毫秒。修改从下一次按下开始生效，U242 复位后恢复为 500 毫秒。"
+"This example uses ``Widgets.Label`` to display the encoder position and button events"
+" on Unit LCD Plus. Only the labels whose text changes are refreshed."
+msgstr "示例用 ``Widgets.Label`` 在 Unit LCD Plus 上显示旋钮位置和按键事件。文字变化时，仅刷新对应的标签。"
 
-#: ../../source/unit/lcd_plus.rst:67
-msgid "Complete MicroPython example"
-msgstr "完整 MicroPython 示例"
+#: ../../source/unit/lcd_plus.rst:48 of unit.lcd_plus.LCDPlusUnit:15
+#: unit.lcd_plus.LCDPlusUnit.display:8 unit.lcd_plus.LCDPlusUnit.get_encoder_position:11
+#: unit.lcd_plus.LCDPlusUnit.get_long_press_ms:11 unit.lcd_plus.LCDPlusUnit.read_event:18
+#: unit.lcd_plus.LCDPlusUnit.set_encoder_position:12
+#: unit.lcd_plus.LCDPlusUnit.set_long_press_ms:12
+msgid "MicroPython Code Block:"
+msgstr "MicroPython 代码块："
 
-#: ../../source/unit/lcd_plus.rst:69
+#: ../../source/unit/lcd_plus.rst:56
 msgid ""
-"The example draws each Widgets.Label on a small canvas and sends only the label's "
-"rectangle when its text changes. A single click zeros the count. A double click "
-"switches the hold time between 500 and 1000 ms. Turn the knob to update the count "
-"label."
-msgstr ""
-"示例先用 Widgets.Label 在小画布上绘制文字。文字变化时，只把该标签所在的区域推送到 U242。单击清零，双击在 500 与 1000 "
-"毫秒之间切换长按时间。转动旋钮时更新计数。"
+"Each turn of one detent increases or decreases ``Position`` by two. A single click "
+"sets ``Position`` to zero and displays ``Single click`` under ``Action``."
+msgstr "旋钮每转一格，``Position`` 增加或减少 2。单击后，``Position`` 归零，``Action`` 显示 ``Single click``。"
 
-#: ../../source/unit/lcd_plus.rst:78
-msgid "API reference"
-msgstr "API 参考"
+#: ../../source/unit/lcd_plus.rst:60
+msgid "**API**"
+msgstr "API参考"
+
+#: ../../source/unit/lcd_plus.rst:63
+msgid "LCDPlusUnit"
+msgstr "LCDPlusUnit"
 
 #: of unit.lcd_plus.LCDPlusUnit:1
 msgid "Bases: :py:class:`object`"
 msgstr "基类为 :py:class:`object`"
 
 #: of unit.lcd_plus.LCDPlusUnit:1
-msgid "Initialize Unit LCD Plus (U242) with internal firmware 1.2."
-msgstr "初始化内置固件为 1.2 的 Unit LCD Plus（U242）。"
+msgid "Initialize Unit LCD Plus."
+msgstr "初始化 Unit LCD Plus。"
 
 #: of unit.lcd_plus.LCDPlusUnit:3
 msgid ""
-"Call ``M5.begin()`` first. Initialization resets the Unit and takes control of its "
-"screen. The encoder position, event queue, and long-press threshold return to their "
-"startup values."
-msgstr "先调用 ``M5.begin()`` 。初始化会复位 Unit 并接管屏幕，编码器位置、事件队列和长按阈值会恢复上电时的状态。"
+"Call ``M5.begin()`` before creating the Unit. Initialization resets the encoder "
+"position to zero, clears pending events and restores the 500 ms long-press time."
+msgstr "创建实例前先调用 ``M5.begin()``。初始化时，旋钮计数归零，清空未读取的事件，长按时间恢复为 500 ms。"
 
-#: ../../source/unit/lcd_plus.rst
+#: ../../source/unit/lcd_plus.rst of unit.lcd_plus.LCDPlusUnit.set_encoder_position
+#: unit.lcd_plus.LCDPlusUnit.set_long_press_ms
 msgid "Parameters"
 msgstr "参数"
 
 #: of unit.lcd_plus.LCDPlusUnit:7
 msgid "Hardware I2C bus connected to the Unit. Use up to 400 kHz."
-msgstr "连接 Unit 的硬件 I²C，总线速率最高为 400 kHz。"
+msgstr "连接 Unit LCD Plus 的硬件 I²C 总线，最高频率为 400 kHz。"
 
 #: of unit.lcd_plus.LCDPlusUnit:9
 msgid "7-bit I2C address, from 0x08 to 0x77. Defaults to 0x3E."
-msgstr "7 位 I²C 地址，范围为 0x08~0x77，默认 0x3E。"
+msgstr "7 位 I²C 地址，范围为 0x08 至 0x77，默认为 0x3E。"
 
-#: ../../source/unit/lcd_plus.rst
-msgid "Raises"
-msgstr "异常"
+#: of unit.lcd_plus.LCDPlusUnit:13
+msgid "|init.png|"
+msgstr "|init.png|"
 
-#: of unit.lcd_plus.LCDPlusUnit:10
-msgid "The bus is not hardware I2C or the address is not an integer."
-msgstr "总线类型与硬件 I²C 要求不符，或地址类型与整数要求不符。"
+#: ../../source/refs/unit.lcd_plus.ref:6
+msgid "init.png"
+msgstr "init.png"
 
-#: of unit.lcd_plus.LCDPlusUnit:11
-msgid "The I2C address is outside the supported range."
-msgstr "I²C 地址超出支持范围。"
+#: ../../../docstring of unit.lcd_plus.LCDPlusUnit.EVENT_ROTATE:1
+msgid "The knob was turned."
+msgstr "转动旋钮。"
 
-#: of unit.lcd_plus.LCDPlusUnit:12
-msgid "The display or its color byte order could not be initialized."
-msgstr "显示屏或颜色字节序初始化失败。"
-
-#: ../../../../.worktrees/stackchan-unit-lcd-plus-20261201/docstring of
-#: unit.lcd_plus.LCDPlusUnit.EVENT_ROTATE:1
-msgid "Encoder movement by one quadrature edge."
-msgstr "编码器移动一个正交边沿。"
-
-#: ../../../../.worktrees/stackchan-unit-lcd-plus-20261201/docstring of
-#: unit.lcd_plus.LCDPlusUnit.EVENT_PRESS:1
+#: ../../../docstring of unit.lcd_plus.LCDPlusUnit.EVENT_PRESS:1
 msgid "The button was pressed."
-msgstr "按键按下。"
+msgstr "按下旋钮。"
 
-#: ../../../../.worktrees/stackchan-unit-lcd-plus-20261201/docstring of
-#: unit.lcd_plus.LCDPlusUnit.EVENT_RELEASE:1
+#: ../../../docstring of unit.lcd_plus.LCDPlusUnit.EVENT_RELEASE:1
 msgid "The button was released."
-msgstr "按键释放。"
+msgstr "松开旋钮。"
 
-#: ../../../../.worktrees/stackchan-unit-lcd-plus-20261201/docstring of
-#: unit.lcd_plus.LCDPlusUnit.EVENT_SINGLE_CLICK:1
+#: ../../../docstring of unit.lcd_plus.LCDPlusUnit.EVENT_SINGLE_CLICK:1
 msgid "A single click was confirmed after the double-click window."
-msgstr "双击窗口结束后确认单击。"
+msgstr "单击。若在双击判定时间内没有再次按下旋钮，才会触发此事件。"
 
-#: ../../../../.worktrees/stackchan-unit-lcd-plus-20261201/docstring of
-#: unit.lcd_plus.LCDPlusUnit.EVENT_LONG_PRESS:1
+#: ../../../docstring of unit.lcd_plus.LCDPlusUnit.EVENT_LONG_PRESS:1
 msgid "The press reached the configured long-press threshold."
-msgstr "按下时长达到设置的长按阈值。"
+msgstr "长按。按住旋钮达到设定时间时触发。"
 
-#: ../../../../.worktrees/stackchan-unit-lcd-plus-20261201/docstring of
-#: unit.lcd_plus.LCDPlusUnit.EVENT_DOUBLE_CLICK:1
+#: ../../../docstring of unit.lcd_plus.LCDPlusUnit.EVENT_DOUBLE_CLICK:1
 msgid "A double click was confirmed."
-msgstr "确认双击。"
+msgstr "双击旋钮。"
 
 #: of unit.lcd_plus.LCDPlusUnit.display:1
-msgid "Get the registered :ref:`Display <hardware.Display>` object."
-msgstr "获取已注册的 :ref:`Display <hardware.Display>` 对象。"
+msgid "Get the :ref:`Display <hardware.Display>` object for Unit LCD Plus."
+msgstr "获取 Unit LCD Plus 的 :ref:`Display <hardware.Display>` 对象。"
 
 #: of unit.lcd_plus.LCDPlusUnit.display:3
-msgid "The display starts in RGB565. Use ``0xRRGGBB`` integers for Widget colors."
-msgstr "屏幕使用 RGB565 显示。Widgets 的颜色参数按 ``0xRRGGBB`` 填写。"
+msgid ""
+"Use ``lcd_0.display`` as the target for Widgets. The screen uses RGB565 and Widgets "
+"accepts colors in ``0xRRGGBB`` format."
+msgstr "使用 Widgets 绘图时，将显示目标设为 ``lcd_0.display``。屏幕使用 RGB565，Widgets 的颜色参数按 ``0xRRGGBB`` 格式填写。"
 
-#: ../../source/unit/lcd_plus.rst
-msgid "Returns"
-msgstr "返回值"
-
-#: of unit.lcd_plus.LCDPlusUnit.display:5
-msgid "The display object used for drawing or as a target for M5.Widgets."
-msgstr "用于绘制或作为 M5.Widgets 显示目标的对象。"
-
-#: ../../source/unit/lcd_plus.rst
+#: of unit.lcd_plus.LCDPlusUnit.display unit.lcd_plus.LCDPlusUnit.get_encoder_position
+#: unit.lcd_plus.LCDPlusUnit.get_long_press_ms unit.lcd_plus.LCDPlusUnit.read_event
+#: unit.lcd_plus.LCDPlusUnit.set_encoder_position
+#: unit.lcd_plus.LCDPlusUnit.set_long_press_ms
 msgid "Return type"
 msgstr "返回类型"
 
 #: of unit.lcd_plus.LCDPlusUnit.get_encoder_position:1
 msgid "Get the current rotary encoder position."
-msgstr "读取旋钮当前计数。"
+msgstr "读取旋钮的当前位置。"
+
+#: of unit.lcd_plus.LCDPlusUnit.get_encoder_position
+#: unit.lcd_plus.LCDPlusUnit.get_long_press_ms unit.lcd_plus.LCDPlusUnit.read_event
+msgid "Returns"
+msgstr "返回值"
 
 #: of unit.lcd_plus.LCDPlusUnit.get_encoder_position:3
 msgid ""
-"Signed 32-bit count from -2147483648 to 2147483647. Each detent changes the position by"
-" two counts."
-msgstr "有符号 32 位计数，范围为 -2147483648~2147483647。旋钮每过一格，计数变化 2。"
+"Signed 32-bit count from -2147483648 to 2147483647. Each detent changes the position "
+"by two counts."
+msgstr "旋钮计数，范围为 -2147483648 至 2147483647。每转一格，计数增加或减少 2。"
 
-#: of unit.lcd_plus.LCDPlusUnit.get_encoder_position:6
-msgid "The position could not be read."
-msgstr "读取计数失败。"
+#: of unit.lcd_plus.LCDPlusUnit.get_encoder_position:9
+msgid "|get_encoder_position.png|"
+msgstr "|get_encoder_position.png|"
+
+#: ../../source/refs/unit.lcd_plus.ref:7
+msgid "get_encoder_position.png"
+msgstr "get_encoder_position.png"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:1
-msgid "Set the position and clear the event queue, overflow and pending click."
-msgstr "设置旋钮位置，并清除事件队列、溢出统计和待确认单击。"
+msgid "Set the encoder position."
+msgstr "设置旋钮的当前位置。"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:3
 msgid ""
-"Signed 32-bit position in encoder edges, from -2147483648 to 2147483647. Each detent "
-"corresponds to two edges."
-msgstr "有符号 32 位编码器位置，以边沿计数，范围为 -2147483648~2147483647。每个卡位对应两个边沿。"
-
-#: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:5
-#: unit.lcd_plus.LCDPlusUnit.set_long_press_ms:7
-msgid "None."
-msgstr "None"
+"Setting the position clears unread events and overflow statistics and cancels any "
+"pending single click."
+msgstr "设置位置时会清空未读取的事件和溢出统计，并取消待确认的单击。"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:6
-msgid "The position is not an integer."
-msgstr "位置类型与整数要求不符。"
+msgid "New count, from -2147483648 to 2147483647."
+msgstr "新的计数值，范围为 -2147483648 至 2147483647。"
 
-#: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:7
-msgid "The position is outside the supported range."
-msgstr "位置超出支持范围。"
+#: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:10
+msgid "|set_encoder_position.png|"
+msgstr "|set_encoder_position.png|"
 
-#: of unit.lcd_plus.LCDPlusUnit.set_encoder_position:8
-msgid "The command could not be sent."
-msgstr "命令发送失败。"
+#: ../../source/refs/unit.lcd_plus.ref:8
+msgid "set_encoder_position.png"
+msgstr "set_encoder_position.png"
 
 #: of unit.lcd_plus.LCDPlusUnit.read_event:1
-msgid "Read and remove the next encoder or button event."
-msgstr "取出一次旋钮或按键动作。"
+msgid "Read the next encoder or button event."
+msgstr "读取旋钮或按键事件。"
 
 #: of unit.lcd_plus.LCDPlusUnit.read_event:3
 msgid ""
-"Call from a single application loop. Successive calls return events in the order the "
-"Unit recorded them."
-msgstr "在同一个主循环里调用。连续读取会按动作发生的先后顺序返回。"
+"Each call consumes one event in the order it occurred. Save the result before "
+"checking the event type."
+msgstr "每次调用按发生顺序取出一条事件。先将返回值保存到变量中，再判断事件类型。"
 
 #: of unit.lcd_plus.LCDPlusUnit.read_event:6
 msgid ""
-"``None`` when no event is waiting. Otherwise, a dictionary with ``type`` (an "
-"``EVENT_*`` constant), ``delta`` (signed count change, 0 for a button event), and "
-"``position`` (signed 32-bit count when the event occurred)."
+"An event dictionary or ``None`` if there are no events. ``type`` is an ``EVENT_*`` "
+"constant. ``delta`` is the change in the count (zero for button events). ``position``"
+" is the count at the time of the event."
 msgstr ""
-"没有动作时返回 ``None``。有动作时返回字典。``type`` 对应 ``EVENT_*`` 常量，``delta`` 是有符号的计数变化量，按键动作的变化量为 "
-"0。``position`` 是动作发生时的有符号 32 位计数。"
+"有事件时返回字典，其中 ``type`` 表示事件类型（``EVENT_*``），``delta`` 表示计数变化量（按键事件为 0），``position`` "
+"表示事件发生时的旋钮位置。没有事件时返回 ``None``。"
 
-#: of unit.lcd_plus.LCDPlusUnit.read_event:11
-msgid "The event could not be read or acknowledged."
-msgstr "读取动作失败。"
+#: of unit.lcd_plus.LCDPlusUnit.read_event:14
+msgid "|read_event.png|"
+msgstr "|read_event.png|"
+
+#: ../../source/refs/unit.lcd_plus.ref:9
+msgid "read_event.png"
+msgstr "read_event.png"
+
+#: of unit.lcd_plus.LCDPlusUnit.read_event:16
+msgid "|event_option.png|"
+msgstr "|event_option.png|"
+
+#: ../../source/refs/unit.lcd_plus.ref:10
+msgid "event_option.png"
+msgstr "event_option.png"
 
 #: of unit.lcd_plus.LCDPlusUnit.get_long_press_ms:1
 msgid "Get the configured long-press threshold."
-msgstr "获取配置的长按阈值。"
+msgstr "获取当前的长按时间。"
 
 #: of unit.lcd_plus.LCDPlusUnit.get_long_press_ms:3
 msgid "Threshold in milliseconds, from 500 to 5000. The startup value is 500 ms."
-msgstr "阈值单位为毫秒，范围为 500~5000。上电默认值为 500 ms。"
+msgstr "触发长按所需的时间，范围为 500 至 5000 ms，默认为 500 ms。"
 
-#: of unit.lcd_plus.LCDPlusUnit.get_long_press_ms:6
-msgid "The configuration could not be read."
-msgstr "配置读取失败。"
+#: of unit.lcd_plus.LCDPlusUnit.get_long_press_ms:9
+msgid "|get_long_press_ms.png|"
+msgstr "|get_long_press_ms.png|"
+
+#: ../../source/refs/unit.lcd_plus.ref:11
+msgid "get_long_press_ms.png"
+msgstr "get_long_press_ms.png"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_long_press_ms:1
-msgid "Set and verify the long-press threshold for subsequent presses."
-msgstr "设置并回读确认此后按键动作使用的长按阈值。"
+msgid "Set the long-press time."
+msgstr "设置长按时间。"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_long_press_ms:3
 msgid ""
-"The setting lasts until the Unit is reset. A press in progress uses the threshold "
-"captured when it began."
-msgstr "配置持续到 Unit 复位。已按住的动作继续使用按下时锁定的阈值。"
+"The driver reads back the setting to verify it. The new time applies from the next "
+"press until the Unit resets."
+msgstr "设置后自动回读确认。新设置从下次按下旋钮时生效，Unit 复位后恢复默认值。"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_long_press_ms:6
 msgid "Threshold in milliseconds, from 500 to 5000."
-msgstr "阈值单位为毫秒，取值范围为 500~5000。"
-
-#: of unit.lcd_plus.LCDPlusUnit.set_long_press_ms:8
-msgid "The threshold is not an integer."
-msgstr "阈值类型与整数要求不符。"
-
-#: of unit.lcd_plus.LCDPlusUnit.set_long_press_ms:9
-msgid "The threshold is outside the supported range."
-msgstr "阈值超出支持范围。"
+msgstr "触发长按所需的时间，范围为 500 至 5000 ms。"
 
 #: of unit.lcd_plus.LCDPlusUnit.set_long_press_ms:10
-msgid "The new threshold could not be written or verified."
-msgstr "长按阈值写入或回读确认失败。"
+msgid "|set_long_press_ms.png|"
+msgstr "|set_long_press_ms.png|"
+
+#: ../../source/refs/unit.lcd_plus.ref:12
+msgid "set_long_press_ms.png"
+msgstr "set_long_press_ms.png"

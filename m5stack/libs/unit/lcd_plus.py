@@ -18,21 +18,34 @@ _SET_BUTTON_CONFIG = 0xB5
 
 
 class LCDPlusUnit:
-    """Initialize Unit LCD Plus (U242) with internal firmware 1.2.
+    """Initialize Unit LCD Plus.
 
-    Call ``M5.begin()`` first. Initialization resets the Unit and takes control of
-    its screen. The encoder position, event queue, and long-press threshold
-    return to their startup values.
+    Call ``M5.begin()`` before creating the Unit. Initialization resets the
+    encoder position to zero, clears pending events and restores the
+    500 ms long-press time.
 
     :param i2c: Hardware I2C bus connected to the Unit. Use up to 400 kHz.
     :type i2c: machine.I2C
     :param int address: 7-bit I2C address, from 0x08 to 0x77. Defaults to 0x3E.
-    :raises TypeError: The bus is not hardware I2C or the address is not an integer.
-    :raises ValueError: The I2C address is outside the supported range.
-    :raises OSError: The display or its color byte order could not be initialized.
+
+    UiFlow2 Code Block:
+
+        |init.png|
+
+    MicroPython Code Block:
+
+        .. code-block:: python
+
+            import M5
+            from hardware import I2C, Pin
+            from unit import LCDPlusUnit
+
+            M5.begin()
+            i2c0 = I2C(0, scl=Pin(1), sda=Pin(2), freq=100000)
+            lcd_0 = LCDPlusUnit(i2c0, 0x3E)
     """
 
-    #: Encoder movement by one quadrature edge.
+    #: The knob was turned.
     EVENT_ROTATE = 1
     #: The button was pressed.
     EVENT_PRESS = 2
@@ -58,12 +71,24 @@ class LCDPlusUnit:
 
     @property
     def display(self):
-        """Get the registered :ref:`Display <hardware.Display>` object.
+        """Get the :ref:`Display <hardware.Display>` object for Unit LCD Plus.
 
-        The display starts in RGB565. Use ``0xRRGGBB`` integers for Widget colors.
+        Use ``lcd_0.display`` as the target for Widgets. The screen uses RGB565
+        and Widgets accepts colors in ``0xRRGGBB`` format.
 
-        :returns: The display object used for drawing or as a target for M5.Widgets.
         :rtype: Display
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                from M5 import Widgets
+
+                Widgets.fillScreen(0x222222, lcd_0.display)
+                label0 = Widgets.Label(
+                    "LCD", 48, 109, 1.0, 0xFFFFFF, 0x222222,
+                    Widgets.FONTS.DejaVu18, parent=lcd_0.display
+                )
         """
         return self._display
 
@@ -73,35 +98,65 @@ class LCDPlusUnit:
         :returns: Signed 32-bit count from -2147483648 to 2147483647. Each
             detent changes the position by two counts.
         :rtype: int
-        :raises OSError: The position could not be read.
+
+        UiFlow2 Code Block:
+
+            |get_encoder_position.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                position = lcd_0.get_encoder_position()
         """
         return self.read_encoder_state()["position"]
 
     def set_encoder_position(self, position: int) -> None:
-        """Set the position and clear the event queue, overflow and pending click.
+        """Set the encoder position.
 
-        :param int position: Signed 32-bit position in encoder edges, from
-            -2147483648 to 2147483647. Each detent corresponds to two edges.
-        :returns: None.
-        :raises TypeError: The position is not an integer.
-        :raises ValueError: The position is outside the supported range.
-        :raises OSError: The command could not be sent.
+        Setting the position clears unread events and overflow statistics
+        and cancels any pending single click.
+
+        :param int position: New count, from -2147483648 to 2147483647.
+
+        UiFlow2 Code Block:
+
+            |set_encoder_position.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                lcd_0.set_encoder_position(0)
         """
         self._check_int(position, "position", -2147483648, 2147483647)
         self._write(struct.pack(">Bi", _SET_ENCODER_POSITION, position))
 
     def read_event(self) -> dict | None:
-        """Read and remove the next encoder or button event.
+        """Read the next encoder or button event.
 
-        Call from a single application loop. Successive calls return events
-        in the order the Unit recorded them.
+        Each call consumes one event in the order it occurred. Save the
+        result before checking the event type.
 
-        :returns: ``None`` when no event is waiting. Otherwise, a dictionary
-            with ``type`` (an ``EVENT_*`` constant), ``delta`` (signed count
-            change, 0 for a button event), and ``position`` (signed 32-bit
-            count when the event occurred).
+        :returns: An event dictionary or ``None`` if there are no events.
+            ``type`` is an ``EVENT_*`` constant. ``delta`` is the change in the
+            count (zero for button events). ``position`` is the count at
+            the time of the event.
         :rtype: dict or None
-        :raises OSError: The event could not be read or acknowledged.
+
+        UiFlow2 Code Block:
+
+            |read_event.png|
+
+            |event_option.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                event = lcd_0.read_event()
+                if event is not None and event["type"] == LCDPlusUnit.EVENT_SINGLE_CLICK:
+                    lcd_0.set_encoder_position(0)
         """
         event = self.peek_event()
         if event is None:
@@ -116,21 +171,36 @@ class LCDPlusUnit:
         :returns: Threshold in milliseconds, from 500 to 5000. The startup
             value is 500 ms.
         :rtype: int
-        :raises OSError: The configuration could not be read.
+
+        UiFlow2 Code Block:
+
+            |get_long_press_ms.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                hold_ms = lcd_0.get_long_press_ms()
         """
         return struct.unpack(">H", self._read(_READ_BUTTON_CONFIG, 2))[0]
 
     def set_long_press_ms(self, ms: int) -> None:
-        """Set and verify the long-press threshold for subsequent presses.
+        """Set the long-press time.
 
-        The setting lasts until the Unit is reset. A press in progress uses the
-        threshold captured when it began.
+        The driver reads back the setting to verify it. The new time applies
+        from the next press until the Unit resets.
 
         :param int ms: Threshold in milliseconds, from 500 to 5000.
-        :returns: None.
-        :raises TypeError: The threshold is not an integer.
-        :raises ValueError: The threshold is outside the supported range.
-        :raises OSError: The new threshold could not be written or verified.
+
+        UiFlow2 Code Block:
+
+            |set_long_press_ms.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                lcd_0.set_long_press_ms(1000)
         """
         self._check_int(ms, "ms", 500, 5000)
         self._write(struct.pack(">BH", _SET_BUTTON_CONFIG, ms))
