@@ -4,6 +4,7 @@
 
 import machine
 import micropython
+import sys
 from collections import namedtuple
 from . import asciimap
 from driver import tca8418
@@ -614,14 +615,17 @@ class KeyboardI2C:
         self._keyevent_callback = callback
 
     def _irq_handler(self, pin: machine.Pin):
+        events = bytearray()
         if self._tca.key_int:
-            if self._tca.events_count:
-                events = bytearray()
-                while self._tca.events_count:
-                    events.append(self._tca.next_event)
-                micropython.schedule(self._tick_handler, events)
+            while self._tca.events_count:
+                events.append(self._tca.next_event)
         # clear interrupt
         self._tca.key_int = True  # clear the IRQ by writing 1 to it
+        # soft IRQ: already in scheduler context, so handle the events here. Scheduling them
+        # again can fail with "schedule queue full" before the IRQ is cleared, and then INT
+        # stays low, no more edges come and the keyboard stops working.
+        if events:
+            self._tick_handler(events)
 
     def _ascii_handler(self, events):
         count = len(events)
@@ -645,10 +649,12 @@ class KeyboardI2C:
             if self._keyevent_callback and keyevent.state:
                 # append to the key events list
                 keyevent.state and self._keyevents.append(keyevent)
-                micropython.schedule(
-                    self._keyevent_callback,
-                    self,  # (self, keyevent.keycode, keyevent.state)
-                )
+                # already in scheduler context: call directly, scheduling again can fail
+                # with "schedule queue full" and leave this key without a callback
+                try:
+                    self._keyevent_callback(self)
+                except Exception as e:
+                    sys.print_exception(e)
             else:
                 # append to the key events list
                 keyevent.state and self._keyevents.append(keyevent)
