@@ -9,15 +9,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 11:06+0800\n"
+"POT-Creation-Date: 2026-12-07 16:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
 #: ../../source/controllers/stopwatch.rst:3
@@ -47,13 +47,12 @@ msgstr "`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库。"
 
 #: ../../source/controllers/stopwatch.rst:17
 msgid ""
-"`Unit <../unit/index.html>`_: The ``unit`` package containing Unit "
-"drivers."
-msgstr ""
-"`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
+"`Unit <../unit/index.html>`_: The ``unit`` package containing Unit drivers."
+msgstr "`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
 
 #: ../../source/controllers/stopwatch.rst:18
-msgid "`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
+msgid ""
+"`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
 msgstr "`Chain <../chain/index.html>`_：用于 Chain 设备的 ``chain`` 软件包。"
 
 #: ../../source/controllers/stopwatch.rst:21
@@ -61,159 +60,470 @@ msgid "Supported Display Fonts"
 msgstr "支持的显示字体"
 
 #: ../../source/controllers/stopwatch.rst:23
-msgid "The StopWatch firmware includes the following Montserrat fonts for LVGL and M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, ``lv.font_montserrat_16``, ``lv.font_montserrat_18``, ``lv.font_montserrat_24``, ``lv.font_montserrat_40``, ``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
-msgstr "StopWatch 固件为 LVGL 和 M5UI 提供以下 Montserrat 字体：``lv.font_montserrat_12``、``lv.font_montserrat_14``、``lv.font_montserrat_16``、``lv.font_montserrat_18``、``lv.font_montserrat_24``、``lv.font_montserrat_40``、``lv.font_montserrat_44`` 和 ``lv.font_montserrat_48``。"
+msgid ""
+"The StopWatch firmware includes the following Montserrat fonts for LVGL and "
+"M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, "
+"``lv.font_montserrat_16``, ``lv.font_montserrat_18``, "
+"``lv.font_montserrat_24``, ``lv.font_montserrat_40``, "
+"``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
+msgstr ""
+"StopWatch 固件为 LVGL 和 M5UI 提供以下 Montserrat 字体："
+"``lv.font_montserrat_12``、``lv.font_montserrat_14``、"
+"``lv.font_montserrat_16``、``lv.font_montserrat_18``、"
+"``lv.font_montserrat_24``、``lv.font_montserrat_40``、"
+"``lv.font_montserrat_44`` 和 ``lv.font_montserrat_48``。"
 
-#: ../../source/controllers/stopwatch.rst:30
-msgid "For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, ``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and Korean text respectively."
-msgstr "对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、``AlibabaSansJA24`` 和 ``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
+#: ../../source/controllers/stopwatch.rst:28
+msgid ""
+"For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, "
+"``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and "
+"Korean text respectively."
+msgstr ""
+"对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、"
+"``AlibabaSansJA24`` 和 ``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
 
-#: ../../source/controllers/stopwatch.rst:35
+#: ../../source/controllers/stopwatch.rst:33
 msgid "Board Features"
 msgstr "板载功能"
 
-#: ../../source/controllers/stopwatch.rst:23
+#: ../../source/controllers/stopwatch.rst:35
 msgid "StopWatch supports the following built-in functions and peripherals:"
 msgstr "StopWatch 支持以下内置功能和外设："
 
-#: ../../source/controllers/stopwatch.rst:25
-msgid "`RTC <../unit/rtc.html>`_ date and time display and adjustment."
-msgstr "`RTC <../unit/rtc.html>`_ 日期和时间显示与调整。"
+#: ../../source/controllers/stopwatch.rst:37
+msgid "`Display <../hardware/display.html>`_: 468 x 468 round AMOLED output."
+msgstr "`显示屏 <../hardware/display.html>`_：468 x 468 圆形 AMOLED 显示输出。"
 
-#: ../../source/controllers/stopwatch.rst:26
+#: ../../source/controllers/stopwatch.rst:38
+msgid ""
+"`Touch <../hardware/touch.html>`_: CST820 or CST9217 capacitive touch input."
+msgstr "`触摸 <../hardware/touch.html>`_：CST820 或 CST9217 电容触摸输入。"
+
+#: ../../source/controllers/stopwatch.rst:39
+msgid "`RTC <../hardware/rtc.html>`_ date and time display and adjustment."
+msgstr "`RTC <../hardware/rtc.html>`_ 日期和时间显示与调整。"
+
+#: ../../source/controllers/stopwatch.rst:40
 msgid "Button input and round-display output."
 msgstr "按键输入和圆形屏幕输出。"
 
-#: ../../source/controllers/stopwatch.rst:27
+#: ../../source/controllers/stopwatch.rst:41
 msgid ""
-"USB, battery, and Grove voltage monitoring with charging and external-"
-"output control."
+"USB, battery, and Grove voltage monitoring with charging and external-output "
+"control."
 msgstr "USB、电池和 Grove 电压监测，以及充电和外部输出控制。"
 
-#: ../../source/controllers/stopwatch.rst:28
-msgid "`Audio <../system/audio.html>`_ recording and playback."
-msgstr "`音频 <../system/audio.html>`_ 录制与播放。"
+#: ../../source/controllers/stopwatch.rst:42
+msgid ""
+"`Microphone <../hardware/mic.html>`_ and `Speaker <../hardware/"
+"speaker.html>`_ through ES8311."
+msgstr "`麦克风 <../hardware/mic.html>`_ 和 `扬声器 <../hardware/speaker.html>`_ 均通过 ES8311。"
 
-#: ../../source/controllers/stopwatch.rst:31
+#: ../../source/controllers/stopwatch.rst:43
+msgid ""
+"`IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope (no "
+"magnetometer)."
+msgstr "`IMU <../hardware/imu.html>`_：BMI270 加速度计和陀螺仪（无磁力计）。"
+
+#: ../../source/controllers/stopwatch.rst:46
+msgid "Pins and Grove"
+msgstr "引脚与 Grove"
+
+#: ../../source/controllers/stopwatch.rst:52
+msgid "Function"
+msgstr "功能"
+
+#: ../../source/controllers/stopwatch.rst:53
+msgid "Pins / ownership"
+msgstr "引脚 / 归属"
+
+#: ../../source/controllers/stopwatch.rst:54
+msgid "Internal I2C"
+msgstr "内部 I2C"
+
+#: ../../source/controllers/stopwatch.rst:55
+msgid "SDA GPIO47, SCL GPIO48; managed by M5Unified for PMIC/IMU/RTC/etc."
+msgstr "SDA GPIO47，SCL GPIO48；由 M5Unified 管理 PMIC/IMU/RTC 等。"
+
+#: ../../source/controllers/stopwatch.rst:56
+msgid "Touch interrupt"
+msgstr "触摸中断"
+
+#: ../../source/controllers/stopwatch.rst:57
+msgid "GPIO13; connected to the CST820 or CST9217 touch controller."
+msgstr "GPIO13；连接 CST820 或 CST9217 触摸控制器。"
+
+#: ../../source/controllers/stopwatch.rst:58
+msgid "Grove J3 pin 1 / 2"
+msgstr "Grove J3 引脚 1 / 2"
+
+#: ../../source/controllers/stopwatch.rst:59
+msgid "GND / GROVE_5V (controlled external power)."
+msgstr "GND / GROVE_5V（受控外部电源）。"
+
+#: ../../source/controllers/stopwatch.rst:60
+msgid "Grove J3 pin 3 / 4"
+msgstr "Grove J3 引脚 3 / 4"
+
+#: ../../source/controllers/stopwatch.rst:61
+msgid ""
+"GPIO10 / GPIO11, respectively; wire SDA/SCL or other signals explicitly."
+msgstr "分别为 GPIO10 / GPIO11；请显式连接 SDA/SCL 或其他信号。"
+
+#: ../../source/controllers/stopwatch.rst:62
+msgid "User buttons KEY1 / KEY2"
+msgstr "用户按键 KEY1 / KEY2"
+
+#: ../../source/controllers/stopwatch.rst:63
+msgid "GPIO2 / GPIO1; use ``M5.BtnA`` / ``M5.BtnB``."
+msgstr "GPIO2 / GPIO1；使用 ``M5.BtnA`` / ``M5.BtnB``。"
+
+#: ../../source/controllers/stopwatch.rst:64
+msgid "Native USB"
+msgstr "原生 USB"
+
+#: ../../source/controllers/stopwatch.rst:65
+msgid "D- GPIO19, D+ GPIO20; do not reuse while USB is active."
+msgstr "D- GPIO19，D+ GPIO20；USB 使用期间不要复用。"
+
+#: ../../source/controllers/stopwatch.rst:67
+msgid ""
+"The table follows the `official StopWatch schematic/pin map <https://"
+"docs.m5stack.com/en/core/StopWatch>`_. The Grove signals are different from "
+"StickS3's GPIO9/GPIO10. Do not reinitialize the internal system bus or use "
+"internal audio/display pins for external Units. Select bus id and SDA/SCL to "
+"match the actual peripheral's wiring, and enable external output when its "
+"power supply requires it."
+msgstr ""
+"该表依据 `StopWatch 官方原理图/引脚图 <https://docs.m5stack.com/en/core/StopWatch>`_。"
+"Grove 信号与 StickS3 的 GPIO9/GPIO10 不同。不要重新初始化内部系统总线，也不要将内部音频/显示引脚用于外部 Unit。"
+"请根据实际外设接线选择总线 id 和 SDA/SCL，并在其供电需要时启用外部输出。"
+
+#: ../../source/controllers/stopwatch.rst:75
+msgid "Display, Touch, and IMU"
+msgstr "显示、触摸与 IMU"
+
+#: ../../source/controllers/stopwatch.rst:77
+msgid ""
+"The StopWatch uses a square 468 x 468 AMOLED panel with a round visible "
+"area. Query the live size with ``M5.Lcd.width()`` and ``M5.Lcd.height()`` "
+"instead of hard-coding it; content near the corners is clipped by the "
+"circular mask. ``M5.Lcd`` and M5UI draw to the same panel, so use one of "
+"them per program instead of mixing the two."
+msgstr ""
+"StopWatch 使用 468 x 468 方形 AMOLED 面板，可视区域为圆形。请用 ``M5.Lcd.width()`` 和 ``M5.Lcd.height()`` "
+"查询实际尺寸，而不要写死数值；靠近四角的内容会被圆形遮罩裁掉。``M5.Lcd`` 与 M5UI 绘制到同一块面板，"
+"因此每个程序只应使用其中一种，不要混用。"
+
+#: ../../source/controllers/stopwatch.rst:84
+msgid "Brightness"
+msgstr "亮度"
+
+#: ../../source/controllers/stopwatch.rst:86
+msgid ""
+"``M5.Display.setBrightness(value)`` sets the AMOLED brightness from 0 (off) "
+"to 255 (maximum); ``M5.Display.getBrightness()`` reads it back. Call it "
+"after ``M5.begin()``; ``m5ui.init()`` also calls ``M5.begin()`` internally."
+msgstr ""
+"``M5.Display.setBrightness(value)`` 将 AMOLED 亮度设置为 0（关闭）到 255（最大）；"
+"``M5.Display.getBrightness()`` 可读回当前值。请在 ``M5.begin()`` 之后调用；"
+"``m5ui.init()`` 内部也会调用 ``M5.begin()``。"
+
+#: ../../source/controllers/stopwatch.rst:98
+msgid "Images and JPEG"
+msgstr "图像与 JPEG"
+
+#: ../../source/controllers/stopwatch.rst:100
+msgid "JPEG images are supported through both drawing paths:"
+msgstr "JPEG 图像可通过以下两种绘制方式显示："
+
+#: ../../source/controllers/stopwatch.rst:102
+msgid ""
+"**M5UI / LVGL**: ``m5ui.M5Image`` decodes JPG (as well as PNG and BMP) with "
+"LVGL, whose JPEG decoder is enabled in this firmware. Pass an absolute VFS "
+"path without the ``S:`` prefix. ``set_scale()`` scales the widget; it does "
+"not re-encode or resize the file on disk."
+msgstr ""
+"**M5UI / LVGL**：``m5ui.M5Image`` 使用 LVGL 解码 JPG（以及 PNG、BMP），本固件已启用 LVGL 的 JPEG 解码器。"
+"请传入不带 ``S:`` 前缀的绝对 VFS 路径。``set_scale()`` 缩放的是控件，不会重新编码或改变磁盘上的文件尺寸。"
+
+#: ../../source/controllers/stopwatch.rst:106
+msgid ""
+"**Graphics-only**: ``M5.Lcd.drawJpg()`` decodes a JPEG path or buffer "
+"directly, and ``M5.Lcd.drawImage()`` selects the decoder from the file "
+"extension or the JPEG/PNG/BMP header."
+msgstr ""
+"**仅图形绘制**：``M5.Lcd.drawJpg()`` 直接解码 JPEG 路径或缓冲区；"
+"``M5.Lcd.drawImage()`` 会根据文件扩展名或 JPEG/PNG/BMP 文件头选择解码器。"
+
+#: ../../source/controllers/stopwatch.rst:110
+msgid ""
+"Do not call ``M5.Lcd.drawJpg()`` from a program whose UI is drawn by M5UI: "
+"both write the same panel. Store images under ``/flash/res/img`` or a "
+"mounted ``/sd`` card; see `Resource Files and Paths <../quick-reference/"
+"resource-files.html>`_ for path rules."
+msgstr ""
+"不要在由 M5UI 绘制界面的程序中调用 ``M5.Lcd.drawJpg()``：两者会写入同一块面板。"
+"请将图像放在 ``/flash/res/img`` 或已挂载的 ``/sd`` 卡中；路径规则见 "
+"`资源文件与路径 <../quick-reference/resource-files.html>`_。"
+
+#: ../../source/controllers/stopwatch.rst:133
+msgid "Touch"
+msgstr "触摸"
+
+#: ../../source/controllers/stopwatch.rst:135
+msgid ""
+"The touch controller is detected at boot. Both variants are exposed "
+"through the same ``M5.Touch`` API, so no board-specific code is required:"
+msgstr "触摸控制器在启动时自动检测。两种型号都通过同一套 ``M5.Touch`` API 访问，因此无需针对具体型号编写代码："
+
+#: ../../source/controllers/stopwatch.rst:142
+msgid "Controller"
+msgstr "控制器"
+
+#: ../../source/controllers/stopwatch.rst:143
+msgid "I2C address"
+msgstr "I2C 地址"
+
+#: ../../source/controllers/stopwatch.rst:144
+msgid "Driver"
+msgstr "驱动"
+
+#: ../../source/controllers/stopwatch.rst:145
+msgid "Maximum touch points"
+msgstr "最大触点数"
+
+#: ../../source/controllers/stopwatch.rst:146
+msgid "CST820"
+msgstr "CST820"
+
+#: ../../source/controllers/stopwatch.rst:147
+msgid "0x15"
+msgstr "0x15"
+
+#: ../../source/controllers/stopwatch.rst:148
+msgid "CST816S-compatible"
+msgstr "兼容 CST816S"
+
+#: ../../source/controllers/stopwatch.rst:149
+msgid "1"
+msgstr "1"
+
+#: ../../source/controllers/stopwatch.rst:150
+#: ../../source/controllers/stopwatch.rst:152
+msgid "CST9217"
+msgstr "CST9217"
+
+#: ../../source/controllers/stopwatch.rst:151
+msgid "0x5A"
+msgstr "0x5A"
+
+#: ../../source/controllers/stopwatch.rst:153
+msgid "2"
+msgstr "2"
+
+#: ../../source/controllers/stopwatch.rst:155
+msgid ""
+"``M5.Touch.getCount()`` returns 1 while a finger is present on CST820 units, "
+"and up to 2 on CST9217 units."
+msgstr "``M5.Touch.getCount()`` 在 CST820 整机上按住时返回 1，在 CST9217 整机上最多返回 2。"
+
+#: ../../source/controllers/stopwatch.rst:157
+msgid ""
+"``M5.Touch.getX()`` and ``M5.Touch.getY()`` return panel coordinates and "
+"follow ``M5.Display.setRotation()``."
+msgstr "``M5.Touch.getX()`` 和 ``M5.Touch.getY()`` 返回面板坐标，并会跟随 ``M5.Display.setRotation()`` 变化。"
+
+#: ../../source/controllers/stopwatch.rst:159
+msgid "``M5.Touch.getDetail(0)`` reports click, hold, and release state."
+msgstr "``M5.Touch.getDetail(0)`` 可获取点击、按住和释放状态。"
+
+#: ../../source/controllers/stopwatch.rst:161
+msgid ""
+"Call ``M5.update()`` in the main loop before reading touch. The touch "
+"interrupt is GPIO13 and the shared I2C pins are GPIO47/GPIO48, as listed in "
+"the pin table above. See `Touch <../hardware/touch.html>`_ for the full API."
+msgstr ""
+"读取触摸前请在主循环中调用 ``M5.update()``。触摸中断为 GPIO13，共用的 I2C 引脚为 GPIO47/GPIO48，见上文引脚表。"
+"完整 API 见 `触摸 <../hardware/touch.html>`_。"
+
+#: ../../source/controllers/stopwatch.rst:176
+msgid "IMU"
+msgstr "IMU"
+
+#: ../../source/controllers/stopwatch.rst:178
+msgid ""
+"The built-in BMI270 is on the internal I2C bus at address 0x68 and is read "
+"through ``M5.Imu``. The StopWatch has no magnetometer, so ``getMag()`` does "
+"not report magnetic data. Call ``M5.update()`` in the main loop before "
+"reading."
+msgstr ""
+"内置 BMI270 位于内部 I2C 总线地址 0x68，通过 ``M5.Imu`` 读取。StopWatch 没有磁力计，"
+"因此 ``getMag()`` 不会返回磁力数据。读取前请在主循环中调用 ``M5.update()``。"
+
+#: ../../source/controllers/stopwatch.rst:183
+msgid ""
+"``M5.Imu.getAccel()`` returns ``(x, y, z)`` in g (standard gravity), not m/"
+"s². At rest the vector magnitude is about 1.0 g, and an axis changes sign "
+"when the board is turned over."
+msgstr ""
+"``M5.Imu.getAccel()`` 返回 ``(x, y, z)``，单位为 g（标准重力加速度），不是 m/s²。"
+"静止时向量模长约为 1.0 g，翻转整机后对应轴的符号会改变。"
+
+#: ../../source/controllers/stopwatch.rst:186
+msgid "``M5.Imu.getGyro()`` returns angular velocity in degrees per second."
+msgstr "``M5.Imu.getGyro()`` 返回角速度，单位为度/秒。"
+
+#: ../../source/controllers/stopwatch.rst:187
+msgid ""
+"The firmware applies no StopWatch-specific axis remap, so axis order and "
+"signs follow the BMI270 orientation on the PCB. Confirm them by holding the "
+"watch in a known orientation and printing the values before hard-coding "
+"gesture directions."
+msgstr ""
+"固件没有为 StopWatch 做特殊的轴重映射，因此轴顺序和符号取决于 BMI270 在 PCB 上的安装方向。"
+"请在写死手势方向前，将手表置于已知姿态并打印数值进行确认。"
+
+#: ../../source/controllers/stopwatch.rst:204
+msgid "Resources and Firmware Contents"
+msgstr "资源与固件内容"
+
+#: ../../source/controllers/stopwatch.rst:206
+msgid ""
+"The current build includes ``m5ui`` / LVGL, ``unit``, ``chain`` and "
+"``usb.device``. See `Board Capabilities <../quick-reference/board-"
+"capabilities.html>`_ for firmware-version conditions. Example WAV files are "
+"not guaranteed to be preinstalled. Upload them or make a new recording in a "
+"prepared directory; see `Resource Files and Paths <../quick-reference/"
+"resource-files.html>`_."
+msgstr ""
+"当前构建包含 ``m5ui`` / LVGL、``unit``、``chain`` 和 ``usb.device``。"
+"固件版本条件见 `板级能力 <../quick-reference/board-capabilities.html>`_。"
+"示例 WAV 文件不保证预装。请将其上传到准备好的目录，或重新录制；参见 "
+"`资源文件与路径 <../quick-reference/resource-files.html>`_。"
+
+#: ../../source/controllers/stopwatch.rst:213
 msgid "UiFlow2 Example"
 msgstr "UiFlow2 示例"
 
-#: ../../source/controllers/stopwatch.rst:34
-#: ../../source/controllers/stopwatch.rst:82
+#: ../../source/controllers/stopwatch.rst:216
+#: ../../source/controllers/stopwatch.rst:264
 msgid "RTC Clock"
 msgstr "RTC 时钟"
 
-#: ../../source/controllers/stopwatch.rst:36
+#: ../../source/controllers/stopwatch.rst:218
 msgid "Open the |stopwatch_rtc_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stopwatch_rtc_example.m5f2| 项目。"
 
-#: ../../source/controllers/stopwatch.rst:38
-#: ../../source/controllers/stopwatch.rst:84
+#: ../../source/controllers/stopwatch.rst:220
+#: ../../source/controllers/stopwatch.rst:266
 msgid ""
 "This example displays a digital clock (HH:MM:SS) on the round screen, "
-"reading time from the built-in RTC. Press **BtnA** to cycle through hour,"
-" minute, and second adjustment modes (the active field is highlighted in "
+"reading time from the built-in RTC. Press **BtnA** to cycle through hour, "
+"minute, and second adjustment modes (the active field is highlighted in "
 "red). Press **BtnB** to increment the selected field. After adjusting "
 "seconds, press **BtnA** again to write the new time to the RTC."
 msgstr ""
-"此示例在圆形屏幕上显示数字时钟（HH:MM:SS），时间来自内置 RTC。按 **BtnA** "
-"可循环切换时、分、秒的调节模式（当前字段以红色高亮）。按 **BtnB** 可增加所选字段的数值。调节完秒后，再次按 **BtnA** "
-"将新时间写入 RTC。"
+"此示例在圆形屏幕上显示数字时钟（HH:MM:SS），时间来自内置 RTC。按 **BtnA** 可"
+"循环切换时、分、秒的调节模式（当前字段以红色高亮）。按 **BtnB** 可增加所选字"
+"段的数值。调节完秒后，再次按 **BtnA** 将新时间写入 RTC。"
 
-#: ../../source/controllers/stopwatch.rst:40
-#: ../../source/controllers/stopwatch.rst:55
-#: ../../source/controllers/stopwatch.rst:70
+#: ../../source/controllers/stopwatch.rst:222
+#: ../../source/controllers/stopwatch.rst:237
+#: ../../source/controllers/stopwatch.rst:252
 msgid "UiFlow2 Code Block:"
 msgstr "UiFlow2 代码块："
 
-#: ../../source/controllers/stopwatch.rst:42
+#: ../../source/controllers/stopwatch.rst:224
 msgid "|stopwatch_rtc_example.png|"
 msgstr ""
 
-#: ../../source/refs/controllers.stopwatch.ref:4
+#: ../../source/refs/controllers.stopwatch.ref:6
 msgid "stopwatch_rtc_example.png"
 msgstr ""
 
-#: ../../source/controllers/stopwatch.rst:44
-#: ../../source/controllers/stopwatch.rst:59
-#: ../../source/controllers/stopwatch.rst:74
-#: ../../source/controllers/stopwatch.rst:92
-#: ../../source/controllers/stopwatch.rst:107
-#: ../../source/controllers/stopwatch.rst:122
+#: ../../source/controllers/stopwatch.rst:226
+#: ../../source/controllers/stopwatch.rst:241
+#: ../../source/controllers/stopwatch.rst:256
+#: ../../source/controllers/stopwatch.rst:274
+#: ../../source/controllers/stopwatch.rst:289
+#: ../../source/controllers/stopwatch.rst:304
 msgid "Example output:"
 msgstr "示例输出："
 
-#: ../../source/controllers/stopwatch.rst:46
-#: ../../source/controllers/stopwatch.rst:61
-#: ../../source/controllers/stopwatch.rst:76
-#: ../../source/controllers/stopwatch.rst:94
-#: ../../source/controllers/stopwatch.rst:109
-#: ../../source/controllers/stopwatch.rst:124
+#: ../../source/controllers/stopwatch.rst:228
+#: ../../source/controllers/stopwatch.rst:243
+#: ../../source/controllers/stopwatch.rst:258
+#: ../../source/controllers/stopwatch.rst:276
+#: ../../source/controllers/stopwatch.rst:291
+#: ../../source/controllers/stopwatch.rst:306
 msgid "None"
 msgstr "无"
 
-#: ../../source/controllers/stopwatch.rst:49
-#: ../../source/controllers/stopwatch.rst:97
+#: ../../source/controllers/stopwatch.rst:231
+#: ../../source/controllers/stopwatch.rst:279
 msgid "Power Management"
 msgstr "电源管理"
 
-#: ../../source/controllers/stopwatch.rst:51
+#: ../../source/controllers/stopwatch.rst:233
 msgid "Open the |stopwatch_power_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stopwatch_power_example.m5f2| 项目。"
 
-#: ../../source/controllers/stopwatch.rst:53
-#: ../../source/controllers/stopwatch.rst:99
+#: ../../source/controllers/stopwatch.rst:235
+#: ../../source/controllers/stopwatch.rst:281
 msgid ""
 "This example monitors USB, battery, and Grove port voltages, and shows "
-"charging status (battery text turns green while charging). Press **BtnA**"
-" to toggle Grove external output (5V OUT). Press **BtnB** to toggle "
-"battery charging."
+"charging status (battery text turns green while charging). Press **BtnA** to "
+"toggle Grove external output (5V OUT). Press **BtnB** to toggle battery "
+"charging."
 msgstr ""
-"此示例监测 USB、电池和 Grove 端口的电压，并显示充电状态（充电时电池文字变为绿色）。按 **BtnA** 可开关 Grove "
-"外部输出（5V OUT）。按 **BtnB** 可开关电池充电。"
+"此示例监测 USB、电池和 Grove 端口的电压，并显示充电状态（充电时电池文字变为绿"
+"色）。按 **BtnA** 可开关 Grove 外部输出（5V OUT）。按 **BtnB** 可开关电池充"
+"电。"
 
-#: ../../source/controllers/stopwatch.rst:57
+#: ../../source/controllers/stopwatch.rst:239
 msgid "|stopwatch_power_example.png|"
 msgstr ""
 
-#: ../../source/refs/controllers.stopwatch.ref:5
+#: ../../source/refs/controllers.stopwatch.ref:7
 msgid "stopwatch_power_example.png"
 msgstr ""
 
-#: ../../source/controllers/stopwatch.rst:64
-#: ../../source/controllers/stopwatch.rst:112
+#: ../../source/controllers/stopwatch.rst:246
+#: ../../source/controllers/stopwatch.rst:294
 msgid "Audio Recording and Playback"
 msgstr "录音与播放"
 
-#: ../../source/controllers/stopwatch.rst:66
+#: ../../source/controllers/stopwatch.rst:248
 msgid "Open the |stopwatch_aduio_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |stopwatch_aduio_example.m5f2| 项目。"
 
-#: ../../source/controllers/stopwatch.rst:68
-#: ../../source/controllers/stopwatch.rst:114
+#: ../../source/controllers/stopwatch.rst:250
+#: ../../source/controllers/stopwatch.rst:296
 msgid ""
-"This example demonstrates audio recording and playback. Press **BtnA** to"
-" start a 5-second recording (countdown shown on screen). Press **BtnB** "
-"to play back the recorded file when not recording. The UI shows **Idle**,"
-" **Recording...**, or **Playing...** status."
+"This example demonstrates audio recording and playback. Press **BtnA** to "
+"start a 5-second recording (countdown shown on screen). Press **BtnB** to "
+"play back the recorded file when not recording. The UI shows **Idle**, "
+"**Recording...**, or **Playing...** status."
 msgstr ""
-"此示例演示录音与播放。按 **BtnA** 开始录制 5 秒（屏幕显示倒计时）。未在录制时按 **BtnB** 播放已录制的文件。界面显示 "
-"**Idle**、**Recording...** 或 **Playing...** 状态。"
+"此示例演示录音与播放。按 **BtnA** 开始录制 5 秒（屏幕显示倒计时）。未在录制时"
+"按 **BtnB** 播放已录制的文件。界面显示 **Idle** （空闲）、**Recording...** （录音中…）或 "
+"**Playing...** （播放中…）状态。"
 
-#: ../../source/controllers/stopwatch.rst:72
+#: ../../source/controllers/stopwatch.rst:254
 msgid "|stopwatch_aduio_example.png|"
 msgstr ""
 
-#: ../../source/refs/controllers.stopwatch.ref:6
+#: ../../source/refs/controllers.stopwatch.ref:8
 msgid "stopwatch_aduio_example.png"
 msgstr ""
 
-#: ../../source/controllers/stopwatch.rst:79
+#: ../../source/controllers/stopwatch.rst:261
 msgid "MicroPython Example"
 msgstr "MicroPython 示例"
 
-#: ../../source/controllers/stopwatch.rst:86
-#: ../../source/controllers/stopwatch.rst:101
-#: ../../source/controllers/stopwatch.rst:116
+#: ../../source/controllers/stopwatch.rst:268
+#: ../../source/controllers/stopwatch.rst:283
+#: ../../source/controllers/stopwatch.rst:298
 msgid "MicroPython Code Block:"
 msgstr "MicroPython 代码块："

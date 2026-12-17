@@ -1,9 +1,17 @@
 .. |StopWatch| image:: https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152_stopwatch_mainpictures_01.webp
     :target: https://docs.m5stack.com/en/products/sku/C152
+    :height: 200px
+    :width: 200px
 
 .. |stopwatch_rtc_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/controllers/stopwatch/stopwatch_rtc_example.png
+    :height: 1154px
+    :width: 300px
 .. |stopwatch_power_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/controllers/stopwatch/stopwatch_power_example.png
+    :height: 477px
+    :width: 300px
 .. |stopwatch_aduio_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/controllers/stopwatch/stopwatch_aduio_example.png
+    :height: 572px
+    :width: 300px
 
 .. |stopwatch_rtc_example.m5f2| raw:: html
 
