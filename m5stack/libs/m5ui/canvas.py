@@ -19,6 +19,7 @@ class M5Canvas(lv.canvas):
     :param int bg_opa: The opacity of the background (0-255).
     :param lv.obj parent: The parent object of the canvas. If not specified, it will be
                    set to the active screen.
+    :param buffer: Optional writable pixel buffer. Its contents are preserved.
     """
 
     def __init__(
@@ -31,24 +32,47 @@ class M5Canvas(lv.canvas):
         bg_c=0xC9C9C9,
         bg_opa=255,
         parent=None,
+        buffer=None,
     ):
         if parent is None:
             parent = lv.screen_active()
         super().__init__(parent)
 
-        self._cbuf = lv.draw_buf_create(w, h, color_format, 0)
-        self.set_draw_buf(self._cbuf)
-        self.set_pos(x, y)
-        self._w = w
-        self._h = h
-
-        self.fill_bg(bg_c, bg_opa)
-
         self._layer = lv.layer_t()
-        self.init_layer(self._layer)
         self._batch_mode = False
-
+        self._external = None
         self._area = lv.area_t()
+        if buffer is None:
+            self._cbuf = lv.draw_buf_create(w, h, color_format, 0)
+            self.set_draw_buf(self._cbuf)
+            self._w, self._h = w, h
+            self.fill_bg(bg_c, bg_opa)
+            self.init_layer(self._layer)
+        else:
+            self.set_buffer(buffer, w, h, color_format)
+        self.set_pos(x, y)
+
+    def _release_buffer(self, event):
+        self._external = None
+
+    def set_buffer(self, buf, w, h, cf):
+        """Bind external pixels without copying. Do not resize them while bound."""
+        if self._batch_mode:
+            raise RuntimeError("Call end_draw() before replacing the canvas buffer")
+        if cf == lv.COLOR_FORMAT.RGB565 and isinstance(buf, (bytearray, memoryview)):
+            if w <= 0 or h <= 0 or len(buf) * getattr(buf, "itemsize", 1) < w * h * 2:
+                raise ValueError("Invalid RGB565 buffer size")
+        if self._external is None:
+            # LVGL holds only a pointer. Retain this wrapper (and its view)
+            # for the widget lifetime, even if the Python variable is dropped.
+            self.add_event_cb(self._release_buffer, lv.EVENT.DELETE, None)
+        super().set_buffer(buf, w, h, cf)
+        self._external = buf
+        self._w, self._h = w, h
+        self.init_layer(self._layer)
+        # Both LVGL and the layer now refer to the external buffer. The
+        # GC-backed original draw buffer is collectible, never free user data.
+        self._cbuf = None
 
     def _commit_layer(self):
         if not self._batch_mode:

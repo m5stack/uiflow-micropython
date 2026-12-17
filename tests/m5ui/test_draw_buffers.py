@@ -40,7 +40,7 @@ class Allocator:
 
 class Driver:
     def set_draw_buffers(self, first, second):
-        assert first is not None and second is not None
+        assert first is not None
         self.buffers = first, second
 
     def __getattr__(self, name):
@@ -95,6 +95,22 @@ class DrawBufferTests(unittest.TestCase):
                     context["_m5_init"]()
                 self.assertEqual(alloc.calls, [(width, height)] * 2)
                 self.assertEqual(tuple(alloc.live), self.driver.buffers)
+
+    def test_hd_uses_one_full_buffer_if_the_second_does_not_fit(self):
+        for null in (False, True):
+            for w, h in ((1280, 720), (720, 1280)):
+                alloc = Allocator(limit=w * h * 2, null=null)
+                context = self.load(alloc)
+                first, second = context["_create_draw_buffers"](w, h)
+                self.assertIsNone(second)
+                self.assertEqual(first.height, h)
+                self.assertEqual(alloc.live, [first])
+                self.assertEqual(alloc.calls, [(w, h)] * 2)
+
+    def test_hd_uses_strips_if_neither_full_buffer_fits(self):
+        alloc = Allocator(limit=1280 * 10 * 4)
+        buffers = self.load(alloc)["_create_draw_buffers"](1280, 720)
+        self.assertEqual([b.height for b in buffers], [10, 10])
 
     def test_first_or_second_full_buffer_failure_releases_before_fallback(self):
         for null in (False, True):

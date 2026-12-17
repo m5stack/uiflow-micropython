@@ -74,3 +74,7 @@ endif()
 if(BOARD_TYPE STREQUAL "tab5" OR BOARD_TYPE STREQUAL "tab5x" OR BOARD_TYPE STREQUAL "stamp4x_hub")
     include(${CMAKE_CURRENT_LIST_DIR}/usbhost/micropython.cmake)
 endif()
+
+if(TAB5_CAMERA_DIR)
+    include(${TAB5_CAMERA_DIR}/micropython.cmake)
+endif()

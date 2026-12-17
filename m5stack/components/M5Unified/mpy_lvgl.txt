@@ -9,6 +9,9 @@
 #include "esp_heap_caps.h"
 #include "esp_private/esp_cache_private.h"
 #include <string.h>
+#if MICROPY_HW_TAB5_CAMERA
+#include "preview.h"
+#endif
 
 #if SOC_PPA_SUPPORTED
 #define ALIGN_UP_BY(num, align) (((num) + ((align)-1)) & ~((align)-1))
@@ -124,6 +127,7 @@ void gfx_lvgl_flush(lv_display_t *disp_drv, const lv_area_t * area, uint8_t * px
     mp_obj_t gfx_obj = mp_obj_dict_get(disp_drv->user_data, MP_OBJ_NEW_QSTR(MP_QSTR_display));
     M5GFX *lvgl_gfx = (M5GFX *)((((gfx_obj_t *)MP_OBJ_TO_PTR(gfx_obj))->gfx));
     if (lvgl_gfx == nullptr) {
+        lv_display_flush_ready(disp_drv);
         return;
     }
 
@@ -136,12 +140,31 @@ void gfx_lvgl_flush(lv_display_t *disp_drv, const lv_area_t * area, uint8_t * px
 
     lv_display_rotation_t rotation = lv_display_get_rotation(disp_drv);
 
+    #if MICROPY_HW_TAB5_CAMERA
+    // LVGL draws landscape pixels in native byte order. M5GFX owns the
+    // physical rotation. Keep partial/rotated/strided updates on the old path.
+    if (lvgl_gfx == &M5.Display && rotation == LV_DISPLAY_ROTATION_0 &&
+        area->x1 == 0 && area->y1 == 0 && area->x2 == TAB5X_CAMERA_WIDTH - 1 &&
+        area->y2 == TAB5X_CAMERA_HEIGHT - 1 &&
+        lv_display_get_horizontal_resolution(disp_drv) == TAB5X_CAMERA_WIDTH &&
+        lv_display_get_vertical_resolution(disp_drv) == TAB5X_CAMERA_HEIGHT &&
+        lv_display_get_color_format(disp_drv) == LV_COLOR_FORMAT_RGB565) {
+        const auto *buf = lv_display_get_buf_active(disp_drv);
+        if (buf && buf->data == px_map && buf->header.cf == LV_COLOR_FORMAT_RGB565 &&
+            buf->header.stride == TAB5X_CAMERA_WIDTH * 2 && buf->data_size >= TAB5X_CAMERA_FRAME_BYTES &&
+            tab5x_blit_hd(px_map, false) == 0) {
+            lv_display_flush_ready(disp_drv);
+            return;
+        }
+    }
+    #endif
     if (rotation > LV_DISPLAY_ROTATION_0) {
             if (ppa_buf == NULL) {
                 size_t buf_size = lv_display_get_draw_buf_size(disp_drv);
                 ppa_buf = (lv_color_t*)heap_caps_malloc(buf_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_DMA);
                 if (ppa_buf == NULL) {
                     ESP_LOGE("gfx_lvgl_flush", "Failed to allocate memory for PPA buffer");
+                    lv_display_flush_ready(disp_drv);
                     return;
                 }
             }

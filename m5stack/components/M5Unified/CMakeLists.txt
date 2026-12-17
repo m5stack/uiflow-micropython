@@ -40,6 +40,9 @@ file(GLOB SRCS
     *.cpp
 )
 
+if(TAB5_CAMERA_DIR)
+    list(APPEND SRCS "${TAB5_CAMERA_DIR}/camera_bus.cpp")
+endif()
 set(COMPONENT_SRCS ${SRCS})
 if (IDF_VERSION_MAJOR GREATER_EQUAL 5)
     set(COMPONENT_REQUIRES esp_adc nvs_flash efuse driver esp_timer esp_lcd main)

@@ -25,6 +25,17 @@
  * Image Python module.
  */
 #include "py_image.h"
+#if MICROPY_HW_TAB5_CAMERA
+#include "py/gc.h"
+#include "py/objarray.h"
+#include "py/mperrno.h"
+#include "tab5x_camera.h"
+
+typedef struct _py_image_pixels_t {
+    mp_obj_base_t base;
+    uint8_t *data;
+} py_image_pixels_t;
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "py/nlr.h"
@@ -72,24 +83,60 @@ size_t image_size(image_t *img) {
 const mp_obj_type_t py_image_type;
 
 
-void *py_image_cobj(mp_obj_t img_obj) {
+#if !MICROPY_HW_TAB5_CAMERA
+static
+#endif
+py_image_obj_t *py_image_ref(mp_obj_t img_obj) {
     PY_ASSERT_TYPE(img_obj, &py_image_type);
-    return &((py_image_obj_t *)img_obj)->_cobj;
+    py_image_obj_t *self = MP_OBJ_TO_PTR(img_obj);
+    #if MICROPY_HW_TAB5_CAMERA
+    if (!self->_cobj.data) {
+        mp_raise_ValueError(MP_ERROR_TEXT("image has been released"));
+    }
+    if (self->exposed_pixels != MP_OBJ_NULL) {
+        mp_obj_array_t *array = MP_OBJ_TO_PTR(self->exposed_pixels);
+        if (array->len != self->_cobj.size) {
+            mp_raise_ValueError(MP_ERROR_TEXT("image bytearray was resized"));
+        }
+        self->_cobj.data = array->items;
+    }
+    #endif
+    return self;
+}
+
+void *py_image_cobj(mp_obj_t img_obj) {
+    py_image_obj_t *self = py_image_ref(img_obj);
+    #if MICROPY_HW_TAB5_CAMERA
+    // Drawing and bytearray() expose UIFlow2's high-byte-first pixel layout.
+    // Convert only on their first use. LCD, JPEG and QR can consume CSI order.
+    if (self->native_rgb565) {
+        uint16_t *src = (uint16_t *)self->_cobj.data;
+        // Never swap, resize or free a buffer already bound to a Canvas.
+        // Detach the legacy drawing/bytearray path on first mutation.
+        uint16_t *dst = self->view_exported ? m_new(uint16_t, self->_cobj.size / 2) : src;
+        for (size_t i = 0; i < self->_cobj.size / 2; ++i) {
+            dst[i] = __builtin_bswap16(src[i]);
+        }
+        self->_cobj.data = (uint8_t *)dst;
+        self->native_rgb565 = false;
+    }
+    #endif
+    return &self->_cobj;
 }
 
 
 static mp_obj_t py_image_width(mp_obj_t img_obj) {
-    return mp_obj_new_int(((image_t *)py_image_cobj(img_obj))->w);
+    return mp_obj_new_int(py_image_ref(img_obj)->_cobj.w);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(py_image_width_obj, py_image_width);
 
 static mp_obj_t py_image_height(mp_obj_t img_obj) {
-    return mp_obj_new_int(((image_t *)py_image_cobj(img_obj))->h);
+    return mp_obj_new_int(py_image_ref(img_obj)->_cobj.h);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(py_image_height_obj, py_image_height);
 
 static mp_obj_t py_image_format(mp_obj_t img_obj) {
-    image_t *image = py_image_cobj(img_obj);
+    image_t *image = &py_image_ref(img_obj)->_cobj;
     switch (image->pixfmt) {
         case OMV_PIXFORMAT_BINARY:
             return mp_obj_new_int(OMV_PIXFORMAT_BINARY);
@@ -112,13 +159,29 @@ static mp_obj_t py_image_format(mp_obj_t img_obj) {
 static MP_DEFINE_CONST_FUN_OBJ_1(py_image_format_obj, py_image_format);
 
 static mp_obj_t py_image_size(mp_obj_t img_obj) {
-    return mp_obj_new_int(image_size((image_t *)py_image_cobj(img_obj)));
+    return mp_obj_new_int(image_size(&py_image_ref(img_obj)->_cobj));
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(py_image_size_obj, py_image_size);
 
 static mp_obj_t py_image_bytearray(mp_obj_t img_obj) {
     image_t *arg_img = (image_t *)py_image_cobj(img_obj);
+    #if MICROPY_HW_TAB5_CAMERA
+    py_image_obj_t *self = MP_OBJ_TO_PTR(img_obj);
+    if (self->exposed_pixels == MP_OBJ_NULL) {
+        if (self->storage && !self->view_exported) {
+            // A Python bytearray can outlive its Image or be resized. Move its
+            // storage to the GC heap only when the caller requests this view.
+            self->exposed_pixels = mp_obj_new_bytearray(arg_img->size, arg_img->data);
+            py_image_release_pixels(self);
+            arg_img->data = ((mp_obj_array_t *)MP_OBJ_TO_PTR(self->exposed_pixels))->items;
+        } else {
+            self->exposed_pixels = mp_obj_new_bytearray_by_ref(arg_img->size, arg_img->data);
+        }
+    }
+    return self->exposed_pixels;
+    #else
     return mp_obj_new_bytearray_by_ref(image_size(arg_img), arg_img->data);
+    #endif
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(py_image_bytearray_obj, py_image_bytearray);
 
@@ -549,41 +612,56 @@ typedef union {
     };
 } rgb565_t;
 
-static uint8_t rgb565_to_grayscale(const uint8_t *img) {
+static uint8_t rgb565_to_grayscale(const uint8_t *img, bool swap) {
     uint16_t *img_16 = (uint16_t *)img;
-    rgb565_t rgb = {.val = __builtin_bswap16(*img_16)};
+    rgb565_t rgb = {.val = swap ? __builtin_bswap16(*img_16) : *img_16};
     uint16_t val = (rgb.r * 8 + rgb.g * 4 + rgb.b * 8) / 3;
     return (uint8_t)MIN(255, val);
 }
 
-static void rgb565_to_grayscale_buf(const uint8_t *src, uint8_t *dst, int qr_width, int qr_height) {
+static void rgb565_to_grayscale_buf(const uint8_t *src, uint8_t *dst, int qr_width, int qr_height, bool swap) {
     for (size_t y = 0; y < qr_height; y++) {
         for (size_t x = 0; x < qr_width; x++) {
-            dst[y * qr_width + x] = rgb565_to_grayscale(&src[(y * qr_width + x) * 2]);
+            dst[y * qr_width + x] = rgb565_to_grayscale(&src[(y * qr_width + x) * 2], swap);
         }
     }
 }
 
-static struct quirc *qr_decoder;
-struct quirc_code code = {};
-struct quirc_data qr_data = {};
+typedef struct {
+    nlr_jump_callback_node_t cleanup;
+    struct quirc *decoder;
+} qr_scan_t;
+
+static void free_qr_scan(void *ctx) {
+    quirc_destroy(((qr_scan_t *)ctx)->decoder);
+}
 static mp_obj_t py_image_find_qrcodes(size_t n_args, const mp_obj_t *args, mp_map_t *kw_args) {
-    image_t *img = py_image_cobj(args[0]);
+    py_image_obj_t *self = py_image_ref(args[0]);
+    image_t *img = &self->_cobj;
+    bool swap = true;
+    #if MICROPY_HW_TAB5_CAMERA
+    swap = !self->native_rgb565;
+    #endif
 
-    qr_decoder = quirc_new();
-    if (!qr_decoder) {
-        return mp_const_none;
+    if (img->pixfmt != OMV_PIXFORMAT_RGB565) {
+        mp_raise_ValueError(MP_ERROR_TEXT("QR scanning requires an RGB565 image"));
     }
-
+    mp_obj_t objects_list = mp_obj_new_list(0, NULL);
+    struct quirc *qr_decoder = quirc_new();
+    if (!qr_decoder) {
+        mp_raise_msg(&mp_type_MemoryError, MP_ERROR_TEXT("QR decoder"));
+    }
+    qr_scan_t scan = { .decoder = qr_decoder };
+    nlr_push_jump_callback(&scan.cleanup, free_qr_scan);
     if (quirc_resize(qr_decoder, img->w, img->h) < 0) {
-        return mp_const_none;
+        mp_raise_msg(&mp_type_MemoryError, MP_ERROR_TEXT("QR image buffer"));
     }
 
     uint8_t *qr_buf = quirc_begin(qr_decoder, NULL, NULL);
 
     // Convert the frame to grayscale. We could have asked the camera for a grayscale frame,
     // but then the image on the display would be grayscale too.
-    rgb565_to_grayscale_buf(img->data, qr_buf, img->w, img->h);
+    rgb565_to_grayscale_buf(img->data, qr_buf, img->w, img->h, swap);
 
     // Process the frame. This step find the corners of the QR code (capstones)
     quirc_end(qr_decoder);
@@ -591,16 +669,18 @@ static mp_obj_t py_image_find_qrcodes(size_t n_args, const mp_obj_t *args, mp_ma
     int count = quirc_count(qr_decoder);
     quirc_decode_error_t err = QUIRC_ERROR_DATA_UNDERFLOW;
 
-    mp_obj_list_t *objects_list = mp_obj_new_list(count, NULL);
-    for (size_t i = 0; i < count; i++) {
+    // These structs exceed the MicroPython task stack. Allocate them only on a hit.
+    struct quirc_code *code = count ? m_new_obj(struct quirc_code) : NULL;
+    struct quirc_data *qr_data = count ? m_new_obj(struct quirc_data) : NULL;
+    for (int i = 0; i < count; i++) {
         // Extract raw QR code binary data (values of black/white modules)
-        quirc_extract(qr_decoder, i, &code);
+        quirc_extract(qr_decoder, i, code);
 
         // Decode the raw data. This step also performs error correction.
-        err = quirc_decode(&code, &qr_data);
-        if (err == QUIRC_ERROR_DATA_ECC) {
-            quirc_flip(&code);
-            err = quirc_decode(&code, &qr_data);
+        err = quirc_decode(code, qr_data);
+        if (err != QUIRC_SUCCESS) {
+            quirc_flip(code);
+            err = quirc_decode(code, qr_data);
         }
         if (err != 0) {
             continue;
@@ -609,43 +689,47 @@ static mp_obj_t py_image_find_qrcodes(size_t n_args, const mp_obj_t *args, mp_ma
         py_qrcode_obj_t *o = m_new_obj(py_qrcode_obj_t);
         o->base.type = &py_qrcode_type;
         o->corners = mp_obj_new_tuple(4, (mp_obj_t []) {
-            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code.corners[0].x), mp_obj_new_int(code.corners[0].y) }),
-            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code.corners[1].x), mp_obj_new_int(code.corners[1].y) }),
-            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code.corners[2].x), mp_obj_new_int(code.corners[2].y) }),
-            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code.corners[3].x), mp_obj_new_int(code.corners[3].y) })
+            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code->corners[0].x), mp_obj_new_int(code->corners[0].y) }),
+            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code->corners[1].x), mp_obj_new_int(code->corners[1].y) }),
+            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code->corners[2].x), mp_obj_new_int(code->corners[2].y) }),
+            mp_obj_new_tuple(2, (mp_obj_t []) { mp_obj_new_int(code->corners[3].x), mp_obj_new_int(code->corners[3].y) })
         });
-        int min_x = code.corners[0].x;
-        int min_y = code.corners[0].y;
-        int max_x = code.corners[0].x;
-        int max_y = code.corners[0].y;
+        int min_x = code->corners[0].x;
+        int min_y = code->corners[0].y;
+        int max_x = code->corners[0].x;
+        int max_y = code->corners[0].y;
         for (int i = 1; i < 4; i++) {
-            if (code.corners[i].x < min_x) {
-                min_x = code.corners[i].x;
+            if (code->corners[i].x < min_x) {
+                min_x = code->corners[i].x;
             }
-            if (code.corners[i].y < min_y) {
-                min_y = code.corners[i].y;
+            if (code->corners[i].y < min_y) {
+                min_y = code->corners[i].y;
             }
-            if (code.corners[i].x > max_x) {
-                max_x = code.corners[i].x;
+            if (code->corners[i].x > max_x) {
+                max_x = code->corners[i].x;
             }
-            if (code.corners[i].y > max_y) {
-                max_y = code.corners[i].y;
+            if (code->corners[i].y > max_y) {
+                max_y = code->corners[i].y;
             }
         }
         o->x = mp_obj_new_int(min_x);
         o->y = mp_obj_new_int(min_y);
         o->w = mp_obj_new_int(max_x - min_x + 1);
         o->h = mp_obj_new_int(max_y - min_y + 1);
-        o->payload = mp_obj_new_str((const char *)qr_data.payload, strlen((const char *)qr_data.payload));
-        o->version = mp_obj_new_int(qr_data.version);
-        o->ecc_level = mp_obj_new_int(qr_data.ecc_level);
-        o->mask = mp_obj_new_int(qr_data.mask);
-        o->data_type = mp_obj_new_int(qr_data.data_type);
-        o->eci = mp_obj_new_int(qr_data.eci);
-        objects_list->items[i] = o;
+        o->payload = mp_obj_new_str((const char *)qr_data->payload, qr_data->payload_len);
+        o->version = mp_obj_new_int(qr_data->version);
+        o->ecc_level = mp_obj_new_int(qr_data->ecc_level);
+        o->mask = mp_obj_new_int(qr_data->mask);
+        o->data_type = mp_obj_new_int(qr_data->data_type);
+        o->eci = mp_obj_new_int(qr_data->eci);
+        mp_obj_list_append(objects_list, MP_OBJ_FROM_PTR(o));
     }
 
-    quirc_destroy(qr_decoder);
+    if (count) {
+        m_del_obj(struct quirc_code, code);
+        m_del_obj(struct quirc_data, qr_data);
+    }
+    nlr_pop_jump_callback(true);
 
     return objects_list;
 }
@@ -654,6 +738,11 @@ static MP_DEFINE_CONST_FUN_OBJ_KW(py_image_find_qrcodes_obj, 1, py_image_find_qr
 mp_obj_t py_image(int w, int h, omv_pixformat_t pixfmt, uint32_t size, void *pixels) {
     py_image_obj_t *o = m_new_obj(py_image_obj_t);
     o->base.type = &py_image_type;
+    #if MICROPY_HW_TAB5_CAMERA
+    o->native_rgb565 = o->view_exported = false;
+    o->storage = NULL;
+    o->exposed_pixels = MP_OBJ_NULL;
+    #endif
     o->_cobj.w = w;
     o->_cobj.h = h;
     o->_cobj.size = size;
@@ -665,9 +754,82 @@ mp_obj_t py_image(int w, int h, omv_pixformat_t pixfmt, uint32_t size, void *pix
 mp_obj_t py_image_from_struct(image_t *img) {
     py_image_obj_t *o = m_new_obj(py_image_obj_t);
     o->base.type = &py_image_type;
+    #if MICROPY_HW_TAB5_CAMERA
+    o->native_rgb565 = o->view_exported = false;
+    o->storage = NULL;
+    o->exposed_pixels = MP_OBJ_NULL;
+    #endif
     o->_cobj = *img;
     return o;
 }
+
+#if MICROPY_HW_TAB5_CAMERA
+MP_DECLARE_CONST_FUN_OBJ_KW(tab5x_image_save_obj);
+
+// The finaliser lives on a private storage object. A live memoryview can
+// outlast both the Image variable and the camera (including soft deinit).
+static mp_obj_t pixels_finalise(mp_obj_t obj) {
+    py_image_pixels_t *storage = MP_OBJ_TO_PTR(obj);
+    free(storage->data);
+    storage->data = NULL;
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_1(pixels_finalise_obj, pixels_finalise);
+static const mp_rom_map_elem_t pixels_locals_table[] = {
+    { MP_ROM_QSTR(MP_QSTR___del__), MP_ROM_PTR(&pixels_finalise_obj) },
+};
+static MP_DEFINE_CONST_DICT(pixels_locals, pixels_locals_table);
+static MP_DEFINE_CONST_OBJ_TYPE(pixels_type, MP_QSTR_Image, MP_TYPE_FLAG_NONE, locals_dict, &pixels_locals);
+
+void py_image_release_pixels(py_image_obj_t *self) {
+    if (self->storage && !self->view_exported) {
+        pixels_finalise(MP_OBJ_FROM_PTR(self->storage));
+        self->storage = NULL;
+        self->_cobj.data = NULL;
+    }
+}
+
+static mp_int_t py_image_get_buffer(mp_obj_t obj, mp_buffer_info_t *buf, mp_uint_t flags) {
+    py_image_obj_t *self = py_image_ref(obj);
+    if (!self->native_rgb565 || self->_cobj.pixfmt != OMV_PIXFORMAT_RGB565) {
+        return 1; // JPEG and legacy high-byte-first data use bytearray().
+    }
+    #if !MP_MEMORYVIEW_HAS_OWNER
+    // On an unpatched Unix interpreter, give the view a GC allocation head.
+    if (self->storage) {
+        uint8_t *copy = m_new(uint8_t, self->_cobj.size);
+        memcpy(copy, self->_cobj.data, self->_cobj.size);
+        py_image_release_pixels(self);
+        self->_cobj.data = copy;
+    }
+    #endif
+    self->view_exported = true;
+    buf->buf = self->_cobj.data;
+    buf->len = self->_cobj.size;
+    buf->typecode = 'B';
+    return 0;
+}
+
+mp_obj_t py_image_camera_frame(int width, int height) {
+    size_t size = width * height * 2;
+    py_image_obj_t *self = MP_OBJ_TO_PTR(py_image(width, height, OMV_PIXFORMAT_RGB565, size, NULL));
+    self->native_rgb565 = true;
+    py_image_pixels_t *storage = mp_obj_malloc_with_finaliser(py_image_pixels_t, &pixels_type);
+    storage->data = NULL;
+    uint8_t *pixels = tab5x_alloc_pixels(size);
+    if (!pixels) {
+        // A large Python heap may still hold unreachable native-backed shots.
+        gc_collect();
+        pixels = tab5x_alloc_pixels(size);
+    }
+    if (pixels) {
+        storage->data = pixels;
+        self->storage = storage;
+    }
+    self->_cobj.data = pixels ? pixels : m_new(uint8_t, size);
+    return MP_OBJ_FROM_PTR(self);
+}
+#endif
 
 static const mp_rom_map_elem_t locals_dict_table[] = {
     /* Basic Methods */
@@ -676,6 +838,9 @@ static const mp_rom_map_elem_t locals_dict_table[] = {
     {MP_ROM_QSTR(MP_QSTR_format),         MP_ROM_PTR(&py_image_format_obj)},
     {MP_ROM_QSTR(MP_QSTR_size),           MP_ROM_PTR(&py_image_size_obj)},
     {MP_ROM_QSTR(MP_QSTR_bytearray),      MP_ROM_PTR(&py_image_bytearray_obj)},
+    #if MICROPY_HW_TAB5_CAMERA
+    {MP_ROM_QSTR(MP_QSTR_save),           MP_ROM_PTR(&tab5x_image_save_obj)},
+    #endif
     /* Drawing Methods */
     {MP_ROM_QSTR(MP_QSTR_clear),          MP_ROM_PTR(&py_image_clear_obj)},
     {MP_ROM_QSTR(MP_QSTR_draw_line),      MP_ROM_PTR(&py_image_draw_line_obj)},
@@ -696,6 +861,9 @@ MP_DEFINE_CONST_OBJ_TYPE(
     py_image_type,
     MP_QSTR_Image,
     MP_TYPE_FLAG_NONE,
+    #if MICROPY_HW_TAB5_CAMERA
+    buffer, py_image_get_buffer,
+    #endif
     locals_dict, &py_image_locals_dict
     );
 

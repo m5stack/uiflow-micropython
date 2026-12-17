@@ -1122,7 +1122,11 @@ mp_obj_t gfx_drawRawBuf(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_ar
     return mp_const_none;
 }
 
-#if USE_OMV
+#if MICROPY_HW_TAB5_CAMERA
+#include "preview.h"
+#endif
+
+#if USE_OMV || MICROPY_HW_TAB5_CAMERA
 #include "py_image.h"
 #include "py_helper.h"
 #include "imlib.h"
@@ -1140,22 +1144,43 @@ mp_obj_t gfx_show(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args) {
     mp_arg_val_t args[MP_ARRAY_SIZE(allowed_args)];
     mp_arg_parse_all(n_args - 1, pos_args + 1, kw_args, MP_ARRAY_SIZE(allowed_args), allowed_args, args);
 
+    bool swap = args[ARG_swap].u_bool;
+    #if MICROPY_HW_TAB5_CAMERA
+    auto *image = py_image_ref(args[ARG_img].u_obj);
+    image_t *img = &image->_cobj;
+    swap ^= image->native_rgb565;
+    #else
     image_t *img = py_helper_arg_to_image(args[ARG_img].u_obj, ARG_IMAGE_ANY | ARG_IMAGE_ALLOC);
+    #endif
 
     int x = args[ARG_x].u_int;
     int y = args[ARG_y].u_int;
     int w = ((args[ARG_w].u_obj == mp_const_none) ? img->w : mp_obj_get_int(args[ARG_w].u_obj));
     int h = ((args[ARG_h].u_obj == mp_const_none) ? img->h : mp_obj_get_int(args[ARG_h].u_obj));
 
+    if (img->pixfmt != OMV_PIXFORMAT_RGB565 || w < 0 || h < 0 || w > img->w || h > img->h) {
+        mp_raise_ValueError(MP_ERROR_TEXT("expected an RGB565 image and dimensions within its bounds"));
+    }
     auto gfx = getGfx(&pos_args[0]);
+    #if MICROPY_HW_TAB5_CAMERA
+    // The DSI preview bridge handles all landscape rotations, including UIFlow2 rotation 3.
+    if (gfx == &M5.Display && (gfx->getRotation() & 1) && x == 0 && y == 0 &&
+        w == img->w && h == img->h && w == TAB5X_CAMERA_WIDTH && h == TAB5X_CAMERA_HEIGHT) {
+        int error = tab5x_blit_hd(img->data, !swap);
+        if (!error) {
+            return mp_const_none;
+        }
+        // A busy/unavailable accelerator must not prevent software drawing.
+    }
+    #endif
     gfx->startWrite();
-    if (w >= img->w) {
+    if (w == img->w) {
         gfx->setAddrWindow(x, y, w, h);
-        gfx->writePixels((const uint16_t *)img->data, w * h, args[ARG_swap].u_bool);
+        gfx->writePixels((const uint16_t *)img->data, w * h, swap);
     } else {
         for (int row = 0; row < h; row++) {
             gfx->setAddrWindow(x, y + row, w, 1);
-            gfx->writePixels((const uint16_t *)img->data + img->w * row, w, args[ARG_swap].u_bool);
+            gfx->writePixels((const uint16_t *)img->data + img->w * row, w, swap);
         }
     }
     gfx->endWrite();

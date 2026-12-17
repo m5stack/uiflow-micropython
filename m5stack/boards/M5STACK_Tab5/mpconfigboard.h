@@ -18,6 +18,9 @@
 #define MICROPY_PY_ESPNOW (0)
 
 #define MICROPY_GC_INITIAL_HEAP_SIZE (128 * 1024)
+// Keep speculative GC heap doubling from consuming the last contiguous
+// CSI/JPEG allocation. Larger individual Python allocations still grow to fit.
+#define MICROPY_GC_SPLIT_HEAP_MAX_GROWTH (2 * 1024 * 1024)
 
 // USB-C: full-speed OTG device (CDC/REPL and machine.USBDevice).
 // USB-A: reserve the high-speed OTG controller for the HID Host driver.
@@ -26,3 +29,5 @@
 #define CFG_TUSB_RHPORT0_MODE (OPT_MODE_DEVICE | OPT_MODE_FULL_SPEED)
 #define MICROPY_HW_ESP_USB_SERIAL_JTAG (0)
 #define MICROPY_HW_USB_HOST (1)
+#define MICROPY_HW_TAB5_CAMERA (1)
+#define MICROPY_PY_MEMORYVIEW_KEEP_OWNER (1)

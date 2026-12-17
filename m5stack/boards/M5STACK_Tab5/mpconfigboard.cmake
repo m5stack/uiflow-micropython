@@ -26,8 +26,9 @@ set(FONT_ALIBABAPUHUITI_CN24 1)
 set(FONT_ALIBABASANS_JA24 1)
 set(FONT_ALIBABASANS_KR24 1)
 
-# Enable camera module
-# set(M5_CAMERA_MODULE_ENABLE TRUE)
+# Both Tab5 revisions use the SC202CS CSI driver, separate from esp32-camera.
+set(TAB5_CAMERA_DIR ${CMAKE_CURRENT_LIST_DIR}/../M5STACK_Tab5X/tab5x_camera)
+list(APPEND EXTRA_COMPONENT_DIRS ${TAB5_CAMERA_DIR})
 
 set(SDKCONFIG_DEFAULTS
     boards/sdkconfig.base

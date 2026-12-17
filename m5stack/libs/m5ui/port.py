@@ -113,6 +113,15 @@ def _create_draw_buffers(width, height):
                 raise MemoryError
             return buf0, buf1
         except MemoryError:
+            # Keep a usable full-screen buffer on HD panels. The synchronous
+            # flush can finish before LVGL reuses it, even without a second one.
+            if (
+                rows == height
+                and (width, height) in ((1280, 720), (720, 1280))
+                and buf0 is not None
+            ):
+                gc.collect()
+                return buf0, None
             if buf1 is not None:
                 buf1.destroy()
             if buf0 is not None:

@@ -68,6 +68,9 @@
 
 // Start of modification section, by M5Stack
 #include "board.h"
+#if MICROPY_HW_TAB5_CAMERA
+#include "tab5x_camera.h"
+#endif
 #if MICROPY_HW_USB_HOST
 #include "usbhost.h"
 #endif
@@ -232,6 +235,13 @@ soft_reset_exit:
 
     #if MICROPY_PY_THREAD
     mp_thread_deinit();
+    #endif
+
+    #if MICROPY_HW_TAB5_CAMERA
+    int camera_error = tab5x_camera_close();
+    if (camera_error) {
+        ESP_LOGE("camera", "soft reset cleanup failed: %d", camera_error);
+    }
     #endif
 
     #if MICROPY_HW_USB_HOST

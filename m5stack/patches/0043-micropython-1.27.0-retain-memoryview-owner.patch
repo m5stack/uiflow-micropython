@@ -1,0 +1,56 @@
+--- a/py/objarray.h
++++ b/py/objarray.h
+@@ -51,4 +51,10 @@
+     size_t len; // in elements
+     void *items;
++    #if MICROPY_PY_MEMORYVIEW_KEEP_OWNER
++    // A buffer can belong to a native allocation outside the GC heap.
++    // Slices must retain the exporter even when the original view dies.
++    mp_obj_t owner;
++    #define MP_MEMORYVIEW_HAS_OWNER (1)
++    #endif
+ } mp_obj_array_t;
+
+@@ -64,4 +70,7 @@
+     self->len = len;
+     self->items = items;
++    #if MICROPY_PY_MEMORYVIEW_KEEP_OWNER
++    self->owner = MP_OBJ_NULL;
++    #endif
+ }
+
+--- a/py/objarray.c
++++ b/py/objarray.c
+@@ -108,4 +108,7 @@
+     o->free = 0;
+     o->len = n;
++    #if MICROPY_PY_MEMORYVIEW_KEEP_OWNER
++    o->owner = MP_OBJ_NULL;
++    #endif
+     o->items = m_new(byte, typecode_size * o->len);
+     return o;
+@@ -238,4 +241,9 @@
+         self->memview_offset = other->memview_offset;
+         self->items = other->items;
++        #if MICROPY_PY_MEMORYVIEW_KEEP_OWNER
++        self->owner = other->owner;
++    } else {
++        self->owner = args[0];
++        #endif
+     }
+
+@@ -686,4 +694,7 @@
+     o->free = 0;
+     o->len = n;
++    #if MICROPY_PY_MEMORYVIEW_KEEP_OWNER
++    o->owner = MP_OBJ_NULL;
++    #endif
+     o->items = items;
+     return MP_OBJ_FROM_PTR(o);
+@@ -718,5 +729,5 @@
+
+ static mp_obj_t array_iterator_new(mp_obj_t array_in, mp_obj_iter_buf_t *iter_buf) {
+-    assert(sizeof(mp_obj_array_t) <= sizeof(mp_obj_iter_buf_t));
++    assert(sizeof(mp_obj_array_it_t) <= sizeof(mp_obj_iter_buf_t));
+     mp_obj_array_t *array = MP_OBJ_TO_PTR(array_in);
+     mp_obj_array_it_t *o = (mp_obj_array_it_t *)iter_buf;
