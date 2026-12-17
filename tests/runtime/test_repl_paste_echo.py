@@ -16,6 +16,7 @@ def function(source, signature):
 PRELUDE = r"""
 #include <assert.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -31,13 +32,15 @@ PRELUDE = r"""
 #define EXEC_FLAG_ALLOW_DEBUGGING 2
 #define EXEC_FLAG_IS_REPL 4
 #define EXEC_FLAG_SOURCE_IS_VSTR 16
+#define MP_WEAK static
 #define MP_STATE_THREAD(x) (x)
 #define MP_STATE_VM(x) (x)
 typedef int mp_parse_input_kind_t;
 enum { MP_PARSE_SINGLE_INPUT, MP_PARSE_FILE_INPUT };
 enum { PYEXEC_MODE_FRIENDLY_REPL, PYEXEC_MODE_RAW_REPL };
 static int pyexec_mode_kind, gc_lock_depth;
-typedef struct { char buf[512]; size_t len; } vstr_t;
+typedef void (*pyexec_native_paste_fun_t)(uintptr_t arg);
+typedef struct { char buf[512]; size_t len, alloc; } vstr_t;
 static vstr_t event_line, *repl_line = &event_line;
 static char output[8192];
 static size_t output_len, input_pos;
@@ -45,15 +48,26 @@ static bool silent, cancel_paste, exception;
 static unsigned reads, executed;
 static const char command[] = "print('paste test')\r";
 static bool pyexec_friendly_repl_silent_paste(void) { return silent; }
+// Ordinary pasted Python must never dispatch a native callback.
+static int execute_native_paste(pyexec_native_paste_fun_t fun, uintptr_t arg) {
+    (void)fun;
+    (void)arg;
+    abort();
+}
 static void mp_hal_stdout_tx_strn(const char *s, size_t n) {
     assert(output_len + n < sizeof(output));
     memcpy(output + output_len, s, n); output_len += n; output[output_len] = 0;
 }
 static void mp_hal_stdout_tx_str(const char *s) { mp_hal_stdout_tx_strn(s, strlen(s)); }
-static void vstr_init(vstr_t *v, size_t size) { (void)size; v->len = 0; v->buf[0] = 0; }
+static void vstr_init(vstr_t *v, size_t size) {
+    assert(size <= sizeof(v->buf));
+    v->alloc = sizeof(v->buf);
+    v->len = 0;
+    v->buf[0] = 0;
+}
 static void vstr_clear(vstr_t *v) { vstr_init(v, 0); }
 static void vstr_reset(vstr_t *v) { vstr_init(v, 0); }
-static void vstr_add_byte(vstr_t *v, int c) { assert(v->len + 1 < sizeof(v->buf)); v->buf[v->len++] = c; v->buf[v->len] = 0; }
+static void vstr_add_byte(vstr_t *v, int c) { assert(v->len + 1 < v->alloc); v->buf[v->len++] = c; v->buf[v->len] = 0; }
 static size_t vstr_len(vstr_t *v) { return v->len; }
 static char *vstr_null_terminated_str(vstr_t *v) { return v->buf; }
 static void mp_hal_stdio_mode_raw(void) {}
@@ -122,7 +136,10 @@ def main():
     args = parser.parse_args()
     source = (ROOT / "micropython/shared/runtime/pyexec.c").read_text()
     for event in (False, True):
-        parts = [PRELUDE]
+        parts = [
+            PRELUDE,
+            function(source, "MP_WEAK bool pyexec_friendly_repl_native_paste"),
+        ]
         if event:
             start = source.index("typedef struct _repl_t")
             parts.append(source[start : source.index("repl_t repl;", start) + len("repl_t repl;")])
