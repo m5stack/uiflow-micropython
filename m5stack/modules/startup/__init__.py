@@ -258,6 +258,8 @@ def _connect_network_only(
         from driver.ip101gri import IP101GRI
 
         lan_if = IP101GRI(mdc_pin=31, mdio_pin=52, power_pin=51)
+        startup.connect_network(ssid, pswd, lan_if, protocol, ip, netmask, gateway, dns)
+        return
     elif board_id == _BOARD_M5COREP4X and net_mode == "ETH":
         from .corep4x import create_lan
 

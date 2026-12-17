@@ -91,6 +91,13 @@ class PoEBootTests(unittest.TestCase):
                     startup._connect_network_only(board, "ETH", "", "")
                     ip101.assert_called_once_with(mdc_pin=31, mdio_pin=52, power_pin=51)
                     ip101.return_value.active.assert_called_once_with(True)
+                    ip101.return_value.ifconfig.assert_not_called()
+
+                    address = ("192.0.2.11", "255.255.255.0", "192.0.2.1", "192.0.2.53")
+                    ip101.reset_mock()
+                    startup._connect_network_only(board, "ETH", "", "", "STATIC", *address)
+                    ip101.return_value.active.assert_called_once_with(True)
+                    ip101.return_value.ifconfig.assert_called_once_with(address)
 
 
 if __name__ == "__main__":
