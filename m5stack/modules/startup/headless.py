@@ -8,9 +8,13 @@ import time
 import network
 import machine
 import binascii
-import M5Things
 from startup import Startup
 from hardware import RGB
+
+try:
+    import M5Things
+except ImportError:
+    M5Things = None
 
 
 class NullRGB:
@@ -78,9 +82,9 @@ def create_hub_lan():
 
 # Headless startup menu
 class Headless_Startup:
-    COLOR_RED = 0xFF0000  # WiFi not connected
-    COLOR_BLUE = 0x0000FF  # WiFi connected, server not connected
-    COLOR_GREEN = 0x00FF00  # WiFi connected, server connected
+    COLOR_RED = 0xFF0000  # Connection timed out
+    COLOR_BLUE = 0x0000FF  # Waiting for a connection
+    COLOR_GREEN = 0x00FF00  # Network and any enabled service are ready
     COLOR_WHITE = 0xFFFFFF
 
     def __init__(self) -> None:
@@ -178,22 +182,21 @@ class Headless_Startup:
                 if status == self._net_if.network_got_ip():
                     if self._wifi_led is not None:
                         self._wifi_led.on()
-                    access_code = M5Things.accesscode()
-                    if access_code != "":
+                    access_code = M5Things.accesscode() if M5Things is not None else ""
+                    if M5Things is None or access_code:
                         print(" ")
                         print("Local IP: " + self._net_if.local_ip())
-                        print("=======================")
-                        print("Nickname: " + M5Things.nick_name())
-                        print("Access Code: " + access_code)
-                        print("=======================")
+                        if access_code:
+                            print("=======================")
+                            print("Nickname: " + M5Things.nick_name())
+                            print("Access Code: " + access_code)
+                            print("=======================")
                         self._set_status_color(self.COLOR_GREEN)
-                        self.show_access_code(access_code)
+                        if access_code:
+                            self.show_access_code(access_code)
                         success = True
                         break
-                    else:
-                        print(".", end="")
-                else:
-                    print(".", end="")
+                print(".", end="")
                 for _ in range(2):
                     self.show_connecting(animation_frame)
                     animation_frame += 1
@@ -207,10 +210,10 @@ class Headless_Startup:
                 describe = (
                     self._net_if.wifi_status_str if self._is_wifi else self._net_if.eth_status_str
                 )
-                print(
-                    f"[NET]: {describe(status)} | "
-                    f"[MQTT]: {self._net_if.m5things_status_str(M5Things.status())}"
-                )
+                message = f"[NET]: {describe(status)}"
+                if M5Things is not None:
+                    message += f" | [MQTT]: {self._net_if.m5things_status_str(M5Things.status())}"
+                print(message)
         else:
             if self._wifi_led is not None:
                 self._wifi_led.blink(1000)

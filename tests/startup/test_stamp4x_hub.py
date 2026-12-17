@@ -60,9 +60,7 @@ class HubBootTests(unittest.TestCase):
             ),
             "machine": types.SimpleNamespace(Pin=lambda pin: pin, unique_id=lambda: bytes(6)),
             "hardware": types.SimpleNamespace(RGB=lambda: None),
-            "M5Things": types.SimpleNamespace(
-                accesscode=lambda: "test", nick_name=lambda: "", status=lambda: 0
-            ),
+            "M5Things": None,
             "esp32": types.SimpleNamespace(
                 NVS=lambda _: types.SimpleNamespace(get_str=self.settings.get)
             ),
@@ -75,6 +73,7 @@ class HubBootTests(unittest.TestCase):
         spec.loader.exec_module(self.startup)
         from startup import headless
 
+        self.headless = headless
         self.startup.time = headless.time = clock
 
     def advance(self, delay):
@@ -114,6 +113,7 @@ class HubBootTests(unittest.TestCase):
                     self.assertEqual(writes, [mock.call(ADDRESS)] if protocol == "STATIC" else [])
                     if mode == 1:
                         self.assertIn("Local IP: 192.0.2.11", log)
+                        self.assertNotIn("Access Code:", log)
                     self.wlan.assert_not_called()
 
     def test_wifi_static_on_menu_and_reboot(self):
@@ -121,10 +121,33 @@ class HubBootTests(unittest.TestCase):
         for mode in (1, 2):
             with self.subTest(mode=mode):
                 self.wlan.reset_mock()
-                self.boot(mode)
+                log = self.boot(mode)
+                if mode == 1:
+                    self.assertIn("Local IP: 192.0.2.11", log)
                 self.wlan.return_value.ifconfig.assert_any_call(ADDRESS)
                 self.wlan.return_value.connect.assert_called_once_with("local", None)
                 self.lan.assert_not_called()
+
+    def test_menu_waits_for_access_code_when_service_is_present(self):
+        service = mock.Mock()
+        service.accesscode.side_effect = ["", "test"]
+        service.nick_name.return_value = "hub"
+        with mock.patch.object(self.headless, "M5Things", service):
+            log = self.boot(1, timeout=2)
+        self.assertEqual(service.accesscode.call_count, 2)
+        self.assertIn("Local IP: 192.0.2.11", log)
+        self.assertIn("Nickname: hub", log)
+        self.assertIn("Access Code: test", log)
+
+    def test_service_timeout_still_reports_status(self):
+        service = mock.Mock()
+        service.accesscode.return_value = ""
+        service.status.return_value = 1
+        with mock.patch.object(self.headless, "M5Things", service):
+            log = self.boot(1)
+        self.assertIn("TIMEOUT", log)
+        self.assertIn("[MQTT]: CONNECTING", log)
+        self.assertNotIn("Access Code:", log)
 
     def test_other_stamp_does_not_use_hub_pins(self):
         self.board = "M5StampP4X"
@@ -139,6 +162,7 @@ class HubBootTests(unittest.TestCase):
             self.assertIn("TIMEOUT", log)
             self.assertIn("[NET]: ETH_DISCONNECTED", log)
             self.assertNotIn("SSID:", log)
+            self.assertNotIn("MQTT", log)
 
     def test_wifi_timeout_including_zero(self):
         self.settings["net_mode"] = "WIFI"

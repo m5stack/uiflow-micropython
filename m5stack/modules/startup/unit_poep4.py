@@ -8,8 +8,12 @@ import time
 import network
 import machine
 import binascii
-import M5Things
 from . import Startup
+
+try:
+    import M5Things
+except ImportError:
+    M5Things = None
 
 
 _ETH_STATUS_MAP = {
@@ -80,14 +84,15 @@ class Unit_PoEP4_Startup:
             while True:
                 eth_status = self._net_if.connect_status()
                 if eth_status == network.ETH_GOT_IP:
-                    access_code = M5Things.accesscode()
-                    if access_code != "":
+                    access_code = M5Things.accesscode() if M5Things is not None else ""
+                    if M5Things is None or access_code:
                         print()
                         print("Local IP: " + self._net_if.local_ip())
-                        print("=======================")
-                        print("Nickname: " + M5Things.nick_name())
-                        print("Access Code: " + access_code)
-                        print("=======================")
+                        if access_code:
+                            print("=======================")
+                            print("Nickname: " + M5Things.nick_name())
+                            print("Access Code: " + access_code)
+                            print("=======================")
                         self._unit_poep4_rgb_show("green")
                         success = True
                         break
@@ -98,10 +103,10 @@ class Unit_PoEP4_Startup:
                 time.sleep_ms(min(1000, timeout_ms - elapsed_ms))
             if not success:
                 print()
-                print(
-                    f"[NET] ETH: {self.eth_status_str(eth_status)} | "
-                    f"MQTT: {self.m5things_status_str(M5Things.status())}"
-                )
+                message = f"[NET] ETH: {self.eth_status_str(eth_status)}"
+                if M5Things is not None:
+                    message += f" | MQTT: {self.m5things_status_str(M5Things.status())}"
+                print(message)
         else:
             self._unit_poep4_rgb_show("blue")
             print("Not Found", "Please use M5Burner setup :)")
