@@ -108,6 +108,7 @@ jobs:
           - M5STACK_Tab5
           - M5STACK_Tab5X
           - M5STACK_StampP4X
+          - M5STACK_StamP4X_Hub
           - M5STACK_CoreP4X
           - M5STACK_Tough
           - M5STACK_ToughC5
