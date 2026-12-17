@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
 #include <getopt.h>
 #include <dirent.h>
 #include <unistd.h>
@@ -120,6 +121,20 @@ static int lfs2_sync(const struct lfs2_config *c) {
     return 0;
 }
 /*****************************************************************************/
+static int is_system_image_root(const char *path) {
+    const char *end = path + strlen(path);
+    while (end > path && end[-1] == '/') {
+        --end;
+    }
+    const char *name = end;
+    while (name > path && name[-1] != '/') {
+        --name;
+    }
+    size_t length = (size_t)(end - name);
+    return (length == sizeof("fs-system") - 1 && strncmp(name, "fs-system", length) == 0)
+        || (length == sizeof("system") - 1 && strncmp(name, "system", length) == 0);
+}
+
 int cpt_scan_files(const char *board, const char *basePath, char (*file_path)[257],
     uint16_t *file_count) {
     DIR *dir;
@@ -142,25 +157,16 @@ int cpt_scan_files(const char *board, const char *basePath, char (*file_path)[25
                 printf("[ Cpt Scan ] File count than %d, failed \r\n", 255);
             }
         } else if (ptr->d_type == 4) {
+            // Only direct children of the system root are board-specific.
+            if (board && strcmp(ptr->d_name, "common") != 0 &&
+                strcasecmp(ptr->d_name, board) != 0) {
+                continue;
+            }
             char path_new[300] = {0x00};
             sprintf(path_new, "%s/%s", basePath, ptr->d_name);
-            if (strstr(path_new, "system/") != NULL) {
-                if (strstr(path_new, "system/common") == NULL) {
-                    // Check for exact board match - ensure board name is either at end or followed by '/'
-                    char *board_pos = strstr(path_new, board);
-                    if (board_pos == NULL) {
-                        continue;
-                    }
-                    // Check if it's an exact match (not a substring)
-                    char next_char = board_pos[strlen(board)];
-                    if (next_char != '\0' && next_char != '/') {
-                        continue;
-                    }
-                }
-            }
             sprintf(&file_path[*file_count][0], "%s/.", path_new);
             *file_count += 1;
-            cpt_scan_files(board, path_new, file_path, file_count);
+            cpt_scan_files(NULL, path_new, file_path, file_count);
         }
     }
 
@@ -263,7 +269,7 @@ int create_fs_image(const char *board, const char *path, const uint32_t size,
 
     char file_path[255][257];
     uint16_t file_count = 0;
-    cpt_scan_files(board, path, file_path, &file_count);
+    cpt_scan_files(is_system_image_root(path) ? board : NULL, path, file_path, &file_count);
 
     for (size_t i = 0; i < file_count; i++)
     {
