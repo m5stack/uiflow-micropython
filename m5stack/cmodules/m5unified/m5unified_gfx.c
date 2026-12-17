@@ -459,6 +459,7 @@ MAKE_METHOD_2(gfx, push);
 static const mp_rom_map_elem_t gfxcanvas_member_table[] = {
     TABLE_PARTS_GFX_BASE,
     MAKE_TABLE(gfx, delete),
+    { MP_ROM_QSTR(MP_QSTR___del__), MP_ROM_PTR(&gfx_delete_obj) },
     MAKE_TABLE(gfx, push),
 };
 static MP_DEFINE_CONST_DICT(gfxcanvas_member, gfxcanvas_member_table);

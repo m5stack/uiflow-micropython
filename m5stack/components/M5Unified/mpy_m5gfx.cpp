@@ -7,6 +7,7 @@
 #include <M5GFX.h>
 #include <M5Unified.h>
 #include <LGFX_Fonts.hpp>
+#include <new>
 #include "mpy_lgfx_lvgl_font.hpp"
 
 #include <ffi.h>
@@ -1291,6 +1292,11 @@ mp_obj_t gfx_printf(size_t n_args, const mp_obj_t *args) {
     return mp_const_none;
 }
 
+struct gfx_canvas_obj_t {
+    gfx_obj_t base;
+    mp_obj_t parent;
+};
+
 mp_obj_t gfx_newCanvas(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args) {
     enum {ARG_w, ARG_h, ARG_bpp, ARG_psram};
     /* *FORMAT-OFF* */
@@ -1305,16 +1311,31 @@ mp_obj_t gfx_newCanvas(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_arg
     // The first parameter is the GFX object, parse from second parameter.
     mp_arg_parse_all(n_args - 1, pos_args + 1, kw_args, MP_ARRAY_SIZE(allowed_args), allowed_args, args);
 
-    auto gfx = getGfx(&pos_args[0]);
-    auto canvas = new M5Canvas(gfx);
+    const mp_int_t width = args[ARG_w].u_int;
+    const mp_int_t height = args[ARG_h].u_int;
+    if (width <= 0 || height <= 0) {
+        mp_raise_ValueError(MP_ERROR_TEXT("canvas dimensions must be positive"));
+    }
+
+    auto *res = mp_obj_malloc_with_finaliser(gfx_canvas_obj_t, &mp_gfxcanvas_type);
+    res->base.gfx = nullptr;
+    res->base.font_wrapper = nullptr;
+    // The native sprite holds a pointer to its display or parent canvas.
+    res->parent = pos_args[0];
+
+    auto *canvas = new(std::nothrow) M5Canvas(getGfx(pos_args));
+    if (canvas == nullptr) {
+        mp_raise_msg(&mp_type_MemoryError, MP_ERROR_TEXT("canvas allocation failed"));
+    }
     canvas->setPsram((bool)args[ARG_psram].u_bool);
     if (args[ARG_bpp].u_int != -1) {
         canvas->setColorDepth(args[ARG_bpp].u_int);
     }
-    canvas->createSprite(args[ARG_w].u_int, args[ARG_h].u_int);
-    gfx_obj_t *res = mp_obj_malloc_with_finaliser(gfx_obj_t, &mp_gfxcanvas_type);
-    res->base.type = &mp_gfxcanvas_type;
-    res->gfx = canvas;
+    if (canvas->createSprite(width, height) == nullptr) {
+        delete canvas;
+        mp_raise_msg(&mp_type_MemoryError, MP_ERROR_TEXT("canvas buffer allocation failed"));
+    }
+    res->base.gfx = canvas;
     return MP_OBJ_FROM_PTR(res);
 }
 
@@ -1386,12 +1407,11 @@ mp_obj_t gfx_push(mp_obj_t self, mp_obj_t x, mp_obj_t y) {
 }
 
 mp_obj_t gfx_delete(mp_obj_t self) {
-    auto gfx = getGfx(&self);
-    if (gfx) {
-        ((M5Canvas *)gfx)->deleteSprite();
-        delete(M5Canvas *) gfx;
-        ((gfx_obj_t *)MP_OBJ_TO_PTR(self))->gfx = nullptr;
-    }
+    auto *canvas_obj = (gfx_canvas_obj_t *)MP_OBJ_TO_PTR(self);
+    auto *canvas = static_cast < M5Canvas * > (canvas_obj->base.gfx);
+    canvas_obj->base.gfx = nullptr;
+    delete canvas;
+    canvas_obj->parent = MP_OBJ_NULL;
     return mp_const_none;
 }
 
