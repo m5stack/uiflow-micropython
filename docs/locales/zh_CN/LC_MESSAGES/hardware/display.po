@@ -28,6 +28,15 @@ msgstr "显示屏"
 msgid "A lcd display library"
 msgstr "LCD 屏幕显示库"
 
+#: ../../source/hardware/display.rst:14
+msgid ""
+"StopWatch includes a built-in round AMOLED display accessed through "
+"``M5.Lcd`` / ``M5.Display`` after ``M5.begin()``. Read `Text Layout "
+"<../quick-reference/text-layout.html>`_ for measured width, overflow and "
+"vertical bounds, and `Resource Files and Paths <../quick-reference"
+"/resource-files.html>`_ before loading an image or font file."
+msgstr "StopWatch 内置圆形 AMOLED 显示屏，在 ``M5.begin()`` 之后可通过 ``M5.Lcd`` / ``M5.Display`` 访问。加载图片或字体文件前，请阅读 `Text Layout <../quick-reference/text-layout.html>`_ 了解实测宽度、溢出及垂直边界，并阅读 `Resource Files and Paths <../quick-reference/resource-files.html>`_。"
+
 #: ../../source/hardware/display.rst:15
 msgid "M5 Series Display Libraries"
 msgstr "M5 系列显示库说明"
@@ -138,6 +147,20 @@ msgstr "多页面界面 → 使用 M5UI/LVGL（新项目推荐）。"
 msgid "Common Mistakes to Avoid"
 msgstr "常见错误及正确用法"
 
+#: ../../source/hardware/display.rst:54
+msgid ""
+"❌ **WRONG**: ``M5.Lcd.fill_rect()`` / ``draw_string()`` / "
+"``set_text_color()`` - ``M5.Lcd`` methods are camelCase only; snake_case "
+"raises AttributeError"
+msgstr "❌ **错误**：``M5.Lcd.fill_rect()`` / ``draw_string()`` / ``set_text_color()`` —— ``M5.Lcd`` 方法仅使用驼峰命名；蛇形命名会抛出 AttributeError。"
+
+#: ../../source/hardware/display.rst:55
+msgid ""
+"ℹ️ **NOT the same rule**: ``m5ui`` ``Label.set_text_color()`` and "
+"``Image.draw_string()`` are real snake_case methods of *those* classes - "
+"check the object type, do not \"fix\" them by habit"
+msgstr "ℹ️ **并非同一规则**：``m5ui`` 的 ``Label.set_text_color()`` 和 ``Image.draw_string()`` 是*这些类*真实的蛇形命名方法——请先确认对象类型，不要按习惯“修正”。"
+
 #: ../../source/hardware/display.rst:47
 msgid ""
 "❌ **WRONG**: ``Widgets.fillRect()`` or ``Widgets.drawRect()`` - These "
@@ -159,6 +182,12 @@ msgid ""
 msgstr ""
 "❌ **错误**：``from M5 import Widgets; Widgets.fillRect(...)``——Widgets 用于创建 "
 "UI 组件，不提供此绘图方法。"
+
+#: ../../source/hardware/display.rst:59
+msgid ""
+"✅ **CORRECT**: ``import M5; M5.Lcd.fillRect(...)`` - M5.Lcd provides all "
+"drawing methods"
+msgstr "✅ **正确**：``import M5; M5.Lcd.fillRect(...)`` —— M5.Lcd 提供全部绘图方法。"
 
 #: ../../source/hardware/display.rst:50
 msgid ""
@@ -208,6 +237,13 @@ msgstr "Cardputer、Cardputer Adv、DinMeter、Station：旋转值 ``0``，逻�
 #: ../../source/hardware/display.rst:72
 msgid "CoreP4X: rotation ``0``, logical size ``480 × 480``."
 msgstr "CoreP4X：旋转值 ``0``，逻辑尺寸 ``480 × 480``。"
+
+#: ../../source/hardware/display.rst:83
+msgid ""
+"See :ref:`get-started-board-defaults` for the full per-controller table, "
+"including StickC Plus, e-paper and square displays, rotated sizes, and "
+"the default button objects."
+msgstr "完整机型表（包括 StickC Plus、墨水屏和方形屏、旋转后的尺寸，以及默认按键对象）请参见 :ref:`get-started-board-defaults`。"
 
 #: ../../source/hardware/display.rst:74
 msgid ""
@@ -432,6 +468,19 @@ msgstr ""
 msgid "**API**"
 msgstr "API参考"
 
+#: ../../source/hardware/display.rst:256
+msgid ""
+"The examples below use ``M5.Lcd``, the built-in display object. "
+"Initialize it before running an example:"
+msgstr "以下示例使用内置显示对象 ``M5.Lcd``。运行示例前请先初始化："
+
+#: ../../source/hardware/display.rst:265
+msgid ""
+"``M5.Display`` is an alias for ``M5.Lcd``. ``from M5 import *`` also "
+"exports the same object as ``Display`` and ``Lcd``. The off-screen "
+"``canvas`` objects in the Canvas examples are separate drawing targets."
+msgstr "``M5.Display`` 是 ``M5.Lcd`` 的别名。``from M5 import *`` 也会将同一对象导出为 ``Display`` 和 ``Lcd``。Canvas 示例中的离屏 ``canvas`` 对象是独立的绘图目标。"
+
 #: ../../source/hardware/display.rst:247
 msgid "Get the horizontal resolution of the display."
 msgstr "获取显示屏水平分辨率。"
@@ -513,6 +562,13 @@ msgstr "2：旋转 180°"
 msgid "3: 270° rotation"
 msgstr "3：旋转 270°"
 
+#: ../../source/hardware/display.rst:324
+msgid ""
+"The value can also be 4~7 for M5GFX mirrored orientations; see "
+"``setRotation()`` below. Display dimensions alone do not identify whether"
+" an orientation is mirrored."
+msgstr "该值也可能为 4~7，表示 M5GFX 的镜像方向；详见下方的 ``setRotation()``。仅凭显示尺寸无法判断方向是否被镜像。"
+
 #: ../../source/hardware/display.rst:295
 msgid "|getrotation.png|"
 msgstr ""
@@ -579,6 +635,16 @@ msgid ""
 "rotation - 3: 270° rotation"
 msgstr "旋转值（0～3）：- 0：旋转 0°。- 1：旋转 90°。- 2：旋转 180°。- 3：旋转 270°。"
 
+#: ../../source/hardware/display.rst:384
+msgid ""
+"The Python binding does not reject values outside 0~3. Current M5GFX "
+"LCD/framebuffer drivers use the low three bits: 4~7 select mirrored "
+"orientations, and other integers wrap to 0~7 (for example, 8 becomes 0). "
+"A value of 4 can be returned by ``getRotation()`` while width and height "
+"match rotation 0. Use 0~3 for ordinary rotation and validate application "
+"input before calling this method."
+msgstr "Python 绑定不会拒绝 0~3 以外的值。当前 M5GFX 的 LCD/framebuffer 驱动使用低三位：4~7 选择镜像方向，其他整数会回绕到 0~7（例如 8 会变为 0）。``getRotation()`` 可能返回 4，同时宽高与旋转 0 一致。常规旋转请使用 0~3，并在调用此方法前校验应用输入。"
+
 #: ../../source/hardware/display.rst:349
 msgid ""
 "See :ref:`display-rotation` for board-specific dimensions and migration "
@@ -620,6 +686,13 @@ msgstr ""
 msgid "Set the EPD mode for the display."
 msgstr "设置显示屏的 EPD 模式。"
 
+#: ../../source/hardware/display.rst:426
+msgid ""
+"desired EPD mode - 1: M5.Lcd.EPDMode.EPD_QUALITY - 2: "
+"M5.Lcd.EPDMode.EPD_TEXT - 3: M5.Lcd.EPDMode.EPD_FAST - 4: "
+"M5.Lcd.EPDMode.EPD_FASTEST"
+msgstr "所需的 EPD 模式 - 1：M5.Lcd.EPDMode.EPD_QUALITY - 2：M5.Lcd.EPDMode.EPD_TEXT - 3：M5.Lcd.EPDMode.EPD_FAST - 4：M5.Lcd.EPDMode.EPD_FASTEST"
+
 #: ../../source/hardware/display.rst:383
 msgid ""
 "desired EPD mode - 0: M5.Lcd.EPDMode.EPD_QUALITY - 1: "
@@ -640,6 +713,10 @@ msgstr ""
 #: ../../source/refs/hardware.display.ref:11
 msgid "setEpdMode.png"
 msgstr ""
+
+#: ../../source/hardware/display.rst:446
+msgid "Return the current EPD refresh mode as an integer."
+msgstr "以整数返回当前的 EPD 刷新模式。"
 
 #: ../../source/hardware/display.rst:403
 msgid "Check if the display is an EPD (Electronic Paper Display)."
@@ -1644,6 +1721,23 @@ msgstr "使用 PSRAM"
 msgid "Returns"
 msgstr "返回值"
 
+#: ../../source/hardware/display.rst:448
+msgid ""
+"0 for a non-EPD display, or the current EPD mode: 1 (EPD_QUALITY), 2 "
+"(EPD_TEXT), 3 (EPD_FAST), or 4 (EPD_FASTEST)."
+msgstr "0 表示非 EPD 显示屏；否则返回当前 EPD 模式：1 (EPD_QUALITY)、2 (EPD_TEXT)、3 (EPD_FAST) 或 4 (EPD_FASTEST)。"
+
+#: ../../source/hardware/display.rst
+msgid "Return type"
+msgstr "返回类型"
+
+#: ../../source/hardware/display.rst:452
+msgid ""
+"This is the refresh mode, not a Boolean flag. Use ``isEPD()`` to check "
+"display capabilities and ``setEpdMode()`` to select a mode on an EPD "
+"display."
+msgstr "这是刷新模式，并非布尔标志。使用 ``isEPD()`` 检查显示能力，并在 EPD 显示屏上使用 ``setEpdMode()`` 选择模式。"
+
 #: ../../source/hardware/display.rst:1152
 msgid "created canvas object"
 msgstr "创建画布对象。"
@@ -2110,6 +2204,52 @@ msgstr "可选的 ``M5.Lcd.FONTS`` 内置字体对象。``None`` 使用当前字
 #: ../../en/hardware/display.rst:577
 msgid "``None``. The Python wrapper does not return the drawn width."
 msgstr "返回 ``None``。使用 ``textWidth()`` 可获取文字宽度。"
+
+#: ../../source/hardware/display.rst:566
+msgid "Return the width of a string in pixels at the current text size."
+msgstr "返回当前文字大小下字符串的像素宽度。"
+
+#: ../../source/hardware/display.rst:568
+msgid "text to measure (required)."
+msgstr "要测量的文本（必填）。"
+
+#: ../../source/hardware/display.rst:569
+msgid ""
+"optional built-in font object from ``M5.Lcd.FONTS``. ``None`` uses the "
+"current font. In the current Python wrapper, supplying this argument also"
+" changes the current drawing font."
+msgstr "可选，来自 ``M5.Lcd.FONTS`` 的内置字体对象。``None`` 使用当前字体。在当前 Python 封装中，传入此参数也会更改当前绘图字体。"
+
+#: ../../source/hardware/display.rst:572
+msgid "string width in pixels."
+msgstr "字符串宽度（像素）。"
+
+#: ../../source/hardware/display.rst:575
+msgid ""
+"To measure text with a font file, load it with ``setFont()`` first and "
+"omit the ``font`` argument."
+msgstr "如需使用字体文件测量文本，请先用 ``setFont()`` 加载并省略 ``font`` 参数。"
+
+#: ../../source/hardware/display.rst:587
+msgid "Return the font height in pixels at the current text size."
+msgstr "返回当前文字大小下的字体的像素高度。"
+
+#: ../../source/hardware/display.rst:589
+msgid ""
+"optional built-in font object from ``M5.Lcd.FONTS``. ``None`` measures "
+"the current font. Supplying a font here does not change the current "
+"drawing font."
+msgstr "可选，来自 ``M5.Lcd.FONTS`` 的内置字体对象。``None`` 测量当前字体。在此处传入字体不会更改当前绘图字体。"
+
+#: ../../source/hardware/display.rst:592
+msgid "font height in pixels."
+msgstr "字体高度（像素）。"
+
+#: ../../source/hardware/display.rst:595
+msgid ""
+"To measure a font file, load it with ``setFont()`` first and omit the "
+"``font`` argument."
+msgstr "如需测量字体文件，请先用 ``setFont()`` 加载并省略 ``font`` 参数。"
 
 #: ../../en/hardware/display.rst:579
 msgid "Set the text colors with ``M5.Lcd.setTextColor()``. To use a font file, load it with ``setFont()`` first and omit the ``font`` argument. To measure a string, use ``textWidth()``."

@@ -80,6 +80,10 @@ Normal Orientation
 - Cardputer, Cardputer Adv, DinMeter, Station: rotation ``0``, logical size ``240 × 135``.
 - CoreP4X: rotation ``0``, logical size ``480 × 480``.
 
+See :ref:`get-started-board-defaults` for the full per-controller table,
+including StickC Plus, e-paper and square displays, rotated sizes, and the
+default button objects.
+
 These values apply to the firmware documented on this site. Older firmware
 may use a different rotation mapping. For the 320 × 240 controllers listed
 above, rotations ``1`` and ``3`` use a logical size of 240 × 320, while
