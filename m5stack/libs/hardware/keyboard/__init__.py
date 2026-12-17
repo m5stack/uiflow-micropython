@@ -383,6 +383,10 @@ class KeyEvent:
                 self.keycode = asciimap.KEY_RIGHT
             return
 
+        if (self.row, self.col) == (1, 0):  # Tab
+            self.keycode = 0x09
+            return
+
         # self.toggle_state = (modifier_mask & asciimap.KEY_MOD_LCTRL) or (modifier_mask & asciimap.KEY_MOD_LSHIFT) or capslock_state or is_capslock_locked
         if (
             self.modifier_mask & (asciimap.KEY_MOD_LSHIFT | asciimap.KEY_MOD_RSHIFT)
