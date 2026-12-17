@@ -63,6 +63,27 @@ MicroPython Code Block:
         canvas_0.end_draw()
 
 
+.. _m5canvas-camera:
+
+Camera preview on Tab5 and Tab5X
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the :ref:`M5UI camera example <tab5-m5ui-camera>`, the canvas shows a 320 × 240 preview. Tap **Take photo** to save a JPEG and see its path below the preview.
+
+In UiFlow2, store the first snapshot in ``frame`` in **Setup**. In **Loop**, reuse ``frame`` for the next snapshot. Connect **Bytearray** → **get memory view of** to the canvas buffer input and select ``frame``. Use the image width and height and select **RGB565**.
+
+The example passes ``memoryview(frame)`` to ``viewfinder.set_buffer()`` to display the RGB565 image on the canvas.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_camera_preview_m5ui.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``Saved /flash/res/img/photo_1.jpg``
+
 **API**
 -------
 

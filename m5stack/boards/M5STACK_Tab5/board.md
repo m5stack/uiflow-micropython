@@ -1,18 +1,8 @@
-The following files are firmware that should work on most ESP32-based boards
-with 4MiB of flash, including WROOM WROVER, SOLO, PICO, and MINI modules.
+UiFlow2 firmware for M5Stack Tab5.
 
-This board has multiple variants available:
+This build targets board ID 22 and ESP32-P4 revisions below 3.0.
+Use the firmware for your board. The Tab5 and Tab5X images are not interchangeable.
 
-* If your board is based on a WROVER module, or otherwise has SPIRAM (also known
-  as PSRAM) then it's recommended to use the "spiram" variant. Look for heading
-  **Support for SPIRAM / WROVER)**.
-* If your board has a ESP32-D2WD chip (with only 2MiB flash) then use the "d2wd"
-  variant. Look for heading **ESP32 D2WD**.
-* If your board has a single-core ESP32 (e.g. the "SOLO" modules) then choose
-  the "unicore" variant. Look for heading **ESP32 Unicore**.
-* If you'd like to perform Over-the-Air updates of the MicroPython firmware,
-  then choose the "ota" variant. This variant has less room in the flash for
-  Python files as a result of supporting OTA. Look for heading **Support for
-  OTA**.
-
-Otherwise, download the generic variant (under the first heading below).
+The built-in camera supports RGB565 capture, live LCD and M5UI preview,
+JPEG photos and QR scanning. See the [controller guide](../../../docs/source/controllers/tab5.rst)
+and [camera API](../../../docs/source/advanced/camera.rst).

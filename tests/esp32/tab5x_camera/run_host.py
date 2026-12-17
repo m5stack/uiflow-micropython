@@ -92,8 +92,9 @@ def main():
             ],
             check=True,
         )
+        example = ROOT / "examples/controllers/tab5/tab5_camera_preview.py"
         subprocess.run(
-            [build / "micropython", "-X", "heapsize=24m", TEST / "host_capture.py"],
+            [build / "micropython", "-X", "heapsize=24m", TEST / "host_capture.py", example],
             check=True,
         )
         subprocess.run(
@@ -102,6 +103,11 @@ def main():
         )
         subprocess.run(
             [build / "micropython", "-X", "heapsize=24m", TEST / "reuse.py"],
+            check=True,
+        )
+        scanner = ROOT / "examples/controllers/tab5/tab5_qrcode_detect.py"
+        subprocess.run(
+            [build / "micropython", "-X", "heapsize=24m", TEST / "host_qr_display.py", scanner],
             check=True,
         )
 

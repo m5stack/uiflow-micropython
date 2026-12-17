@@ -2,6 +2,8 @@
 Tab5X
 #####
 
+.. py:currentmodule:: controllers.tab5x
+
 .. include:: ../refs/controllers.tab5x.ref
 
 Support the following products:
@@ -11,12 +13,13 @@ Support the following products:
 Supported Components
 --------------------
 
-Tab5X inherits the Tab5 manifest and includes these user-facing packages:
+Tab5X supports the following components:
 
 * `M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, including ``m5ui.M5Keyboard``.
 * `Module <../module/index.html>`_: The ``module`` package for M-BUS expansion modules.
 * `Unit <../unit/index.html>`_: The ``unit`` package for Unit drivers.
 * `USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, including HID, mouse, and keyboard support.
+* `OpenMV <../advanced/camera.html#tab5-camera>`_ provides ``camera`` for image capture, `image <../advanced/image.html>`_ for drawing and QR code scanning, and `jpg <../advanced/jpg.html>`_ for JPEG encoding and decoding.
 * `Chain <../chain/index.html>`_: The ``chain`` package for Chain devices.
 * `Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 and Tab5X keyboard support.
 
@@ -42,6 +45,7 @@ output for the bottom Hat.
 
 * Display, touch, IMU, RTC, speaker, microphone, microSD, PWR485, Grove, and
   M-BUS with the Port C UART pair (GPIO6 TX, GPIO7 RX).
+* `Camera <../advanced/camera.html#tab5-camera>`_: Live preview, JPEG photo capture and QR code scanning.
 * `Power <../system/power.html>`_ controls charging, the shared 5 V supply for
   PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery voltage
   and current.
@@ -57,8 +61,75 @@ default mask ``0xFF`` leaves this output unchanged.
 See :doc:`Tab5 <tab5>` for battery measurements, charging controls and the
 Module LLM UART wiring example.
 
+.. note::
+   Use the firmware for your controller. Tab5 and Tab5X require different firmware images.
+
+.. _tab5x-camera-projects:
+
 UiFlow2 Example
 ---------------
+
+Camera Preview on the LCD
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the |tab5x_camera_preview.m5f2| project in UiFlow2.
+
+This example displays a full-screen HD (1280 × 720) preview from the camera in landscape mode.
+
+UiFlow2 Code Block:
+
+    |tab5x_01_camera_preview.png|
+
+Example output:
+
+    None
+
+QR Code Scanning
+^^^^^^^^^^^^^^^^
+
+Open the |tab5x_qrcode_detect.m5f2| project in UiFlow2.
+
+Point the camera at a QR code. The preview connects the four corners with green lines. The decoded text appears on the screen and in the serial terminal.
+
+Choose **frame size** in the **Init camera with** block. This example uses QVGA (320 × 240) by default. Switching to VGA (640 × 480) slows down scanning.
+
+UiFlow2 Code Block:
+
+    |tab5x_02_qrcode_detect.png|
+
+Example output:
+
+    ``M5Stack``
+
+Taking and Saving Photos
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the |tab5x_take_photo.m5f2| project in UiFlow2.
+
+Tap anywhere on the preview to save one HD (1280 × 720) JPEG photo in ``/flash/res/img``. File names start at ``photo_1.jpg`` and skip numbers already in use.
+
+UiFlow2 Code Block:
+
+    |tab5x_03_take_photo.png|
+
+Example output:
+
+    ``res/img/photo_1.jpg``
+
+Camera Preview and Capture with M5UI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the |tab5x_camera_preview_m5ui.m5f2| project in UiFlow2.
+
+The M5UI canvas shows a live QVGA (320 × 240) preview. Tap **Take photo** to save one 320 × 240 JPEG in ``/flash/res/img``. The preview continues while the label shows the numbered file path or a save error.
+
+UiFlow2 Code Block:
+
+    |tab5x_04_camera_preview_m5ui.png|
+
+Example output:
+
+    ``Saved /flash/res/img/photo_1.jpg``
 
 Power Management
 ^^^^^^^^^^^^^^^^
@@ -72,6 +143,10 @@ UiFlow2 Code Block:
 
     |tab5x_power_example.png|
 
+Example output:
+
+    None
+
 Audio Recording and Playback
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -83,6 +158,10 @@ the recording back. The controls update as recording and playback state changes.
 UiFlow2 Code Block:
 
     |tab5x_audio_example.png|
+
+Example output:
+
+    None
 
 IMU Sensor
 ^^^^^^^^^^
@@ -96,6 +175,10 @@ UiFlow2 Code Block:
 
     |tab5x_imu_example.png|
 
+Example output:
+
+    None
+
 RTC
 ^^^
 
@@ -108,8 +191,82 @@ UiFlow2 Code Block:
 
     |tab5x_rtc_example.png|
 
+Example output:
+
+    None
+
 MicroPython Example
 -------------------
+
+.. _tab5x-camera-lcd:
+
+Camera Preview on the LCD
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This example displays a full-screen HD (1280 × 720) preview from the camera in landscape mode.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_camera_preview.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    None
+
+.. _tab5x-camera-qr:
+
+QR Code Scanning
+^^^^^^^^^^^^^^^^
+
+Point the camera at a QR code. The preview connects the four corners with green lines. The decoded text appears on the screen and in the serial terminal.
+
+This example sets ``framesize`` to ``camera.FRAME_QVGA`` (320 × 240) in ``camera.init()``. Changing it to ``camera.FRAME_VGA`` (640 × 480) slows down scanning.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_qrcode_detect.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``M5Stack``
+
+.. _tab5x-camera-photo:
+
+Taking and Saving Photos
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tap anywhere on the preview to save one HD (1280 × 720) JPEG photo in ``/flash/res/img``. File names start at ``photo_1.jpg`` and skip numbers already in use.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_take_photo.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``res/img/photo_1.jpg``
+
+.. _tab5x-m5ui-camera:
+
+Camera Preview and Capture with M5UI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The M5UI canvas shows a live QVGA (320 × 240) preview. Tap **Take photo** to save one 320 × 240 JPEG in ``/flash/res/img``. The preview continues while the label shows the numbered file path or a save error.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_camera_preview_m5ui.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``Saved /flash/res/img/photo_1.jpg``
 
 Power Management
 ^^^^^^^^^^^^^^^^
@@ -123,6 +280,10 @@ MicroPython Code Block:
         :language: python
         :linenos:
 
+Example output:
+
+    None
+
 Audio Recording and Playback
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -133,6 +294,10 @@ MicroPython Code Block:
     .. literalinclude:: ../../../examples/controllers/tab5x/tab5x_audio_example.py
         :language: python
         :linenos:
+
+Example output:
+
+    None
 
 IMU Sensor
 ^^^^^^^^^^
@@ -145,6 +310,10 @@ MicroPython Code Block:
         :language: python
         :linenos:
 
+Example output:
+
+    None
+
 RTC
 ^^^
 
@@ -155,3 +324,7 @@ MicroPython Code Block:
     .. literalinclude:: ../../../examples/controllers/tab5x/tab5x_rtc_example.py
         :language: python
         :linenos:
+
+Example output:
+
+    None

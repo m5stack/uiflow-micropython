@@ -6,6 +6,7 @@
 import errno
 import gc
 import os
+import sys
 
 import camera
 import lcd_fixture
@@ -254,4 +255,52 @@ def check_reuse():
 
 
 check_reuse()
-print("PASS: 100 captures, LCD transforms, failure recovery and snapshot reuse")
+
+
+class TestDisplay:
+    draws = 0
+
+    def setRotation(self, rotation):  # noqa: N802 - match the device API
+        assert rotation == 3
+
+    def fillScreen(self, color):  # noqa: N802 - match the device API
+        assert color == 0
+
+    def show(self, img, x, y, width, height):
+        assert (x, y, width, height) == (0, 0, 1280, 720)
+        assert (img.width(), img.height()) == (width, height)
+        lcd_fixture.show(img)
+        self.draws += 1
+        if self.draws == 5:
+            raise KeyboardInterrupt
+
+
+def begin():
+    pass
+
+
+def update():
+    pass
+
+
+# UiFlow2 imports both the M5 module and its Widgets name.
+Widgets = Display = TestDisplay()
+sys.modules["M5"] = __import__("__main__")
+example = {"__name__": "lcd_preview"}
+with open(sys.argv[1]) as source:
+    exec(source.read(), example)
+
+try:
+    example["setup"]()
+    for _ in range(5):
+        example["loop"]()
+except KeyboardInterrupt:
+    assert Display.draws == 5
+else:
+    raise AssertionError("expected an interrupt during preview")
+finally:
+    camera.deinit()
+rejects(camera.snapshot, errno.ENODEV)
+print(
+    "PASS: 100 captures, LCD transforms, failure recovery and interruptible snapshot/show example"
+)

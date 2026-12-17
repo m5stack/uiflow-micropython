@@ -2,6 +2,8 @@
 Tab5
 ####
 
+.. py:currentmodule:: controllers.tab5
+
 .. include:: ../refs/controllers.tab5.ref
 
 Support the following products:
@@ -11,12 +13,13 @@ Support the following products:
 Supported Components
 --------------------
 
-Tab5 includes these user-facing packages:
+Tab5 supports the following components:
 
 * `M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, including ``m5ui.M5Keyboard``.
 * `Module <../module/index.html>`_: The ``module`` package for M-BUS expansion modules.
 * `Unit <../unit/index.html>`_: The ``unit`` package for Unit drivers.
 * `USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, including HID, mouse, and keyboard support.
+* `OpenMV <../advanced/camera.html#tab5-camera>`_ provides ``camera`` for image capture, `image <../advanced/image.html>`_ for drawing and QR code scanning, and `jpg <../advanced/jpg.html>`_ for JPEG encoding and decoding.
 * `Chain <../chain/index.html>`_: The ``chain`` package for Chain devices.
 * `Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 keyboard support.
 
@@ -37,10 +40,11 @@ text respectively.
 Board Features
 --------------
 
-Tab5 supports the following built-in functions and board peripherals:
+Tab5 supports the following features and peripherals:
 
-* `Display <../hardware/display.html>`_: 5-inch, 1280 x 720 MIPI-DSI touchscreen display.
+* `Display <../hardware/display.html>`_: 5-inch, 1280 × 720 MIPI-DSI display.
 * `Touch <../hardware/touch.html>`_: Capacitive touch input.
+* `Camera <../advanced/camera.html#tab5-camera>`_: Live preview, JPEG photo capture and QR code scanning.
 * `IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope readings.
 * `Speaker <../hardware/speaker.html>`_ playback and `microphone <../hardware/mic.html>`_ recording.
 * RX8130CE real-time clock for date and time keeping.
@@ -55,6 +59,9 @@ Tab5 supports the following built-in functions and board peripherals:
   ``network.WLAN`` and ``bluetooth`` modules.
 * `USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID
   keyboards and mice.
+
+.. note::
+   Use the firmware for your controller. Tab5 and Tab5X require different firmware images.
 
 Battery and Charging
 --------------------
@@ -96,3 +103,144 @@ UART1.
 
 ``LlmModule`` supports UART only. See :doc:`Module LLM <../module/llm>` for
 the driver API.
+
+.. _tab5-camera-projects:
+
+UiFlow2 Example
+---------------
+
+Camera Preview on the LCD
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the |tab5_camera_preview.m5f2| project in UiFlow2.
+
+This example displays a full-screen HD (1280 × 720) preview from the camera in landscape mode.
+
+UiFlow2 Code Block:
+
+    |tab5_01_camera_preview.png|
+
+Example output:
+
+    None
+
+QR Code Scanning
+^^^^^^^^^^^^^^^^
+
+Open the |tab5_qrcode_detect.m5f2| project in UiFlow2.
+
+Point the camera at a QR code. The preview connects the four corners with green lines. The decoded text appears on the screen and in the serial terminal.
+
+Choose **frame size** in the **Init camera with** block. This example uses QVGA (320 × 240) by default. Switching to VGA (640 × 480) slows down scanning.
+
+UiFlow2 Code Block:
+
+    |tab5_02_qrcode_detect.png|
+
+Example output:
+
+    ``M5Stack``
+
+Taking and Saving Photos
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the |tab5_take_photo.m5f2| project in UiFlow2.
+
+Tap anywhere on the preview to save one HD (1280 × 720) JPEG photo in ``/flash/res/img``. File names start at ``photo_1.jpg`` and skip numbers already in use.
+
+UiFlow2 Code Block:
+
+    |tab5_03_take_photo.png|
+
+Example output:
+
+    ``res/img/photo_1.jpg``
+
+Camera Preview and Capture with M5UI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the |tab5_camera_preview_m5ui.m5f2| project in UiFlow2.
+
+The M5UI canvas shows a live QVGA (320 × 240) preview. Tap **Take photo** to save one 320 × 240 JPEG in ``/flash/res/img``. The preview continues while the label shows the numbered file path or a save error.
+
+UiFlow2 Code Block:
+
+    |tab5_04_camera_preview_m5ui.png|
+
+Example output:
+
+    ``Saved /flash/res/img/photo_1.jpg``
+
+MicroPython Example
+-------------------
+
+.. _tab5-camera-lcd:
+
+Camera Preview on the LCD
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This example displays a full-screen HD (1280 × 720) preview from the camera in landscape mode.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_camera_preview.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    None
+
+.. _tab5-camera-qr-vga:
+.. _tab5-camera-qr:
+
+QR Code Scanning
+^^^^^^^^^^^^^^^^
+
+Point the camera at a QR code. The preview connects the four corners with green lines. The decoded text appears on the screen and in the serial terminal.
+
+This example sets ``framesize`` to ``camera.FRAME_QVGA`` (320 × 240) in ``camera.init()``. Changing it to ``camera.FRAME_VGA`` (640 × 480) slows down scanning.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_qrcode_detect.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``M5Stack``
+
+.. _tab5-camera-photo:
+
+Taking and Saving Photos
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tap anywhere on the preview to save one HD (1280 × 720) JPEG photo in ``/flash/res/img``. File names start at ``photo_1.jpg`` and skip numbers already in use.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_take_photo.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``res/img/photo_1.jpg``
+
+.. _tab5-m5ui-camera:
+
+Camera Preview and Capture with M5UI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The M5UI canvas shows a live QVGA (320 × 240) preview. Tap **Take photo** to save one 320 × 240 JPEG in ``/flash/res/img``. The preview continues while the label shows the numbered file path or a save error.
+
+MicroPython Code Block:
+
+    .. literalinclude:: ../../../examples/controllers/tab5/tab5_camera_preview_m5ui.py
+        :language: python
+        :linenos:
+
+Example output:
+
+    ``Saved /flash/res/img/photo_1.jpg``

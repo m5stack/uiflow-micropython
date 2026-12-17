@@ -1680,6 +1680,38 @@ msgstr ""
 msgid "endWrite.png"
 msgstr ""
 
+#: ../../source/hardware/display.rst:1100
+msgid "Display an RGB565 ``image.Image`` at its original scale. Available on CoreS3, Tab5 and Tab5X. On Tab5 and Tab5X, full-screen HD frames at ``(0, 0)`` can use hardware acceleration in landscape."
+msgstr "按原始比例显示 RGB565 格式的 ``image.Image``，适用于 CoreS3、Tab5 和 Tab5X。Tab5 和 Tab5X 横屏时，在 ``(0, 0)`` 显示 HD 全屏图像可使用硬件加速。"
+
+#: ../../source/hardware/display.rst:1102
+msgid "An RGB565 snapshot or a decoded JPEG image."
+msgstr "RGB565 快照或解码后的 JPEG 图像。"
+
+#: ../../source/hardware/display.rst:1103
+msgid "Left edge on the display, in pixels."
+msgstr "在屏幕上显示的左边界，单位为像素。"
+
+#: ../../source/hardware/display.rst:1104
+msgid "Top edge on the display, in pixels."
+msgstr "在屏幕上显示的上边界，单位为像素。"
+
+#: ../../source/hardware/display.rst:1105
+msgid "Width to copy from the left of the image. Defaults to the image width."
+msgstr "从图像左边缘起复制的宽度，默认为图像宽度。"
+
+#: ../../source/hardware/display.rst:1106
+msgid "Height to copy from the top of the image. Defaults to the image height."
+msgstr "从图像上边缘起复制的高度，默认为图像高度。"
+
+#: ../../source/hardware/display.rst:1107
+msgid "Reverse the pixel byte order. Leave this off for camera snapshots."
+msgstr "交换像素字节顺序。显示摄像头快照时请保持关闭。"
+
+#: ../../source/hardware/display.rst:1116
+msgid "See :ref:`Tab5 and Tab5X LCD preview <tab5-camera-lcd>` for camera initialization and frame reuse."
+msgstr "摄像头初始化与帧复用方法见 :ref:`Tab5 和 Tab5X LCD 预览 <tab5-camera-lcd>`。"
+
 #~ msgid "This example shows how to display an image on the screen."
 #~ msgstr ""
 

@@ -755,3 +755,31 @@ msgstr ""
 #: ../../source/refs/m5ui.canvas.ref:18
 msgid "draw_triangle.png"
 msgstr ""
+
+#: ../../source/m5ui/canvas.rst:69
+msgid "Camera preview on Tab5 and Tab5X"
+msgstr "Tab5 和 Tab5X 摄像头预览"
+
+#: ../../source/m5ui/canvas.rst:71
+msgid "In the :ref:`M5UI camera example <tab5-m5ui-camera>`, the canvas shows a 320 × 240 preview. Tap **Take photo** to save a JPEG and see its path below the preview."
+msgstr "在 :ref:`M5UI 预览与拍照示例 <tab5-m5ui-camera>` 中，画布显示 320 × 240 的实时画面。点击 **Take photo** 保存 JPEG 照片，预览画面下方会显示保存路径。"
+
+#: ../../source/m5ui/canvas.rst:73
+msgid "In UiFlow2, store the first snapshot in ``frame`` in **Setup**. In **Loop**, reuse ``frame`` for the next snapshot. Connect **Bytearray** → **get memory view of** to the canvas buffer input and select ``frame``. Use the image width and height and select **RGB565**."
+msgstr "在 UiFlow2 的 **Setup** 中将第一帧图像赋给变量 ``frame``。在 **Loop** 中复用 ``frame`` 取帧。将 **Bytearray** 分类下的 **get memory view of** 积木接到画布的缓冲区输入端，选择 ``frame``。宽、高分别使用图像的宽、高，颜色格式选择 **RGB565**。"
+
+#: ../../source/m5ui/canvas.rst:75
+msgid "The example passes ``memoryview(frame)`` to ``viewfinder.set_buffer()`` to display the RGB565 image on the canvas."
+msgstr "示例通过 ``viewfinder.set_buffer()`` 将 ``memoryview(frame)`` 绑定到画布，显示 RGB565 图像。"
+
+#: ../../source/m5ui/canvas.rst:85
+msgid "``Saved /flash/res/img/photo_1.jpg``"
+msgstr "``Saved /flash/res/img/photo_1.jpg``"
+
+#: m5ui.canvas.M5Canvas:12
+msgid "Optional writable pixel buffer. Its contents are preserved."
+msgstr "可选的可写像素缓冲区。画布会保留其中的内容。"
+
+#: m5ui.canvas.M5Canvas.set_buffer:1
+msgid "Bind external pixels without copying. Do not resize them while bound."
+msgstr "直接绑定外部像素数据，省去复制。绑定期间请勿调整缓冲区大小。"

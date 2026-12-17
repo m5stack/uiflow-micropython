@@ -1,35 +1,35 @@
-jpg  
-===============================
+jpg
+===
 
 .. include:: ../refs/advanced.jpg.ref
 
-.. note:: This module is only applicable to the CoreS3 Controller
-
 .. module:: jpg
-   :synopsis:  
+   :synopsis: JPEG encoding and decoding
 
-``jpg`` module for encoding and decoding operations of JPG format images
+Use ``jpg`` on CoreS3, Tab5 and Tab5X to convert between RGB565 and JPEG images.
 
-Micropython Example 
---------------------------------
+Tab5 and Tab5X
+--------------
 
-take photo 
-++++++++++++++++++++++++++++
+For numbered JPEG files, see :ref:`Tap the preview to save an HD photo <tab5-camera-photo>` or :ref:`Use the M5UI button to save a QVGA photo <tab5-m5ui-camera>`. To send a JPEG, encode the snapshot in memory. Decode it to RGB565 before displaying it on the LCD.
 
-Click the screen to start the countdown and take a photo
+CoreS3
+------
+
+MicroPython example
+~~~~~~~~~~~~~~~~~~~
+
+Tap the screen to start the countdown and take a photo.
 
     .. literalinclude:: ../../../examples/advanced/jpg/take_photo_example.py
         :language: python
         :linenos:
- 
 
-UIFlow2.0 Example 
---------------------------------
 
-take photo 
-++++++++++++++++++++++++++++
+UiFlow2 example
+~~~~~~~~~~~~~~~
 
-Click the screen to start the countdown and take a photo
+Tap the screen to start the countdown and take a photo.
 
     |take_photo_example.png|
 
@@ -38,32 +38,26 @@ Click the screen to start the countdown and take a photo
     |take_photo_example.m5f2|
 
 
-Methods
---------------------------------
+Functions
+---------
 
-.. method:: encode(img: image.Image, quality=60) -> image.Image
+.. function:: encode(img: image.Image[, quality]) -> image.Image
 
-    encode to jog photo
+    Encode an RGB565 image and return a JPEG image. Passing a JPEG returns the same image.
 
-    - ``img`` Image to be encoded, in the format of image.RGB565
+    :param img: The input image.
+    :param int quality: Pass quality as the second positional argument. Tab5 and Tab5X accept 1 to 100 and default to 85. CoreS3 defaults to 30.
 
-    Return ``image.Image`` instance, image format image.JPEG 
-
-    UIFlow2.0
+    UiFlow2
 
         |encode.png|
 
-.. method:: decode(img_jpg: image.Image) -> image.Image
+.. function:: decode(img_jpg: image.Image) -> image.Image
 
-    jpg photo decode  
+    Decode a JPEG image and return an RGB565 image for display or QR scanning.
 
-    - ``img`` Image to be decoded, in the format of image.JPEG
+    :param img_jpg: A JPEG ``image.Image`` such as the result of ``jpg.encode(img, 85)``.
 
-    Return ``image.Image`` instance, image format image.RGB565 
-
-    UIFlow2.0
+    UiFlow2
 
         |decode.png|
-
-
- 

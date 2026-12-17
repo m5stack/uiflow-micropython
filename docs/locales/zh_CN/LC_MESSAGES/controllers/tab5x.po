@@ -17,262 +17,375 @@ msgstr ""
 "Language: zh_CN\n"
 
 #: ../../source/controllers/tab5x.rst:3
-#: ../../source/refs/controllers.tab5x.ref:0
+#: ../../source/refs/controllers.tab5x.ref
 msgid "Tab5X"
-msgstr ""
+msgstr "Tab5X"
 
-#: ../../source/controllers/tab5x.rst:7
+#: ../../source/controllers/tab5x.rst:9
 msgid "Support the following products:"
 msgstr "支持以下产品："
 
-#: ../../source/controllers/tab5x.rst:9
+#: ../../source/controllers/tab5x.rst:11
 msgid "|Tab5X|"
-msgstr ""
+msgstr "|Tab5X|"
 
-#: ../../source/controllers/tab5x.rst:12
+#: ../../source/controllers/tab5x.rst:14
 msgid "Supported Components"
 msgstr "支持的组件"
 
-#: ../../source/controllers/tab5x.rst:14
-msgid ""
-"Tab5X inherits the Tab5 manifest and includes these user-facing packages:"
-msgstr "Tab5X 继承 Tab5 manifest，并包含以下面向用户的软件包："
-
 #: ../../source/controllers/tab5x.rst:16
-msgid ""
-"`M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, "
-"including ``m5ui.M5Keyboard``."
-msgstr ""
-"`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库，包含 "
-"``m5ui.M5Keyboard``。"
+msgid "Tab5X supports the following components:"
+msgstr "Tab5X 支持以下组件："
 
-#: ../../source/controllers/tab5x.rst:17
+#: ../../source/controllers/tab5x.rst:18
+msgid "`M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, including ``m5ui.M5Keyboard``."
+msgstr "`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库，包含 ``m5ui.M5Keyboard``。"
+
+#: ../../source/controllers/tab5x.rst:19
 msgid "`Module <../module/index.html>`_: The ``module`` package for M-BUS expansion modules."
 msgstr "`Module <../module/index.html>`_：用于 M-BUS 扩展模块的 ``module`` 软件包。"
 
-#: ../../source/controllers/tab5x.rst:18
+#: ../../source/controllers/tab5x.rst:20
 msgid "`Unit <../unit/index.html>`_: The ``unit`` package for Unit drivers."
 msgstr "`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
 
-#: ../../source/controllers/tab5x.rst:19
-msgid ""
-"`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, "
-"including HID, mouse, and keyboard support."
-msgstr ""
-"`USB <../advanced/usb/device/index.html>`_：``usb.device`` 软件包，支持 "
-"HID、鼠标和键盘。"
+#: ../../source/controllers/tab5x.rst:21
+msgid "`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, including HID, mouse, and keyboard support."
+msgstr "`USB <../advanced/usb/device/index.html>`_：``usb.device`` 软件包，支持 HID、鼠标和键盘。"
 
-#: ../../source/controllers/tab5x.rst:20
+#: ../../source/controllers/tab5x.rst:22
+msgid "`OpenMV <../advanced/camera.html#tab5-camera>`_ provides ``camera`` for image capture, `image <../advanced/image.html>`_ for drawing and QR code scanning, and `jpg <../advanced/jpg.html>`_ for JPEG encoding and decoding."
+msgstr "`OpenMV <../advanced/camera.html#tab5-camera>`_ 提供 ``camera`` 模块用于图像采集，`image <../advanced/image.html>`_ 模块用于绘图和扫码识别，`jpg <../advanced/jpg.html>`_ 模块用于 JPEG 编解码。"
+
+#: ../../source/controllers/tab5x.rst:23
 msgid "`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
 msgstr "`Chain <../chain/index.html>`_：用于 Chain 设备的 ``chain`` 软件包。"
 
-#: ../../source/controllers/tab5x.rst:21
+#: ../../source/controllers/tab5x.rst:24
 msgid "`Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 and Tab5X keyboard support."
 msgstr "`Tab5 <../tab5/index.html>`_：为 Tab5 和 Tab5X 提供键盘支持的 ``tab5`` 软件包。"
 
-#: ../../source/controllers/tab5x.rst:24
+#: ../../source/controllers/tab5x.rst:27
 msgid "Supported Display Fonts"
 msgstr "支持的显示字体"
 
-#: ../../source/controllers/tab5x.rst:26
-msgid ""
-"The Tab5X firmware includes the following Montserrat fonts for LVGL and "
-"M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, ``lv."
-"font_montserrat_16``, ``lv.font_montserrat_18``, ``lv.font_montserrat_20``, "
-"``lv.font_montserrat_22``, ``lv.font_montserrat_24``, ``lv."
-"font_montserrat_30``, ``lv.font_montserrat_36``, ``lv.font_montserrat_40``, "
-"``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
+#: ../../source/controllers/tab5x.rst:29
+msgid "The Tab5X firmware includes the following Montserrat fonts for LVGL and M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, ``lv.font_montserrat_16``, ``lv.font_montserrat_18``, ``lv.font_montserrat_20``, ``lv.font_montserrat_22``, ``lv.font_montserrat_24``, ``lv.font_montserrat_30``, ``lv.font_montserrat_36``, ``lv.font_montserrat_40``, ``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
 msgstr "Tab5X 固件为 LVGL 和 M5UI 提供以下 Montserrat 字体：``lv.font_montserrat_12``、``lv.font_montserrat_14``、``lv.font_montserrat_16``、``lv.font_montserrat_18``、``lv.font_montserrat_20``、``lv.font_montserrat_22``、``lv.font_montserrat_24``、``lv.font_montserrat_30``、``lv.font_montserrat_36``、``lv.font_montserrat_40``、``lv.font_montserrat_44`` 和 ``lv.font_montserrat_48``。"
 
-#: ../../source/controllers/tab5x.rst:33
-msgid ""
-"For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, "
-"``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and "
-"Korean text respectively."
+#: ../../source/controllers/tab5x.rst:36
+msgid "For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, ``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and Korean text respectively."
 msgstr "对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、``AlibabaSansJA24`` 和 ``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
 
-#: ../../source/controllers/tab5x.rst:38
+#: ../../source/controllers/tab5x.rst:41
 msgid "Board Features"
 msgstr "板载功能"
 
-#: ../../source/controllers/tab5x.rst:40
-msgid ""
-"Tab5X shares the following peripherals with Tab5 and adds a separate "
-"power output for the bottom Hat."
+#: ../../source/controllers/tab5x.rst:43
+msgid "Tab5X shares the following peripherals with Tab5 and adds a separate power output for the bottom Hat."
 msgstr "Tab5X 与 Tab5 共用以下外设，另外还提供独立的底部 Hat 电源输出。"
 
-#: ../../source/controllers/tab5x.rst:43
-msgid ""
-"Display, touch, IMU, RTC, speaker, microphone, microSD, PWR485, Grove, and M-"
-"BUS with the Port C UART pair (GPIO6 TX, GPIO7 RX)."
+#: ../../source/controllers/tab5x.rst:46
+msgid "Display, touch, IMU, RTC, speaker, microphone, microSD, PWR485, Grove, and M-BUS with the Port C UART pair (GPIO6 TX, GPIO7 RX)."
 msgstr "显示屏、触摸、IMU、RTC、扬声器、麦克风、microSD、PWR485、Grove，以及带 Port C UART 引脚对（GPIO6 TX、GPIO7 RX）的 M-BUS。"
 
-#: ../../source/controllers/tab5x.rst:45
-msgid ""
-"`Power <../system/power.html>`_ controls charging, the shared 5 V supply "
-"for PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery "
-"voltage and current."
-msgstr ""
-"`电源 <../system/power.html>`_ 接口可控制充电、PORT.A 与 M-BUS 共用的 5 V 电源以及 USB "
-"Type-A 供电。INA226 用于监测电池电压和电流。"
-
 #: ../../source/controllers/tab5x.rst:48
-msgid ""
-"Wi-Fi 6 (2.4 GHz) and Bluetooth LE through the onboard ESP32-C6 co-"
-"processor. Use the standard ``network.WLAN`` and ``bluetooth`` modules."
+msgid "`Camera <../advanced/camera.html#tab5-camera>`_: Live preview, JPEG photo capture and QR code scanning."
+msgstr "`摄像头 <../advanced/camera.html#tab5-camera>`_：支持实时预览、拍照保存和扫码识别。"
+
+#: ../../source/controllers/tab5x.rst:49
+msgid "`Power <../system/power.html>`_ controls charging, the shared 5 V supply for PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery voltage and current."
+msgstr "`电源 <../system/power.html>`_ 接口可控制充电、PORT.A 与 M-BUS 共用的 5 V 电源以及 USB Type-A 供电。INA226 用于监测电池电压和电流。"
+
+#: ../../source/controllers/tab5x.rst:52
+msgid "Wi-Fi 6 (2.4 GHz) and Bluetooth LE through the onboard ESP32-C6 co-processor. Use the standard ``network.WLAN`` and ``bluetooth`` modules."
 msgstr "通过板载 ESP32-C6 协处理器提供 2.4 GHz Wi-Fi 6 和 Bluetooth LE。使用标准的 ``network.WLAN`` 和 ``bluetooth`` 模块。"
 
-#: ../../source/controllers/tab5x.rst:50
-msgid ""
-"`USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID "
-"input."
+#: ../../source/controllers/tab5x.rst:54
+msgid "`USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID input."
 msgstr "`USB Host <../hardware/usbhost.html>`_：USB Type-A 端口支持 HID 输入。"
 
-#: ../../source/controllers/tab5x.rst:53
-msgid ""
-"After ``M5.begin()``, call ``M5.Power.setExtOutput(True, "
-"M5.Power.PORT.EXT)`` to power the bottom Hat. Pass ``False`` with the "
-"same mask to turn it off. The default mask ``0xFF`` leaves this output "
-"unchanged."
-msgstr ""
-"调用 ``M5.begin()`` 后，使用 ``M5.Power.setExtOutput(True, M5.Power.PORT.EXT)``"
-" 开启底部 Hat 供电。使用相同掩码并将第一个参数改为 ``False`` 即可关闭供电。默认掩码 ``0xFF`` 不会改变此输出的状态。"
-
 #: ../../source/controllers/tab5x.rst:57
-msgid ""
-"See :doc:`Tab5 <tab5>` for battery measurements, charging controls and "
-"the Module LLM UART wiring example."
-msgstr "电池测量、充电控制和 Module LLM 串口接线示例见 :doc:`Tab5 <tab5>`。"
+msgid "After ``M5.begin()``, call ``M5.Power.setExtOutput(True, M5.Power.PORT.EXT)`` to power the bottom Hat. Pass ``False`` with the same mask to turn it off. The default mask ``0xFF`` leaves this output unchanged."
+msgstr "调用 ``M5.begin()`` 后，使用 ``M5.Power.setExtOutput(True, M5.Power.PORT.EXT)`` 开启底部 Hat 供电。使用相同掩码并将第一个参数改为 ``False`` 即可关闭供电。默认掩码 ``0xFF`` 不会改变此输出的状态。"
 
 #: ../../source/controllers/tab5x.rst:61
+msgid "See :doc:`Tab5 <tab5>` for battery measurements, charging controls and the Module LLM UART wiring example."
+msgstr "电池测量、充电控制和 Module LLM 串口接线示例见 :doc:`Tab5 <tab5>`。"
+
+#: ../../source/controllers/tab5x.rst:65
+msgid "Use the firmware for your controller. Tab5 and Tab5X require different firmware images."
+msgstr "请根据主机型号选择固件。Tab5 和 Tab5X 的固件不能混用。"
+
+#: ../../source/controllers/tab5x.rst:70
 msgid "UiFlow2 Example"
-msgstr "UiFlow2 示例"
+msgstr "UiFlow2 应用示例"
 
-#: ../../source/controllers/tab5x.rst:64 ../../source/controllers/tab5x.rst:115
-msgid "Power Management"
-msgstr "电源管理"
+#: ../../source/controllers/tab5x.rst:73
+#: ../../source/controllers/tab5x.rst:204
+msgid "Camera Preview on the LCD"
+msgstr "LCD 摄像头预览"
 
-#: ../../source/controllers/tab5x.rst:66
-msgid "Open the |tab5x_power_example.m5f2| project in UiFlow2."
-msgstr "在 UiFlow2 中打开 |tab5x_power_example.m5f2| 项目。"
+#: ../../source/controllers/tab5x.rst:75
+msgid "Open the |tab5x_camera_preview.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_camera_preview.m5f2| 项目。"
 
-#: ../../source/controllers/tab5x.rst:68
-msgid ""
-"This example controls the PORT.A output, USB Type-A output, and battery "
-"charging. It also displays the battery level, voltage, current, and charging "
-"state."
-msgstr "此示例用于控制 PORT.A 输出、USB Type-A 输出和电池充电，同时显示电池电量、电压、电流和充电状态。"
+#: ../../source/controllers/tab5x.rst:77
+#: ../../source/controllers/tab5x.rst:206
+msgid "This example displays a full-screen HD (1280 × 720) preview from the camera in landscape mode."
+msgstr "此示例将屏幕设为横向，全屏显示摄像头采集的 HD（1280 × 720）画面。"
 
-#: ../../source/controllers/tab5x.rst:71 ../../source/controllers/tab5x.rst:83
-#: ../../source/controllers/tab5x.rst:95 ../../source/controllers/tab5x.rst:107
+#: ../../source/controllers/tab5x.rst:79
+#: ../../source/controllers/tab5x.rst:96
+#: ../../source/controllers/tab5x.rst:111
+#: ../../source/controllers/tab5x.rst:126
+#: ../../source/controllers/tab5x.rst:142
+#: ../../source/controllers/tab5x.rst:158
+#: ../../source/controllers/tab5x.rst:174
+#: ../../source/controllers/tab5x.rst:190
 msgid "UiFlow2 Code Block:"
 msgstr "UiFlow2 代码块："
 
-#: ../../source/controllers/tab5x.rst:73
-msgid "|tab5x_power_example.png|"
+#: ../../source/controllers/tab5x.rst:81
+msgid "|tab5x_01_camera_preview.png|"
 msgstr ""
 
 #: ../../source/refs/controllers.tab5x.ref:4
-msgid "tab5x_power_example.png"
+msgid "tab5x_01_camera_preview.png"
 msgstr ""
 
-#: ../../source/controllers/tab5x.rst:76 ../../source/controllers/tab5x.rst:127
-msgid "Audio Recording and Playback"
-msgstr "音频录制与播放"
-
-#: ../../source/controllers/tab5x.rst:78
-msgid "Open the |tab5x_audio_example.m5f2| project in UiFlow2."
-msgstr "在 UiFlow2 中打开 |tab5x_audio_example.m5f2| 项目。"
-
-#: ../../source/controllers/tab5x.rst:80
-msgid ""
-"This example records up to 10 seconds of 16 kHz, 16-bit mono PCM audio and "
-"plays the recording back. The controls update as recording and playback "
-"state changes."
-msgstr "此示例最长可录制 10 秒的 16 kHz、16 位单声道 PCM 音频，并可播放录音；控制按钮会随录制和播放状态更新。"
+#: ../../source/controllers/tab5x.rst:83
+#: ../../source/controllers/tab5x.rst:100
+#: ../../source/controllers/tab5x.rst:115
+#: ../../source/controllers/tab5x.rst:130
+#: ../../source/controllers/tab5x.rst:146
+#: ../../source/controllers/tab5x.rst:162
+#: ../../source/controllers/tab5x.rst:178
+#: ../../source/controllers/tab5x.rst:194
+#: ../../source/controllers/tab5x.rst:214
+#: ../../source/controllers/tab5x.rst:233
+#: ../../source/controllers/tab5x.rst:250
+#: ../../source/controllers/tab5x.rst:267
+#: ../../source/controllers/tab5x.rst:283
+#: ../../source/controllers/tab5x.rst:298
+#: ../../source/controllers/tab5x.rst:313
+#: ../../source/controllers/tab5x.rst:328
+msgid "Example output:"
+msgstr "示例输出："
 
 #: ../../source/controllers/tab5x.rst:85
-msgid "|tab5x_audio_example.png|"
+#: ../../source/controllers/tab5x.rst:148
+#: ../../source/controllers/tab5x.rst:164
+#: ../../source/controllers/tab5x.rst:180
+#: ../../source/controllers/tab5x.rst:196
+#: ../../source/controllers/tab5x.rst:216
+#: ../../source/controllers/tab5x.rst:285
+#: ../../source/controllers/tab5x.rst:300
+#: ../../source/controllers/tab5x.rst:315
+#: ../../source/controllers/tab5x.rst:330
+msgid "None"
+msgstr "无"
+
+#: ../../source/controllers/tab5x.rst:88
+#: ../../source/controllers/tab5x.rst:221
+msgid "QR Code Scanning"
+msgstr "扫码识别"
+
+#: ../../source/controllers/tab5x.rst:90
+msgid "Open the |tab5x_qrcode_detect.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_qrcode_detect.m5f2| 项目。"
+
+#: ../../source/controllers/tab5x.rst:92
+#: ../../source/controllers/tab5x.rst:223
+msgid "Point the camera at a QR code. The preview connects the four corners with green lines. The decoded text appears on the screen and in the serial terminal."
+msgstr "将摄像头对准二维码。识别成功后，预览画面会用绿线依次连接二维码的四个角点，屏幕和串口终端会显示识别结果。"
+
+#: ../../source/controllers/tab5x.rst:94
+msgid "Choose **frame size** in the **Init camera with** block. This example uses QVGA (320 × 240) by default. Switching to VGA (640 × 480) slows down scanning."
+msgstr "在 **Init camera with** 积木的 **frame size** 下拉框中选择分辨率。默认为 QVGA（320 × 240）。切换到 VGA（640 × 480）后，扫码速度会变慢。"
+
+#: ../../source/controllers/tab5x.rst:98
+msgid "|tab5x_02_qrcode_detect.png|"
 msgstr ""
 
 #: ../../source/refs/controllers.tab5x.ref:5
-msgid "tab5x_audio_example.png"
-msgstr ""
-
-#: ../../source/controllers/tab5x.rst:88 ../../source/controllers/tab5x.rst:138
-msgid "IMU Sensor"
-msgstr "IMU 传感器"
-
-#: ../../source/controllers/tab5x.rst:90
-msgid "Open the |tab5x_imu_example.m5f2| project in UiFlow2."
-msgstr "在 UiFlow2 中打开 |tab5x_imu_example.m5f2| 项目。"
-
-#: ../../source/controllers/tab5x.rst:92
-msgid ""
-"This example displays the three-axis accelerometer data in ``g`` and the "
-"three-axis gyroscope data in ``dps``."
-msgstr "此示例显示三轴加速度计和三轴陀螺仪数据，单位分别为 ``g`` 和 ``dps``。"
-
-#: ../../source/controllers/tab5x.rst:97
-msgid "|tab5x_imu_example.png|"
-msgstr ""
-
-#: ../../source/refs/controllers.tab5x.ref:6
-msgid "tab5x_imu_example.png"
-msgstr ""
-
-#: ../../source/controllers/tab5x.rst:100
-#: ../../source/controllers/tab5x.rst:149
-msgid "RTC"
+msgid "tab5x_02_qrcode_detect.png"
 msgstr ""
 
 #: ../../source/controllers/tab5x.rst:102
-msgid "Open the |tab5x_rtc_example.m5f2| project in UiFlow2."
-msgstr "在 UiFlow2 中打开 |tab5x_rtc_example.m5f2| 项目。"
+#: ../../source/controllers/tab5x.rst:235
+msgid "``M5Stack``"
+msgstr "``M5Stack``"
 
-#: ../../source/controllers/tab5x.rst:104
-msgid ""
-"This example displays the date and time from the hardware RTC. The hour, "
-"minute, and second controls update the RTC immediately."
-msgstr "此示例显示硬件 RTC 的日期和时间；调整时、分、秒后会立即更新 RTC。"
+#: ../../source/controllers/tab5x.rst:105
+#: ../../source/controllers/tab5x.rst:240
+msgid "Taking and Saving Photos"
+msgstr "拍照保存"
+
+#: ../../source/controllers/tab5x.rst:107
+msgid "Open the |tab5x_take_photo.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_take_photo.m5f2| 项目。"
 
 #: ../../source/controllers/tab5x.rst:109
-msgid "|tab5x_rtc_example.png|"
+#: ../../source/controllers/tab5x.rst:242
+msgid "Tap anywhere on the preview to save one HD (1280 × 720) JPEG photo in ``/flash/res/img``. File names start at ``photo_1.jpg`` and skip numbers already in use."
+msgstr "点击预览画面的任意位置，即可将一张 HD（1280 × 720）照片以 JPEG 格式保存到 ``/flash/res/img``。文件名从 ``photo_1.jpg`` 开始自动编号，跳过已有文件。"
+
+#: ../../source/controllers/tab5x.rst:113
+msgid "|tab5x_03_take_photo.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5x.ref:6
+msgid "tab5x_03_take_photo.png"
+msgstr ""
+
+#: ../../source/controllers/tab5x.rst:117
+#: ../../source/controllers/tab5x.rst:252
+msgid "``res/img/photo_1.jpg``"
+msgstr "``res/img/photo_1.jpg``"
+
+#: ../../source/controllers/tab5x.rst:120
+#: ../../source/controllers/tab5x.rst:257
+msgid "Camera Preview and Capture with M5UI"
+msgstr "M5UI 预览与拍照"
+
+#: ../../source/controllers/tab5x.rst:122
+msgid "Open the |tab5x_camera_preview_m5ui.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_camera_preview_m5ui.m5f2| 项目。"
+
+#: ../../source/controllers/tab5x.rst:124
+#: ../../source/controllers/tab5x.rst:259
+msgid "The M5UI canvas shows a live QVGA (320 × 240) preview. Tap **Take photo** to save one 320 × 240 JPEG in ``/flash/res/img``. The preview continues while the label shows the numbered file path or a save error."
+msgstr "M5UI 画布实时显示 QVGA（320 × 240）画面。点击 **Take photo** 按钮，将当前画面以 JPEG 格式保存到 ``/flash/res/img``。拍照后预览继续，画面下方的标签会显示自动编号的文件路径或保存失败提示。"
+
+#: ../../source/controllers/tab5x.rst:128
+msgid "|tab5x_04_camera_preview_m5ui.png|"
 msgstr ""
 
 #: ../../source/refs/controllers.tab5x.ref:7
+msgid "tab5x_04_camera_preview_m5ui.png"
+msgstr ""
+
+#: ../../source/controllers/tab5x.rst:132
+#: ../../source/controllers/tab5x.rst:269
+msgid "``Saved /flash/res/img/photo_1.jpg``"
+msgstr "``Saved /flash/res/img/photo_1.jpg``"
+
+#: ../../source/controllers/tab5x.rst:135
+#: ../../source/controllers/tab5x.rst:272
+msgid "Power Management"
+msgstr "电源管理"
+
+#: ../../source/controllers/tab5x.rst:137
+msgid "Open the |tab5x_power_example.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_power_example.m5f2| 项目。"
+
+#: ../../source/controllers/tab5x.rst:139
+msgid "This example controls the PORT.A output, USB Type-A output, and battery charging. It also displays the battery level, voltage, current, and charging state."
+msgstr "此示例用于控制 PORT.A 输出、USB Type-A 输出和电池充电，同时显示电池电量、电压、电流和充电状态。"
+
+#: ../../source/controllers/tab5x.rst:144
+msgid "|tab5x_power_example.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5x.ref:8
+msgid "tab5x_power_example.png"
+msgstr ""
+
+#: ../../source/controllers/tab5x.rst:151
+#: ../../source/controllers/tab5x.rst:288
+msgid "Audio Recording and Playback"
+msgstr "音频录制与播放"
+
+#: ../../source/controllers/tab5x.rst:153
+msgid "Open the |tab5x_audio_example.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_audio_example.m5f2| 项目。"
+
+#: ../../source/controllers/tab5x.rst:155
+msgid "This example records up to 10 seconds of 16 kHz, 16-bit mono PCM audio and plays the recording back. The controls update as recording and playback state changes."
+msgstr "此示例录制并播放最长 10 秒的 16 kHz、16 位单声道 PCM 音频。控制按钮会随录制和播放状态更新。"
+
+#: ../../source/controllers/tab5x.rst:160
+msgid "|tab5x_audio_example.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5x.ref:9
+msgid "tab5x_audio_example.png"
+msgstr ""
+
+#: ../../source/controllers/tab5x.rst:167
+#: ../../source/controllers/tab5x.rst:303
+msgid "IMU Sensor"
+msgstr "IMU 传感器"
+
+#: ../../source/controllers/tab5x.rst:169
+msgid "Open the |tab5x_imu_example.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_imu_example.m5f2| 项目。"
+
+#: ../../source/controllers/tab5x.rst:171
+msgid "This example displays the three-axis accelerometer data in ``g`` and the three-axis gyroscope data in ``dps``."
+msgstr "此示例显示三轴加速度计和三轴陀螺仪数据，单位分别为 ``g`` 和 ``dps``。"
+
+#: ../../source/controllers/tab5x.rst:176
+msgid "|tab5x_imu_example.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5x.ref:10
+msgid "tab5x_imu_example.png"
+msgstr ""
+
+#: ../../source/controllers/tab5x.rst:183
+#: ../../source/controllers/tab5x.rst:318
+msgid "RTC"
+msgstr "RTC"
+
+#: ../../source/controllers/tab5x.rst:185
+msgid "Open the |tab5x_rtc_example.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5x_rtc_example.m5f2| 项目。"
+
+#: ../../source/controllers/tab5x.rst:187
+msgid "This example displays the date and time from the hardware RTC. The hour, minute, and second controls update the RTC immediately."
+msgstr "此示例显示硬件 RTC 的日期和时间。调整时、分、秒后，RTC 会立即更新。"
+
+#: ../../source/controllers/tab5x.rst:192
+msgid "|tab5x_rtc_example.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5x.ref:11
 msgid "tab5x_rtc_example.png"
 msgstr ""
 
-#: ../../source/controllers/tab5x.rst:112
+#: ../../source/controllers/tab5x.rst:199
 msgid "MicroPython Example"
-msgstr "MicroPython 示例"
+msgstr "MicroPython 应用示例"
 
-#: ../../source/controllers/tab5x.rst:117
-msgid ""
-"This example controls PORT.A, USB Type-A, and battery charging while "
-"displaying battery level, voltage, current, and charging state."
-msgstr "此示例用于控制 PORT.A、USB Type-A 和电池充电，同时显示电池电量、电压、电流和充电状态。"
-
-#: ../../source/controllers/tab5x.rst:120
-#: ../../source/controllers/tab5x.rst:131
-#: ../../source/controllers/tab5x.rst:142
-#: ../../source/controllers/tab5x.rst:153
+#: ../../source/controllers/tab5x.rst:208
+#: ../../source/controllers/tab5x.rst:227
+#: ../../source/controllers/tab5x.rst:244
+#: ../../source/controllers/tab5x.rst:261
+#: ../../source/controllers/tab5x.rst:277
+#: ../../source/controllers/tab5x.rst:292
+#: ../../source/controllers/tab5x.rst:307
+#: ../../source/controllers/tab5x.rst:322
 msgid "MicroPython Code Block:"
 msgstr "MicroPython 代码块："
 
-#: ../../source/controllers/tab5x.rst:129
-msgid ""
-"This example records up to 10 seconds of PCM audio and plays the recorded "
-"buffer."
+#: ../../source/controllers/tab5x.rst:225
+msgid "This example sets ``framesize`` to ``camera.FRAME_QVGA`` (320 × 240) in ``camera.init()``. Changing it to ``camera.FRAME_VGA`` (640 × 480) slows down scanning."
+msgstr "在 ``camera.init()`` 中设置 ``framesize``。本示例使用 ``camera.FRAME_QVGA``，分辨率为 320 × 240。改为 ``camera.FRAME_VGA`` 后，分辨率提高到 640 × 480，扫码速度会变慢。"
+
+#: ../../source/controllers/tab5x.rst:274
+msgid "This example controls PORT.A, USB Type-A, and battery charging while displaying battery level, voltage, current, and charging state."
+msgstr "此示例用于控制 PORT.A、USB Type-A 和电池充电，同时显示电池电量、电压、电流和充电状态。"
+
+#: ../../source/controllers/tab5x.rst:290
+msgid "This example records up to 10 seconds of PCM audio and plays the recorded buffer."
 msgstr "此示例最长可录制 10 秒 PCM 音频，并播放已录制的音频缓冲区。"
 
-#: ../../source/controllers/tab5x.rst:140
-msgid ""
-"This example reads and displays the three accelerometer and three gyroscope "
-"axes."
+#: ../../source/controllers/tab5x.rst:305
+msgid "This example reads and displays the three accelerometer and three gyroscope axes."
 msgstr "此示例读取并显示加速度计和陀螺仪的三个轴向数据。"
 
-#: ../../source/controllers/tab5x.rst:151
+#: ../../source/controllers/tab5x.rst:320
 msgid "This example displays and updates the hardware RTC date and time."
 msgstr "此示例显示并更新硬件 RTC 的日期和时间。"

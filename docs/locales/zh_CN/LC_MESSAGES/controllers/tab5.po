@@ -19,226 +19,304 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/controllers/tab5.rst:3 ../../source/refs/controllers.tab5.ref
+#: ../../source/controllers/tab5.rst:3
+#: ../../source/refs/controllers.tab5.ref
 msgid "Tab5"
 msgstr "Tab5"
 
-#: ../../source/controllers/tab5.rst:7
+#: ../../source/controllers/tab5.rst:9
 msgid "Support the following products:"
 msgstr "支持以下产品："
 
-#: ../../source/controllers/tab5.rst:9
+#: ../../source/controllers/tab5.rst:11
 msgid "|Tab5|"
 msgstr "|Tab5|"
 
-#: ../../source/controllers/tab5.rst:12
+#: ../../source/controllers/tab5.rst:14
 msgid "Supported Components"
 msgstr "支持的组件"
 
-#: ../../source/controllers/tab5.rst:14
-msgid "Tab5 includes these user-facing packages:"
-msgstr "Tab5 固件包含以下面向用户的软件包："
-
 #: ../../source/controllers/tab5.rst:16
-msgid ""
-"`M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, "
-"including ``m5ui.M5Keyboard``."
-msgstr "`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库，包含 ``m5ui.M5Keyboard``。"
-
-#: ../../source/controllers/tab5.rst:17
-msgid ""
-"`Module <../module/index.html>`_: The ``module`` package for M-BUS "
-"expansion modules."
-msgstr "`Module <../module/index.html>`_：用于 M-BUS 扩展模块的 ``module`` 软件包。"
+msgid "Tab5 supports the following components:"
+msgstr "Tab5 支持以下组件："
 
 #: ../../source/controllers/tab5.rst:18
+msgid "`M5UI <../m5ui/index.html>`_: The ``m5ui`` LVGL component library, including ``m5ui.M5Keyboard``."
+msgstr "`M5UI <../m5ui/index.html>`_：``m5ui`` LVGL 组件库，包含 ``m5ui.M5Keyboard``。"
+
+#: ../../source/controllers/tab5.rst:19
+msgid "`Module <../module/index.html>`_: The ``module`` package for M-BUS expansion modules."
+msgstr "`Module <../module/index.html>`_：用于 M-BUS 扩展模块的 ``module`` 软件包。"
+
+#: ../../source/controllers/tab5.rst:20
 msgid "`Unit <../unit/index.html>`_: The ``unit`` package for Unit drivers."
 msgstr "`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
 
-#: ../../source/controllers/tab5.rst:19
-msgid ""
-"`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, "
-"including HID, mouse, and keyboard support."
-msgstr ""
-"`USB <../advanced/usb/device/index.html>`_：``usb.device`` 软件包，支持 "
-"HID、鼠标和键盘。"
+#: ../../source/controllers/tab5.rst:21
+msgid "`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package, including HID, mouse, and keyboard support."
+msgstr "`USB <../advanced/usb/device/index.html>`_：``usb.device`` 软件包，支持 HID、鼠标和键盘。"
 
-#: ../../source/controllers/tab5.rst:20
+#: ../../source/controllers/tab5.rst:22
+msgid "`OpenMV <../advanced/camera.html#tab5-camera>`_ provides ``camera`` for image capture, `image <../advanced/image.html>`_ for drawing and QR code scanning, and `jpg <../advanced/jpg.html>`_ for JPEG encoding and decoding."
+msgstr "`OpenMV <../advanced/camera.html#tab5-camera>`_ 提供 ``camera`` 模块用于图像采集，`image <../advanced/image.html>`_ 模块用于绘图和扫码识别，`jpg <../advanced/jpg.html>`_ 模块用于 JPEG 编解码。"
+
+#: ../../source/controllers/tab5.rst:23
 msgid "`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
 msgstr "`Chain <../chain/index.html>`_：用于 Chain 设备的 ``chain`` 软件包。"
 
-#: ../../source/controllers/tab5.rst:21
-msgid ""
-"`Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 keyboard "
-"support."
+#: ../../source/controllers/tab5.rst:24
+msgid "`Tab5 <../tab5/index.html>`_: The ``tab5`` package for Tab5 keyboard support."
 msgstr "`Tab5 <../tab5/index.html>`_：用于支持 Tab5 键盘的 ``tab5`` 软件包。"
 
-#: ../../source/controllers/tab5.rst:24
+#: ../../source/controllers/tab5.rst:27
 msgid "Supported Display Fonts"
 msgstr "支持的显示字体"
 
-#: ../../source/controllers/tab5.rst:26
-msgid ""
-"The Tab5 firmware includes the following Montserrat fonts for LVGL and "
-"M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, "
-"``lv.font_montserrat_16``, ``lv.font_montserrat_18``, "
-"``lv.font_montserrat_20``, ``lv.font_montserrat_22``, "
-"``lv.font_montserrat_24``, ``lv.font_montserrat_30``, "
-"``lv.font_montserrat_36``, ``lv.font_montserrat_40``, "
-"``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
-msgstr ""
-"Tab5 固件为 LVGL 和 M5UI 提供以下 Montserrat "
-"字体：``lv.font_montserrat_12``、``lv.font_montserrat_14``、``lv.font_montserrat_16``、``lv.font_montserrat_18``、``lv.font_montserrat_20``、``lv.font_montserrat_22``、``lv.font_montserrat_24``、``lv.font_montserrat_30``、``lv.font_montserrat_36``、``lv.font_montserrat_40``、``lv.font_montserrat_44``"
-" 和 ``lv.font_montserrat_48``。"
+#: ../../source/controllers/tab5.rst:29
+msgid "The Tab5 firmware includes the following Montserrat fonts for LVGL and M5UI: ``lv.font_montserrat_12``, ``lv.font_montserrat_14``, ``lv.font_montserrat_16``, ``lv.font_montserrat_18``, ``lv.font_montserrat_20``, ``lv.font_montserrat_22``, ``lv.font_montserrat_24``, ``lv.font_montserrat_30``, ``lv.font_montserrat_36``, ``lv.font_montserrat_40``, ``lv.font_montserrat_44``, and ``lv.font_montserrat_48``."
+msgstr "Tab5 固件为 LVGL 和 M5UI 提供以下 Montserrat 字体：``lv.font_montserrat_12``、``lv.font_montserrat_14``、``lv.font_montserrat_16``、``lv.font_montserrat_18``、``lv.font_montserrat_20``、``lv.font_montserrat_22``、``lv.font_montserrat_24``、``lv.font_montserrat_30``、``lv.font_montserrat_36``、``lv.font_montserrat_40``、``lv.font_montserrat_44`` 和 ``lv.font_montserrat_48``。"
 
-#: ../../source/controllers/tab5.rst:33
-msgid ""
-"For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, "
-"``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and "
-"Korean text respectively."
-msgstr ""
-"对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、``AlibabaSansJA24`` 和 "
-"``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
+#: ../../source/controllers/tab5.rst:36
+msgid "For ``M5.Lcd.FONTS``, the firmware also provides ``AlibabaPuHuiTiCN24``, ``AlibabaSansJA24``, and ``AlibabaSansKR24`` for Chinese, Japanese, and Korean text respectively."
+msgstr "对于 ``M5.Lcd.FONTS``，固件还提供 ``AlibabaPuHuiTiCN24``、``AlibabaSansJA24`` 和 ``AlibabaSansKR24``，分别用于显示中文、日文和韩文。"
 
-#: ../../source/controllers/tab5.rst:38
+#: ../../source/controllers/tab5.rst:41
 msgid "Board Features"
 msgstr "板载功能"
 
-#: ../../source/controllers/tab5.rst:40
-msgid "Tab5 supports the following built-in functions and board peripherals:"
-msgstr "Tab5 支持以下内置功能和板载外设："
-
-#: ../../source/controllers/tab5.rst:42
-msgid ""
-"`Display <../hardware/display.html>`_: 5-inch, 1280 x 720 MIPI-DSI "
-"touchscreen display."
-msgstr "`显示屏 <../hardware/display.html>`_：5 英寸、1280 x 720 分辨率的 MIPI-DSI 触摸显示屏。"
-
 #: ../../source/controllers/tab5.rst:43
+msgid "Tab5 supports the following features and peripherals:"
+msgstr "Tab5 支持以下功能和外设："
+
+#: ../../source/controllers/tab5.rst:45
+msgid "`Display <../hardware/display.html>`_: 5-inch, 1280 × 720 MIPI-DSI display."
+msgstr "`显示屏 <../hardware/display.html>`_：5 英寸、1280 × 720 分辨率的 MIPI-DSI 显示屏。"
+
+#: ../../source/controllers/tab5.rst:46
 msgid "`Touch <../hardware/touch.html>`_: Capacitive touch input."
 msgstr "`触摸 <../hardware/touch.html>`_：电容式触摸输入。"
 
-#: ../../source/controllers/tab5.rst:44
-msgid ""
-"`IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope "
-"readings."
+#: ../../source/controllers/tab5.rst:47
+msgid "`Camera <../advanced/camera.html#tab5-camera>`_: Live preview, JPEG photo capture and QR code scanning."
+msgstr "`摄像头 <../advanced/camera.html#tab5-camera>`_：支持实时预览、拍照保存和扫码识别。"
+
+#: ../../source/controllers/tab5.rst:48
+msgid "`IMU <../hardware/imu.html>`_: BMI270 accelerometer and gyroscope readings."
 msgstr "`IMU <../hardware/imu.html>`_：读取 BMI270 加速度计和陀螺仪数据。"
 
-#: ../../source/controllers/tab5.rst:45
-msgid ""
-"`Speaker <../hardware/speaker.html>`_ playback and `microphone "
-"<../hardware/mic.html>`_ recording."
+#: ../../source/controllers/tab5.rst:49
+msgid "`Speaker <../hardware/speaker.html>`_ playback and `microphone <../hardware/mic.html>`_ recording."
 msgstr "`扬声器 <../hardware/speaker.html>`_ 播放和 `麦克风 <../hardware/mic.html>`_ 录音。"
 
-#: ../../source/controllers/tab5.rst:46
+#: ../../source/controllers/tab5.rst:50
 msgid "RX8130CE real-time clock for date and time keeping."
 msgstr "RX8130CE 实时时钟，用于保持日期和时间。"
 
-#: ../../source/controllers/tab5.rst:47
-msgid ""
-"`Power <../system/power.html>`_ controls charging, the shared 5 V supply "
-"for PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery "
-"voltage and current."
-msgstr ""
-"`电源 <../system/power.html>`_ 接口可控制充电、PORT.A 与 M-BUS 共用的 5 V 电源以及 USB "
-"Type-A 供电。INA226 用于监测电池电压和电流。"
+#: ../../source/controllers/tab5.rst:51
+msgid "`Power <../system/power.html>`_ controls charging, the shared 5 V supply for PORT.A and M-BUS, and USB Type-A power. The INA226 monitors battery voltage and current."
+msgstr "`电源 <../system/power.html>`_ 接口可控制充电、PORT.A 与 M-BUS 共用的 5 V 电源以及 USB Type-A 供电。INA226 用于监测电池电压和电流。"
 
-#: ../../source/controllers/tab5.rst:50
+#: ../../source/controllers/tab5.rst:54
 msgid "microSD card access through ``hardware.SDCard``."
 msgstr "通过 ``hardware.SDCard`` 访问 microSD 卡。"
 
-#: ../../source/controllers/tab5.rst:51
+#: ../../source/controllers/tab5.rst:55
 msgid "`PWR485 <../hardware/pwr485.html>`_: RS485 communication."
 msgstr "`PWR485 <../hardware/pwr485.html>`_：RS485 通信。"
 
-#: ../../source/controllers/tab5.rst:52
+#: ../../source/controllers/tab5.rst:56
 msgid "Grove and M-BUS expansion interfaces, including the Port C UART pair."
 msgstr "Grove 与 M-BUS 扩展接口，包含 Port C UART 引脚对。"
 
-#: ../../source/controllers/tab5.rst:53
-msgid ""
-"Wi-Fi 6 (2.4 GHz) and Bluetooth LE through the onboard ESP32-C6 co-"
-"processor, which is connected to the ESP32-P4 over SDIO. Use the standard"
-" ``network.WLAN`` and ``bluetooth`` modules."
-msgstr ""
-"通过板载 ESP32-C6 协处理器提供 2.4 GHz Wi-Fi 6 和 Bluetooth LE，该协处理器通过 SDIO 与 "
-"ESP32-P4 连接。使用标准的 ``network.WLAN`` 和 ``bluetooth`` 模块。"
-
-#: ../../source/controllers/tab5.rst:56
-msgid ""
-"`USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID "
-"keyboards and mice."
-msgstr "`USB Host <../hardware/usbhost.html>`_：USB Type-A 端口支持 HID 键盘和鼠标。"
+#: ../../source/controllers/tab5.rst:57
+msgid "Wi-Fi 6 (2.4 GHz) and Bluetooth LE through the onboard ESP32-C6 co-processor, which is connected to the ESP32-P4 over SDIO. Use the standard ``network.WLAN`` and ``bluetooth`` modules."
+msgstr "通过板载 ESP32-C6 协处理器提供 2.4 GHz Wi-Fi 6 和 Bluetooth LE，该协处理器通过 SDIO 与 ESP32-P4 连接。使用标准的 ``network.WLAN`` 和 ``bluetooth`` 模块。"
 
 #: ../../source/controllers/tab5.rst:60
+msgid "`USB Host <../hardware/usbhost.html>`_: the USB Type-A port supports HID keyboards and mice."
+msgstr "`USB Host <../hardware/usbhost.html>`_：USB Type-A 端口支持 HID 键盘和鼠标。"
+
+#: ../../source/controllers/tab5.rst:64
+msgid "Use the firmware for your controller. Tab5 and Tab5X require different firmware images."
+msgstr "请根据主机型号选择固件。Tab5 和 Tab5X 的固件不能混用。"
+
+#: ../../source/controllers/tab5.rst:67
 msgid "Battery and Charging"
 msgstr "电池与充电"
 
-#: ../../source/controllers/tab5.rst:62
-msgid ""
-"``M5.Power.getBatteryVoltage()`` returns the total voltage of the two "
-"cells in series, in millivolts. ``M5.Power.getBatteryLevel()`` divides "
-"the pack voltage by two and estimates the battery level from 0% at 3.30 V"
-" per cell to 100% at 4.10 V per cell."
-msgstr ""
-"``M5.Power.getBatteryVoltage()`` "
-"返回两节串联电池的总电压，单位为毫伏。``M5.Power.getBatteryLevel()`` 将总电压除以 2，按单节电压估算电量。单节 "
-"3.30 V 对应 0%，4.10 V 对应 100%。"
+#: ../../source/controllers/tab5.rst:69
+msgid "``M5.Power.getBatteryVoltage()`` returns the total voltage of the two cells in series, in millivolts. ``M5.Power.getBatteryLevel()`` divides the pack voltage by two and estimates the battery level from 0% at 3.30 V per cell to 100% at 4.10 V per cell."
+msgstr "``M5.Power.getBatteryVoltage()`` 返回两节串联电池的总电压，单位为毫伏。``M5.Power.getBatteryLevel()`` 将总电压除以 2，按单节电压估算电量。单节 3.30 V 对应 0%，4.10 V 对应 100%。"
 
-#: ../../source/controllers/tab5.rst:67
-msgid ""
-"``M5.Power.isCharging()`` returns ``True`` when the measured current into"
-" the battery exceeds 10 mA. ``M5.Power.setChargeCurrent(0)`` selects the "
-"500 mA setting. To stop charging, call "
-"``M5.Power.setBatteryCharge(False)``. See :doc:`Power <../system/power>` "
-"for both current settings."
-msgstr ""
-"测得的充电电流大于 10 mA 时，``M5.Power.isCharging()`` 返回 ``True``。调用 "
-"``M5.Power.setChargeCurrent(0)`` 会选择 500 mA 档。要停止充电，请调用 "
-"``M5.Power.setBatteryCharge(False)``。两档充电电流的选择规则见 :doc:`电源 "
-"<../system/power>`。"
+#: ../../source/controllers/tab5.rst:74
+msgid "``M5.Power.isCharging()`` returns ``True`` when the measured current into the battery exceeds 10 mA. ``M5.Power.setChargeCurrent(0)`` selects the 500 mA setting. To stop charging, call ``M5.Power.setBatteryCharge(False)``. See :doc:`Power <../system/power>` for both current settings."
+msgstr "测得的充电电流大于 10 mA 时，``M5.Power.isCharging()`` 返回 ``True``。调用 ``M5.Power.setChargeCurrent(0)`` 会选择 500 mA 档。要停止充电，请调用 ``M5.Power.setBatteryCharge(False)``。两档充电电流的选择规则见 :doc:`电源 <../system/power>`。"
 
-#: ../../source/controllers/tab5.rst:73
+#: ../../source/controllers/tab5.rst:80
 msgid "Module LLM"
 msgstr "Module LLM"
 
-#: ../../source/controllers/tab5.rst:75
-msgid ""
-"The ``module`` package includes ``LlmModule``, which communicates over "
-"UART at 115200 baud (8N1) by default. The driver defaults to UART1, TX "
-"GPIO17 and RX GPIO16. It does not select pins based on the host board."
-msgstr ""
-"``module`` 软件包内置 ``LlmModule``。该类默认使用 UART1，波特率为 115200，帧格式为 8N1，TX 为 "
-"GPIO17，RX 为 GPIO16。驱动不会根据主机型号自动选择引脚。"
+#: ../../source/controllers/tab5.rst:82
+msgid "The ``module`` package includes ``LlmModule``, which communicates over UART at 115200 baud (8N1) by default. The driver defaults to UART1, TX GPIO17 and RX GPIO16. It does not select pins based on the host board."
+msgstr "``module`` 软件包内置 ``LlmModule``。该类默认使用 UART1，波特率为 115200，帧格式为 8N1，TX 为 GPIO17，RX 为 GPIO16。驱动不会根据主机型号自动选择引脚。"
 
-#: ../../source/controllers/tab5.rst:79
-msgid ""
-"If the Module LLM adapter uses M-BUS pins 15 and 16, use the Port C UART "
-"pins on Tab5 or Tab5X. The host receives on GPIO7 (pin 15) and transmits "
-"on GPIO6 (pin 16). If the adapter uses different pins, set ``tx`` and "
-"``rx`` to match the wiring."
-msgstr ""
-"如果 Module LLM 转接板使用 M-BUS 的第 15、16 脚，请选用 Tab5 或 Tab5X 的 Port C 串口引脚。主机通过 "
-"GPIO7（第 15 脚）接收数据，通过 GPIO6（第 16 脚）发送数据。如果转接板使用其他引脚，请按实际接线设置 ``tx`` 和 "
-"``rx``。"
+#: ../../source/controllers/tab5.rst:86
+msgid "If the Module LLM adapter uses M-BUS pins 15 and 16, use the Port C UART pins on Tab5 or Tab5X. The host receives on GPIO7 (pin 15) and transmits on GPIO6 (pin 16). If the adapter uses different pins, set ``tx`` and ``rx`` to match the wiring."
+msgstr "如果 Module LLM 转接板使用 M-BUS 的第 15、16 脚，请选用 Tab5 或 Tab5X 的 Port C 串口引脚。主机通过 GPIO7（第 15 脚）接收数据，通过 GPIO6（第 16 脚）发送数据。如果转接板使用其他引脚，请按实际接线设置 ``tx`` 和 ``rx``。"
 
-#: ../../source/controllers/tab5.rst:84
-msgid ""
-"This example enables the shared 5 V supply for PORT.A and M-BUS before "
-"opening UART1."
+#: ../../source/controllers/tab5.rst:91
+msgid "This example enables the shared 5 V supply for PORT.A and M-BUS before opening UART1."
 msgstr "此示例先开启 PORT.A 与 M-BUS 共用的 5 V 电源，再初始化 UART1。"
 
-#: ../../source/controllers/tab5.rst:97
-msgid ""
-"``LlmModule`` supports UART only. See :doc:`Module LLM <../module/llm>` "
-"for the driver API."
+#: ../../source/controllers/tab5.rst:104
+msgid "``LlmModule`` supports UART only. See :doc:`Module LLM <../module/llm>` for the driver API."
 msgstr "``LlmModule`` 仅支持 UART 通信。驱动接口见 :doc:`Module LLM <../module/llm>`。"
 
-#~ msgid ""
-#~ "`Power <../system/power.html>`_: Battery monitoring,"
-#~ " charging, PORT.A output, and USB "
-#~ "Type-A output control."
-#~ msgstr "`电源 <../system/power.html>`_：电池监测、充电、PORT.A 输出和 USB Type-A 输出控制。"
+#: ../../source/controllers/tab5.rst:110
+msgid "UiFlow2 Example"
+msgstr "UiFlow2 应用示例"
 
-#~ msgid "Grove and M-BUS expansion interfaces."
-#~ msgstr "Grove 和 M-BUS 扩展接口。"
+#: ../../source/controllers/tab5.rst:113
+#: ../../source/controllers/tab5.rst:180
+msgid "Camera Preview on the LCD"
+msgstr "LCD 摄像头预览"
+
+#: ../../source/controllers/tab5.rst:115
+msgid "Open the |tab5_camera_preview.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5_camera_preview.m5f2| 项目。"
+
+#: ../../source/controllers/tab5.rst:117
+#: ../../source/controllers/tab5.rst:182
+msgid "This example displays a full-screen HD (1280 × 720) preview from the camera in landscape mode."
+msgstr "此示例将屏幕设为横向，全屏显示摄像头采集的 HD（1280 × 720）画面。"
+
+#: ../../source/controllers/tab5.rst:119
+#: ../../source/controllers/tab5.rst:136
+#: ../../source/controllers/tab5.rst:151
+#: ../../source/controllers/tab5.rst:166
+msgid "UiFlow2 Code Block:"
+msgstr "UiFlow2 代码块："
+
+#: ../../source/controllers/tab5.rst:121
+msgid "|tab5_01_camera_preview.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5.ref:6
+msgid "tab5_01_camera_preview.png"
+msgstr ""
+
+#: ../../source/controllers/tab5.rst:123
+#: ../../source/controllers/tab5.rst:140
+#: ../../source/controllers/tab5.rst:155
+#: ../../source/controllers/tab5.rst:170
+#: ../../source/controllers/tab5.rst:190
+#: ../../source/controllers/tab5.rst:210
+#: ../../source/controllers/tab5.rst:227
+#: ../../source/controllers/tab5.rst:244
+msgid "Example output:"
+msgstr "示例输出："
+
+#: ../../source/controllers/tab5.rst:125
+#: ../../source/controllers/tab5.rst:192
+msgid "None"
+msgstr "无"
+
+#: ../../source/controllers/tab5.rst:128
+#: ../../source/controllers/tab5.rst:198
+msgid "QR Code Scanning"
+msgstr "扫码识别"
+
+#: ../../source/controllers/tab5.rst:130
+msgid "Open the |tab5_qrcode_detect.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5_qrcode_detect.m5f2| 项目。"
+
+#: ../../source/controllers/tab5.rst:132
+#: ../../source/controllers/tab5.rst:200
+msgid "Point the camera at a QR code. The preview connects the four corners with green lines. The decoded text appears on the screen and in the serial terminal."
+msgstr "将摄像头对准二维码。识别成功后，预览画面会用绿线依次连接二维码的四个角点，屏幕和串口终端会显示识别结果。"
+
+#: ../../source/controllers/tab5.rst:134
+msgid "Choose **frame size** in the **Init camera with** block. This example uses QVGA (320 × 240) by default. Switching to VGA (640 × 480) slows down scanning."
+msgstr "在 **Init camera with** 积木的 **frame size** 下拉框中选择分辨率。默认为 QVGA（320 × 240）。切换到 VGA（640 × 480）后，扫码速度会变慢。"
+
+#: ../../source/controllers/tab5.rst:138
+msgid "|tab5_02_qrcode_detect.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5.ref:7
+msgid "tab5_02_qrcode_detect.png"
+msgstr ""
+
+#: ../../source/controllers/tab5.rst:142
+#: ../../source/controllers/tab5.rst:212
+msgid "``M5Stack``"
+msgstr "``M5Stack``"
+
+#: ../../source/controllers/tab5.rst:145
+#: ../../source/controllers/tab5.rst:217
+msgid "Taking and Saving Photos"
+msgstr "拍照保存"
+
+#: ../../source/controllers/tab5.rst:147
+msgid "Open the |tab5_take_photo.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5_take_photo.m5f2| 项目。"
+
+#: ../../source/controllers/tab5.rst:149
+#: ../../source/controllers/tab5.rst:219
+msgid "Tap anywhere on the preview to save one HD (1280 × 720) JPEG photo in ``/flash/res/img``. File names start at ``photo_1.jpg`` and skip numbers already in use."
+msgstr "点击预览画面的任意位置，即可将一张 HD（1280 × 720）照片以 JPEG 格式保存到 ``/flash/res/img``。文件名从 ``photo_1.jpg`` 开始自动编号，跳过已有文件。"
+
+#: ../../source/controllers/tab5.rst:153
+msgid "|tab5_03_take_photo.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5.ref:8
+msgid "tab5_03_take_photo.png"
+msgstr ""
+
+#: ../../source/controllers/tab5.rst:157
+#: ../../source/controllers/tab5.rst:229
+msgid "``res/img/photo_1.jpg``"
+msgstr "``res/img/photo_1.jpg``"
+
+#: ../../source/controllers/tab5.rst:160
+#: ../../source/controllers/tab5.rst:234
+msgid "Camera Preview and Capture with M5UI"
+msgstr "M5UI 预览与拍照"
+
+#: ../../source/controllers/tab5.rst:162
+msgid "Open the |tab5_camera_preview_m5ui.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |tab5_camera_preview_m5ui.m5f2| 项目。"
+
+#: ../../source/controllers/tab5.rst:164
+#: ../../source/controllers/tab5.rst:236
+msgid "The M5UI canvas shows a live QVGA (320 × 240) preview. Tap **Take photo** to save one 320 × 240 JPEG in ``/flash/res/img``. The preview continues while the label shows the numbered file path or a save error."
+msgstr "M5UI 画布实时显示 QVGA（320 × 240）画面。点击 **Take photo** 按钮，将当前画面以 JPEG 格式保存到 ``/flash/res/img``。拍照后预览继续，画面下方的标签会显示自动编号的文件路径或保存失败提示。"
+
+#: ../../source/controllers/tab5.rst:168
+msgid "|tab5_04_camera_preview_m5ui.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.tab5.ref:9
+msgid "tab5_04_camera_preview_m5ui.png"
+msgstr ""
+
+#: ../../source/controllers/tab5.rst:172
+#: ../../source/controllers/tab5.rst:246
+msgid "``Saved /flash/res/img/photo_1.jpg``"
+msgstr "``Saved /flash/res/img/photo_1.jpg``"
+
+#: ../../source/controllers/tab5.rst:175
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
+
+#: ../../source/controllers/tab5.rst:184
+#: ../../source/controllers/tab5.rst:204
+#: ../../source/controllers/tab5.rst:221
+#: ../../source/controllers/tab5.rst:238
+msgid "MicroPython Code Block:"
+msgstr "MicroPython 代码块："
+
+#: ../../source/controllers/tab5.rst:202
+msgid "This example sets ``framesize`` to ``camera.FRAME_QVGA`` (320 × 240) in ``camera.init()``. Changing it to ``camera.FRAME_VGA`` (640 × 480) slows down scanning."
+msgstr "在 ``camera.init()`` 中设置 ``framesize``。本示例使用 ``camera.FRAME_QVGA``，分辨率为 320 × 240。改为 ``camera.FRAME_VGA`` 后，分辨率提高到 640 × 480，扫码速度会变慢。"

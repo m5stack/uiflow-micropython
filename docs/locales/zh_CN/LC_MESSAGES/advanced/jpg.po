@@ -24,90 +24,87 @@ msgstr ""
 msgid "jpg"
 msgstr "jpg"
 
-#: ../../en/advanced/jpg.rst:6 f0709c9ea4664ba7aa5f81702c724b2d
-msgid "This module is only applicable to the CoreS3 Controller"
-msgstr "当前模块只适用于 CoreS3 主机"
+#: ../../source/advanced/jpg.rst:9
+msgid "Use ``jpg`` on CoreS3, Tab5 and Tab5X to convert between RGB565 and JPEG images."
+msgstr "在 CoreS3、Tab5 和 Tab5X 上，可用 ``jpg`` 在 RGB565 和 JPEG 图像之间进行转换。"
 
-#: ../../en/advanced/jpg.rst:11 952c4b73cd4c4e79966af080b35345aa
-msgid "``jpg`` module for encoding and decoding operations of JPG format images"
-msgstr "``jpg`` 模块用于处理 JPG 格式图像的编码和解码操作"
+#: ../../source/advanced/jpg.rst:12
+msgid "Tab5 and Tab5X"
+msgstr "Tab5 和 Tab5X"
 
-#: ../../en/advanced/jpg.rst:14 a3a79084ae1b43e5b3752476668f9a37
-msgid "Micropython Example"
-msgstr "Micropython 案例"
+#: ../../source/advanced/jpg.rst:14
+msgid "For numbered JPEG files, see :ref:`Tap the preview to save an HD photo <tab5-camera-photo>` or :ref:`Use the M5UI button to save a QVGA photo <tab5-m5ui-camera>`. To send a JPEG, encode the snapshot in memory. Decode it to RGB565 before displaying it on the LCD."
+msgstr "如需自动编号保存 JPEG 照片，请参考 :ref:`点击画面拍摄 HD 照片 <tab5-camera-photo>` 或 :ref:`使用 M5UI 按钮拍摄 QVGA 照片 <tab5-m5ui-camera>`。如需传输 JPEG 数据，可在内存中编码图像。显示到 LCD 前，请先解码为 RGB565。"
 
-#: ../../en/advanced/jpg.rst:17 ../../en/advanced/jpg.rst:30
-#: 57ead3542e0747cb8f3905cc2d688ed8 ae3944aa02c44deca96de7be59bf79dc
-msgid "take photo"
-msgstr "拍照"
+#: ../../source/advanced/jpg.rst:35
+msgid "CoreS3"
+msgstr "CoreS3"
 
-#: ../../en/advanced/jpg.rst:19 ../../en/advanced/jpg.rst:32
-#: 14e58a5f05e14d99a5e9cf42f4d7493c ff8bbd725ab34048aaae3c5c3e4f538c
-msgid "Click the screen to start the countdown and take a photo"
-msgstr "点击屏幕开始倒计时拍照"
+#: ../../source/advanced/jpg.rst:38
+msgid "MicroPython example"
+msgstr "MicroPython 示例"
 
-#: ../../en/advanced/jpg.rst:27 f1e20ecd914e4b8784432c242e03f2ee
-msgid "UIFlow2.0 Example"
-msgstr "UiFlow2 应用示例"
+#: ../../source/advanced/jpg.rst:40 ../../source/advanced/jpg.rst:50
+msgid "Tap the screen to start the countdown and take a photo."
+msgstr "点击屏幕开始倒计时，倒计时结束后拍照。"
 
-#: ../../en/advanced/jpg.rst:34 5879b09f8b644c8a95d3e22c55e043e2
+#: ../../source/advanced/jpg.rst:48
+msgid "UiFlow2 example"
+msgstr "UiFlow2 示例"
+
+#: ../../source/advanced/jpg.rst:52
 msgid "|take_photo_example.png|"
 msgstr ""
 
-#: ../../en/refs/advanced.jpg.ref:1 31111a18e9b542a6b5720f14036c8ccb
 msgid "take_photo_example.png"
 msgstr ""
 
-#: ../../en/advanced/jpg.rst:38 b80f7e4b79034884aa7c618a86f10280
+#: ../../source/advanced/jpg.rst:56
 msgid "|take_photo_example.m5f2|"
 msgstr ""
 
-#: ../../en/advanced/jpg.rst:42 cc4230a76e4048ce949806600f3bfd06
-msgid "Methods"
-msgstr ""
+#: ../../source/advanced/jpg.rst:60
+msgid "Functions"
+msgstr "函数"
 
-#: ../../en/advanced/jpg.rst:46 80fdddd1a0b049559ca5c49e7179fa3b
-msgid "encode to jog photo"
-msgstr "编码为 jpg 图像"
+#: ../../source/advanced/jpg.rst:64
+msgid "Encode an RGB565 image and return a JPEG image. Passing a JPEG returns the same image."
+msgstr "将 RGB565 图像编码为 JPEG 图像并返回。传入 JPEG 图像时，直接返回原图像。"
 
-#: ../../en/advanced/jpg.rst:48 5eb68db142da430f970552c76046be7c
-msgid "``img`` Image to be encoded, in the format of image.RGB565"
-msgstr "``img`` 需要编码的图像，格式为 image.RGB565"
+#: ../../source/advanced/jpg.rst:0
+msgid "Parameters"
+msgstr "参数"
 
-#: ../../en/advanced/jpg.rst:50 3f55bd66c4714b71b74540bbcc63d900
-msgid "Return ``image.Image`` instance, image format image.JPEG"
-msgstr "返回 ``image.Image`` 对象，图像格式为 image.JPEG"
+#: ../../source/advanced/jpg.rst:66
+msgid "The input image."
+msgstr "输入图像。"
 
-#: ../../en/advanced/jpg.rst:52 ../../en/advanced/jpg.rst:64
-#: 3e74e610827a4c9781c294e868dc6e74 62f6de668bec481ba777b8a92a06eb6c
-msgid "UIFlow2.0"
-msgstr "UIFlow2.0"
+#: ../../source/advanced/jpg.rst:67
+msgid "Pass quality as the second positional argument. Tab5 and Tab5X accept 1 to 100 and default to 85. CoreS3 defaults to 30."
+msgstr "质量值作为第二个位置参数传入。Tab5 和 Tab5X 的取值范围为 1~100，默认值为 85。CoreS3 的默认值为 30。"
 
-#: ../../en/advanced/jpg.rst:54 26283cec883d4403aba19116d2acd634
+#: ../../source/advanced/jpg.rst:69 ../../source/advanced/jpg.rst:79
+msgid "UiFlow2"
+msgstr "UiFlow2"
+
+#: ../../source/advanced/jpg.rst:71
 msgid "|encode.png|"
 msgstr ""
 
-#: ../../en/refs/advanced.jpg.ref:2 b9bb478c5b384b83b8f69738292e1e7e
 msgid "encode.png"
 msgstr ""
 
-#: ../../en/advanced/jpg.rst:58 03d017d1da9c45c4a039aa1a7bf9d896
-msgid "jpg photo decode"
-msgstr "jpg 图像解码"
+#: ../../source/advanced/jpg.rst:75
+msgid "Decode a JPEG image and return an RGB565 image for display or QR scanning."
+msgstr "将 JPEG 图像解码为 RGB565 图像，可用于显示或识别二维码。"
 
-#: ../../en/advanced/jpg.rst:60 7152e51d98594685b6de8463a4fa8ce6
-msgid "``img`` Image to be decoded, in the format of image.JPEG"
-msgstr "``img`` 需要解码的图像，格式为 image.JPEG"
+#: ../../source/advanced/jpg.rst:77
+msgid "A JPEG ``image.Image`` such as the result of ``jpg.encode(img, 85)``."
+msgstr "JPEG 格式的 ``image.Image`` 对象，例如 ``jpg.encode(img, 85)`` 的返回值。"
 
-#: ../../en/advanced/jpg.rst:62 6389e1fa31454a75ab8d1a37243f0afd
-msgid "Return ``image.Image`` instance, image format image.RGB565"
-msgstr "返回 ``image.Image`` 对象，图像格式为 image.RGB565"
-
-#: ../../en/advanced/jpg.rst:66 deb3518676ce43f8823f3528e12cd1f5
+#: ../../source/advanced/jpg.rst:81
 msgid "|decode.png|"
 msgstr ""
 
-#: ../../en/refs/advanced.jpg.ref:3 f0de259973c647e4ab01703611de7aae
 msgid "decode.png"
 msgstr ""
-

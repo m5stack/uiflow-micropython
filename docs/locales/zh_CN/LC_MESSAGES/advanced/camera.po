@@ -4,7 +4,6 @@
 # Guide package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
@@ -20,17 +19,120 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/advanced/camera.rst:2 5819f86957f24b609306f160ebb48622
+#: ../../source/advanced/camera.rst:2
 msgid "camera"
 msgstr "camera"
 
-#: ../../en/advanced/camera.rst:6 dd20919525884314a853a9adeafff50f
-msgid "The camera module is used for taking pictures."
-msgstr "camera 模块用于拍照。"
+#: ../../source/advanced/camera.rst:12
+msgid "Tab5 and Tab5X camera"
+msgstr "Tab5 和 Tab5X 摄像头"
 
-#: ../../en/advanced/camera.rst:8 21d4b01f32c24103937bb12b5fe78ec2
-msgid "This module is only applicable to the CoreS3 Controller"
-msgstr "当前模块只适用于 CoreS3 主机"
+#: ../../source/advanced/camera.rst:14
+msgid "For UiFlow2 and MicroPython camera examples, see :ref:`Tab5 <tab5-camera-projects>` and :ref:`Tab5X <tab5x-camera-projects>`."
+msgstr "摄像头的 UiFlow2 和 MicroPython 示例见 :ref:`Tab5 <tab5-camera-projects>` 和 :ref:`Tab5X <tab5x-camera-projects>`。"
+
+#: ../../source/advanced/camera.rst:17
+msgid "Tab5 and Tab5X API"
+msgstr "Tab5 和 Tab5X 摄像头 API"
+
+#: ../../source/advanced/camera.rst:21
+msgid "Initialise the camera after calling ``M5.begin()``."
+msgstr "调用 ``M5.begin()`` 后，初始化摄像头。"
+
+#: ../../source/advanced/camera.rst
+msgid "Parameters"
+msgstr "参数"
+
+#: ../../source/advanced/camera.rst:23
+msgid "The image format. Only ``camera.RGB565`` is supported."
+msgstr "图像格式，仅支持 ``camera.RGB565``。"
+
+#: ../../source/advanced/camera.rst:24
+msgid "The image resolution. The default is ``camera.FRAME_HD``."
+msgstr "图像分辨率，默认为 ``camera.FRAME_HD``。"
+
+#: ../../source/advanced/camera.rst:29
+msgid "Frame size"
+msgstr "分辨率常量"
+
+#: ../../source/advanced/camera.rst:30
+msgid "Pixels"
+msgstr "像素尺寸"
+
+#: ../../source/advanced/camera.rst:31
+msgid "``camera.FRAME_QQVGA``"
+msgstr "``camera.FRAME_QQVGA``"
+
+#: ../../source/advanced/camera.rst:32
+msgid "160 × 120"
+msgstr "160 × 120"
+
+#: ../../source/advanced/camera.rst:33
+msgid "``camera.FRAME_QVGA``"
+msgstr "``camera.FRAME_QVGA``"
+
+#: ../../source/advanced/camera.rst:34
+msgid "320 × 240"
+msgstr "320 × 240"
+
+#: ../../source/advanced/camera.rst:35
+msgid "``camera.FRAME_VGA``"
+msgstr "``camera.FRAME_VGA``"
+
+#: ../../source/advanced/camera.rst:36
+msgid "640 × 480"
+msgstr "640 × 480"
+
+#: ../../source/advanced/camera.rst:37
+msgid "``camera.FRAME_HD``"
+msgstr "``camera.FRAME_HD``"
+
+#: ../../source/advanced/camera.rst:38
+msgid "1280 × 720"
+msgstr "1280 × 720"
+
+#: ../../source/advanced/camera.rst:40
+msgid "HD uses the full image. The three 4:3 resolutions use the central 960 × 720 region."
+msgstr "HD 使用完整画面。其余三种 4:3 分辨率均从画面中央的 960 × 720 区域采样。"
+
+#: ../../source/advanced/camera.rst:42
+msgid "When the camera opens, horizontal mirroring and vertical flipping are off. If the camera is already open, omitting ``framesize`` keeps the current resolution."
+msgstr "打开摄像头时，水平镜像和垂直翻转默认关闭。摄像头已打开时，省略 ``framesize`` 将保留当前分辨率。"
+
+#: ../../source/advanced/camera.rst:47
+msgid "Change the output size or read the selected constant. ``camera.framesize(size)`` is an alias for ``camera.set_framesize(size)``."
+msgstr "设置输出尺寸或读取当前分辨率常量。``camera.framesize(size)`` 是 ``camera.set_framesize(size)`` 的别名。"
+
+#: ../../source/advanced/camera.rst:54
+msgid "Horizontal mirroring reverses left and right. Vertical flipping reverses top and bottom. Changes apply to the next frame."
+msgstr "水平镜像交换左右，垂直翻转交换上下。设置从下一帧起生效。"
+
+#: ../../source/advanced/camera.rst:58
+msgid "``camera.snapshot()`` returns an independent :doc:`image.Image <image>`. It remains valid after another capture or after ``camera.deinit()``."
+msgstr "``camera.snapshot()`` 返回独立的 :doc:`image.Image <image>` 图像。再次取帧或调用 ``camera.deinit()`` 后，之前的快照仍可使用。"
+
+#: ../../source/advanced/camera.rst:60
+msgid "``camera.snapshot(into=img)`` writes the next frame into the same writable RGB565 image and returns it. Pass ``into`` by keyword. Take a fresh snapshot after a size change. Wait for display or encoding to finish before overwriting an image."
+msgstr "``camera.snapshot(into=img)`` 将下一帧写入同尺寸的可写 RGB565 图像并返回原对象。``into`` 只能按关键字传入。切换分辨率后，请重新拍摄一张快照。显示或编码完成后才能覆盖这张图像。"
+
+#: ../../source/advanced/camera.rst
+msgid "Raises"
+msgstr "异常"
+
+#: ../../source/advanced/camera.rst:62
+msgid "``ENODEV`` if the camera is unavailable, or ``ETIMEDOUT`` if no frame arrives within two seconds."
+msgstr "摄像头不可用时，错误码为 ``ENODEV``。两秒内未获取到图像时，错误码为 ``ETIMEDOUT``。"
+
+#: ../../source/advanced/camera.rst:66
+msgid "Return an independent copy of the current view as little-endian RGB565 bytes, two bytes per pixel."
+msgstr "返回当前画面的独立字节副本，采用小端 RGB565 格式，每个像素占两个字节。"
+
+#: ../../source/advanced/camera.rst:70
+msgid "Stop capture and release the camera. Use a ``finally`` block to release it even if the loop is interrupted."
+msgstr "停止采集并释放摄像头。建议在 ``finally`` 中调用，确保中断循环后也能释放摄像头。"
+
+msgid "CoreS3 camera"
+msgstr "CoreS3 摄像头"
 
 #: ../../en/advanced/camera.rst:14 7dca11fba9704113a21b3d826888d3f0
 msgid "Micropython Example"
@@ -41,7 +143,7 @@ msgstr "Micropython 案例"
 msgid "capture display"
 msgstr "拍摄显示"
 
-#: ../../en/advanced/camera.rst:24 b80684e9fd654d02b9007f96b9f78d4d
+#: ../../source/advanced/camera.rst:86
 msgid "UiFlow2 Example"
 msgstr "UiFlow2 应用示例"
 
@@ -57,9 +159,9 @@ msgstr ""
 msgid "|cores3_example_camera_display.m5f2|"
 msgstr ""
 
-#: ../../en/advanced/camera.rst:37 825788da433e47a5bf505df405f1d42a
+#: ../../source/advanced/camera.rst:99
 msgid "Functions"
-msgstr ""
+msgstr "函数"
 
 #: ../../en/advanced/camera.rst:41 990b40b1b53d4f0daf05b6878b6ebdd3
 msgid "Initializes the camera sensor."

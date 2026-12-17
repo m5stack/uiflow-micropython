@@ -24,9 +24,9 @@ msgstr ""
 msgid "image"
 msgstr "image"
 
-#: ../../en/advanced/image.rst:6 d37210f151d145d1939185bd0dd468ca
-msgid "This module is only applicable to the CoreS3 Controller"
-msgstr "当前模块只适用于 CoreS3 主机"
+#: ../../source/advanced/image.rst:6
+msgid "On CoreS3, Tab5 and Tab5X, ``camera.snapshot()`` returns an ``image.Image``. See :ref:`Tab5 <tab5-camera-projects>` and :ref:`Tab5X <tab5x-camera-projects>` for LCD and M5UI preview, JPEG files and QR scanning. The projects below use CoreS3."
+msgstr "在 CoreS3、Tab5 和 Tab5X 上，``camera.snapshot()`` 返回 ``image.Image``。LCD 与 M5UI 预览、保存 JPEG 和扫码请参阅 :ref:`Tab5 <tab5-camera-projects>` 和 :ref:`Tab5X <tab5x-camera-projects>` 的摄像头示例。下方工程使用 CoreS3。"
 
 #: ../../en/advanced/image.rst:10 4f83b87722d140ce8a27ae5c2d534e1b
 msgid "UiFlow2 Example"
@@ -112,9 +112,9 @@ msgstr "MicroPython 应用示例"
 msgid "**API**"
 msgstr "API应用"
 
-#: ../../en/advanced/image.rst:64 5b94bc825b8b44878d86a21c0fe2d258
-msgid "The image.Image object is returned by `camera.snapshot()`."
-msgstr "``image.Image`` 对象由 `camera.snapshot()` 返回."
+#: ../../source/advanced/image.rst:64
+msgid "Use ``img.width()`` and ``img.height()`` for the dimensions of the captured image."
+msgstr "用 ``img.width()`` 和 ``img.height()`` 获取所拍图像的宽度和高度。"
 
 #: ../../source/advanced/image.rst:68
 msgid "Returns the image width in pixels."
@@ -236,10 +236,12 @@ msgid "size.png"
 msgstr ""
 
 #: ../../source/advanced/image.rst:138
-msgid ""
-"Returns a bytearray object that points to the image data for byte-level"
-" read/write access."
-msgstr "返回值"
+msgid "Return the image data for byte-level read/write access. RGB565 pixels use the high byte first."
+msgstr "返回可按字节读写的图像数据。RGB565 像素采用高字节在前的顺序。"
+
+#: ../../source/advanced/image.rst:140
+msgid "On Tab5 and Tab5X, ``memoryview(img)`` exposes writable little-endian RGB565 pixels from a fresh snapshot. Calling ``img.bytearray()`` or drawing on the image detaches any existing view. That view keeps its original pixels. Take a new snapshot for a new native view. Use ``bytearray()`` for JPEG data."
+msgstr "在 Tab5 和 Tab5X 上，``memoryview(img)`` 可直接获取新快照的可写小端 RGB565 像素视图。调用 ``img.bytearray()`` 或在图像上绘图时，已有视图会与图像分离，保留原先的像素。如需新的原生视图，请重新取帧。读取 JPEG 数据请使用 ``bytearray()``。"
 
 #: ../../en/advanced/image.rst 00e6ef5a3b624f1e9d4dbda20df9e3b1
 msgid "returns data"
@@ -261,6 +263,26 @@ msgstr ""
 msgid "bytearray.png"
 msgstr ""
 
+#: ../../source/advanced/image.rst:157
+msgid "On Tab5 and Tab5X, save an RGB565 image as a JPEG or write an existing JPEG without recompressing it."
+msgstr "在 Tab5 和 Tab5X 上，将 RGB565 图像编码为 JPEG 文件。若图像已经是 JPEG，则直接写入文件，不再压缩。"
+
+#: ../../en/advanced/image.rst 58d43195e29942b8ba090d8b9d5a08d1
+msgid "Parameters"
+msgstr ""
+
+#: ../../source/advanced/image.rst:159
+msgid "File path in an existing directory. An existing file is overwritten."
+msgstr "文件路径。目录必须已存在，同名文件会被覆盖。"
+
+#: ../../source/advanced/image.rst:160
+msgid "JPEG quality from 1 to 100. The default is 85."
+msgstr "JPEG 质量范围为 1~100，默认为 85。"
+
+#: ../../source/advanced/image.rst:162
+msgid "For automatic numbering, see :ref:`Taking and Saving Photos <tab5-camera-photo>` and :ref:`Camera Preview and Capture with M5UI <tab5-m5ui-camera>`."
+msgstr "自动编号保存照片的用法见 :ref:`拍照保存 <tab5-camera-photo>` 和 :ref:`M5UI 预览与拍照 <tab5-m5ui-camera>`。"
+
 #: ../../en/advanced/image.rst:155 bb8f6d9bb7454e148fad0030938a34d9
 msgid ""
 "Draws a line from (x0, y0) to (x1, y1) on the image. You may either pass "
@@ -268,10 +290,6 @@ msgid ""
 msgstr ""
 "在图像上绘制一条从 (x0, y0) 到 (x1, y1) 的线段。你可以分别传递 x0, y0, x1, y1，或者将它们作为元组 (x0, "
 "y0, x1, y1) 一起传递。"
-
-#: ../../en/advanced/image.rst 58d43195e29942b8ba090d8b9d5a08d1
-msgid "Parameters"
-msgstr ""
 
 #: ../../en/advanced/image.rst:158 8586cd7790a1454faa5f427d70947cfa
 msgid "start x coordinate."
@@ -422,9 +440,29 @@ msgstr ""
 msgid "draw_string.png"
 msgstr ""
 
-#: ../../en/advanced/image.rst
-msgid "Scan the RGB565 image for QR codes."
-msgstr "在 RGB565 图像中识别二维码。"
+#: ../../source/advanced/image.rst:266
+msgid "Scan an RGB565 image for QR codes. See :ref:`QR Code Scanning <tab5-camera-qr>` for resolution settings and examples of drawing the four edges on Tab5 and Tab5X."
+msgstr "扫描 RGB565 图像中的二维码。在 Tab5 和 Tab5X 上设置分辨率、连接四个角点绘制边框的示例见 :ref:`扫码识别 <tab5-camera-qr>`。"
+
+#: ../../source/advanced/image.rst
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../source/advanced/image.rst:268
+msgid "A list of :ref:`QR code results <image-qrcode-result>`. The list is empty if no code is decoded."
+msgstr ":ref:`二维码识别结果 <image-qrcode-result>` 列表。未成功解码时返回空列表。"
+
+#: ../../source/advanced/image.rst
+msgid "Raises"
+msgstr "异常"
+
+#: ../../source/advanced/image.rst:269
+msgid "The image format is not RGB565."
+msgstr "图像格式不是 RGB565。"
+
+#: ../../source/advanced/image.rst:270
+msgid "There is insufficient memory for the QR decoder or its buffers."
+msgstr "内存不足，无法创建二维码解码器或分配缓冲区。"
 
 #: ../../en/advanced/image.rst:263 752391eef0ff482cae40f1d83d53e141
 msgid "|find_qrcodes.png|"
@@ -433,6 +471,19 @@ msgstr ""
 #: ../../en/refs/advanced.image.ref:16 acd6058addf442fea84a864e4f03b5a6
 msgid "find_qrcodes.png"
 msgstr ""
+
+#: ../../source/advanced/image.rst:273
+msgid "QR code results"
+msgstr "二维码识别结果"
+
+#: ../../source/advanced/image.rst:275
+msgid ""
+"Each result from :meth:`image.Image.find_qrcodes` has the runtime type "
+"``qrcode``. The ``image`` module does not export a constructor for it. "
+"Use the methods below on a result from the list."
+msgstr ""
+":meth:`image.Image.find_qrcodes` 返回的列表中，每个结果的运行时类型名为 ``qrcode``。模块 "
+"``image`` 未导出该类型的构造函数。请对列表中的结果对象调用以下方法。"
 
 #: ../../en/advanced/image.rst
 msgid ""
@@ -732,29 +783,3 @@ msgstr ""
 #: ../../en/refs/advanced.image.ref:4 396d84d1f80342529f33d0e10b86342e
 msgid "format_option.png"
 msgstr ""
-
-#: ../../source/advanced/image.rst
-msgid "Returns"
-msgstr "返回值"
-
-#: ../../source/advanced/image.rst:257
-msgid ""
-"A list of :ref:`QR code results <image-qrcode-result>`. The list is "
-"empty when no QR codes are detected. Returns ``None`` if the decoder "
-"cannot be initialized."
-msgstr ""
-"返回 :ref:`二维码识别结果 <image-qrcode-result>` 列表。未检测到二维码时返回空列表。解码器无法初始化时返回 "
-"``None``。"
-
-#: ../../source/advanced/image.rst:273
-msgid "QR code results"
-msgstr "二维码识别结果"
-
-#: ../../source/advanced/image.rst:275
-msgid ""
-"Each result from :meth:`image.Image.find_qrcodes` has the runtime type "
-"``qrcode``. The ``image`` module does not export a constructor for it. "
-"Use the methods below on a result from the list."
-msgstr ""
-":meth:`image.Image.find_qrcodes` 返回的列表中，每个结果的运行时类型名为 ``qrcode``。模块 "
-"``image`` 未导出该类型的构造函数。请对列表中的结果对象调用以下方法。"

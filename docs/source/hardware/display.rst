@@ -1095,6 +1095,26 @@ in the Canvas examples are separate drawing targets.
 
                 M5.Lcd.drawQR("Hello", 0, 0, 200)
 
+    .. method:: show(image, x=0, y=0, w=None, h=None, swap=False) -> None
+
+        Display an RGB565 ``image.Image`` at its original scale. Available on CoreS3, Tab5 and Tab5X. On Tab5 and Tab5X, full-screen HD frames at ``(0, 0)`` can use hardware acceleration in landscape.
+
+        :param image: An RGB565 snapshot or a decoded JPEG image.
+        :param int x: Left edge on the display, in pixels.
+        :param int y: Top edge on the display, in pixels.
+        :param int w: Width to copy from the left of the image. Defaults to the image width.
+        :param int h: Height to copy from the top of the image. Defaults to the image height.
+        :param bool swap: Reverse the pixel byte order. Leave this off for camera snapshots.
+
+        .. code-block:: python
+
+            img = camera.snapshot()
+            x = (M5.Lcd.width() - img.width()) // 2
+            y = (M5.Lcd.height() - img.height()) // 2
+            M5.Lcd.show(img, x, y)
+
+        See :ref:`Tab5 and Tab5X LCD preview <tab5-camera-lcd>` for camera initialization and frame reuse.
+
     .. method:: drawPng(img, x=0, y=0, maxW=0, maxH=0, offX=0, offY=0, scaleX=1.0, scaleY=0.0)
 
         Draw a PNG image.

@@ -3,7 +3,7 @@ image
 
 .. include:: ../refs/advanced.image.ref
 
-.. note:: This module is only applicable to the CoreS3 Controller
+On CoreS3, Tab5 and Tab5X, ``camera.snapshot()`` returns an ``image.Image``. See :ref:`Tab5 <tab5-camera-projects>` and :ref:`Tab5X <tab5x-camera-projects>` for LCD and M5UI preview, JPEG files and QR scanning. The projects below use CoreS3.
 
 
 UiFlow2 Example 
@@ -61,7 +61,7 @@ find qrcode
 
 .. class:: image.Image
  
-    The image.Image object is returned by `camera.snapshot()`.
+    Use ``img.width()`` and ``img.height()`` for the dimensions of the captured image.
 
     .. method:: width()
 
@@ -135,7 +135,9 @@ find qrcode
 
     .. method:: bytearray()
 
-        Returns a bytearray object that points to the image data for byte-level read/write access.
+        Return the image data for byte-level read/write access. RGB565 pixels use the high byte first.
+
+        On Tab5 and Tab5X, ``memoryview(img)`` exposes writable little-endian RGB565 pixels from a fresh snapshot. Calling ``img.bytearray()`` or drawing on the image detaches any existing view. That view keeps its original pixels. Take a new snapshot for a new native view. Use ``bytearray()`` for JPEG data.
 
         :returns data: image data buffer.
         :return type: bytearray
@@ -148,7 +150,16 @@ find qrcode
 
             .. code-block:: python
 
-                bytearray()
+                pixels = img.bytearray()
+
+    .. method:: save(path: str, quality: int = 85) -> None
+
+        On Tab5 and Tab5X, save an RGB565 image as a JPEG or write an existing JPEG without recompressing it.
+
+        :param str path: File path in an existing directory. An existing file is overwritten.
+        :param int quality: JPEG quality from 1 to 100. The default is 85.
+
+        For automatic numbering, see :ref:`Taking and Saving Photos <tab5-camera-photo>` and :ref:`Camera Preview and Capture with M5UI <tab5-m5ui-camera>`.
 
     .. method:: draw_line(x0, y0, x1, y1, color, thickness)
 
@@ -250,12 +261,13 @@ find qrcode
 
                 img.draw_string(10, 10, "Hello", color=(255,255,0), scale=2)
 
-    .. method:: find_qrcodes() -> list | None
+    .. method:: find_qrcodes() -> list
 
-        Scan the RGB565 image for QR codes.
+        Scan an RGB565 image for QR codes. See :ref:`QR Code Scanning <tab5-camera-qr>` for resolution settings and examples of drawing the four edges on Tab5 and Tab5X.
 
-        :returns: A list of :ref:`QR code results <image-qrcode-result>`. The list is empty when no QR codes are detected.
-                  Returns ``None`` if the decoder cannot be initialized.
+        :returns: A list of :ref:`QR code results <image-qrcode-result>`. The list is empty if no code is decoded.
+        :raises ValueError: The image format is not RGB565.
+        :raises MemoryError: There is insufficient memory for the QR decoder or its buffers.
 
         UiFlow2 Code Block:
 
@@ -278,7 +290,7 @@ Use the methods below on a result from the list.
 
 .. code-block:: python
 
-    for q in img.find_qrcodes() or ():
+    for q in img.find_qrcodes():
         print(q.payload(), q.corners())
 
 .. class:: qrcode
@@ -529,4 +541,3 @@ Constants
     UiFlow2 Code Block:
 
         |format_option.png|
-
