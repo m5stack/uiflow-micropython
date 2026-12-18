@@ -31,7 +31,8 @@
 #define WEBREPL_JSON_BUF_SIZE 8192
 #define WEBREPL_SEND_CHUNK_SIZE 512
 #define WEBREPL_HEARTBEAT_US (25LL * 1000LL * 1000LL)
-#define WEBREPL_RESTART_DELAY_US (3LL * 1000LL * 1000LL)
+#define WEBREPL_RETRY_DELAY_MS 3000
+#define WEBREPL_MAX_RETRIES 5
 #define WEBREPL_STATS_INTERVAL_US (5LL * 1000LL * 1000LL)
 #define WEBREPL_LOOP_DELAY_MS 20
 
@@ -47,7 +48,6 @@ static esp_websocket_client_handle_t webrepl_client = NULL;
 static volatile bool webrepl_connected = false;
 static volatile bool webrepl_need_pong = false;
 static volatile int64_t webrepl_last_activity_us = 0;
-static int64_t webrepl_last_start_try_us = 0;
 
 static uint8_t webrepl_rx_buf[WEBREPL_RX_BUF_SIZE];
 static size_t webrepl_rx_head = 0;
@@ -365,13 +365,19 @@ static bool webrepl_event_message_complete(const esp_websocket_event_data_t *eve
     return false;
 }
 
+typedef struct {
+    bool was_connected;
+    bool closed;
+} webrepl_session_t;
+
 static void webrepl_ws_event_handler(void *handler_args, esp_event_base_t base, int32_t event_id, void *event_data) {
-    (void)handler_args;
+    webrepl_session_t *session = handler_args;
     (void)base;
     esp_websocket_event_data_t *event = (esp_websocket_event_data_t *)event_data;
 
     switch (event_id) {
         case WEBSOCKET_EVENT_CONNECTED:
+            session->was_connected = true;
             webrepl_connected = true;
             webrepl_last_activity_us = esp_timer_get_time();
             ESP_LOGD(WEBREPL_TAG, "connected");
@@ -380,9 +386,17 @@ static void webrepl_ws_event_handler(void *handler_args, esp_event_base_t base, 
         case WEBSOCKET_EVENT_DISCONNECTED:
         case WEBSOCKET_EVENT_CLOSED:
         case WEBSOCKET_EVENT_ERROR:
+            if (event_id == WEBSOCKET_EVENT_CLOSED) {
+                session->closed = true;
+            }
             webrepl_connected = false;
             webrepl_tx_clear();
             ESP_LOGW(WEBREPL_TAG, "disconnected/error event: %ld", event_id);
+            break;
+
+        case WEBSOCKET_EVENT_FINISH:
+            // ERROR and DISCONNECTED can describe the same failed attempt.
+            xTaskNotifyGive(webrepl_task_handle);
             break;
 
         case WEBSOCKET_EVENT_DATA:
@@ -439,29 +453,22 @@ static void webrepl_send_heartbeat_if_due(void) {
     }
 }
 
-static void webrepl_wait_network(void) {
-    ESP_LOGD(WEBREPL_TAG, "waiting for network");
-    while (!(wifi_sta_connected || lan_connected)) {
+static void webrepl_wait_network(bool online) {
+    while ((wifi_sta_connected || lan_connected) != online) {
         vTaskDelay(pdMS_TO_TICKS(500));
     }
 }
 
-static esp_err_t webrepl_start_client(void) {
-    if (webrepl_client != NULL) {
-        return ESP_OK;
-    }
-
-    webrepl_last_start_try_us = esp_timer_get_time();
+static esp_err_t webrepl_start_client(webrepl_session_t *session) {
     esp_websocket_client_config_t cfg = {
         .uri = webrepl_uri,
         .task_name = "webrepl_ws",
         .task_stack = 6144,
         .task_prio = tskIDLE_PRIORITY + 5,
         .buffer_size = 4096,
-        .reconnect_timeout_ms = 3000,
         .network_timeout_ms = 10000,
         .ping_interval_sec = 30,
-        .disable_auto_reconnect = false,
+        .disable_auto_reconnect = true,
         .keep_alive_enable = true,
     };
 
@@ -469,27 +476,11 @@ static esp_err_t webrepl_start_client(void) {
     if (webrepl_client == NULL) {
         return ESP_FAIL;
     }
-    esp_websocket_register_events(webrepl_client, WEBSOCKET_EVENT_ANY, webrepl_ws_event_handler, NULL);
-    esp_err_t err = esp_websocket_client_start(webrepl_client);
-    if (err != ESP_OK) {
-        ESP_LOGE(WEBREPL_TAG, "websocket start failed: %s", esp_err_to_name(err));
-        esp_websocket_client_destroy(webrepl_client);
-        webrepl_client = NULL;
+    esp_err_t err = esp_websocket_register_events(webrepl_client, WEBSOCKET_EVENT_ANY, webrepl_ws_event_handler, session);
+    if (err == ESP_OK) {
+        err = esp_websocket_client_start(webrepl_client);
     }
     return err;
-}
-
-static void webrepl_try_start_client_if_due(void) {
-    if (!(wifi_sta_connected || lan_connected) || webrepl_client != NULL) {
-        return;
-    }
-    int64_t now = esp_timer_get_time();
-    if (webrepl_last_start_try_us != 0 && now - webrepl_last_start_try_us < WEBREPL_RESTART_DELAY_US) {
-        return;
-    }
-    if (webrepl_start_client() == ESP_OK) {
-        ESP_LOGD(WEBREPL_TAG, "websocket client started");
-    }
 }
 
 static void webrepl_log_stats_if_due(void) {
@@ -572,26 +563,54 @@ static void webrepl_install_dupterm_if_needed(void) {
     #endif
 }
 
-void webrepl_task(void *pvParameter) {
-    (void)pvParameter;
-    webrepl_wait_network();
-    webrepl_build_uri();
-    ESP_LOGD(WEBREPL_TAG, "task start: %s", webrepl_uri);
-
-    if (webrepl_start_client() != ESP_OK) {
-        ESP_LOGE(WEBREPL_TAG, "failed to start websocket client");
+static webrepl_session_t webrepl_run_client(void) {
+    webrepl_session_t session = {0};
+    esp_err_t err = webrepl_start_client(&session);
+    if (err != ESP_OK) {
+        ESP_LOGE(WEBREPL_TAG, "websocket start failed: %s", esp_err_to_name(err));
+    } else {
+        do {
+            if (!(wifi_sta_connected || lan_connected)) {
+                webrepl_connected = false;
+            }
+            webrepl_install_dupterm_if_needed();
+            webrepl_drain_rx_to_stdin();
+            webrepl_drain_tx();
+            webrepl_send_heartbeat_if_due();
+            webrepl_log_stats_if_due();
+        } while (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(WEBREPL_LOOP_DELAY_MS)) == 0);
     }
 
+    // FINISH wakes the owner so it can destroy the client outside the callback.
+    if (webrepl_client != NULL) {
+        esp_websocket_client_destroy(webrepl_client);
+        webrepl_client = NULL;
+    }
+    webrepl_connected = false;
+    webrepl_need_pong = false;
+    return session;
+}
+
+void webrepl_task(void *pvParameter) {
+    (void)pvParameter;
+    // Count retries after the initial attempt, resetting on handshake or a new network session.
+    unsigned retries = 0;
     for (;;) {
-        if (!(wifi_sta_connected || lan_connected)) {
-            webrepl_connected = false;
+        webrepl_wait_network(true);
+        webrepl_build_uri();
+        webrepl_session_t session = webrepl_run_client();
+        if (session.was_connected) {
+            retries = 0;
         }
-        webrepl_install_dupterm_if_needed();
-        webrepl_try_start_client_if_due();
-        webrepl_drain_rx_to_stdin();
-        webrepl_drain_tx();
-        webrepl_send_heartbeat_if_due();
-        webrepl_log_stats_if_due();
-        vTaskDelay(pdMS_TO_TICKS(WEBREPL_LOOP_DELAY_MS));
+        if (session.closed || retries == WEBREPL_MAX_RETRIES) {
+            if (!session.closed) {
+                ESP_LOGW(WEBREPL_TAG, "retry limit reached, waiting for network change");
+            }
+            webrepl_wait_network(false);
+            retries = 0;
+            continue;
+        }
+        retries++;
+        vTaskDelay(pdMS_TO_TICKS(WEBREPL_RETRY_DELAY_MS));
     }
 }
