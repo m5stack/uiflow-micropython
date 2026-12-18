@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 from driver import es8388
-from . import mbus
+from module import mbus
 import m5audio2
 import machine
 import M5
@@ -15,6 +15,9 @@ class _Expander:
 
     REG_HEADPHONE_MODE = 0x10
     """Headphone Mode Configuration Register (R/W)"""
+
+    REG_HP_MIC_EN = 0x11
+    """Headphone Microphone Enable Register (R/W, firmware 0x02 and later)"""
 
     REG_HEADPHONE_INSERT_STATUS = 0x20
     """Headphone Insertion Detection Register (Read-Only)
@@ -36,7 +39,7 @@ class _Expander:
     """Firmware Version Register (Read-Only)"""
 
     REG_I2C_ADDRESS = 0xFF
-    """I2C Address Register (Read-Only)"""
+    """I2C Address Register (R/W)"""
 
     AUDIO_MIC_CLOSE = 0
     """Disable MIC/LINE input (value: 0)"""
@@ -50,6 +53,12 @@ class _Expander:
     AUDIO_HPMODE_AMERICAN = 1
     """American Standard audio mode (value: 1)"""
 
+    AUDIO_HP_MIC_OFF = 0
+    """Disable the headphone microphone path (value: 0, firmware 0x02 and later)"""
+
+    AUDIO_HP_MIC_ON = 1
+    """Enable the headphone microphone path (value: 1, firmware 0x02 and later)"""
+
     def __init__(self, i2c, address=0x33):
         self._i2c = i2c
         self._address = address
@@ -59,6 +68,12 @@ class _Expander:
 
     def set_hp_mode(self, mode: int):
         self.write_register(self.REG_HEADPHONE_MODE, mode)
+
+    def set_hp_mic_status(self, status: int):
+        self.write_register(self.REG_HP_MIC_EN, status)
+
+    def get_hp_mic_status(self):
+        return self.read_register(self.REG_HP_MIC_EN)
 
     def set_color(self, num: int, color: int):
         num = 2 if num > 2 else num
@@ -75,14 +90,14 @@ class _Expander:
         self.write_register(self.REG_FLASH_WRITE, 1)
 
     def set_i2c_address(self, address: int):
-        if address >= 0x08 and address <= 0x77:
+        if address >= 0x08 and address <= 0x77 and address != 0x10:
             if address != self._address:
                 time.sleep_ms(2)
                 self.write_register(self.REG_I2C_ADDRESS, address)
                 self._address = address
                 time.sleep_ms(200)
         else:
-            raise ValueError("I2C address error, range:0x08~0x78")
+            raise ValueError("I2C address error, range:0x08~0x77 excluding 0x10")
 
     def get_mic_status(self):
         return self.read_register(self.REG_MICROPHONE_STATUS)
@@ -116,9 +131,17 @@ class AudioModule:
     :param i2s_di: I2S data input pin.
     :param i2s_do: I2S data output pin.
     :param i2s_mclk: I2S master clock pin.
-    :param work_mode: Work mode (0: headphone, 1: line in).
+    :param work_mode: Work mode (0: line in, 1: headphone).
     :param offset: Generally speaking, when using line in, offset is False; if the input is connected to an ADC microphone, offset is True. (Only valid in line in mode).
-    :param mux: Select the TRRS plug to be used. (default is MUX_NATIONAL).
+    :param mux: TRRS plug wiring. MUX_NATIONAL is value 0 and MUX_AMERICAN is value 1; the v1.1 protocol names the same values in reverse, but the physical routing is unchanged.
+
+    Firmware 0x02 (Module-Audio v1.1) adds a headset microphone relay on
+    register 0x11. The default input path is LINE/MIC, matching v1.0;
+    call set_hp_mic(True) to use a headset microphone (confirm insertion
+    via register 0x20 first), and set_hp_mic(False) to switch back.
+
+    Call deinit() before creating another AudioModule instance; the I2S
+    channels are released only by deinit(), not by garbage collection.
 
     UiFlow2 Code Block:
 
@@ -134,10 +157,10 @@ class AudioModule:
     """
 
     MUX_NATIONAL = _Expander.AUDIO_HPMODE_NATIONAL
-    """National Standard audio mode (OMTP)"""
+    """Value 0 (v1.0 National/OMTP, v1.1 American/CTIA); routing is unchanged."""
 
     MUX_AMERICAN = _Expander.AUDIO_HPMODE_AMERICAN
-    """American Standard audio mode (CTIA)"""
+    """Value 1 (v1.0 American/CTIA, v1.1 National/OMTP); routing is unchanged."""
 
     MODE_LINE = 0
     """Line in mode"""
@@ -167,14 +190,18 @@ class AudioModule:
         self._i2c = mbus.i2c1
         self.exp = _Expander(self._i2c)
         self.es = es8388.ES8388(self._i2c)
+        self._fw_version = self.exp.get_firmware_version()
+        self._line_mic_status = (
+            self.exp.AUDIO_MIC_OPEN
+            if (work_mode == self.MODE_HEADPHONE or offset)
+            else self.exp.AUDIO_MIC_CLOSE
+        )
         self.exp.fill_color(0x000000)
         if work_mode == self.MODE_HEADPHONE:
             self.exp.set_hp_mode(mux)
-            self.exp.set_mic_status(self.exp.AUDIO_MIC_OPEN)
-        else:
-            self.exp.set_mic_status(
-                self.exp.AUDIO_MIC_OPEN if offset else self.exp.AUDIO_MIC_CLOSE
-            )
+        if self._fw_version >= 2:
+            self.exp.set_hp_mic_status(self.exp.AUDIO_HP_MIC_OFF)
+        self.exp.set_mic_status(self._line_mic_status)
         self.es.init()
         self.es.set_adc_volume(100)
         self.es.set_dac_volume(60)
@@ -385,6 +412,58 @@ class AudioModule:
         """
         self.es.set_dac_volume(volume)
 
+    def set_hp_mic(self, enable: bool):
+        """Switch the headset microphone path.
+
+        On firmware 0x02 and later this closes the LINE/MIC path before
+        enabling the headset microphone relay, and restores the LINE/MIC
+        state when disabled. The firmware does not check whether a headset
+        is inserted; confirm register 0x20 first. On firmware 0x01 it only
+        switches the shared MIC/LINE path.
+
+        :param bool enable: True enables the headset microphone; False disables the headset microphone path.
+        :returns: None
+
+        UiFlow2 Code Block:
+
+            |set_hp_mic.png|
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                audio_0.set_hp_mic(True)
+        """
+        if self._fw_version >= 2:
+            if enable:
+                self.exp.set_mic_status(self.exp.AUDIO_MIC_CLOSE)
+                self.exp.set_hp_mic_status(self.exp.AUDIO_HP_MIC_ON)
+            else:
+                self.exp.set_hp_mic_status(self.exp.AUDIO_HP_MIC_OFF)
+                self.exp.set_mic_status(self._line_mic_status)
+        else:
+            self.exp.set_mic_status(
+                self.exp.AUDIO_MIC_OPEN if enable else self.exp.AUDIO_MIC_CLOSE
+            )
+
+    def get_hp_mic(self) -> bool:
+        """Get the headset microphone state.
+
+        On firmware 0x01 this reports the shared MIC/LINE state.
+
+        :returns: True when the headset microphone path is enabled.
+        :rtype: bool
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                audio_0.get_hp_mic()
+        """
+        if self._fw_version >= 2:
+            return self.exp.get_hp_mic_status() == self.exp.AUDIO_HP_MIC_ON
+        return self.exp.get_mic_status() == self.exp.AUDIO_MIC_OPEN
+
     def record_wav_file(
         self, path: str, rate: int = 16000, bits: int = 16, channel: int = 2, duration: int = 3000
     ):
@@ -501,6 +580,18 @@ class AudioModule:
         self.exp.set_brightness(br)
 
     def deinit(self):
+        """Deinitialize the audio module.
+
+        :returns: None
+
+        MicroPython Code Block:
+
+            .. code-block:: python
+
+                audio_0.deinit()
+        """
         self.spk.deinit()
         self.mic.deinit(True)
+        if self._fw_version >= 2:
+            self.exp.set_hp_mic_status(self.exp.AUDIO_HP_MIC_OFF)
         self.exp.fill_color(0x000000)
