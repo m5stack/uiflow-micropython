@@ -401,34 +401,31 @@ class SettingsApp(app_base.AppBase):
         self._pos = 0
 
     def on_view(self):
-        self._origin_x = 0
-        self._origin_y = 56
-
         M5.Lcd.drawImage(res.SETTING_SELECTED_IMG, 5 + 62 * 0, 0)
-        M5.Lcd.fillRect(self._origin_x, self._origin_y, 320, 184, 0x000000)
-        M5.Lcd.fillRect(4 + 72 + 8 + 72 + 8, self._origin_y + 4 + 108 + 4, 72, 44, 0x404040)
-        M5.Lcd.fillRect(
-            4 + 72 + 8 + 72 + 8 + 72 + 8, self._origin_y + 4 + 108 + 4, 72, 44, 0x404040
-        )
         M5.Lcd.drawImage(res.BAR1_IMG, 0, 220)
 
-        self._origin_x = 4
-        self._origin_y = 56 + 4 + 108 + 4
+        # The Wi-Fi panel ends at y=168. Only fill the gaps between the controls.
+        M5.Lcd.fillRect(4, 168, 312, 4, 0)
+        for x in (76, 156, 236):
+            M5.Lcd.fillRect(x, 172, 8, 44, 0)
+        for x in (164, 244):
+            M5.Lcd.fillRect(x, 172, 72, 44, 0x404040)
 
-        M5.Lcd.fillRect(self._origin_x, self._origin_y, 72, 44, 0x000000)
-        M5.Lcd.drawImage(res.SETTING_SELECT_IMG, self._origin_x + 0, self._origin_y + 6)
-        M5.Lcd.drawImage(
-            _brightness_options.get(self._brightness), self._origin_x + 6, self._origin_y + 0
-        )
+        M5.Lcd.drawImage(_brightness_options[self._brightness], 10, 172)
+        M5.Lcd.drawImage(_boot_options[self._boot_option], 90, 172)
+        for x in (4, 70, 84, 150):
+            M5.Lcd.fillRect(x, 172, 6, 6, 0)
+            M5.Lcd.fillRect(x, 210, 6, 6, 0)
+        self._draw_selection()
 
-        self._origin_x = 4 + 72 + 8
-        self._origin_y = 56 + 4 + 108 + 4
-
-        M5.Lcd.fillRect(self._origin_x, self._origin_y, 72, 44, 0x000000)
-        # M5.Lcd.drawImage(res.SETTING_SELECT_IMG, self._origin_x + 0, self._origin_y + 6)
-        M5.Lcd.drawImage(
-            _boot_options.get(self._boot_option), self._origin_x + 6, self._origin_y + 0
-        )
+    def _draw_selection(self):
+        # Only the outer 6 px of the selection image flank each 60 px icon.
+        for index, x in enumerate((4, 84)):
+            for offset in (0, 66):
+                if index == self._pos:
+                    M5.Lcd.drawJpg(res.SETTING_SELECT_IMG, x + offset, 178, 6, 32, offset, 0)
+                else:
+                    M5.Lcd.fillRect(x + offset, 178, 6, 32, 0)
 
     def on_ready(self):
         pass
@@ -446,43 +443,18 @@ class SettingsApp(app_base.AppBase):
     #     pass
 
     async def _btnb_event_handler(self, fw):
-        # self._menu_selector.current().pause()
-        # self._menu_selector.next().resume()
-        self._pos += 1
-        if self._pos % 2 == 0:
-            M5.Lcd.fillRect(4 + 72 + 8, 56 + 4 + 108 + 4, 72, 44, 0x000000)
-            M5.Lcd.drawImage(
-                _boot_options.get(self._boot_option), 4 + 72 + 8 + 6, 56 + 4 + 108 + 4 + 0
-            )
-            M5.Lcd.fillRect(4, 56 + 4 + 108 + 4, 72, 44, 0x000000)
-            M5.Lcd.drawImage(res.SETTING_SELECT_IMG, 4 + 0, 56 + 4 + 108 + 4 + 6)
-            M5.Lcd.drawImage(
-                _brightness_options.get(self._brightness), 4 + 6, 56 + 4 + 108 + 4 + 0
-            )
-        else:
-            M5.Lcd.fillRect(4, 56 + 4 + 108 + 4, 72, 44, 0x000000)
-            M5.Lcd.drawImage(
-                _brightness_options.get(self._brightness), 4 + 6, 56 + 4 + 108 + 4 + 0
-            )
-            M5.Lcd.fillRect(4 + 72 + 8, 56 + 4 + 108 + 4, 72, 44, 0x000000)
-            M5.Lcd.drawImage(res.SETTING_SELECT_IMG, 4 + 72 + 8 + 0, 56 + 4 + 108 + 4 + 6)
-            M5.Lcd.drawImage(
-                _boot_options.get(self._boot_option), 4 + 72 + 8 + 6, 56 + 4 + 108 + 4 + 0
-            )
+        self._pos = 1 - self._pos
+        self._draw_selection()
 
     async def _btnc_event_handler(self, fw):
-        if self._pos % 2 == 0:
+        if self._pos == 0:
             self._brightness = self._brightness_options.next()
             M5.Lcd.setBrightness(self._brightness)
-            M5.Lcd.drawImage(
-                _brightness_options.get(self._brightness), 4 + 6, 56 + 4 + 108 + 4 + 0
-            )
+            M5.Lcd.drawImage(_brightness_options[self._brightness], 10, 172)
         else:
             self._boot_option = self._boot_options.next()
             boot_option.set_boot_option(self._boot_option)
-            M5.Lcd.drawImage(
-                _boot_options.get(self._boot_option), 4 + 72 + 8 + 6, 56 + 4 + 108 + 4 + 0
-            )
+            M5.Lcd.drawImage(_boot_options[self._boot_option], 90, 172)
 
     def start(self):
         super().start()

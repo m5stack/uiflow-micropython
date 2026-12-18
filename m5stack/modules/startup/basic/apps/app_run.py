@@ -28,7 +28,6 @@ class RunApp(app_base.AppBase):
         self._origin_x = 0
         self._origin_y = 56
         M5.Lcd.drawImage(res.APPRUN_SELECTED_IMG, 5 + 62 * 2, 0)
-        M5.Lcd.fillRect(self._origin_x, self._origin_y, 320, 184, 0x000000)
         M5.Lcd.drawImage(res.RUN_IMG, self._origin_x + 4, self._origin_y + 4)
         M5.Lcd.drawImage(res.BAR4_IMG, self._origin_x, 220)
 

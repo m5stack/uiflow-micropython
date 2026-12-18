@@ -50,6 +50,7 @@ _BG_COLOR = 0xEEEEEF
 _LABEL_COLOR = 0x008FD7
 _VALUE_COLOR = 0x000000
 _TEXT_PANEL_W = 181
+_SHORT_ICONS = (res.BATTERY_GREEN_IMG, res.BATTERY_RED_IMG)
 
 
 class DevApp(app_base.AppBase):
@@ -65,22 +66,24 @@ class DevApp(app_base.AppBase):
         self._status_bar_src = self._get_bar_src()
         self._network_status = self._get_network_status()
         self._cloud_status = self._get_cloud_status()
-        self._battery_src = self._get_battery_src(
-            M5.Power.getBatteryLevel(), M5.Power.isCharging()
-        )
-        self._battery_text = self._get_battery_text(M5.Power.getBatteryLevel())
+        battery = M5.Power.getBatteryLevel()
+        self._battery_src = self._get_battery_src(battery, M5.Power.isCharging())
+        self._battery_text = self._get_battery_text(battery)
 
     def on_view(self):
         M5.Lcd.drawImage(res.DEVELOP_SELECTED_IMG, 5 + 62 * 1, 0)
-        self._origin_x = 0
         self._origin_y = 56
 
-        M5.Lcd.fillRect(self._origin_x, self._origin_y, 320, 184, 0x000000)
-
-        self._bg_img = widgets.Image(use_sprite=False)
-        self._bg_img.set_pos(self._origin_x + 4, self._origin_y + 4)
-        self._bg_img.set_size(312, 156)
-        self._bg_img.set_src(res.DEVELOP_BG_IMG)
+        # Only the QR side of the JPEG is visible beside the text panel.
+        M5.Lcd.drawJpg(
+            res.DEVELOP_BG_IMG,
+            4 + _TEXT_PANEL_W,
+            self._origin_y + 4,
+            312 - _TEXT_PANEL_W,
+            156,
+            _TEXT_PANEL_W,
+            0,
+        )
         M5.Lcd.fillRect(4, self._origin_y + 4, _TEXT_PANEL_W, 156, _BG_COLOR)
 
         self._mac_label, self._mac_value = self._create_row("Device MAC:", 8)
@@ -107,23 +110,7 @@ class DevApp(app_base.AppBase):
         self._cloud_img.set_size(20, 20)
         self._cloud_img.set_src(_CLOUD_STATUS_ICOS[self._cloud_status])
 
-        self._battery_img = widgets.Image(use_sprite=False)
-        self._battery_img.set_pos(320 - 56, self._origin_y + 164)
-        self._battery_img.set_size(56, 20)
-        self._battery_img.set_src(self._battery_src)
-
-        self._battery_label = widgets.Label(
-            "0%",
-            320 - 56 + 22,
-            220 + 6,
-            w=22,
-            h=10,
-            font_align=widgets.Label.CENTER_ALIGNED,
-            fg_color=0x534D4C,
-            bg_color=0xFEFEFE,
-            font=Widgets.FONTS.Montserrat12,
-        )
-        self._battery_label.set_text(self._battery_text)
+        self._draw_battery()
 
     async def on_run(self):
         refresh_bar = False
@@ -160,17 +147,20 @@ class DevApp(app_base.AppBase):
             elif refresh_bar:
                 self._cloud_img._draw(False)
 
-            t = self._get_battery_src(M5.Power.getBatteryLevel(), M5.Power.isCharging())
-            if t != self._battery_src:
-                self._battery_src = t
-                self._battery_img.set_src(self._battery_src)
-            elif refresh_bar:
-                self._battery_img._draw(False)
-
-            t = self._get_battery_text(M5.Power.getBatteryLevel())
-            if t != self._battery_text or refresh_bar:
-                self._battery_text = t
-                self._battery_label.set_text(self._battery_text)
+            battery = M5.Power.getBatteryLevel()
+            src = self._get_battery_src(battery, M5.Power.isCharging())
+            text = self._get_battery_text(battery)
+            if refresh_bar or src != self._battery_src or text != self._battery_text:
+                # A 44 px icon leaves the last 12 px of the previous 56 px icon exposed.
+                if (
+                    not refresh_bar
+                    and src in _SHORT_ICONS
+                    and self._battery_src not in _SHORT_ICONS
+                ):
+                    M5.Lcd.drawJpg(self._status_bar_src, 308, 220, 12, 20, 308, 0)
+                self._battery_src = src
+                self._battery_text = text
+                self._draw_battery()
 
             refresh_bar = False
             await asyncio.sleep_ms(1500)
@@ -182,7 +172,6 @@ class DevApp(app_base.AppBase):
 
     def on_exit(self):
         M5.Lcd.drawImage(res.DEVELOP_UNSELECTED_IMG, 5 + 62 * 1, 0)
-        del (self._bg_img,)
         del (self._mac_label,)
         del (self._mac_value,)
         del (self._code_label,)
@@ -192,9 +181,6 @@ class DevApp(app_base.AppBase):
         del (self._bar_img,)
         del (self._network_img,)
         del (self._cloud_img,)
-        del (self._battery_img,)
-        del (self._battery_label,)
-        del (self._origin_x,)
         del (self._origin_y,)
         del (self._status_bar_src,)
         del (self._network_status,)
@@ -324,6 +310,19 @@ class DevApp(app_base.AppBase):
         else:
             src = res.BATTERY_BLACK_CHARGE_IMG if charging else res.BATTERY_BLACK_IMG
         return src
+
+    def _draw_battery(self):
+        M5.Lcd.drawImage(self._battery_src, 320 - 56, 220)
+        if self._battery_text:
+            M5.Lcd.setFont(Widgets.FONTS.Montserrat12)
+            M5.Lcd.setTextColor(0x534D4C, 0xFEFEFE)
+            M5.Lcd.drawCenterString(self._battery_text, 320 - 56 + 22, 220 + 3)
+            self._restore_battery_border()
+
+    def _restore_battery_border(self):
+        if not self._battery_src:
+            return
+        M5.Lcd.drawJpg(self._battery_src, 320 - 56, 220 + 16, 0, 4, 0, 20 - 4)
 
     @staticmethod
     def _get_battery_text(battery):

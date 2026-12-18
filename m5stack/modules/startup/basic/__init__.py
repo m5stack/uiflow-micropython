@@ -48,6 +48,12 @@ class Basic_Startup:
         M5.Lcd.drawImage(res.LOGO_IMG)
         time.sleep_ms(200)
 
+        # The pages share a fixed black frame around the 312 x 156 content area.
+        M5.Lcd.fillRect(0, 56, 320, 4, 0)
+        M5.Lcd.fillRect(0, 60, 4, 156, 0)
+        M5.Lcd.fillRect(316, 60, 4, 156, 0)
+        M5.Lcd.fillRect(0, 216, 320, 4, 0)
+
         fw = framework.Framework()
         settings_app = SettingsApp(None, data=self._wlan)
         dev_app = DevApp(None, data=self._wlan)
