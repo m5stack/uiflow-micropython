@@ -83,6 +83,14 @@ static int nec_build_frame(uint16_t address, uint16_t command, rmt_item32_t *ite
     int idx = 0;
     nec_fill_item(&items[idx++], NEC_LEADING_CODE_DURATION_0, NEC_LEADING_CODE_DURATION_1);
 
+    // Match the Python NEC transmitter for 8-bit address/command inputs.
+    // Preserve explicitly supplied 16-bit words for existing native callers.
+    if (address <= 0xFF) {
+        address |= (address ^ 0xFF) << 8;
+    }
+    if (command <= 0xFF) {
+        command |= (command ^ 0xFF) << 8;
+    }
     uint32_t data = ((uint32_t)command << 16) | address;
     for (int i = 0; i < 32; i++) {
         if (data & 0x1) {
