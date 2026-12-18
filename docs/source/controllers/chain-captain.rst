@@ -50,14 +50,14 @@ Example output:
 
     The display changes between Stop, Recording, countdown, and Playing states.
 
-IMU and Magnetometer
-^^^^^^^^^^^^^^^^^^^^
+Accelerometer and Gyroscope
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Open the |chain_captain_imu_example.m5f2| project in UiFlow2.
 
-This example reads the accelerometer, gyroscope, and magnetometer every 100 ms.
-It converts acceleration to ``m/s^2`` and displays the X, Y, and Z values for
-all three sensors.
+This example reads the built-in BMI270 accelerometer and gyroscope every
+100 ms. It converts acceleration from ``g`` to ``m/s^2`` and displays angular
+velocity in degrees per second.
 
 UiFlow2 Code Block:
 
@@ -65,7 +65,7 @@ UiFlow2 Code Block:
 
 Example output:
 
-    The display shows live Acc, Gyro, and Mag readings on the 240 x 240 screen.
+    The 240 x 240 screen shows the X, Y, and Z readings for Acc and Gyro.
 
 Infrared Transmission and Reception
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -159,11 +159,11 @@ Example output:
 
     The display shows the recording countdown and playback state.
 
-IMU and Magnetometer
-^^^^^^^^^^^^^^^^^^^^
+Accelerometer and Gyroscope
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This example reads accelerometer, gyroscope, and magnetometer data every
-100 ms and updates the nine displayed axis values in place.
+This example calls ``Imu.getAccel()`` and ``Imu.getGyro()`` every 100 ms
+and updates all six readings in place.
 
 MicroPython Code Block:
 
@@ -173,8 +173,8 @@ MicroPython Code Block:
 
 Example output:
 
-    The display shows live acceleration, angular velocity, and magnetic field
-    values for the X, Y, and Z axes.
+    The display shows acceleration in ``m/s^2`` and angular velocity in
+    degrees per second for the X, Y, and Z axes.
 
 Infrared Transmission and Reception
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

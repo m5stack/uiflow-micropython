@@ -134,21 +134,16 @@ msgstr "显示屏会在停止、录音、倒计时和播放状态之间切换。
 
 #: ../../source/controllers/chain-captain.rst:54
 #: ../../source/controllers/chain-captain.rst:163
-msgid "IMU and Magnetometer"
-msgstr "IMU 与磁力计"
+msgid "Accelerometer and Gyroscope"
+msgstr "加速度计与陀螺仪"
 
 #: ../../source/controllers/chain-captain.rst:56
 msgid "Open the |chain_captain_imu_example.m5f2| project in UiFlow2."
 msgstr "在 UiFlow2 中打开 |chain_captain_imu_example.m5f2| 项目。"
 
 #: ../../source/controllers/chain-captain.rst:58
-msgid ""
-"This example reads the accelerometer, gyroscope, and magnetometer every "
-"100 ms. It converts acceleration to ``m/s^2`` and displays the X, Y, and "
-"Z values for all three sensors."
-msgstr ""
-"此示例每 100 ms 读取一次加速度计、陀螺仪和磁力计数据，将加速度转换为 "
-"``m/s^2``，并显示三个传感器的 X、Y、Z 轴数据。"
+msgid "This example reads the built-in BMI270 accelerometer and gyroscope every 100 ms. It converts acceleration from ``g`` to ``m/s^2`` and displays angular velocity in degrees per second."
+msgstr "此示例每 100 ms 读取一次内置 BMI270 的加速度和角速度，将加速度从 ``g`` 换算为 ``m/s^2``，并以度/秒显示角速度。"
 
 #: ../../source/controllers/chain-captain.rst:64
 msgid "|chain_captain_imu_example.png|"
@@ -159,10 +154,8 @@ msgid "chain_captain_imu_example.png"
 msgstr "chain_captain_imu_example.png"
 
 #: ../../source/controllers/chain-captain.rst:68
-msgid ""
-"The display shows live Acc, Gyro, and Mag readings on the 240 x 240 "
-"screen."
-msgstr "240 x 240 显示屏实时显示 Acc、Gyro 和 Mag 数据。"
+msgid "The 240 x 240 screen shows the X, Y, and Z readings for Acc and Gyro."
+msgstr "240 x 240 显示屏分别显示 Acc 和 Gyro 的 X、Y、Z 轴数据。"
 
 #: ../../source/controllers/chain-captain.rst:71
 #: ../../source/controllers/chain-captain.rst:180
@@ -307,18 +300,12 @@ msgid "The display shows the recording countdown and playback state."
 msgstr "显示屏显示录音倒计时和播放状态。"
 
 #: ../../source/controllers/chain-captain.rst:165
-msgid ""
-"This example reads accelerometer, gyroscope, and magnetometer data every "
-"100 ms and updates the nine displayed axis values in place."
-msgstr ""
-"此示例每 100 ms 读取一次加速度计、陀螺仪和磁力计数据，并原位更新显示的九个"
-"轴向数值。"
+msgid "This example calls ``Imu.getAccel()`` and ``Imu.getGyro()`` every 100 ms and updates all six readings in place."
+msgstr "此示例每 100 ms 调用一次 ``Imu.getAccel()`` 和 ``Imu.getGyro()``，并在原位更新六个读数。"
 
 #: ../../source/controllers/chain-captain.rst:176
-msgid ""
-"The display shows live acceleration, angular velocity, and magnetic field"
-" values for the X, Y, and Z axes."
-msgstr "显示屏实时显示 X、Y、Z 轴的加速度、角速度和磁场数据。"
+msgid "The display shows acceleration in ``m/s^2`` and angular velocity in degrees per second for the X, Y, and Z axes."
+msgstr "显示屏实时显示 X、Y、Z 三轴的加速度（``m/s^2``）和角速度（度/秒）。"
 
 #: ../../source/controllers/chain-captain.rst:182
 msgid ""
