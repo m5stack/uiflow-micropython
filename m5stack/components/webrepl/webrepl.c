@@ -13,6 +13,9 @@
 #include "esp_timer.h"
 #include "esp_wifi.h"
 #include "esp_websocket_client.h"
+#if CONFIG_MBEDTLS_CERTIFICATE_BUNDLE
+#include "esp_crt_bundle.h"
+#endif
 #include "cJSON.h"
 #include "uiflow_utility.h"
 
@@ -111,6 +114,41 @@ static inline void webrepl_wake_main_task(void) {
     mp_hal_wake_main_task();
 }
 
+static bool webrepl_validate_server(const char *server) {
+    if (server == NULL || server[0] == '\0') {
+        return false;
+    }
+
+    const char *host = server;
+    const char *scheme_sep = strstr(server, "://");
+    if (scheme_sep != NULL) {
+        if (strncmp(server, "ws://", 5) == 0) {
+            host = server + 5;
+        } else if (strncmp(server, "wss://", 6) == 0) {
+            #if CONFIG_MBEDTLS_CERTIFICATE_BUNDLE
+            host = server + 6;
+            #else
+            ESP_LOGW(WEBREPL_TAG, "wss:// is unsupported without CONFIG_MBEDTLS_CERTIFICATE_BUNDLE");
+            return false;
+            #endif
+        } else {
+            ESP_LOGW(WEBREPL_TAG, "invalid server scheme");
+            return false;
+        }
+    }
+
+    if (host[0] == '\0' || host[0] == '/' || host[0] == ':') {
+        return false;
+    }
+    for (const char *p = server; *p != '\0'; p++) {
+        unsigned char c = (unsigned char)*p;
+        if (c <= 0x20 || c >= 0x7f || *p == '?' || *p == '#') {
+            return false;
+        }
+    }
+    return true;
+}
+
 static bool webrepl_read_server(char *server, size_t server_len) {
     size_t len = server_len;
     if (!nvs_read_str_helper((char *)UIFLOW_NVS_NAMESPACE, (char *)WEBREPL_NVS_SERVER_KEY, server, &len)) {
@@ -120,10 +158,11 @@ static bool webrepl_read_server(char *server, size_t server_len) {
     while (actual_len > 0 && server[actual_len - 1] == '/') {
         server[--actual_len] = '\0';
     }
-    return actual_len > 0;
+    return webrepl_validate_server(server);
 }
 
 bool webrepl_should_start(void) {
+    // Provisioning contract: uiflow.webrepl_en (u8 == 1) + valid uiflow.server; read at boot (reboot required).
     uint8_t enabled = 0;
     if (!nvs_read_u8_helper((char *)UIFLOW_NVS_NAMESPACE, (char *)WEBREPL_NVS_ENABLE_KEY, &enabled) || enabled != 1) {
         return false;
@@ -514,6 +553,9 @@ static esp_err_t webrepl_start_client(webrepl_session_t *session) {
         .ping_interval_sec = 30,
         .disable_auto_reconnect = true,
         .keep_alive_enable = true,
+        #if CONFIG_MBEDTLS_CERTIFICATE_BUNDLE
+        .crt_bundle_attach = esp_crt_bundle_attach,
+        #endif
     };
 
     webrepl_client = esp_websocket_client_init(&cfg);

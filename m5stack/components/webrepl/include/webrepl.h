@@ -12,6 +12,9 @@ extern "C" {
 #endif
 
 extern TaskHandle_t webrepl_task_handle;
+
+// Returns true when NVS uiflow.webrepl_en (u8) == 1 and uiflow.server is valid.
+// Checked once at boot in MICROPY_ESP_IDF_ENTRY(), so changes require a reboot.
 bool webrepl_should_start(void);
 void webrepl_task(void *pvParameter);
 
