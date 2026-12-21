@@ -47,7 +47,13 @@ typedef struct _widgets_size_t {
 
 // -------- M5Widgets Common
 static LGFX_Device *getGfx(const mp_obj_t *args) {
-    return (LGFX_Device *)(((gfx_obj_t *)MP_OBJ_TO_PTR(args[0]))->gfx);
+    mp_obj_t obj = args[0];
+    if (!mp_obj_is_type(obj, &mp_gfxdevice_type)
+        && !mp_obj_is_type(obj, &mp_gfxcanvas_type)
+        && !mp_obj_is_type(obj, &m5_user_display)) {
+        mp_raise_TypeError(MP_ERROR_TEXT("parent must be a Display, Canvas or UserDisplay object."));
+    }
+    return (LGFX_Device *)(((gfx_obj_t *)MP_OBJ_TO_PTR(obj))->gfx);
 }
 
 mp_obj_t m5widgets_fillScreen(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args) {

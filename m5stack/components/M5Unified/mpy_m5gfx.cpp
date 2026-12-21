@@ -35,7 +35,13 @@ extern "C"
 #include "mpy_m5lfs2.txt"
 
 static inline M5GFX *getGfx(const mp_obj_t *args) {
-    return (M5GFX *)((((gfx_obj_t *)MP_OBJ_TO_PTR(args[0]))->gfx));
+    mp_obj_t obj = args[0];
+    if (!mp_obj_is_type(obj, &mp_gfxdevice_type)
+        && !mp_obj_is_type(obj, &mp_gfxcanvas_type)
+        && !mp_obj_is_type(obj, &m5_user_display)) {
+        mp_raise_TypeError(MP_ERROR_TEXT("expected a Display, Canvas or UserDisplay object."));
+    }
+    return (M5GFX *)((((gfx_obj_t *)MP_OBJ_TO_PTR(obj))->gfx));
 }
 
 static inline LFS2Wrapper *getFontWrapper(const mp_obj_t *args) {
