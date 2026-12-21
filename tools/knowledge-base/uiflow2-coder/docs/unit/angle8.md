@@ -107,7 +107,7 @@ if __name__ == "__main__":
 
     Set the RGB color and brightness of the specified LED channel.
 
-    - Parameter `channel` (`int`): The LED channel number (0 to 8).
+    - Parameter `channel` (`int`): The LED channel number (1 to 9). Channels 1 to 8 correspond to the knobs and channel 9 to the switch.
     - Parameter `rgb` (`int`): The RGB color value (0x00 to 0xFFFFFF).
     - Parameter `bright` (`int`): The brightness level (0 to 100, default is 50).
 
@@ -115,8 +115,8 @@ if __name__ == "__main__":
 
     Set the RGB color and brightness for a range of LED channels.
 
-    - Parameter `begin` (`int`): The starting LED channel (0 to 8).
-    - Parameter `end` (`int`): The ending LED channel (0 to 8).
+    - Parameter `begin` (`int`): The starting LED channel (1 to 9).
+    - Parameter `end` (`int`): The ending LED channel (1 to 9). Both endpoints are included.
     - Parameter `rgb` (`int`): The RGB color value (0x00 to 0xFFFFFF).
     - Parameter `bright` (`int`): The brightness level (0 to 100, default is 50).
     - Parameter `per_delay` (`int`): The delay in milliseconds between setting each channel (default is 0).
@@ -125,7 +125,7 @@ if __name__ == "__main__":
 
     Set the LED brightness synchronized with the angle value.
 
-    - Parameter `channel` (`int`): The LED channel number (0 to 8).
+    - Parameter `channel` (`int`): The knob channel (1 to 8). The brightness of the corresponding LED follows the knob position.
     - Parameter `rgb` (`int`): The RGB color value (0x00 to 0xFFFFFF).
 
 ### `Angle8Unit.get_device_spec(mode)`

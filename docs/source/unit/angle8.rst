@@ -83,7 +83,7 @@ Methods
 
     Set the RGB color and brightness of the specified LED channel.
 
-    :param int channel: The LED channel number (0 to 8).
+    :param int channel: The LED channel number (1 to 9). Channels 1 to 8 correspond to the knobs and channel 9 to the switch.
     :param int rgb: The RGB color value (0x00 to 0xFFFFFF).
     :param int bright: The brightness level (0 to 100, default is 50).
 
@@ -95,8 +95,8 @@ Methods
 
     Set the RGB color and brightness for a range of LED channels.
 
-    :param int begin: The starting LED channel (0 to 8).
-    :param int end: The ending LED channel (0 to 8).
+    :param int begin: The starting LED channel (1 to 9).
+    :param int end: The ending LED channel (1 to 9). Both endpoints are included.
     :param int rgb: The RGB color value (0x00 to 0xFFFFFF).
     :param int bright: The brightness level (0 to 100, default is 50).
     :param int per_delay: The delay in milliseconds between setting each channel (default is 0).
@@ -109,7 +109,7 @@ Methods
 
     Set the LED brightness synchronized with the angle value.
 
-    :param int channel: The LED channel number (0 to 8).
+    :param int channel: The knob channel (1 to 8). The brightness of the corresponding LED follows the knob position.
     :param int rgb: The RGB color value (0x00 to 0xFFFFFF).
 
     UIFLOW2:

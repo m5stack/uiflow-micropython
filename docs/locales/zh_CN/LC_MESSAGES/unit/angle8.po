@@ -170,10 +170,9 @@ msgstr ""
 msgid "Set the RGB color and brightness of the specified LED channel."
 msgstr "设置指定 LED 通道的 RGB 颜色和亮度。"
 
-#: ../../source/unit/angle8.rst:86 ../../source/unit/angle8.rst:112
-#: 0d25010653ca4d4594c48f3660866d3b b1437fe4806b425dbb72bfda0e8f08d2
-msgid "The LED channel number (0 to 8)."
-msgstr "LED 通道编号（0 到 8）。"
+#: ../../source/unit/angle8.rst:86 0d25010653ca4d4594c48f3660866d3b
+msgid "The LED channel number (1 to 9). Channels 1 to 8 correspond to the knobs and channel 9 to the switch."
+msgstr "LED 通道编号（1 到 9）。通道 1 到 8 分别对应 8 个旋钮，通道 9 对应拨动开关。"
 
 #: ../../source/unit/angle8.rst:87 ../../source/unit/angle8.rst:100
 #: ../../source/unit/angle8.rst:113 0a356756cdba43ad9275f52b2c3866d2
@@ -199,12 +198,12 @@ msgid "Set the RGB color and brightness for a range of LED channels."
 msgstr "设置一段 LED 通道范围内的 RGB 颜色和亮度。"
 
 #: ../../source/unit/angle8.rst:98 58ccf12b185748c998d8bbaea0e71cd0
-msgid "The starting LED channel (0 to 8)."
-msgstr "起始 LED 通道（0 到 8）。"
+msgid "The starting LED channel (1 to 9)."
+msgstr "起始 LED 通道（1 到 9）。"
 
 #: ../../source/unit/angle8.rst:99 b9bba60a07834b79bd3d34c06540e343
-msgid "The ending LED channel (0 to 8)."
-msgstr "结束 LED 通道（0 到 8）。"
+msgid "The ending LED channel (1 to 9). Both endpoints are included."
+msgstr "结束 LED 通道（1 到 9）。范围包含起始和结束通道。"
 
 #: ../../source/unit/angle8.rst:102 ab6db60355ce4ea4b14b48675a6369fa
 msgid "The delay in milliseconds between setting each channel (default is 0)."
@@ -221,6 +220,10 @@ msgstr ""
 #: ../../source/unit/angle8.rst:110 4f807fa34c7844bebc3f73eac4912879
 msgid "Set the LED brightness synchronized with the angle value."
 msgstr "将 LED 亮度与角度值同步设置。"
+
+#: ../../source/unit/angle8.rst:112 b1437fe4806b425dbb72bfda0e8f08d2
+msgid "The knob channel (1 to 8). The brightness of the corresponding LED follows the knob position."
+msgstr "旋钮通道编号（1 到 8）。对应 LED 的亮度随旋钮位置变化。"
 
 #: ../../source/unit/angle8.rst:117 b697b9af230345ffa27e63c9957b2463
 msgid "|set_angle_sync_bright.png|"

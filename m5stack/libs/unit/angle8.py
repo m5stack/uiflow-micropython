@@ -114,7 +114,7 @@ class Angle8Unit:
 
         params:
             channel:
-                note: The LED channel number (0 to 8).
+                note: The LED channel number (1 to 9). Channels 1 to 8 correspond to the knobs and channel 9 to the switch.
             rgb:
                 note: The RGB color value (0x00 to 0xFFFFFF).
             bright:
@@ -139,9 +139,9 @@ class Angle8Unit:
 
         params:
             begin:
-                note: The starting LED channel (0 to 8).
+                note: The starting LED channel (1 to 9).
             end:
-                note: The ending LED channel (0 to 8).
+                note: The ending LED channel (1 to 9). Both endpoints are included.
             rgb:
                 note: The RGB color value (0x00 to 0xFFFFFF).
             bright:
@@ -164,7 +164,7 @@ class Angle8Unit:
 
         params:
             channel:
-                note: The LED channel number (0 to 8).
+                note: The knob channel (1 to 8). The brightness of the corresponding LED follows the knob position.
             rgb:
                 note: The RGB color value (0x00 to 0xFFFFFF).
         """
