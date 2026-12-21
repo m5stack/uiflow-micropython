@@ -43,7 +43,9 @@
 #include "lwip/dns.h"
 #include "netif/ppp/pppapi.h"
 
+#include "driver/uart.h"
 #include "esp_netif.h"
+#include "esp_netif_net_stack.h"
 #include "esp_netif_ppp.h"
 #include "esp_log.h"
 #include "esp_event.h"
@@ -70,6 +72,7 @@ typedef struct _ppp_if_obj_t {
     volatile bool connected;
     volatile bool clean_close;
     mp_obj_t stream;
+    uart_port_t uart_num;
     volatile TaskHandle_t client_task_handle;
     esp_ppp_netif_glue_t netif_glue;
     esp_event_handler_instance_t status_handler;
@@ -189,6 +192,14 @@ static mp_obj_t ppp_make_new(const mp_obj_type_t *type, size_t n_args, size_t n_
     self->deinited = true;
     self->status_handler = NULL;
     self->stream = stream;
+    // Resolve the ESP32 UART singleton while we are still in the VM.
+    self->uart_num = UART_NUM_MAX;
+    for (int i = 0; i < UART_NUM_MAX; ++i) {
+        if (MP_STATE_PORT(machine_uart_objs)[i] == MP_OBJ_TO_PTR(stream)) {
+            self->uart_num = i;
+            break;
+        }
+    }
     self->active = false;
     self->connected = false;
     self->clean_close = false;
@@ -226,8 +237,15 @@ static void pppos_client_task(void *self_in) {
 
     int len = 0;
     while (ulTaskNotifyTake(pdTRUE, len <= 0) == 0) {
-        int err;
-        len = mp_stream_rw(self->stream, buf, sizeof(buf), &err, 0);
+        if (self->uart_num != UART_NUM_MAX) {
+            // This FreeRTOS task does not own the GIL. A timed machine.UART
+            // stream read would release and reacquire it on the VM's behalf.
+            // Poll without blocking so the stop notification stays effective.
+            len = uart_read_bytes(self->uart_num, buf, sizeof(buf), 0);
+        } else {
+            int err;
+            len = mp_stream_rw(self->stream, buf, sizeof(buf), &err, 0);
+        }
         if (len > 0) {
             esp_netif_receive(self->base.netif, (u8_t *)buf, len, NULL);
         }
@@ -237,6 +255,30 @@ static void pppos_client_task(void *self_in) {
     vTaskDelete(NULL);
     for (;;) {
     }
+}
+
+// lwIP normally waits 2 x 6 seconds for a Terminate-Ack. Do not let a
+// retransmission reach the UART after PPP has handed it back to the caller.
+static esp_err_t ppp_stop_link(void *ctx) {
+    struct netif *netif = esp_netif_get_netif_impl(ctx);
+    ppp_pcb *pcb = netif->state;
+    uint8_t timeout = pcb->settings.fsm_timeout_time;
+    uint8_t attempts = pcb->settings.fsm_max_term_transmits;
+
+    // lwIP snapshots the retry count and arms the first timer synchronously.
+    // Limit this close to one request and leave the next connection unchanged.
+    pcb->settings.fsm_max_term_transmits = 1;
+    pcb->settings.fsm_timeout_time = (PPP_CLOSE_TIMEOUT_MS / 1000) - 1;
+    esp_netif_action_stop(ctx, 0, 0, 0);
+    pcb->settings.fsm_timeout_time = timeout;
+    pcb->settings.fsm_max_term_transmits = attempts;
+    return ESP_OK;
+}
+
+static esp_err_t ppp_check_stopped(void *ctx) {
+    struct netif *netif = esp_netif_get_netif_impl(ctx);
+    ppp_pcb *pcb = netif->state;
+    return pcb->phase == PPP_PHASE_DEAD ? ESP_OK : ESP_ERR_TIMEOUT;
 }
 
 static mp_obj_t ppp_active(size_t n_args, const mp_obj_t *args) {
@@ -259,16 +301,27 @@ static mp_obj_t ppp_active(size_t n_args, const mp_obj_t *args) {
 
             if (self->client_task_handle != NULL) { // is connecting or connected?
                 // Wait for PPPERR_USER, with timeout
-                esp_netif_action_stop(self->base.netif, 0, 0, 0);
+                check_esp_err(esp_netif_tcpip_exec(ppp_stop_link, self->base.netif));
                 uint32_t t0 = mp_hal_ticks_ms();
                 while (!self->clean_close && mp_hal_ticks_ms() - t0 < PPP_CLOSE_TIMEOUT_MS) {
                     mp_hal_delay_ms(10);
                 }
 
+                // A status event can be lost. Never destroy an active lwIP PCB.
+                if (!self->clean_close && esp_netif_tcpip_exec(ppp_check_stopped, self->base.netif) != ESP_OK) {
+                    mp_raise_OSError(MP_ETIMEDOUT);
+                }
+
                 // Shutdown task
-                xTaskNotifyGive(self->client_task_handle);
+                if (self->client_task_handle != NULL) {
+                    xTaskNotifyGive(self->client_task_handle);
+                }
                 t0 = mp_hal_ticks_ms();
-                while (self->client_task_handle != NULL && mp_hal_ticks_ms() - t0 < PPP_CLOSE_TIMEOUT_MS) {
+                while (self->client_task_handle != NULL) {
+                    if (mp_hal_ticks_ms() - t0 >= PPP_CLOSE_TIMEOUT_MS) {
+                        // Keep the interface alive while the worker can still use it.
+                        mp_raise_OSError(MP_ETIMEDOUT);
+                    }
                     mp_hal_delay_ms(10);
                 }
             }
