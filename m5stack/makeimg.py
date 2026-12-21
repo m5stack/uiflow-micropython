@@ -6,6 +6,7 @@
 
 from datetime import date
 import os, sys
+import shutil
 
 sys.path.append(os.getenv("IDF_PATH") + "/components/partition_table")
 
@@ -186,6 +187,12 @@ if idf_target in ("ESP32S2", "ESP32S3"):
     with open(arg_application_bin, "rb") as fin, open(arg_output_uf2, "wb") as fout:
         fout.write(uf2conv.convert_to_uf2(fin.read()))
 
+# Keep the short image for "make flash". Only pack_all includes the Basic
+# user filesystem, which also holds the UI resources on the 4 MB model.
+if arg_board_type_flag == "basic" and arg_fs_vfs_bin == "none":
+    print("Use make pack_all to generate a Basic release image.")
+    sys.exit(0)
+
 # uiflow-0973efa-esp32s3-8mb-atoms3-v2.0.0-alpha-2-20230206.bin
 today = date.today()
 feature_str = ""
@@ -222,4 +229,4 @@ print(
     + ":\033[0m "
     + release_file_out
 )
-os.system("cp {} {}".format(file_out, release_file_out))
+shutil.copyfile(file_out, release_file_out)

@@ -2,57 +2,42 @@
 #
 # SPDX-License-Identifier: MIT
 
-# Combine bootloader, partition table and application into a final binary.
+"""Build a LittleFS image for the requested data partition."""
 
-import cmd
-import os, sys
+import os
+from pathlib import Path
+import subprocess
+import sys
 
-sys.path.append(os.getenv("IDF_PATH") + "/components/partition_table")
+sys.path.append(os.path.join(os.environ["IDF_PATH"], "components/partition_table"))
 
 import gen_esp32part
 
 
-def load_partition_table(filename):
-    with open(filename, "rb") as f:
-        return gen_esp32part.PartitionTable.from_binary(f.read())
+def pack(packer, board, source, output, partitions):
+    partition = {"fs-system.bin": "sys", "fs-user.bin": "vfs"}[output.name]
+    table = gen_esp32part.PartitionTable.from_binary(partitions.read_bytes())
+    for part in table:
+        if part.type == gen_esp32part.DATA_TYPE and part.name == partition:
+            break
+    else:
+        raise SystemExit(f"{partitions}: missing {partition} partition for {output}")
 
+    # Basic 4 MB stores its UI in the user filesystem instead of a sys partition.
+    if board == "basic" and (partition == "sys" or source.name == "base-files"):
+        root = source if partition == "sys" else source / "res"
+        for name in ("develop_bg.jpg", "SettingWifi.jpg"):
+            asset = root / "basic" / name
+            if not asset.is_file() or not asset.stat().st_size:
+                raise SystemExit(f"Missing Basic resource: {asset}")
 
-# Extract command-line arguments.
-arg_littlefs2_exec = sys.argv[1]
-arg_board_type_in = sys.argv[2]
-arg_filesystem_in = sys.argv[3]
-arg_filesystem_out = sys.argv[4]
-arg_partitions_bin = sys.argv[5]
-
-# Load the partition table.
-partition_table = load_partition_table(arg_partitions_bin)
-
-max_size_filesystem = None
-
-# Inspect the partition table to find offsets and maximum sizes.
-for part in partition_table:
-    if (
-        part.type == gen_esp32part.DATA_TYPE
-        and part.name == "sys"
-        and "system" in arg_filesystem_out
-    ):
-        max_size_filesystem = part.size
-    elif (
-        part.type == gen_esp32part.DATA_TYPE
-        and part.name == "vfs"
-        and "user" in arg_filesystem_out
-    ):
-        max_size_filesystem = part.size
-
-# print("fs partition size: 0x%x bytes" % max_size_filesystem)
-
-if max_size_filesystem is not None:
-    cmd_line = "{} -c -b {} -i {} -o {} -s {}".format(
-        arg_littlefs2_exec,
-        arg_board_type_in,
-        arg_filesystem_in,
-        arg_filesystem_out,
-        hex(max_size_filesystem),
+    subprocess.run(
+        [packer, "-c", "-b", board, "-i", source, "-o", output, "-s", hex(part.size)],
+        check=True,
     )
+    if output.stat().st_size != part.size:
+        raise SystemExit(f"Incomplete {output}: expected {part.size} bytes")
 
-    os.system(cmd_line)
+
+if __name__ == "__main__":
+    pack(sys.argv[1], sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]))
