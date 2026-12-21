@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 require("requests")
+require("ssl")
 include("$(MPY_DIR)/extmod/asyncio")
 include("$(MPY_DIR)/../m5stack/modules/manifest.py")
 include("$(MPY_DIR)/../m5stack/libs/manifest_basic.py")
