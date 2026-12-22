@@ -503,9 +503,8 @@ msgid "True if the command is successfully set, else False."
 msgstr "如果命令设置成功则返回 True，否则返回 False。"
 
 #: driver.rui3.RUI3.join_network:6 of
-#, fuzzy
 msgid "bool  |join_network.png|"
-msgstr "bool  |join_network_return.png|"
+msgstr "bool  |join_network.png|"
 
 #: driver.rui3.RUI3.join_network:6 driver.rui3.RUI3.send_data:9
 #: driver.rui3.RUI3.send_p2p_data:11 of
@@ -551,9 +550,8 @@ msgid "True if the data was sent successfully, otherwise False."
 msgstr "如果数据发送成功则为 True，否则为 False。"
 
 #: driver.rui3.RUI3.send_data:9 of
-#, fuzzy
 msgid "bool  |send_data.png|  |send_data_return.png|"
-msgstr "bool  |send_p2p_data_return.png|"
+msgstr "bool  |send_data.png|  |send_data_return.png|"
 
 #: driver.rui3.RUI3.send_data:11 of
 #, fuzzy
@@ -621,9 +619,8 @@ msgid ""
 msgstr "如果数据发送成功（“TXFSK DONE” 或 “TXP2P DONE”），则为 True；否则为 False。"
 
 #: driver.rui3.RUI3.send_p2p_data:11 of
-#, fuzzy
 msgid "bool  |send_p2p_data.png|  |send_p2p_data_return.png|"
-msgstr "bool  |send_p2p_data_return.png|"
+msgstr "bool  |send_p2p_data.png|  |send_p2p_data_return.png|"
 
 #: driver.rui3.RUI3.send_p2p_data:13 of
 #, fuzzy

@@ -101,14 +101,11 @@ msgid "Open the |basic_chain_mono_example.m5f2| project in UiFlow2."
 msgstr ""
 
 #: ../../source/chain/mono.rst:41 64754550c98549f5bf2cd72ea5fa406f
-#, fuzzy
 msgid ""
 "This example initializes Chain Mono in scroll mode and displays the text "
 "``M5STACK``. It also shows a simple controller UI on the host display and"
 " uses the hardware buttons to control the Chain Mono module."
-msgstr ""
-"该示例将 Chain Mono 初始化为滚动模式并显示文本 ``M5STACK``，同时在主机屏幕上显示一个简单的控制界面，并使用硬件按键控制 "
-"Chain Mono 模块："
+msgstr "该示例将 Chain Mono 初始化为滚动模式并显示文本 ``M5STACK``，同时在主机屏幕上显示简单的控制界面，并使用硬件按键控制 Chain Mono 模块。"
 
 #: ../../source/chain/mono.rst:45 0850148ef66c4a8c9c176f6502416226
 #: chain.mono.MonoChain:6 chain.mono.MonoChain.get_brightness:6

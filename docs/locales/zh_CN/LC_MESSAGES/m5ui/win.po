@@ -367,8 +367,8 @@ msgid "title_set_text_color.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:180 2b684c42beaa454283537e10bdfaaa1c
-msgid "Set the background color of the window button/label/title."
-msgstr "设置 window 按钮/标签/标题的背景颜色。"
+msgid "Set the background color of the window."
+msgstr "设置 window 的背景颜色。"
 
 #: ../../en/m5ui/win.rst:189 7f5fc2306fac4f20a004c9fb18289c92
 msgid "|button_set_bg_color.png|"
@@ -479,8 +479,8 @@ msgid "set_pos.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:263 732c83f16a454bc990dfdf7e1b25d28e
-msgid "Set the x-coordinate of the window."
-msgstr "设置 window 的 x 坐标。"
+msgid "Set the default text color for the window."
+msgstr "设置 window 的默认文本颜色。"
 
 #: ../../en/m5ui/win.rst:269 e94e54580a8f456b9941d86e465e55ad
 msgid "|set_x.png|"
@@ -503,8 +503,8 @@ msgid "set_y.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:295 cc18c62b1d5e48f99a8ed6b596038d13
-msgid "Set the size of the window."
-msgstr "设置 window 的尺寸。"
+msgid "Set the default text font for the window."
+msgstr "设置 window 的默认文本字体。"
 
 #: ../../en/m5ui/win.rst:303 93ac24232cfa47a9b5e8aa83221ec6ba
 msgid "|set_size.png|"
@@ -515,8 +515,8 @@ msgid "set_size.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:314 07c66ffdd7aa4334b801997c15e5996a
-msgid "Align the windowto another object."
-msgstr "将 window 对齐到其他对象。"
+msgid "Align the window to another object."
+msgstr "将 window 与另一个对象对齐。"
 
 #: ../../en/m5ui/win.rst:316 05745fef730e499fbf1d63e5e97fcb79
 msgid "The object to align to."
@@ -543,10 +543,8 @@ msgid "align_to.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:333 4976fb9bc6a745b8bb970656f633f8d1
-msgid ""
-"Set the state of the bar. If ``value`` is True, the state is set; if "
-"False, the state is unset."
-msgstr "设置进度条的状态。如果 ``value`` 为 True，则设置状态；为 False 时取消状态。"
+msgid "Set the state of the window. If ``value`` is True, the state is set; if False, the state is unset."
+msgstr "设置 window 的状态。如果 ``value`` 为 True，则设置该状态；如果为 False，则取消该状态。"
 
 #: ../../en/m5ui/win.rst:335 5752db18c9bd48289743cdb4b84d478e
 msgid "The state to set."
@@ -583,8 +581,8 @@ msgid "button_toggle_flag.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:369 7d8ee367f8234847a344c8ec76cd8d4e
-msgid "Set the corner radius of the window button."
-msgstr "设置 window 按钮的圆角半径。"
+msgid "Set the corner radius of the window."
+msgstr "设置 window 的圆角半径。"
 
 #: ../../en/m5ui/win.rst:371 067d5129afa54fe6806e4cb9b835530e
 msgid "The radius to set."
@@ -691,10 +689,8 @@ msgid "title_get_text.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:452 33580215d6864929847c79fe31a38e15
-msgid ""
-"Toggle the state of the button. If the state is set, it is unset; if not "
-"set, it is set."
-msgstr "切换按钮的状态。如果该状态已设置则取消设置，未设置则添加设置。"
+msgid "Toggle the state of the window. If the state is set, it is unset; if not set, it is set."
+msgstr "切换 window 的状态。如果该状态已设置，则取消设置；如果未设置，则进行设置。"
 
 #: ../../en/m5ui/win.rst:454 f478140116754151b634afaf6acad2dd
 msgid "The state to toggle."
@@ -709,10 +705,8 @@ msgid "button_toggle_state.png"
 msgstr ""
 
 #: ../../en/m5ui/win.rst:469 b7ebbe97932a4031a98c2f292054d0e5
-msgid ""
-"Add an event callback to the button. The callback will be called when the"
-" specified event occurs."
-msgstr "为按钮添加事件回调。当指定事件发生时将调用该回调函数。"
+msgid "Add an event callback to the window. The callback will be called when the specified event occurs."
+msgstr "为 window 添加事件回调。当指定事件发生时将调用该回调。"
 
 #: ../../en/m5ui/win.rst:471 68abdc5dc21646b484352aea8654387a
 msgid "The callback function to call."
@@ -830,8 +824,8 @@ msgid "The text to display on the button."
 msgstr "按钮上要显示的文本。"
 
 #: 72c83ebd0d684b45b6bd0a9274fbc3d5 m5ui.win.M5Win.add_button:5 of
-msgid "The height of the button."
-msgstr "按钮的高度。"
+msgid "The width of the button."
+msgstr "按钮的宽度。"
 
 #: d7882fd07cba4eb6bd0d2b82147fb79a m5ui.win.M5Win.add_button:6 of
 msgid "The background color of the button in hexadecimal format."

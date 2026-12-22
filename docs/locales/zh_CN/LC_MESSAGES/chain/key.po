@@ -381,9 +381,8 @@ msgid "get_bootloader_version.png"
 msgstr ""
 
 #: chain.base.ChainDevice.get_device_type:1 of
-#, fuzzy
 msgid "get device type."
-msgstr "获取设备 UID。"
+msgstr "获取设备类型。"
 
 #: chain.base.ChainDevice.get_device_type:3 of
 msgid "Device type. Returns -1 if failed."

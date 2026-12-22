@@ -65,8 +65,8 @@ msgid "Constructors"
 msgstr "构造函数"
 
 #: ../../source/unit/angle.rst:43 1a74609d36b54c1392362da45258d516
-msgid "Create an Angle object."
-msgstr "创建一个 Angle 对象。"
+msgid "Create an AngleUnit object."
+msgstr "创建一个 AngleUnit 对象。"
 
 #: ../../source/unit/angle.rst:46 807331497078444d98cd556fb4a3761c
 msgid "parameter is:"

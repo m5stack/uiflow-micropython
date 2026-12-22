@@ -65,8 +65,8 @@ msgid "Constructors"
 msgstr ""
 
 #: ../../source/unit/light.rst:36 f152632ee72945d2acebbc8602b85dd3
-msgid "Create a Light object."
-msgstr "创建一个 Light 对象。"
+msgid "Create a LightUnit object."
+msgstr "创建一个 LightUnit 对象。"
 
 #: ../../source/unit/light.rst:39 6a3e44974f4042a39f76a5c74ae7f8ea
 msgid "The parameters are:"

@@ -101,14 +101,11 @@ msgid "Open the |basic_chain_rgb_example.m5f2| project in UiFlow2."
 msgstr ""
 
 #: ../../source/chain/rgb.rst:42 56729e5eca984d7cbed4e94f9ae098ef
-#, fuzzy
 msgid ""
 "This example initializes Chain RGB in scroll mode and displays the text "
 "``M5STACK`` in cyan. It also shows a simple controller UI on the host "
 "display and uses the hardware buttons to control the Chain RGB module."
-msgstr ""
-"该示例将 Chain RGB 初始化为滚动模式，并以青色显示文本 "
-"``M5STACK``，同时在主机屏幕上显示一个简单的控制界面，并使用硬件按键控制 Chain RGB 模块："
+msgstr "该示例将 Chain RGB 初始化为滚动模式，并以青色显示文本 ``M5STACK``，同时在主机屏幕上显示简单的控制界面，并使用硬件按键控制 Chain RGB 模块。"
 
 #: ../../source/chain/rgb.rst:46 4298c0bd14c3405b965c780562ae1679
 #: chain.rgb.RGBChain:6 chain.rgb.RGBChain.get_brightness:6
@@ -434,7 +431,6 @@ msgid "Y offset, range 0-7."
 msgstr "Y 偏移，范围 0-7。"
 
 #: 7747c7d0e4bb4ebc8aa053449c537cf5 chain.rgb.RGBChain.set_display_char:6 of
-#, fuzzy
 msgid "RGB888 color value in 0xRRGGBB format."
 msgstr "``0xRRGGBB`` 格式的 RGB888 颜色值。"
 

@@ -71,8 +71,8 @@ msgid "Constructors"
 msgstr "Constructors"
 
 #: ../../source/unit/weight.rst:36 0ee490ba69664cf7b98394bcfe02da7d
-msgid "Initialize the WEIGHTUnit with specified port pins."
-msgstr "使用指定的端口引脚初始化 WEIGHTUnit。"
+msgid "Initialize the WeightUnit with specified port pins."
+msgstr "使用指定的端口引脚初始化 WeightUnit。"
 
 #: ../../source/unit/weight.rst 194b841bfdb24ce681209ffc15c0f15c
 #: b70de1ffe4a64ab1b912fc0673733dea fb075627bed04f9a81bf954d575c3077

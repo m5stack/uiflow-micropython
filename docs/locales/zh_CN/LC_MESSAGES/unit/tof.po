@@ -79,8 +79,8 @@ msgid "the I2C object."
 msgstr "I2C 对象。"
 
 #: ../../source/unit/tof.rst:39 dc2ca9acc9354ba0b47fe992b53c8fe3
-msgid "the I2C address of the device. Default is 0x23."
-msgstr "设备的 I2C 地址。默认为 0x23。"
+msgid "the I2C address of the device. Default is 0x29."
+msgstr "设备的 I2C 地址。默认为 0x29。"
 
 #: ../../source/unit/tof.rst:40 5b606f2e860e4111b5340f5c4e92155e
 msgid "the timeout of I2C communication. Default is 0ms."
@@ -114,8 +114,8 @@ msgid "Methods"
 msgstr ""
 
 #: ../../source/unit/tof.rst:54 b005b1c0d4744d6c9a925c57ab9611d1
-msgid "Get distance in centimeters."
-msgstr "获取以厘米为单位的距离。"
+msgid "distance in centimeters."
+msgstr "距离，单位为厘米。"
 
 #: ../../source/unit/tof.rst 11d0309acd7c4d8ba2ce51da7b7a26de
 #: 1e29be3da3b847adb58c80abcce5e595 95cb42a3723c40f38863471e2aa39607

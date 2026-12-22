@@ -133,8 +133,8 @@ msgid ""
 msgstr "用于将 CAN 输入时钟分频以生成名义位时间量化值的分频数。"
 
 #: ../../source/hardware/can.rst:55 7228967e7fbb4757a9fe16090582443c
-msgid "The resynchronisation jump width in units of time quanta for nominal bits."
-msgstr "名义位的时间量化单位中的重同步跳转宽度。"
+msgid "Resynchronisation jump width in time quanta."
+msgstr "以时间量子为单位的重同步跳转宽度。"
 
 #: ../../source/hardware/can.rst:56 6ab3accb7a8c4f8c87488cf6b2e2b591
 msgid ""
@@ -262,8 +262,8 @@ msgid "Get information about the controller's error states and TX and RX buffers
 msgstr "获取控制器的错误状态以及 TX 和 RX 缓冲区信息。"
 
 #: ../../source/hardware/can.rst:140 a67a8721a9eb4734b0c6ae0eaf2be81b
-msgid "Optional list object with at least 8 entries."
-msgstr "可选列表对象，至少包含8个元素。"
+msgid "Optional list with at least eight entries, updated in place."
+msgstr "可选列表，至少包含八个元素，并会原地更新。"
 
 #: ../../source/hardware/can.rst:141 124c482f17e54c32b24d80fb5c5cdefa
 msgid "list"

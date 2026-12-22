@@ -65,8 +65,8 @@ msgid "Constructors"
 msgstr ""
 
 #: ../../source/unit/earth.rst:36 c67bf5b5283c472a9ea86b6c4752ea37
-msgid "Create an Earth object."
-msgstr "创建一个 Earth 对象。"
+msgid "Create an EarthUnit object."
+msgstr "创建一个 EarthUnit 对象。"
 
 #: ../../source/unit/earth.rst:39 4393834f463c4a9f87efc965862ed29c
 msgid "The parameters is:"

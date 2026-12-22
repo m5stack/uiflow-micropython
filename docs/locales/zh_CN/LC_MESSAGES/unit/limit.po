@@ -77,10 +77,8 @@ msgid "Constructors"
 msgstr ""
 
 #: ../../source/unit/limit.rst:36 4a166a76895743a7b4cb7f04d6b50f02
-msgid ""
-"Initialize a Limit instance with the specified pin, active-low "
-"configuration, and pull-up resistor state."
-msgstr "使用指定的引脚、低电平有效配置和上拉电阻状态初始化一个 Limit 实例。"
+msgid "Initialize a LIMITUnit with the specified port, active-low configuration, and operation mode."
+msgstr "使用指定的端口、低电平有效配置和工作模式初始化 LIMITUnit。"
 
 #: ../../source/unit/limit.rst 5ed0d6ff8776493daf9fcc3b8a615364
 #: 7ac19ded509242db8bf07b76daf9e7f8
@@ -88,8 +86,8 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../source/unit/limit.rst:38 15c63f7801334861a6e99f5debc724dd
-msgid "The GPIO pin number connected to the limit."
-msgstr "连接到限位器的 GPIO 引脚编号。"
+msgid "Pin tuple; port[0] is the GPIO connected to the limit switch."
+msgstr "引脚元组；port[0] 是连接限位开关的 GPIO。"
 
 #: ../../source/unit/limit.rst:39 68edac846a7c427d82a3501836521271
 msgid "Determines whether the limit signal is active-low. Default is True."

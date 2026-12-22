@@ -185,8 +185,8 @@ msgid "set_data_rate.png"
 msgstr ""
 
 #: ../../source/unit/adc.rst:116 268f3489aac24ad4b09b59abb2f9f139
-msgid "Set the gain multiple for reading data."
-msgstr "设置读取数据的增益倍数。"
+msgid "Set the gain multiple for reading data: ``1``, ``2``, ``4``, or ``8``."
+msgstr "设置读取数据的增益倍数：``1``、``2``、``4`` 或 ``8``。"
 
 #: ../../source/unit/adc.rst:120 3018abcc4dd24bf4944b181dbdeeff8d
 msgid "|set_gain.png|"

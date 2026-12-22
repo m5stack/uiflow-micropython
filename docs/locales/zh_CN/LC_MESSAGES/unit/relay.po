@@ -97,8 +97,8 @@ msgid "Methods"
 msgstr ""
 
 #: ../../source/unit/relay.rst:51 c2473a15c27a468d9cd52545d7937e4e
-msgid "Gets the relay switch status."
-msgstr "获取继电器开关状态。"
+msgid "Set the relay status."
+msgstr "设置继电器开关状态。"
 
 #: ../../source/unit/relay.rst:55 cf03a5835e884bcbb566809084af9a47
 msgid "|get_status.png|"
@@ -109,7 +109,7 @@ msgid "get_status.png"
 msgstr ""
 
 #: ../../source/unit/relay.rst:60 56e5f9b072d74fd3866c6695e51b3c8d
-msgid "turn on the relay."
+msgid "Turn on the relay."
 msgstr "打开继电器。"
 
 #: ../../source/unit/relay.rst:64 f467dc1b64c54881a9fbdba450b7df93

@@ -65,8 +65,8 @@ msgid "Constructors"
 msgstr ""
 
 #: ../../source/unit/pir.rst:36 254f125e598442e79f34feea16727d1e
-msgid "Create a PIR object."
-msgstr "创建一个 PIR 对象。"
+msgid "Create a PIRUnit object."
+msgstr "创建一个 PIRUnit 对象。"
 
 #: ../../source/unit/pir.rst:39 3ba03add91a244089289898ac963205f
 msgid "The parameters are:"

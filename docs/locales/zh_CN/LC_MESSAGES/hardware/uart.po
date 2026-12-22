@@ -577,21 +577,8 @@ msgid ""
 msgstr "中断事件触发时调用的可选函数。处理程序必须只接受一个参数，即 ``UART`` 实例。"
 
 #: ../../en/hardware/uart.rst:353 bd38829bec744ae582018e4e1733138d
-msgid ""
-"configures the event(s) which can generate an interrupt. Possible values "
-"are a mask of one or more of the following:  - ``UART.IRQ_RXIDLE`` "
-"interrupt after receiving at least one character and then the RX line "
-"goes idle.  - ``UART.IRQ_RX`` interrupt after each received character.  -"
-" ``UART.IRQ_TXIDLE`` interrupt after or while the last character(s) of a "
-"message are or have been sent.  - ``UART.IRQ_BREAK`` interrupt when a "
-"break state is detected at RX"
-msgstr ""
-"配置可生成中断的事件。可能的值为以下一个或多个事件的掩码：\n"
-"\n"
-"- ``UART.IRQ_RXIDLE``：在至少接收到一个字符且 RX 线路进入空闲后触发中断。\n"
-"- ``UART.IRQ_RX``：在每次接收到字符后触发中断。\n"
-"- ``UART.IRQ_TXIDLE``：在消息的最后一个字符发送期间或发送完成后触发中断。\n"
-"- ``UART.IRQ_BREAK``：当在 RX 检测到 break 状态时触发中断。"
+msgid "configures the event(s) which can generate an interrupt. Possible values are a mask of one or more of the following:  - ``UART.IRQ_RXIDLE`` interrupt after receiving at least one character and then the RX line goes idle.  - ``UART.IRQ_RX`` interrupt after each received character.  - ``UART.IRQ_BREAK`` interrupt when a break state is detected at RX"
+msgstr "配置可生成中断的事件。可能的值为以下一个或多个事件的掩码：``UART.IRQ_RXIDLE`` 在至少接收到一个字符且 RX 线路进入空闲后触发中断；``UART.IRQ_RX`` 在每次接收到字符后触发中断；``UART.IRQ_BREAK`` 当 RX 检测到 break 状态时触发中断。"
 
 #: ../../en/hardware/uart.rst:353 222f77931a994e7d8b2c19940a9a5a75
 msgid ""

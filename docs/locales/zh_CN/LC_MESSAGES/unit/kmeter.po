@@ -119,10 +119,8 @@ msgstr "获取 Kmeter Unit 中热电偶的温度。返回一个 float 值。"
 
 #: ../../source/unit/kmeter.rst:64 ../../source/unit/kmeter.rst:75
 #: 65a69daa37204fa5b7d5a2925d6d453d 98332f36b9db4499a74da1b7c1c86458
-msgid ""
-"accepts values of :py:data:`KmeterUnit.CELSIUS` or "
-":py:data:`KmeterUnit.FAHRENHEIT`."
-msgstr "接受 :py:data:`KmeterUnit.CELSIUS` 或 :py:data:`KmeterUnit.FAHRENHEIT` 的值。"
+msgid "accepts values of :py:data:`KMeterUnit.CELSIUS` or :py:data:`KMeterUnit.FAHRENHEIT`."
+msgstr "接受 :py:data:`KMeterUnit.CELSIUS` 或 :py:data:`KMeterUnit.FAHRENHEIT` 的值。"
 
 #: ../../source/unit/kmeter.rst:68 cebbf8b891b240f19356083da5a7672e
 msgid "|get_thermocouple_temperature.png|"

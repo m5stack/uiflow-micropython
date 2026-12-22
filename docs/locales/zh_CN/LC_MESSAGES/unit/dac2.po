@@ -25,13 +25,8 @@ msgid "DAC2 Unit"
 msgstr "DAC2 Unit"
 
 #: ../../source/unit/dac2.rst:7 2d407500f70b4478b266435e4960237c
-msgid ""
-"The `Dac2` class interfaces with a GP8413 15-bit Digital to Analog "
-"Converter (DAC), capable of converting digital signals into two channels "
-"of analog voltage output, ranging from 0-5V and 0-10V."
-msgstr ""
-"`Dac2` 类用于与 GP8413 15 位 Digital to Analog Converter (DAC) "
-"交互，可将数字信号转换为两路模拟电压输出，输出范围为 0-5V 和 0-10V。"
+msgid "The ``DAC2Unit`` class interfaces with a GP8413 15-bit Digital to Analog Converter (DAC), capable of converting digital signals into two channels of analog voltage output, ranging from 0-5V and 0-10V."
+msgstr "``DAC2Unit`` 类用于与 GP8413 15 位数模转换器（DAC）交互，可将数字信号转换为两路模拟电压输出，输出范围为 0-5V 和 0-10V。"
 
 #: ../../source/unit/dac2.rst:12 33d736975c7b4a608e1b83b55dbad4f1
 msgid "Support the following products:"
@@ -147,8 +142,8 @@ msgid "setVoltage.png"
 msgstr ""
 
 #: ../../source/unit/dac2.rst:84 4b69d337901e4a41804b913a55c43b2f
-msgid "Sets the output voltage for both channels."
-msgstr "设置两个通道的输出电压。"
+msgid "Sets the output voltage of the DAC. Both channels are selected by default."
+msgstr "设置 DAC 的输出电压。默认选择两个通道。"
 
 #: ../../source/unit/dac2.rst:86 bb85a8a4c94941a6b993a37068703289
 msgid ""

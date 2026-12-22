@@ -65,8 +65,8 @@ msgid "Constructors"
 msgstr ""
 
 #: ../../source/unit/op180.rst:54 9ea2246edc1b4a2981999e91fdb52de0
-msgid "Create an OP180 object."
-msgstr "创建一个 OP180 对象。"
+msgid "Create an OPUnit object."
+msgstr "创建一个 OPUnit 对象。"
 
 #: ../../source/unit/op180.rst:57 f07bc1a9aa1d4ec98a31b8e9dee89495
 msgid "The parameters is:"

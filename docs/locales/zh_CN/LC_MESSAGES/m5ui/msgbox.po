@@ -198,8 +198,8 @@ msgid ""
 msgstr "要附加msgbox的父对象。如果未指定，则msgbox会附加到默认屏幕。"
 
 #: ../../en/m5ui/msgbox.rst:58 efdee2e4fd654e918b0110d1b86377a4
-msgid "Add a close button to the msgboxheader."
-msgstr "为msgbox头部添加关闭按钮。"
+msgid "Add a close button to the msgbox header."
+msgstr "向 msgbox 头部添加关闭按钮。"
 
 #: ../../en/m5ui/msgbox.rst 08a437c0961742dba3a65ab5fcd6686f
 #: 2d1d88aca78b433ca064ce4033fa2ddc 4414e1acef4a499b9bd80c0922dee1ae
@@ -327,8 +327,8 @@ msgid "label_set_text_color.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:160 f4733a58047d45dea91a5c68f35c08e9
-msgid "Set the background color of the msgbox label."
-msgstr "设置msgbox按钮/标签的背景颜色。"
+msgid "Set the background color of the msgbox."
+msgstr "设置 msgbox 的背景颜色。"
 
 #: ../../en/m5ui/msgbox.rst:169 e7c14f7d94a947d89ff55ca0b6fb6f41
 msgid "|button_set_bg_color.png|"
@@ -413,8 +413,8 @@ msgid "set_pos.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:237 fcbaf4965b2c4ac9b9040ebd699fc240
-msgid "Set the x-coordinate of the msgbox."
-msgstr "设置msgbox的 x 坐标。"
+msgid "Set the default text color for the msgbox."
+msgstr "设置 msgbox 的默认文本颜色。"
 
 #: ../../en/m5ui/msgbox.rst:243 beab43a7cd714156928d936b44595c14
 msgid "|set_x.png|"
@@ -437,8 +437,8 @@ msgid "set_y.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:269 4015e66038584bfd9452bef4dd72978f
-msgid "Set the size of the msgbox."
-msgstr "设置msgbox的尺寸。"
+msgid "Set the default text font for the msgbox."
+msgstr "设置 msgbox 的默认文本字体。"
 
 #: ../../en/m5ui/msgbox.rst:277 7ca1b2b7730d452b84e56f3ff371e59a
 msgid "|set_size.png|"
@@ -449,8 +449,8 @@ msgid "set_size.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:288 8146e66a45a843aa883ef438c614c875
-msgid "Align the msgboxto another object."
-msgstr "将msgbox对齐到其他对象。"
+msgid "Align the msgbox to another object."
+msgstr "将 msgbox 与另一个对象对齐。"
 
 #: ../../en/m5ui/msgbox.rst:290 0e425f24dfa5450eb49cb42552e2ca48
 msgid "The object to align to."
@@ -477,10 +477,8 @@ msgid "align_to.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:307 ce249d865cfd473f81117e057bb99dd8
-msgid ""
-"Set the state of the bar. If ``value`` is True, the state is set; if "
-"False, the state is unset."
-msgstr "设置进度条的状态。如果 ``value`` 为 True，则设置状态；为 False 时取消状态。"
+msgid "Set the state of the msgbox. If ``value`` is True, the state is set; if False, the state is unset."
+msgstr "设置 msgbox 的状态。如果 ``value`` 为 True，则设置该状态；如果为 False，则取消该状态。"
 
 #: ../../en/m5ui/msgbox.rst:309 8247a022ca6e4709b0b6ecd6a0af4e64
 msgid "The state to set."
@@ -517,8 +515,8 @@ msgid "button_toggle_flag.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:343 b39b1e0ec1e442d0815e6426e0056280
-msgid "Set the corner radius of the msgbox button."
-msgstr "设置msgbox按钮的圆角半径。"
+msgid "Set the corner radius of the msgbox."
+msgstr "设置 msgbox 的圆角半径。"
 
 #: ../../en/m5ui/msgbox.rst:345 dc6bcbd7e66148eda6368d043aad5607
 msgid "The radius to set."
@@ -607,10 +605,8 @@ msgid "label_get_text.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:417 75f9586c0bab41b7b7aeaa8548032b6d
-msgid ""
-"Toggle the state of the button. If the state is set, it is unset; if not "
-"set, it is set."
-msgstr "切换按钮的状态。如果该状态已设置则取消设置，未设置则添加设置。"
+msgid "Toggle the state of the msgbox. If the state is set, it is unset; if not set, it is set."
+msgstr "切换 msgbox 的状态。如果该状态已设置，则取消设置；如果未设置，则进行设置。"
 
 #: ../../en/m5ui/msgbox.rst:419 ccbd951feb05454ba2a0ec48bea1c3ea
 msgid "The state to toggle."
@@ -625,10 +621,8 @@ msgid "button_toggle_state.png"
 msgstr ""
 
 #: ../../en/m5ui/msgbox.rst:434 15acf780e8f34f8b898de42efc87ac91
-msgid ""
-"Add an event callback to the button. The callback will be called when the"
-" specified event occurs."
-msgstr "为按钮添加事件回调。当指定事件发生时将调用该回调函数。"
+msgid "Add an event callback to the msgbox. The callback will be called when the specified event occurs."
+msgstr "为 msgbox 添加事件回调。当指定事件发生时将调用该回调。"
 
 #: ../../en/m5ui/msgbox.rst:436 b964809baad84c7780675a0f5f8a7e9d
 msgid "The callback function to call."
@@ -723,8 +717,8 @@ msgid "The position of the button (\"header\" or \"footer\")."
 msgstr "按钮的位置（“header” 或 “footer”）。"
 
 #: ce04d7bc474a4138972b10598c477073 m5ui.msgbox.M5Msgbox.add_button:12 of
-msgid "The created button object."
-msgstr "创建的按钮对象。"
+msgid "The close button."
+msgstr "关闭按钮。"
 
 #: cdf7d987b76a4d34a3a6ef2b93e288f8 m5ui.msgbox.M5Msgbox.add_button:17 of
 msgid "|add_button.png|"

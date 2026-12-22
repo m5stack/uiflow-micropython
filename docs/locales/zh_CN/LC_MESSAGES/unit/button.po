@@ -25,14 +25,8 @@ msgid "Button Unit"
 msgstr "Button Unit"
 
 #: ../../source/unit/button.rst:7 0c454bc66a3845c9912cfd2983a17df2
-msgid ""
-"BUTTON is a single button Unit. The button status can be detected by the "
-"input pin by simply capturing the high/low electrical level. If the "
-"button is pressed, the signal level will be *high* if the button is "
-"released, the signal level will be *low*."
-msgstr ""
-"BUTTON 是一款单按键 Unit。通过读取输入引脚的高/低电平即可检测按键状态。按键按下时，信号电平为 *high*；按键松开时，信号电平为 "
-"*low*。"
+msgid "BUTTON is a single button Unit. The button status can be detected by the input pin by simply capturing the high/low electrical level. With the default active-low configuration, pressing the button produces a low signal and releasing it produces a high signal."
+msgstr "BUTTON 是一款单按键 Unit。只需读取输入引脚的高/低电平即可检测按键状态。默认采用低电平有效配置，按下按钮时产生低电平信号，松开按钮时产生高电平信号。"
 
 #: ../../source/unit/button.rst:9 47fd19deb2d24a1091c4108ecfc1ef5f
 msgid "Support the following products:"
@@ -90,8 +84,8 @@ msgid "The GPIO pin number connected to the button."
 msgstr "连接到按钮的 GPIO 引脚编号。"
 
 #: ../../source/unit/button.rst:39 2488107384c14a65b187d65ade80f93c
-msgid "Determines whether the button signal is active-low. Default is True."
-msgstr "确定按钮信号是否为低电平有效。默认值为 True。"
+msgid "Whether a low signal means pressed. Default is True."
+msgstr "低电平信号是否表示按键按下。默认值为 True。"
 
 #: ../../source/unit/button.rst:40 a729314587dd4e89b693873c2edef6a4
 msgid ""

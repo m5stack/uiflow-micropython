@@ -176,11 +176,10 @@ msgid "(GDO2) Optional interrupt pin number."
 msgstr "（GDO2）可选中断引脚号。"
 
 #: ../../source/module/cc1101.rst:106
-#, fuzzy
 msgid ""
 "CC1101 RF frequency in kHz. Valid ranges: 300000~348000 kHz, "
 "387000~464000 kHz, 779000~928000 kHz."
-msgstr "CC1101 射频频率（kHz），范围：855000 到 928000 kHz。"
+msgstr "CC1101 射频频率，单位为 kHz。有效范围：300000~348000 kHz、387000~464000 kHz、779000~928000 kHz。"
 
 #: ../../source/module/cc1101.rst:107
 msgid "Data rate in kbps, range from 0.6 to 6.0 kbps."
@@ -223,11 +222,10 @@ msgid "Set frequency in kHz."
 msgstr "设置频率（kHz）。"
 
 #: ../../source/module/cc1101.rst:131
-#, fuzzy
 msgid ""
 "Frequency in kHz. Valid ranges: 300000~348000 kHz, 387000~464000 kHz, "
 "779000~928000 kHz. Default is 868000."
-msgstr "频率（kHz）（855000 ~ 928000），默认值为 868000。"
+msgstr "频率，单位为 kHz。有效范围：300000~348000 kHz、387000~464000 kHz、779000~928000 kHz。默认值为 868000。"
 
 #: ../../source/module/cc1101.rst:135
 msgid "|set_freq.png|"

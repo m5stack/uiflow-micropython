@@ -154,13 +154,13 @@ msgstr "CAN ID。"
 
 #: ../../source/unit/can.rst:98 ../../source/unit/can.rst:125
 #: 3148dba586ee4d1691baf873ba5f13e3 53f912c3f97e4edb84da6a4e1cc0c081
-msgid "The port pins (tx, rx)."
-msgstr "端口引脚（tx、rx）。"
+msgid "The port pins in **(rx, tx)** order."
+msgstr "端口引脚顺序为 **(rx, tx)**。"
 
 #: ../../source/unit/can.rst:99 ../../source/unit/can.rst:126
 #: 12bff1730dec4c12902f783f754a4070 633358d3c19e431aa4638a4367017897
-msgid "One of CAN.NORMAL, CAN.NO_ACKNOWLEDGE, CAN.LISTEN_ONLY."
-msgstr "CAN.NORMAL、CAN.NO_ACKNOWLEDGE、CAN.LISTEN_ONLY 之一。"
+msgid "CANUnit.NORMAL, CANUnit.NO_ACKNOWLEDGE, or CANUnit.LISTEN_ONLY."
+msgstr "CANUnit.NORMAL、CANUnit.NO_ACKNOWLEDGE 或 CANUnit.LISTEN_ONLY。"
 
 #: ../../source/unit/can.rst:100 353f2004fcf54a37801851c776c7feaf
 msgid "The baudrate of CANUnit."
@@ -176,10 +176,8 @@ msgstr ""
 
 #: ../../source/unit/can.rst:116 ../../source/unit/can.rst:147
 #: 3572e1f0fbfd40429a40cbb3c6a3e038 f9b74e2264f34a37b7cd09136b7a916a
-msgid ""
-"CANUnit class inherits CAN class. See :class:`hardware.CAN "
-"<hardware.CAN>` for more details."
-msgstr "CANUnit 类继承自 CAN 类。更多详情请参阅 :class:`hardware.CAN <hardware.CAN>`。"
+msgid "CANUnit inherits CAN. See :class:`hardware.CAN <hardware.CAN>` for timing constraints and supported controller IDs on each target."
+msgstr "CANUnit 继承自 CAN。有关时序约束和各目标支持的控制器 ID，请参阅 :class:`hardware.CAN <hardware.CAN>`。"
 
 #: ../../source/unit/can.rst:122 1d73e48a2cbe49d9806574a325ba9b1a
 msgid "Initialise the CAN bus with the given parameters."
