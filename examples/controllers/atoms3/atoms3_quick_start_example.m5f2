@@ -1,0 +1,106 @@
+{
+  "version": "V2.0",
+  "versionNumber": "V2.5.5",
+  "type": "atoms3",
+  "components": [
+    {
+      "name": "screen",
+      "type": "screen",
+      "layer": 0,
+      "screenId": "builtin",
+      "screenName": "",
+      "id": "__atoms3_screen",
+      "createTime": 1797926400000,
+      "x": 0,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "backgroundColor": "#101820",
+      "size": 0,
+      "isSelected": true
+    },
+    {
+      "name": "label_title",
+      "type": "label",
+      "layer": 1,
+      "screenId": "builtin",
+      "screenName": "",
+      "id": "label_title_id",
+      "createTime": 1797926400001,
+      "x": 8,
+      "y": 16,
+      "color": "#ffffff",
+      "backgroundColor": "#101820",
+      "text": "AtomS3",
+      "engine": "gfx",
+      "font": "Widgets.FONTS.Montserrat18",
+      "rotation": 0,
+      "isSelected": false
+    },
+    {
+      "name": "label_state",
+      "type": "label",
+      "layer": 2,
+      "screenId": "builtin",
+      "screenName": "",
+      "id": "label_state_id",
+      "createTime": 1797926400002,
+      "x": 8,
+      "y": 56,
+      "color": "#8a94a6",
+      "backgroundColor": "#101820",
+      "text": "OFF",
+      "engine": "gfx",
+      "font": "Widgets.FONTS.Montserrat24",
+      "rotation": 0,
+      "isSelected": false
+    },
+    {
+      "name": "label_tip",
+      "type": "label",
+      "layer": 3,
+      "screenId": "builtin",
+      "screenName": "",
+      "id": "label_tip_id",
+      "createTime": 1797926400003,
+      "x": 8,
+      "y": 100,
+      "color": "#8a94a6",
+      "backgroundColor": "#101820",
+      "text": "Click BtnA",
+      "engine": "gfx",
+      "font": "Widgets.FONTS.Montserrat12",
+      "rotation": 0,
+      "isSelected": false
+    }
+  ],
+  "resources": [
+    {
+      "hardware": [
+        "hardware_button"
+      ]
+    }
+  ],
+  "units": [],
+  "hats": [],
+  "bases": [],
+  "i2cs": [],
+  "blockly": "<variables><variable id=\"var_is_on\">is_on</variable></variables><block type=\"basic_on_setup\" id=\"setup_block\" deletable=\"false\" x=\"50\" y=\"50\"><mutation isBegin=\"true\"></mutation><field name=\"UPDATEOP\">true</field><statement name=\"FUNC\"><block type=\"system_m5_begin\" id=\"system_m5_begin\"><next><block type=\"variables_set\" id=\"b_set_is_on_init\"><field name=\"VAR\" id=\"var_is_on\">is_on</field><value name=\"VALUE\"><block type=\"logic_boolean\" id=\"b_logic_false\"><field name=\"BOOL\">FALSE</field></block></value></block></next></block></statement></block><block type=\"basic_on_loop\" id=\"loop_block\" deletable=\"false\" x=\"50\" y=\"270\"><mutation isUpdate=\"true\"></mutation><field name=\"UPDATEOP\">true</field><statement name=\"FUNC\"><block type=\"system_m5_update\" id=\"system_m5_update\"><next><block type=\"controls_if\" id=\"b_if_clicked\"><value name=\"IF0\"><block type=\"button_was_clicked\" id=\"b_btn_clicked\"><field name=\"NAME\">BtnA</field></block></value><statement name=\"DO0\"><block type=\"variables_set\" id=\"b_toggle_state\"><field name=\"VAR\" id=\"var_is_on\">is_on</field><value name=\"VALUE\"><block type=\"logic_negate\" id=\"b_logic_negate\"><value name=\"BOOL\"><block type=\"variables_get\" id=\"b_get_is_on\"><field name=\"VAR\" id=\"var_is_on\">is_on</field></block></value></block></value><next><block type=\"controls_if\" id=\"b_if_state\"><mutation else=\"1\"></mutation><value name=\"IF0\"><block type=\"variables_get\" id=\"b_get_is_on_2\"><field name=\"VAR\" id=\"var_is_on\">is_on</field></block></value><statement name=\"DO0\"><block type=\"label_set_color_multiple\" id=\"b_label_on_color\"><field name=\"NAME\">label_state</field><value name=\"COLOR\"><block type=\"color_rgb_palette\" id=\"b_color_on\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#00e5a0</field></block></value><value name=\"BG_COLOR\"><block type=\"color_rgb_palette\" id=\"b_bg_on\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#101820</field></block></value><next><block type=\"label_set_text\" id=\"b_label_on_text\"><field name=\"NAME\">label_state</field><value name=\"TEXT\"><shadow type=\"text\" id=\"b_text_on_shadow\"><field name=\"TEXT\">ON</field></shadow></value></block></next></block></statement><statement name=\"ELSE\"><block type=\"label_set_color_multiple\" id=\"b_label_off_color\"><field name=\"NAME\">label_state</field><value name=\"COLOR\"><block type=\"color_rgb_palette\" id=\"b_color_off\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#8a94a6</field></block></value><value name=\"BG_COLOR\"><block type=\"color_rgb_palette\" id=\"b_bg_off\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#101820</field></block></value><next><block type=\"label_set_text\" id=\"b_label_off_text\"><field name=\"NAME\">label_state</field><value name=\"TEXT\"><shadow type=\"text\" id=\"b_text_off_shadow\"><field name=\"TEXT\">OFF</field></shadow></value></block></next></block></statement></block></next></block></statement><next><block type=\"time_sleep_millisecond\" id=\"b_sleep_ms\"><value name=\"MS\"><shadow type=\"math_number\" id=\"b_sleep_ms_value\"><mutation max=\"Infinity\" min=\"-Infinity\" precision=\"0\"></mutation><field name=\"NUM\">20</field></shadow></value></block></next></block></next></block></statement></block>",
+  "screen": [
+    {
+      "simulationName": "Built-in",
+      "type": "builtin",
+      "width": 128,
+      "height": 128,
+      "scale": 1.3,
+      "screenName": "",
+      "blockId": "",
+      "screenColorType": 0,
+      "rotation": 0,
+      "id": "builtin",
+      "createTime": 1797926400000
+    }
+  ],
+  "logicWhenNum": 0,
+  "customList": []
+}

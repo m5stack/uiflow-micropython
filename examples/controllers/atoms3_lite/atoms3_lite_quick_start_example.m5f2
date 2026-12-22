@@ -1,0 +1,22 @@
+{
+  "version": "V2.0",
+  "versionNumber": "V2.5.5",
+  "type": "atoms3-lite",
+  "components": [],
+  "resources": [
+    {
+      "hardware": [
+        "hardware_button",
+        "rgb"
+      ]
+    }
+  ],
+  "units": [],
+  "hats": [],
+  "bases": [],
+  "i2cs": [],
+  "blockly": "<variables><variable id=\"var_is_on\">is_on</variable></variables><block type=\"basic_on_setup\" id=\"setup_block\" deletable=\"false\" x=\"50\" y=\"50\"><mutation isBegin=\"true\"></mutation><field name=\"UPDATEOP\">true</field><statement name=\"FUNC\"><block type=\"system_m5_begin\" id=\"system_m5_begin\"><next><block type=\"rgb_init\" id=\"b_rgb_init\"><mutation mode=\"builtin\"></mutation><field name=\"MODE\">builtin</field><next><block type=\"rgb_set_brightness\" id=\"b_rgb_brightness\"><field name=\"NAME\">rgb</field><value name=\"BRIGHTNESS\"><shadow type=\"math_slider\" id=\"b_rgb_brightness_value\"><mutation max=\"100\" min=\"0\" step=\"1\" precision=\"1\"></mutation><field name=\"NUM\">40</field></shadow></value><next><block type=\"rgb_fill_color\" id=\"b_rgb_fill_off\"><field name=\"NAME\">rgb</field><value name=\"COLOR\"><block type=\"color_rgb_palette\" id=\"b_color_init_off\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#000000</field></block></value><next><block type=\"variables_set\" id=\"b_set_is_on_init\"><field name=\"VAR\" id=\"var_is_on\">is_on</field><value name=\"VALUE\"><block type=\"logic_boolean\" id=\"b_logic_false\"><field name=\"BOOL\">FALSE</field></block></value></block></next></block></next></block></next></block></next></block></statement></block><block type=\"basic_on_loop\" id=\"loop_block\" deletable=\"false\" x=\"50\" y=\"330\"><mutation isUpdate=\"true\"></mutation><field name=\"UPDATEOP\">true</field><statement name=\"FUNC\"><block type=\"system_m5_update\" id=\"system_m5_update\"><next><block type=\"controls_if\" id=\"b_if_clicked\"><value name=\"IF0\"><block type=\"button_was_clicked\" id=\"b_btn_clicked\"><field name=\"NAME\">BtnA</field></block></value><statement name=\"DO0\"><block type=\"variables_set\" id=\"b_toggle_state\"><field name=\"VAR\" id=\"var_is_on\">is_on</field><value name=\"VALUE\"><block type=\"logic_negate\" id=\"b_logic_negate\"><value name=\"BOOL\"><block type=\"variables_get\" id=\"b_get_is_on\"><field name=\"VAR\" id=\"var_is_on\">is_on</field></block></value></block></value><next><block type=\"controls_if\" id=\"b_if_state\"><mutation else=\"1\"></mutation><value name=\"IF0\"><block type=\"variables_get\" id=\"b_get_is_on_2\"><field name=\"VAR\" id=\"var_is_on\">is_on</field></block></value><statement name=\"DO0\"><block type=\"rgb_fill_color\" id=\"b_rgb_fill_on\"><field name=\"NAME\">rgb</field><value name=\"COLOR\"><block type=\"color_rgb_palette\" id=\"b_color_on\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#ff0000</field></block></value></block></statement><statement name=\"ELSE\"><block type=\"rgb_fill_color\" id=\"b_rgb_fill_off_loop\"><field name=\"NAME\">rgb</field><value name=\"COLOR\"><block type=\"color_rgb_palette\" id=\"b_color_off\"><mutation mode=\"palette\"></mutation><field name=\"MODE\">palette</field><field name=\"COLOR\">#000000</field></block></value></block></statement></block></next></block></statement><next><block type=\"time_sleep_millisecond\" id=\"b_sleep_ms\"><value name=\"MS\"><shadow type=\"math_number\" id=\"b_sleep_ms_value\"><mutation max=\"Infinity\" min=\"-Infinity\" precision=\"0\"></mutation><field name=\"NUM\">20</field></shadow></value></block></next></block></next></block></statement></block>",
+  "screen": [],
+  "logicWhenNum": 0,
+  "customList": []
+}

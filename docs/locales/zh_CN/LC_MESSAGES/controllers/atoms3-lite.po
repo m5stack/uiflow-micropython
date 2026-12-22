@@ -9,18 +9,162 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-03-11 15:31+0800\n"
+"POT-Creation-Date: 2026-12-22 18:04+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/controllers/atoms3-lite.rst:2 bbe970a2b78d454bbd2f41891fef8698
+#: ../../source/controllers/atoms3-lite.rst:3
+#: ../../source/refs/controllers.atoms3_lite.ref:0
 msgid "AtomS3 Lite"
 msgstr "AtomS3 Lite"
 
+#: ../../source/controllers/atoms3-lite.rst:7
+msgid "Support the following products:"
+msgstr "支持以下产品："
+
+#: ../../source/controllers/atoms3-lite.rst:9
+msgid "|AtomS3 Lite|"
+msgstr "|AtomS3 Lite|"
+
+#: ../../source/controllers/atoms3-lite.rst:12
+msgid "Supported Components"
+msgstr "支持的组件"
+
+#: ../../source/controllers/atoms3-lite.rst:14
+msgid "AtomS3 Lite supports the following components:"
+msgstr "AtomS3 Lite 支持以下组件："
+
+#: ../../source/controllers/atoms3-lite.rst:16
+msgid "`Base <../base/index.html>`_: The ``base`` package for Base devices."
+msgstr "`Base <../base/index.html>`_：用于 Base 设备的 ``base`` 软件包。"
+
+#: ../../source/controllers/atoms3-lite.rst:17
+msgid ""
+"`Unit <../unit/index.html>`_: The ``unit`` package containing Unit drivers."
+msgstr "`Unit <../unit/index.html>`_：包含 Unit 驱动的 ``unit`` 软件包。"
+
+#: ../../source/controllers/atoms3-lite.rst:18
+msgid ""
+"`Chain <../chain/index.html>`_: The ``chain`` package for Chain devices."
+msgstr "`Chain <../chain/index.html>`_：用于 Chain 设备的 ``chain`` 软件包。"
+
+#: ../../source/controllers/atoms3-lite.rst:19
+msgid ""
+"`USB <../advanced/usb/device/index.html>`_: The ``usb.device`` package for "
+"HID devices."
+msgstr ""
+"`USB <../advanced/usb/device/index.html>`_：用于 HID 设备的 ``usb.device`` 软"
+"件包。"
+
+#: ../../source/controllers/atoms3-lite.rst:22
+msgid "Board Features"
+msgstr "板载功能"
+
+#: ../../source/controllers/atoms3-lite.rst:24
+msgid "AtomS3 Lite supports the following built-in functions and peripherals:"
+msgstr "AtomS3 Lite 支持以下内置功能和外设："
+
+#: ../../source/controllers/atoms3-lite.rst:26
+msgid ""
+"`Button <../hardware/button.html>`_: One onboard button mapped to "
+"``M5.BtnA``."
+msgstr ""
+"`Button <../hardware/button.html>`_：一个板载按键，映射为 ``M5.BtnA``。"
+
+#: ../../source/controllers/atoms3-lite.rst:27
+msgid ""
+"`RGB <../hardware/rgb.html>`_: One built-in WS2812 RGB LED, returned by "
+"``RGB()`` without arguments."
+msgstr ""
+"`RGB <../hardware/rgb.html>`_：一个内置 WS2812 RGB LED，由不带参数的 "
+"``RGB()`` 返回。"
+
+#: ../../source/controllers/atoms3-lite.rst:29
+msgid ""
+"`Infrared <../hardware/ir.html>`_: NEC infrared transmitter on GPIO4 with no "
+"receiver."
+msgstr ""
+"`Infrared <../hardware/ir.html>`_：GPIO4 上的 NEC 红外发射器，无接收器。"
+
+#: ../../source/controllers/atoms3-lite.rst:31
+msgid "Port A I2C on GPIO1 (SCL) and GPIO2 (SDA)."
+msgstr "Port A I2C，使用 GPIO1 (SCL) 和 GPIO2 (SDA)。"
+
+#: ../../source/controllers/atoms3-lite.rst:32
+msgid "Wi-Fi and Bluetooth LE through the onboard ESP32-S3."
+msgstr "通过板载 ESP32-S3 支持 Wi-Fi 和蓝牙 LE。"
+
+#: ../../source/controllers/atoms3-lite.rst:35
+msgid "UiFlow2 Example"
+msgstr "UiFlow2 应用示例"
+
+#: ../../source/controllers/atoms3-lite.rst:38
+#: ../../source/controllers/atoms3-lite.rst:60
+msgid "Quick Start"
+msgstr "快速开始"
+
+#: ../../source/controllers/atoms3-lite.rst:40
+msgid "Open the |atoms3_lite_quick_start_example.m5f2| project in UiFlow2."
+msgstr "在 UiFlow2 中打开 |atoms3_lite_quick_start_example.m5f2| 项目。"
+
+#: ../../source/controllers/atoms3-lite.rst:42
+msgid ""
+"This example demonstrates the AtomS3 Lite quick start workflow. It "
+"initializes the built-in RGB LED and toggles it between red and off when "
+"``M5.BtnA`` is clicked."
+msgstr ""
+"该示例演示 AtomS3 Lite 快速开始流程。它初始化内置 RGB LED，并在点击 "
+"``M5.BtnA`` 时在红色和关闭状态之间切换。"
+
+#: ../../source/controllers/atoms3-lite.rst:46
+msgid "UiFlow2 Code Block:"
+msgstr "UiFlow2 代码块："
+
+#: ../../source/controllers/atoms3-lite.rst:48
+msgid "|atoms3_lite_quick_start_example.png|"
+msgstr ""
+
+#: ../../source/refs/controllers.atoms3_lite.ref:6
+msgid "atoms3_lite_quick_start_example.png"
+msgstr ""
+
+#: ../../source/controllers/atoms3-lite.rst:50
+#: ../../source/controllers/atoms3-lite.rst:72
+msgid "Example output:"
+msgstr "示例输出："
+
+#: ../../source/controllers/atoms3-lite.rst:52
+#: ../../source/controllers/atoms3-lite.rst:74
+msgid "None"
+msgstr "无"
+
+#: ../../source/controllers/atoms3-lite.rst:54
+#: ../../source/controllers/atoms3-lite.rst:76
+msgid ""
+"Each click on ``M5.BtnA`` toggles the built-in RGB LED between red and off."
+msgstr "每次点击 ``M5.BtnA`` 会在红色和关闭状态之间切换内置 RGB LED。"
+
+#: ../../source/controllers/atoms3-lite.rst:57
+msgid "MicroPython Example"
+msgstr "MicroPython 应用示例"
+
+#: ../../source/controllers/atoms3-lite.rst:62
+msgid ""
+"Call ``M5.begin()`` to initialize the board, then call ``RGB()`` without "
+"arguments to get the built-in RGB LED driver. Call ``M5.update()`` in the "
+"main loop and toggle the LED between red and off when ``M5.BtnA`` is clicked."
+msgstr ""
+"调用 ``M5.begin()`` 初始化开发板，然后不带参数调用 ``RGB()`` 获取内置 RGB "
+"LED 驱动。在主循环中调用 ``M5.update()``，并在点击 ``M5.BtnA`` 时在内置 LED "
+"的红色和关闭状态之间切换。"
+
+#: ../../source/controllers/atoms3-lite.rst:66
+msgid "MicroPython Code Block:"
+msgstr "MicroPython 代码块："

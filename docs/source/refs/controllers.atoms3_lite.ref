@@ -1,0 +1,15 @@
+.. |AtomS3 Lite| image:: https://static-cdn.m5stack.com/resource/docs/products/core/AtomS3%20Lite/img-dc6432b6-fd9b-4066-9a4d-49786503d1a3.webp
+    :target: https://docs.m5stack.com/zh_CN/core/AtomS3%20Lite
+    :height: 200px
+    :width: 200px
+
+.. |atoms3_lite_quick_start_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/controllers/atoms3_lite/atoms3_lite_quick_start_example.png
+
+.. |atoms3_lite_quick_start_example.m5f2| raw:: html
+
+    <a
+        href="https://uiflow2.m5stack.com/?example=https://raw.githubusercontent.com/m5stack/uiflow-micropython/develop/examples/controllers/atoms3_lite/atoms3_lite_quick_start_example.m5f2"
+        target="_blank"
+    >
+        atoms3_lite_quick_start_example.m5f2
+    </a>
