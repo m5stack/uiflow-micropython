@@ -17,6 +17,7 @@
 .. |resume.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/resume.png
 .. |set_brightness.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/set_brightness.png
 .. |set_color.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/set_color.png
+.. |set_hp_mic.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/set_hp_mic.png
 .. |set_volume.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/set_volume.png
 .. |stop.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/stop.png
 .. |tone.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/tone.png
