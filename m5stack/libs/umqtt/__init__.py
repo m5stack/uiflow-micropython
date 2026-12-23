@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
+import time
 from . import robust
 from micropython import schedule
 
@@ -21,6 +22,48 @@ class MQTTClient(robust.MQTTClient):
         super().__init__(client_id, server, port, user, password, keepalive, ssl, ssl_params)
         self.set_callback(self._callback)
         self._topics = {}
+        self._last_tx = 0
+
+    def _mark_sent(self):
+        if self.keepalive:
+            self._last_tx = time.ticks_ms()
+
+    def connect(self, clean_session=True, timeout=None):
+        session = super().connect(clean_session, timeout)
+        self._mark_sent()
+        return session
+
+    def reconnect(self):
+        # robust.reconnect() calls simple.connect() directly.
+        session = super().reconnect()
+        self._mark_sent()
+        return session
+
+    def publish(self, topic, msg, retain=False, qos=0):
+        result = super().publish(topic, msg, retain, qos)
+        self._mark_sent()
+        return result
+
+    def ping(self):
+        super().ping()
+        self._mark_sent()
+
+    def isconnected(self):
+        connected = super().isconnected()
+        if connected:
+            self._mark_sent()
+        return connected
+
+    def check_msg(self, attempts=2):
+        # Only outbound packets count towards the broker's keepalive timeout.
+        # Poll at half the interval to leave time for the next iteration.
+        if attempts and self.keepalive:
+            elapsed = time.ticks_diff(time.ticks_ms(), self._last_tx)
+            if elapsed >= self.keepalive * 500:
+                # isconnected() sends one PINGREQ and checks for a complete write.
+                if not self.isconnected():
+                    self.reconnect()
+        return super().check_msg(attempts)
 
     def _callback(self, topic, msg):
         if isinstance(topic, bytes):
@@ -37,9 +80,13 @@ class MQTTClient(robust.MQTTClient):
 
     def subscribe(self, topic, handler, qos=0):
         self._topics[topic] = handler
-        return super().subscribe(topic, qos)
+        result = super().subscribe(topic, qos)
+        self._mark_sent()
+        return result
 
     def unsubscribe(self, topic):
         if topic in self._topics:
             del self._topics[topic]
-        return super().unsubscribe(topic)
+        result = super().unsubscribe(topic)
+        self._mark_sent()
+        return result
