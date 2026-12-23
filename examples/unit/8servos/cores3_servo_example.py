@@ -27,8 +27,8 @@ def setup():
 
     i2c0 = I2C(0, scl=Pin(1), sda=Pin(2), freq=100000)
     servos8_0 = Servos8Unit(i2c0, 0x25)
-    servos8_0.set_mode(3, 3)
-    servos8_0.set_mode(3, 7)
+    servos8_0.set_mode(Servos8Unit.SERVO_CTL_MODE, 3)
+    servos8_0.set_mode(Servos8Unit.SERVO_CTL_MODE, 7)
 
 
 def loop():
