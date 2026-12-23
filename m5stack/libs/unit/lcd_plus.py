@@ -64,6 +64,8 @@ class LCDPlusUnit:
             raise TypeError("i2c must be a hardware I2C instance")
         self._check_int(address, "address", 0x08, 0x77)
         self._i2c = i2c
+        if address not in self._i2c.scan():
+            raise ValueError(f"Unit LCD Plus ({hex(address)}) not found on the bus")
         self._address = address
         self._display = LCDUnit(i2c, address)
         # Match the display driver's high-byte-first color encoding.
