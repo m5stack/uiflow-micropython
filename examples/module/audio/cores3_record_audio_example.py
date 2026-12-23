@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 M5Stack Technology CO LTD
+# SPDX-FileCopyrightText: 2026 M5Stack Technology CO LTD
 #
 # SPDX-License-Identifier: MIT
 
@@ -15,6 +15,7 @@ def setup():
     global audio_0
 
     M5.begin()
+    Widgets.setRotation(0)
     Widgets.fillScreen(0x222222)
 
     audio_0 = AudioModule(
@@ -29,10 +30,15 @@ def setup():
         offset=False,
         mux=AudioModule.MUX_NATIONAL,
     )
+    audio_0.set_hp_mic(True)
+    print("Start record audio")
     audio_0.record(rate=16000, bits=16, channel=AudioModule.STEREO, duration=3000)
+    print("record done")
+    print("Start play")
     audio_0.play_raw(
         audio_0.pcm_buffer, rate=16000, bits=16, channel=AudioModule.STEREO, duration=-1
     )
+    print("play done")
 
 
 def loop():
