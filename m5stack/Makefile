@@ -393,7 +393,8 @@ MICROPYTHON_PATCH_SERIES = \
 	0041-micropython-1.27.0-detect-heap-memory.patch \
 	0042-micropython-1.27.0-add-repl-device-info.patch \
 	0043-micropython-1.27.0-retain-memoryview-owner.patch \
-	0044-micropython-1.27.0-fix-sdmmc-slot.patch
+	0044-micropython-1.27.0-fix-sdmmc-slot.patch \
+	0045-micropython-1.27.0-preserve-usb-interrupt.patch
 
 IDF_PATH_PATCH_SERIES = \
 	1005-idf_v5.5_freertos.patch \

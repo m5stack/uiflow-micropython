@@ -13,6 +13,13 @@
 #include "esp_log.h"
 #include "lvgl/demos/benchmark/lv_demo_benchmark.h"
 
+#include "driver/ppa.h"
+#if SOC_PPA_SUPPORTED
+#include "py/mperrno.h"
+#include "py/runtime.h"
+ppa_client_handle_t ppa_srm_handle = NULL;
+#endif
+
 static TimerHandle_t lvgl_timer = NULL;
 
 mp_obj_t mp_lv_task_handler(mp_obj_t self_in) {
@@ -28,26 +35,33 @@ static void vTimerCallback(TimerHandle_t plvgl_timer) {
 
 void lvgl_deinit() {
     lv_deinit();
+    #if SOC_PPA_SUPPORTED
+    // Display rotation is synchronous. Keep the handle if the driver is still busy.
+    if (ppa_srm_handle && ppa_unregister_client(ppa_srm_handle) == ESP_OK) {
+        ppa_srm_handle = NULL;
+    }
+    #endif
     if (lvgl_timer) {
         xTimerDelete(lvgl_timer, portMAX_DELAY);
         lvgl_timer = NULL;
     }
 }
 
-#include "driver/ppa.h"
-#if SOC_PPA_SUPPORTED
-ppa_client_handle_t ppa_srm_handle = NULL;
-#endif
 mp_obj_t gfx_lvgl_init(mp_obj_t self) {
     if (lvgl_timer) {
         return mp_const_none;
     }
 
     #if SOC_PPA_SUPPORTED
-    ppa_client_config_t ppa_srm_config = {
-        .oper_type = PPA_OPERATION_SRM,
-    };
-    ppa_register_client(&ppa_srm_config, &ppa_srm_handle);
+    if (!ppa_srm_handle) {
+        const ppa_client_config_t config = {
+            .oper_type = PPA_OPERATION_SRM,
+        };
+        esp_err_t err = ppa_register_client(&config, &ppa_srm_handle);
+        if (err != ESP_OK) {
+            mp_raise_OSError(err == ESP_ERR_NO_MEM ? MP_ENOMEM : MP_EIO);
+        }
+    }
     #endif
 
     if (lv_is_initialized() == false) {

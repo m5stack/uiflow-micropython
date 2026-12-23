@@ -26,6 +26,7 @@
 // USB-A: reserve the high-speed OTG controller for the HID Host driver.
 #define MICROPY_HW_USB_HS (0)
 #define MICROPY_HW_USB_FS_PHY (0)
+#define MICROPY_SCHEDULER_PRIORITISE_KBD_INTR (1)
 #define CFG_TUSB_RHPORT0_MODE (OPT_MODE_DEVICE | OPT_MODE_FULL_SPEED)
 #define MICROPY_HW_ESP_USB_SERIAL_JTAG (0)
 #define MICROPY_HW_USB_HOST (1)

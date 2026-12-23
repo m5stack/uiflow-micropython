@@ -1,0 +1,16 @@
+--- a/py/scheduler.c
++++ b/py/scheduler.c
+@@ -109,4 +109,12 @@
+     // Run at most one pending Python callback.
+-    if (!mp_sched_empty()) {
++    bool run_python = !mp_sched_empty();
++    #if MICROPY_KBD_EXCEPTION && MICROPY_SCHEDULER_PRIORITISE_KBD_INTR
++    // A USB node above can deliver Ctrl-C after the VM checked exceptions.
++    // Leave the callback queued: its protected call would swallow the interrupt.
++    if (MP_STATE_THREAD(mp_pending_exception) == MP_OBJ_FROM_PTR(&MP_STATE_VM(mp_kbd_exception))) {
++        run_python = false;
++    }
++    #endif
++    if (run_python) {
+         mp_sched_item_t item = MP_STATE_VM(sched_queue)[MP_STATE_VM(sched_idx)];
+         MP_STATE_VM(sched_idx) = IDX_MASK(MP_STATE_VM(sched_idx) + 1);
