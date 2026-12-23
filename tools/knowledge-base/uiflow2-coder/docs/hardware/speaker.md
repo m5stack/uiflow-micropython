@@ -19,8 +19,8 @@ Below is the detailed support for Speaker on the host:
      Core2            S                       |
      CoreInk          S                       |
      CoreS3                    S              |
-     Dial             S                       |
-     DinMeter         S                       |
+     Dial                               S     |
+     DinMeter                           S     |
      Fire                                       |
      Paper                                      |
      Stamp PICO                                 |
