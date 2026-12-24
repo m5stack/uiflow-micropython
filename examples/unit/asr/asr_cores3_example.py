@@ -38,6 +38,7 @@ def setup():
         "rec cmd handler state:", 0, 178, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18
     )
 
+    # CoreS3 Port A: UART2, RX on GPIO1, TX on GPIO2
     asr_0 = ASRUnit(2, port=(1, 2))
     print(asr_0.search_command_num("hello"))
     print(asr_0.search_command_word(0x32))

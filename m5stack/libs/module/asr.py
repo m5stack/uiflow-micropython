@@ -7,9 +7,11 @@ from unit.asr import ASRUnit
 class ASRModule(ASRUnit):
     """Voice recognition hardware module.
 
-    :param int id: UART port ID for communication. Default is 2.
-    :param int tx: TX pin number.
-    :param int rx: RX pin number.
+    The UART is fixed at 115200 baud, 8 data bits, no parity, and 1 stop bit.
+
+    :param int id: UART peripheral ID (0, 1, or 2). Default is 2; this is not a Grove port name.
+    :param int tx: TX GPIO pin number.
+    :param int rx: RX GPIO pin number.
     :param bool verbose: Enable verbose output. Default is False.
 
     UiFlow2 Code Block:
@@ -20,11 +22,11 @@ class ASRModule(ASRUnit):
 
         .. code-block:: python
 
-            from unit import ASRUnit
+            from module import ASRModule
 
-            # Initialize with UART1, TX on pin 2, RX on pin 1
+            # UART2, RX on pin 1, TX on pin 2
             asr = ASRModule(id=2, tx=2, rx=1)
     """
 
-    def __init__(self, id=1, tx=-1, rx=-1, verbose: bool = False):
+    def __init__(self, id=2, tx=-1, rx=-1, verbose: bool = False):
         super().__init__(id, port=(rx, tx), verbose=verbose)

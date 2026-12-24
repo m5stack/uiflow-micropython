@@ -12,8 +12,10 @@ if sys.platform != "esp32":
 class ASRUnit:
     """Voice recognition hardware module.
 
-    :param int id: UART port ID for communication. Default is 2.
-    :param list|tuple port: Tuple containing TX and RX pin numbers.
+    The UART is fixed at 115200 baud, 8 data bits, no parity, and 1 stop bit.
+
+    :param int id: UART peripheral ID (0, 1, or 2). Default is 2; this is not a Grove port name.
+    :param list|tuple port: UART pin pair in (rx, tx) order. port[0] is RX and port[1] is TX; passing None raises TypeError.
 
     UiFlow2 Code Block:
 
@@ -25,7 +27,7 @@ class ASRUnit:
 
             from unit import ASRUnit
 
-            # Initialize with UART1, TX on pin 2, RX on pin 1
+            # CoreS3 Port A: UART2, RX on GPIO1, TX on GPIO2
             asr = ASRUnit(id=2, port=(1, 2))
     """
 
@@ -86,7 +88,7 @@ class ASRUnit:
         0xFF: ["Hi,M Five", None],
     }
 
-    def __init__(self, id: Literal[0, 1, 2] = 1, port: list | tuple = None, verbose: bool = False):
+    def __init__(self, id: Literal[0, 1, 2] = 2, port: list | tuple = None, verbose: bool = False):
         self.uart = UART(id, tx=port[1], rx=port[0])
         self.uart.init(115200, bits=8, parity=None, stop=1)
         self.uart.irq(handler=self._handler, trigger=UART.IRQ_RXIDLE)
