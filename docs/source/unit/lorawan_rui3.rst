@@ -64,9 +64,16 @@ Import with ``from unit import LoRaWANUnit_RUI3``.
 
     Initialize the LoRaWANUnit_RUI3 module by setting up UART communication with the specified parameters.
 
-    :param  id: The UART ID used for communication.
-    :param tuple port: UART pins as (rx, tx). Supply this tuple when constructing the Unit.
+    :param int id: The UART ID used for communication (0, 1, or 2). Default is 1.
+    :param tuple port: UART pin tuple in ``(rx, tx)`` order. ``port[0]`` is RX and ``port[1]`` is TX; passing ``None`` raises ``TypeError``.
     :param bool debug: Enables debug mode to log additional details, default is False.
+
+    .. code-block:: python
+
+        from unit import LoRaWANUnit_RUI3
+
+        # UART 2: RX = GPIO1, TX = GPIO2
+        lorawan = LoRaWANUnit_RUI3(2, port=(1, 2))
 
     UIFLOW2:
 
@@ -100,11 +107,11 @@ Methods
 
 .. method:: LoRaWANUnit_RUI3.set_otaa_config(device_eui, app_eui, app_key)
 
-    Configure the device for OTAA (Over-The-Air Activation) mode using the provided device EUI, application EUI, and application key.
+    Configure the device for OTAA (Over-The-Air Activation) mode using the provided device EUI, application EUI, and application key. The parameter order is ``(device_eui, app_eui, app_key)``.
 
-    :param  device_eui: The device EUI for OTAA configuration.
-    :param  app_eui: The application EUI for OTAA configuration.
-    :param  app_key: The application key for encryption.
+    :param str device_eui: 16-character hexadecimal Device EUI.
+    :param str app_eui: 16-character hexadecimal Application EUI.
+    :param str app_key: 32-character hexadecimal Application Key.
 
     UIFLOW2:
 
@@ -114,7 +121,7 @@ Methods
 
     Retrieve the current OTAA configuration, including the device EUI, application key, and application EUI.
 
-    :return: A tuple containing the device EUI, application key, and application EUI.
+    :return: A tuple containing ``(device_eui, app_key, app_eui)``.
 
     UIFLOW2:
 
@@ -385,14 +392,14 @@ Methods
 
         |set_join_config.png|
 
-.. method:: LoRaWANUnit_RUI3.join_network(timeout)
+.. method:: LoRaWANUnit_RUI3.join_network(timeout=8000)
 
     Joins the LoRa network using predefined join parameters.
 
-    :param int timeout: The timeout duration in milliseconds for the join command, default is 8000ms.
+    :param int timeout: The timeout duration in milliseconds for the join command, default is 8000ms. With ``0``, the join request is sent without waiting and the method returns ``None``.
 
-    :returns: True if the command is successfully set, else False.
-    
+    :returns: ``True`` if the module reports ``JOINED`` within the timeout, otherwise ``False``.
+
     UIFLOW2:
 
         |join_network.png|
@@ -403,7 +410,7 @@ Methods
 
     Retrieves the current join mode. 0 indicates ABP mode, 1 indicates OTAA mode.
 
-    :returns: True if joined, otherwise False.
+    :returns: The join mode as an integer: ``0`` for ABP or ``1`` for OTAA.
 
 .. method:: LoRaWANUnit_RUI3.set_join_mode(mode)
 
@@ -411,8 +418,8 @@ Methods
 
     :param int mode: The join mode to set, 0 for ABP or 1 for OTAA.
 
-    :returns: The received data as a string.
-    
+    :returns: True if the command succeeds, otherwise False.
+
     UIFLOW2:
 
         |set_join_mode.png|
@@ -421,8 +428,8 @@ Methods
 
     Checks whether the module has successfully joined the network. 1 indicates joined, 0 indicates not joined.
 
-    :returns: True if the data was sent successfully, otherwise False.
-    
+    :returns: True if joined, otherwise False.
+
     UIFLOW2:
 
         |get_join_state.png|
@@ -431,22 +438,22 @@ Methods
 
     Retrieves the data from the last received message.
 
-    :returns: True if the data was sent successfully, otherwise False.
-    
+    :returns: A tuple ``(port, data)`` containing the port number as an integer and the received data as a string, or ``False`` if no data was received.
+
     UIFLOW2:
 
         |get_last_receive.png|
 
-.. method:: LoRaWANUnit_RUI3.send_data(port, data, timeout)
+.. method:: LoRaWANUnit_RUI3.send_data(port, data, timeout=600)
 
     Sends data through a specific port.
 
     :param int port: The port number to send data through.
-    :param bytes data: The data to send, provided as bytes.
-    :param int timeout: The timeout duration in milliseconds for the send command, default is 600ms.
-    
-    :returns: True if the command is successfully set, else False.
-    
+    :param bytes | str data: The data to send.
+    :param int timeout: The timeout duration in milliseconds for the send command, default is 600ms. With ``0``, the method sends without waiting and returns ``None``.
+
+    :returns: ``True`` if the module reports ``TX_DONE`` or ``SEND_CONFIRMED_OK``, otherwise ``False``.
+
     UIFLOW2:
 
         |send_data.png|
@@ -937,7 +944,7 @@ Methods
     Retrieves the current P2P bandwidth.
 
 
-    :returns: The current P2P bandwidth as an integer.
+    :returns: The current P2P bandwidth as an integer. In LoRa P2P mode this is the ``AT+PBW`` code; in FSK mode it is the bandwidth in Hz.
 
     UIFLOW2:
 
@@ -945,10 +952,32 @@ Methods
 
 .. method:: LoRaWANUnit_RUI3.set_p2p_bandwidth(bandwidth)
 
+    Sets the P2P bandwidth.
 
-    :param int bandwidth: 
-
+    :param int bandwidth: Bandwidth value for the current P2P mode. See the values below.
     :returns: The result of the AT command execution.
+
+    For LoRa P2P (``set_network_mode(0)``):
+
+    - ``0``: 125 kHz
+    - ``1``: 250 kHz
+    - ``2``: 500 kHz
+    - ``3``: 7.8 kHz
+    - ``4``: 10.4 kHz
+    - ``5``: 15.63 kHz
+    - ``6``: 20.83 kHz
+    - ``7``: 31.25 kHz
+    - ``8``: 41.67 kHz
+    - ``9``: 62.5 kHz
+
+    For FSK mode (``set_network_mode(2)``), pass the bandwidth in Hz from ``4800`` to ``467000``.
+
+    .. note::
+
+        ``set_p2p_bandwidth()`` and ``set_p2p_parameters()`` use different
+        representations: ``set_p2p_bandwidth()`` takes the LoRa bandwidth code
+        (``0`` for 125 kHz), while ``set_p2p_parameters()`` takes the bandwidth
+        in kHz (``125`` for 125 kHz).
 
     UIFLOW2:
 
@@ -1189,7 +1218,7 @@ Methods
 
     :param int frequency: The frequency to use for communication, range 150000000-960000000.
     :param int spreading_factor: The spreading factor, which can be {6, 7, 8, 9, 10, 11, 12}.
-    :param int bandwidth: The bandwidth, which can be {125, 250, 500}.
+    :param int bandwidth: The bandwidth in kHz, which can be {125, 250, 500}. This is sent directly to ``AT+P2P``; unlike ``set_p2p_bandwidth()``, pass the frequency in kHz, not the ``AT+PBW`` code.
     :param int code_rate: The code rate, where possible values are {4/5=0, 4/6=1, 4/7=2, 4/8=3}.
     :param int preamble_length: The length of the preamble, which can be from 2 to 65535.
     :param int tx_power: The transmit power, which can be in the range {5-22}.
