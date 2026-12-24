@@ -1,7 +1,7 @@
 mouse
 =====================================
 
-.. currentmodule:: usb.device.keyboard
+.. currentmodule:: usb.device.mouse
 
 .. module:: mouse
     :synopsis: usb mouse
@@ -13,7 +13,8 @@ usb device mouse
 .. note::
 
     Requires native USB device support and the ``usb.device`` package.
-    See `Board Capabilities <../../../quick-reference/board-capabilities.html>`_.
+    See `USB Device <./index.html>`_ for supported controllers, BLE HID
+    limitations, and VID/PID configuration.
 
 
 Micropython Example

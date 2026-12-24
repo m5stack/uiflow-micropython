@@ -9,26 +9,193 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-16 16:33+0800\n"
+"POT-Creation-Date: 2026-12-24 13:46+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/advanced/usb/device/index.rst:2 9b658c6291364b61bdbec95b7ef585f4
+#: ../../source/advanced/usb/device/index.rst:2
 msgid "USB Device"
 msgstr "USB 设备"
 
-#: ../../en/advanced/usb/device/index.rst:6 c89d24dc707d4447a22eafcdba1eac2a
+#: ../../source/advanced/usb/device/index.rst:6
 msgid "usb device support."
 msgstr "USB 设备支持。"
 
-#: ../../en/advanced/usb/device/index.rst:9 287246b387c14be082bfeb104b807d94
-msgid "Modules"
-msgstr ""
+#: ../../source/advanced/usb/device/index.rst:10
+msgid "Supported devices"
+msgstr "支持的设备"
 
+#: ../../source/advanced/usb/device/index.rst:12
+msgid ""
+"USB HID keyboard and mouse are supported on the following devices in "
+"standard UIFlow2 firmware."
+msgstr "标准 UIFlow2 固件在以下设备上支持 USB HID 键盘和鼠标。"
+
+#: ../../source/advanced/usb/device/index.rst:15
+msgid "AirQ"
+msgstr "AirQ"
+
+#: ../../source/advanced/usb/device/index.rst:16
+msgid "Atom EchoS3R"
+msgstr "Atom EchoS3R"
+
+#: ../../source/advanced/usb/device/index.rst:17
+msgid "AtomS3"
+msgstr "AtomS3"
+
+#: ../../source/advanced/usb/device/index.rst:18
+msgid "AtomS3 Lite"
+msgstr "AtomS3 Lite"
+
+#: ../../source/advanced/usb/device/index.rst:19
+msgid "AtomS3R"
+msgstr "AtomS3R"
+
+#: ../../source/advanced/usb/device/index.rst:20
+msgid "AtomS3R-CAM"
+msgstr "AtomS3R-CAM"
+
+#: ../../source/advanced/usb/device/index.rst:21
+msgid "AtomS3U"
+msgstr "AtomS3U"
+
+#: ../../source/advanced/usb/device/index.rst:22
+msgid "Capsule"
+msgstr "Capsule"
+
+#: ../../source/advanced/usb/device/index.rst:23
+msgid "Cardputer"
+msgstr "Cardputer"
+
+#: ../../source/advanced/usb/device/index.rst:24
+msgid "Cardputer Adv"
+msgstr "Cardputer Adv"
+
+#: ../../source/advanced/usb/device/index.rst:25
+msgid "CoreP4X"
+msgstr "CoreP4X"
+
+#: ../../source/advanced/usb/device/index.rst:26
+msgid "CoreS3"
+msgstr "CoreS3"
+
+#: ../../source/advanced/usb/device/index.rst:27
+msgid "Dial"
+msgstr "Dial"
+
+#: ../../source/advanced/usb/device/index.rst:28
+msgid "DinMeter"
+msgstr "DinMeter"
+
+#: ../../source/advanced/usb/device/index.rst:29
+msgid "DualKey"
+msgstr "DualKey"
+
+#: ../../source/advanced/usb/device/index.rst:30
+msgid "PaperColor"
+msgstr "PaperColor"
+
+#: ../../source/advanced/usb/device/index.rst:31
+msgid "PaperDIY"
+msgstr "PaperDIY"
+
+#: ../../source/advanced/usb/device/index.rst:32
+msgid "PaperMono"
+msgstr "PaperMono"
+
+#: ../../source/advanced/usb/device/index.rst:33
+msgid "PaperS3"
+msgstr "PaperS3"
+
+#: ../../source/advanced/usb/device/index.rst:34
+msgid "PowerHub"
+msgstr "PowerHub"
+
+#: ../../source/advanced/usb/device/index.rst:35
+msgid "StackChan"
+msgstr "StackChan"
+
+#: ../../source/advanced/usb/device/index.rst:36
+msgid "StamPLC"
+msgstr "StamPLC"
+
+#: ../../source/advanced/usb/device/index.rst:37
+msgid "StampS3"
+msgstr "StampS3"
+
+#: ../../source/advanced/usb/device/index.rst:38
+msgid "StampS3Bat"
+msgstr "StampS3Bat"
+
+#: ../../source/advanced/usb/device/index.rst:39
+msgid "StampS3 Mini"
+msgstr "StampS3 Mini"
+
+#: ../../source/advanced/usb/device/index.rst:40
+msgid "StickS3"
+msgstr "StickS3"
+
+#: ../../source/advanced/usb/device/index.rst:41
+msgid "StopWatch"
+msgstr "StopWatch"
+
+#: ../../source/advanced/usb/device/index.rst:42
+msgid "Tab5"
+msgstr "Tab5"
+
+#: ../../source/advanced/usb/device/index.rst:43
+msgid "Tab5X"
+msgstr "Tab5X"
+
+#: ../../source/advanced/usb/device/index.rst:44
+msgid "Unit PoE-P4"
+msgstr "Unit PoE-P4"
+
+#: ../../source/advanced/usb/device/index.rst:45
+msgid "Unit PoE-P4X"
+msgstr "Unit PoE-P4X"
+
+#: ../../source/advanced/usb/device/index.rst:47
+msgid ""
+"BLE HID over GATT is not supported by ``usb.device`` or exposed by the "
+"UIFlow2 firmware on any device."
+msgstr "``usb.device`` 和 UIFlow2 固件在所有设备上均不支持 BLE HID over GATT。"
+
+#: ../../source/advanced/usb/device/index.rst:52
+msgid "VID/PID customization"
+msgstr "VID/PID 自定义"
+
+#: ../../source/advanced/usb/device/index.rst:54
+msgid ""
+"``Keyboard()`` and ``Mouse()`` use the firmware's default USB device "
+"descriptor. The shared USB device can be reconfigured with "
+"``usb.device.get()`` using ``id_vendor``, ``id_product``, "
+"``manufacturer_str``, and ``product_str``. Deactivate the USB device before "
+"reconfiguring it:"
+msgstr ""
+"``Keyboard()`` 和 ``Mouse()`` 使用固件默认的 USB 设备描述符。可以用 "
+"``usb.device.get()`` 重新配置共享 USB 设备，并传入 ``id_vendor``、"
+"``id_product``、``manufacturer_str`` 和 ``product_str``。重新配置前需先停用 "
+"USB 设备："
+
+#: ../../source/advanced/usb/device/index.rst:77
+msgid ""
+"The vendor and product IDs are 16-bit values; use IDs assigned for your "
+"device. Reconfiguring re-enumerates the USB device, may disconnect the USB "
+"CDC console, and can cause the host to retain driver settings from the "
+"previous VID/PID."
+msgstr ""
+"厂商 ID 和产品 ID 为 16 位数值；请使用为你的设备分配的 ID。重新配置会重新枚"
+"举 USB 设备，可能断开 USB CDC 控制台，并可能导致主机保留先前 VID/PID 的驱动设"
+"置。"
+
+#: ../../source/advanced/usb/device/index.rst:84
+msgid "Modules"
+msgstr "模块"

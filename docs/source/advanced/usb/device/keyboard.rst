@@ -13,7 +13,8 @@ usb device keyboard
 .. note::
 
     Requires native USB device support and the ``usb.device`` package.
-    See `Board Capabilities <../../../quick-reference/board-capabilities.html>`_.
+    See `USB Device <./index.html>`_ for supported controllers, BLE HID
+    limitations, and VID/PID configuration.
 
 Key codes are imported from ``usb.device.hid``, not ``unit`` or
 ``usb.device.keyboard``. See `Keyboard key codes <../../../hardware/keycode.html>`_ for the
