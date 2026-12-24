@@ -9,138 +9,161 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-25 18:05+0800\n"
+"POT-Creation-Date: 2026-12-24 14:28+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../source/unit/ultrasonic_io.rst:3 cab246b3da1041cf98c81794def83393
+#: ../../source/unit/ultrasonic_io.rst:2
 msgid "UltrasoundIO Unit"
 msgstr "UltrasoundIO Unit"
 
-#: ../../source/unit/ultrasonic_io.rst:7 3156782fcf1f4ef4b574048b38607ba8
+#: ../../source/unit/ultrasonic_io.rst:7
 msgid ""
 "UNIT SONIC IO is a GPIO interface ultrasonic range sensor. This module "
 "features an RCWL-9620 ultrasonic distance measurement chip with a 16mm "
-"probe, which the ranging accuracy can reach 2cm-450cm (accuracy up to "
-"±2%). This sensor determines the distance to a target by measuring time "
-"lapses between the transmitting and receiving of the pulse signal, users "
-"can directly obtain the distance value through IO control mode. It is "
-"ideal to apply in robotics obstacle avoidance, fluid level detection, and"
-" other applications that require you to perform measurements."
-msgstr ""
-"UNIT SONIC IO 是一款 GPIO 接口的超声波测距传感器。该模块采用 RCWL-9620 超声波测距芯片并配备 16 mm "
-"探头，测距范围可达 2 cm ~ 450 cm（精度最高可达 ±2%）。该传感器通过测量脉冲信号从发射到接收之间的时间差来确定目标距离，用户可通过"
-" IO 控制模式直接获取距离值。它非常适用于机器人避障、液位检测以及其他需要进行测量的应用场景。"
+"probe, which the ranging accuracy can reach 2cm-450cm (accuracy up to ±2%). "
+"This sensor determines the distance to a target by measuring time lapses "
+"between the transmitting and receiving of the pulse signal, users can "
+"directly obtain the distance value through IO control mode."
+msgstr "UNIT SONIC IO 是一款 GPIO 接口的超声波测距传感器。该模块采用 RCWL-9620 超声波测距芯片并配备 16 mm 探头，测距范围可达 2 cm ~ 450 cm（精度最高可达 ±2%）。该传感器通过测量脉冲信号从发射到接收之间的时间差来确定目标距离，用户可通过 IO 控制模式直接获取距离值。"
 
-#: ../../source/unit/ultrasonic_io.rst:9 92449b357c6b40e2aacba4e1159e2c49
+#: ../../source/unit/ultrasonic_io.rst:9
 msgid "Support the following products:"
 msgstr "支持以下产品："
 
-#: ../../source/unit/ultrasonic_io.rst:11 5e178039b77b4af9ac29aeb025f56caa
+#: ../../source/unit/ultrasonic_io.rst:11
 msgid "|UltrasoundIOUnit|"
 msgstr ""
 
-#: ../../source/refs/unit.ultrasonic_io.ref 6c0ef5f362ea451e9428bc27c972bd83
+#: ../../source/refs/unit.ultrasonic_io.ref:0
 msgid "UltrasoundIOUnit"
 msgstr "UltrasoundIOUnit"
 
-#: ../../source/unit/ultrasonic_io.rst:13 05b5b60175904949a6964a66ddc4a52c
-msgid "Micropython Example:"
+#: ../../source/unit/ultrasonic_io.rst:14
+msgid "Micropython Example"
 msgstr "MicroPython 应用示例"
 
-#: ../../source/unit/ultrasonic_io.rst:20 8cda28258c8e48fd9d9db313c0514b57
-msgid "UIFLOW2 Example:"
+#: ../../source/unit/ultrasonic_io.rst:22
+msgid "UIFLOW2 Example"
 msgstr "UiFlow2 应用示例"
 
-#: ../../source/unit/ultrasonic_io.rst:22 7483b5345c9345d4a9c266849b426fa2
+#: ../../source/unit/ultrasonic_io.rst:24
 msgid "|example.png|"
 msgstr ""
 
-#: ../../source/refs/unit.ultrasonic_io.ref:10 915985c25da5419aad73e749419c29fa
+#: ../../source/refs/unit.ultrasonic_io.ref:10
 msgid "example.png"
 msgstr ""
 
-#: ../../source/unit/ultrasonic_io.rst:26 6a20c46667d243f09c93971841e77e54
+#: ../../source/unit/ultrasonic_io.rst:28
 msgid "|ultrasonicio_cores3_example.m5f2|"
 msgstr ""
 
-#: ../../source/unit/ultrasonic_io.rst:29 a7a6d01d938a44e3af3632254d4ae358
+#: ../../source/unit/ultrasonic_io.rst:31
 msgid "class UltrasoundIOUnit"
 msgstr "class UltrasoundIOUnit"
 
-#: ../../source/unit/ultrasonic_io.rst:32 0328c2767513440ea0d209a05b3bdce9
+#: ../../source/unit/ultrasonic_io.rst:34
 msgid "Constructors"
 msgstr "Constructors"
 
-#: ../../source/unit/ultrasonic_io.rst:36 10ea2350a10141c9912af606ba3e02b6
-msgid "Initialize the ultrasonic unit with the specified port and echo timeout."
+#: ../../source/unit/ultrasonic_io.rst:38
+msgid ""
+"Initialize the ultrasonic unit with the specified port and echo timeout."
 msgstr "使用指定端口和 echo 超时时间初始化 ultrasonic unit。"
 
-#: ../../source/unit/ultrasonic_io.rst 0154957e05f740469b5a45ef4cabc74a
-#: 8f35b258040e43c0867cb3d3b8567c9d
+#: ../../source/unit/ultrasonic_io.rst:0
 msgid "Parameters"
+msgstr "参数"
+
+#: ../../source/unit/ultrasonic_io.rst:40
+msgid ""
+"A two-item tuple in ``(echo, trigger)`` order: ``port[0]`` is ECHO (input) "
+"and ``port[1]`` is TRIG (output)."
 msgstr ""
-
-#: ../../source/unit/ultrasonic_io.rst:38 0bf36bf8911740bd8d42a1d3948bab7d
-msgid "A tuple representing the port pins for trigger (output) and echo (input)."
-msgstr "一个用于表示触发引脚（输出）和回响引脚（输入）的端口引脚元组。"
-
-#: ../../source/unit/ultrasonic_io.rst:39 781404019eff443f9c2b8ba83892541c
-msgid "Timeout for the echo signal in microseconds, default is 1,000,000."
-msgstr "echo 信号的超时时间（单位：微秒），默认值为 1,000,000。"
+"按 ``(echo, trigger)`` 顺序排列的两元素元组：``port[0]`` 是 ECHO（输入），"
+"``port[1]`` 是 TRIG（输出）。"
 
 #: ../../source/unit/ultrasonic_io.rst:41
-#: ../../source/unit/ultrasonic_io.rst:61 a4d4c9232fa043d59cc19a1931329a69
-#: b7b2ae5b0f67478d91f995ba900b4acb
+msgid "Echo timeout in microseconds. The default is ``1000000``."
+msgstr "echo 信号的超时时间（单位：微秒）。默认值为 ``1000000``。"
+
+#: ../../source/unit/ultrasonic_io.rst:43
+#: ../../source/unit/ultrasonic_io.rst:76
 msgid "UIFLOW2:"
 msgstr "UiFlow2"
 
-#: ../../source/unit/ultrasonic_io.rst:43 1a060d4fb3ef4639aa1ee5dbb1ef8605
+#: ../../source/unit/ultrasonic_io.rst:45
 msgid "|init.png|"
 msgstr ""
 
-#: ../../source/refs/unit.ultrasonic_io.ref:7 e9554cecb653424eb50d8d0de087f3f6
+#: ../../source/refs/unit.ultrasonic_io.ref:7
 msgid "init.png"
 msgstr ""
 
-#: ../../source/unit/ultrasonic_io.rst:47 464f82f0b7484a559c79167cc0b93165
+#: ../../source/unit/ultrasonic_io.rst:49
 msgid "Methods"
-msgstr ""
+msgstr "方法"
 
-#: ../../source/unit/ultrasonic_io.rst:51 a18776d883d149699ac43771a8144c01
-msgid "Send a trigger pulse and wait to receive the echo response."
-msgstr "发送触发脉冲，并等待接收回波响应。"
-
-#: ../../source/unit/ultrasonic_io.rst:55 d5bc4f709adf4cc7b5143ef06b1df006
-msgid "Calculate the distance to the target based on echo response time."
-msgstr "根据回波响应时间计算到目标的距离。"
-
-#: ../../source/unit/ultrasonic_io.rst:57 5c195481a3344e54ad4306cd58ca6483
+#: ../../source/unit/ultrasonic_io.rst:53
 msgid ""
-"The unit of measurement for the distance. Use 1 for millimeters, 2 for "
-"centimeters."
-msgstr "距离的测量单位。使用 1 表示毫米，2 表示厘米。"
-
-#: ../../source/unit/ultrasonic_io.rst 66002d591f5343c4aaf967fb57a22004
-msgid "Returns"
+"Send a 10 us trigger pulse and measure the echo pulse width with "
+"``machine.time_pulse_us()``. The call blocks until the echo completes or "
+"``echo_timeout_us`` expires."
 msgstr ""
+"发送 10 us 触发脉冲，并使用 ``machine.time_pulse_us()`` 测量回波脉冲宽度。该"
+"调用会阻塞，直到回波完成或 ``echo_timeout_us`` 超时。"
 
-#: ../../source/unit/ultrasonic_io.rst:59 d5b59ece709d471c910d3f10d0065d0f
-msgid "The distance to the target in the specified unit."
-msgstr "以指定单位表示的到目标的距离。"
+#: ../../source/unit/ultrasonic_io.rst:0
+msgid "Returns"
+msgstr "返回值"
 
-#: ../../source/unit/ultrasonic_io.rst:63 b12d9bd089b244c69d328f6fff7e4912
+#: ../../source/unit/ultrasonic_io.rst:57
+msgid "Echo pulse duration in microseconds, or ``None`` on timeout/error."
+msgstr "回波脉冲持续时间（单位：微秒）；超时或出错时返回 ``None``。"
+
+#: ../../source/unit/ultrasonic_io.rst:0
+msgid "Return type"
+msgstr "返回类型"
+
+#: ../../source/unit/ultrasonic_io.rst:62
+msgid ""
+"Calculate the distance to the target from the echo response time. This "
+"method calls ``tx_pulse_rx_echo()`` and then sleeps for 50 ms, so it blocks "
+"for at least 50 ms plus the echo wait time."
+msgstr ""
+"根据回波响应时间计算到目标的距离。此方法会调用 ``tx_pulse_rx_echo()``，随后休"
+"眠 50 ms，因此至少会阻塞 50 ms 加上等待回波的时间。"
+
+#: ../../source/unit/ultrasonic_io.rst:66
+msgid ""
+"Distance unit: ``1`` for millimeters (default) or ``2`` for centimeters."
+msgstr "距离单位：``1`` 表示毫米（默认），``2`` 表示厘米。"
+
+#: ../../source/unit/ultrasonic_io.rst:67
+msgid ""
+"Distance in the requested unit, or ``None`` for unsupported ``mode`` values."
+msgstr "以指定单位表示的距离；``mode`` 不受支持时返回 ``None``。"
+
+#: ../../source/unit/ultrasonic_io.rst:72
+msgid ""
+"If ``tx_pulse_rx_echo()`` times out and returns ``None``, the current driver "
+"does not check the return value and this method raises ``TypeError``."
+msgstr ""
+"如果 ``tx_pulse_rx_echo()`` 超时返回 ``None``，当前驱动不会检查该返回值，此方"
+"法会抛出 ``TypeError``。"
+
+#: ../../source/unit/ultrasonic_io.rst:78
 msgid "|get_target_distance.png|"
 msgstr ""
 
-#: ../../source/refs/unit.ultrasonic_io.ref:8 9ff960a47da443379b2c6b68a8eddc0e
+#: ../../source/refs/unit.ultrasonic_io.ref:8
 msgid "get_target_distance.png"
 msgstr ""
-

@@ -26,6 +26,7 @@ def setup():
     label0 = Widgets.Label("label0", 2, 116, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
 
     i2c0 = I2C(0, scl=Pin(1), sda=Pin(2), freq=100000)
+    # CoreS3 Port B: ECHO = GPIO8 (white wire), TRIG = GPIO9 (yellow wire).
     sonic_io_0 = UltrasoundIOUnit(port=(8, 9))
 
 

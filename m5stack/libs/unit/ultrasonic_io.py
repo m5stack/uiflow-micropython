@@ -23,10 +23,10 @@ class ULTRASONIC_IOUnit:
         category: Unit
 
     example:
-        - ../../../examples/unit/ultrasonic/ultrasonic_cores3_example.py
+        - ../../../examples/unit/ultrasonicio/ultrasonicio_cores3_example.py
 
     m5f2:
-        - unit/ultrasonic/ultrasonic_cores3_example.m5f2
+        - unit/ultrasonicio/ultrasonicio_cores3_example.m5f2
     """
 
     def __init__(self, port, echo_timeout_us=1000000):
@@ -36,7 +36,7 @@ class ULTRASONIC_IOUnit:
 
         params:
             port:
-                note: A tuple representing the port pins for trigger (output) and echo (input).
+                note: A two-item tuple in (echo, trigger) order: port[0] is ECHO (input) and port[1] is TRIG (output).
             echo_timeout_us:
                 note: Timeout for the echo signal in microseconds, default is 1,000,000.
         """
@@ -77,10 +77,10 @@ class ULTRASONIC_IOUnit:
 
         params:
             mode:
-                note: The unit of measurement for the distance. Use 1 for millimeters, 2 for centimeters.
+                note: Distance unit: 1 for millimeters (default), 2 for centimeters.
 
         returns:
-            note: The distance to the target in the specified unit.
+            note: The distance to the target in the specified unit, or None for unsupported mode values.
         """
         echo_time = self.tx_pulse_rx_echo()
         time.sleep_ms(50)
