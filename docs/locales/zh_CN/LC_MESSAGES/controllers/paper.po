@@ -4,77 +4,131 @@
 # Guide package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-03-11 15:31+0800\n"
+"POT-Creation-Date: 2026-12-24 16:55+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: ../../en/controllers/paper.rst:3 1d2211fb8ab84344be28dcf96f598954
+#: ../../source/controllers/paper.rst:3
 msgid "Paper"
 msgstr "Paper"
 
-#: ../../en/refs/controllers.paper.ref:1 04c80739e2bc4478bd87d138f85f9128
-#: 0b666968e86d4c1ba14f7a1f8a65e01a
-msgid "applist.png"
+#: ../../source/controllers/paper.rst:7
+msgid ""
+"M5Paper and M5PaperS3 share the e-paper and Bluetooth LE behavior described "
+"below."
 msgstr ""
+"M5Paper 和 M5PaperS3 共用下文所述的墨水屏和 Bluetooth LE 行为。"
 
-#: ../../en/refs/controllers.paper.ref:3 5278ebbbb72540edac7b7c355534ab44
-#: 81fad412bc0540e3afe70c435f56e01e
-msgid "config.png"
+#: ../../source/controllers/paper.rst:10
+msgid "E-paper Display"
+msgstr "墨水屏显示"
+
+#: ../../source/controllers/paper.rst:12
+msgid ""
+"Both M5Paper and M5PaperS3 support all four EPD modes, including "
+"``EPD_FASTEST``. On the e-paper display, drawing is refreshed when the write "
+"transaction ends: wrap a complete frame in ``M5.Lcd.startWrite()`` and "
+"``M5.Lcd.endWrite()`` to update once at ``endWrite()`` instead of triggering "
+"an update for each drawing call. See `Display <../hardware/display.html>`_ "
+"and `Touch <../hardware/touch.html>`_ for rotation, EPD API details, and "
+"touch coordinates."
 msgstr ""
+"M5Paper 和 M5PaperS3 均支持全部四种 EPD 模式，包括 ``EPD_FASTEST``。在墨水屏上，绘制内容会在写入事务结束时刷新："
+"使用 ``M5.Lcd.startWrite()`` 和 ``M5.Lcd.endWrite()`` 包裹一整帧，可在 ``endWrite()`` "
+"时只更新一次，避免每次绘制调用都触发更新。旋转、EPD API 详情和触摸坐标请参见 `Display <../hardware/display.html>`_ "
+"和 `Touch <../hardware/touch.html>`_。"
 
-#: ../../en/refs/controllers.paper.ref:5 256b37501cf74440b141202cff4225ff
-#: e23a76e741874bae82ca72e04c605bb4
-msgid "flow.png"
+#: ../../source/controllers/paper.rst:28
+msgid "Bluetooth LE"
+msgstr "Bluetooth LE"
+
+#: ../../source/controllers/paper.rst:30
+msgid ""
+"Bluetooth LE is available on both models; see `M5 BLE <../system/"
+"m5ble.html>`_ for the ``m5ble`` and ``bleuart`` libraries. BLE central mode "
+"is enabled on both models. ``M5BLE.Client.scan()`` uses an active scan. For "
+"a passive central scan, use the raw ``bluetooth`` API and pass "
+"``active=False`` to ``gap_scan()``. Register an IRQ handler with "
+"``ble.irq()`` before scanning to receive scan results."
 msgstr ""
+"两款机型均支持 Bluetooth LE；``m5ble`` 和 ``bleuart`` 库请参见 `M5 BLE <../system/m5ble.html>`_。"
+"两款机型均启用 BLE central（中心设备）模式。``M5BLE.Client.scan()`` 使用主动扫描。若需进行被动中心设备扫描，"
+"请使用原始 ``bluetooth`` API，向 ``gap_scan()`` 传入 ``active=False``。扫描前请通过 ``ble.irq()`` "
+"注册 IRQ 处理函数以接收扫描结果。"
 
-#: ../../en/controllers/paper.rst:9 4556719e30ed4e84aefbe073b68ff10f
+#: ../../source/controllers/paper.rst:40
+msgid ""
+"Wi-Fi and BLE share the 2.4 GHz radio. The firmware enables ESP-IDF Wi-Fi/"
+"Bluetooth coexistence, so both can be active at the same time. Simultaneous "
+"Wi-Fi scanning through ``network.WLAN.scan()`` and BLE scanning are time-"
+"sliced and may take longer or miss advertisements."
+msgstr ""
+"Wi-Fi 和 BLE 共用 2.4 GHz 射频。固件启用 ESP-IDF 的 Wi-Fi/Bluetooth 共存机"
+"制，因此两者可以同时工作。通过 ``network.WLAN.scan()`` 进行的 Wi-Fi 扫描与 "
+"BLE 扫描同时运行时，会分时使用射频，因此可能需要更长时间或漏掉广播包。"
+
+#: ../../source/controllers/paper.rst:43
 msgid "UI"
 msgstr "UI"
 
-#: ../../en/controllers/paper.rst:11 9b43d0affdc747efb2d2b2ba1a56f8b4
+#: ../../source/controllers/paper.rst:45
 msgid ""
-"M5Paper features touch panel, allowing you to directly tap on the tabs on"
-" the right side to switch to application."
-msgstr "M5Paper具有触摸功能，您可以直接点击右侧的选项卡来切换到相应的应用程序。"
+"M5Paper features touch panel, allowing you to directly tap on the tabs on "
+"the right side to switch to application."
+msgstr ""
+"M5Paper具有触摸功能，您可以直接点击右侧的选项卡来切换到相应的应用程序。"
 
-#: ../../en/controllers/paper.rst:13 fc6bbb00e3e54ff29fc0061b6557fe30
+#: ../../source/controllers/paper.rst:47
 msgid "|flow.png|"
 msgstr ""
 
-#: ../../en/controllers/paper.rst:15 5493e3d0798d42b28d98c2a0a2e9ae28
-msgid ""
-"In the CODE page, you can see your device's UIFlow mode, MAC address, and"
-" account information. You can also confirm the connection status of WiFi "
-"and the server at the bottom left corner."
-msgstr "在CODE界面，您可以看到自己设备的UIFlow模式，MAC地址，账号信息。您还可以在UI左下角确认WiFi和服务器的连接情况。"
+#: ../../source/refs/controllers.paper.ref:5
+msgid "flow.png"
+msgstr ""
 
-#: ../../en/controllers/paper.rst:17 d6a4c6803e374d61bdef8ef9071c5773
+#: ../../source/controllers/paper.rst:49
+msgid ""
+"In the CODE page, you can see your device's UIFlow mode, MAC address, and "
+"account information. You can also confirm the connection status of WiFi and "
+"the server at the bottom left corner."
+msgstr ""
+"在CODE界面，您可以看到自己设备的UIFlow模式，MAC地址，账号信息。您还可以在UI左"
+"下角确认WiFi和服务器的连接情况。"
+
+#: ../../source/controllers/paper.rst:51
 msgid "|config.png|"
 msgstr ""
 
-#: ../../en/controllers/paper.rst:19 3f3e0c5d842a4242a5a6b662f74b177d
+#: ../../source/refs/controllers.paper.ref:3
+msgid "config.png"
+msgstr ""
+
+#: ../../source/controllers/paper.rst:53
 msgid "In the SETTING page, you can view your WiFi and server configuration."
 msgstr "在SETTING界面，您可以看到自己的WiFi配置信息和服务器地址。"
 
-#: ../../en/controllers/paper.rst:21 5efcd0605be34639a05f6a0480a266e1
+#: ../../source/controllers/paper.rst:55
 msgid "|applist.png|"
 msgstr ""
 
-#: ../../en/controllers/paper.rst:23 2972746272e34a50a48d11535300c1f9
-msgid ""
-"In the APPLIST page, you can directly tap on the file name and then tap "
-"the run button to execute the code."
-msgstr "在APPLIST界面，您可以直接点击文件名，并点击右侧的运行按钮运行指定的代码。"
+#: ../../source/refs/controllers.paper.ref:1
+msgid "applist.png"
+msgstr ""
 
+#: ../../source/controllers/paper.rst:57
+msgid ""
+"In the APPLIST page, you can directly tap on the file name and then tap the "
+"run button to execute the code."
+msgstr ""
+"在APPLIST界面，您可以直接点击文件名，并点击右侧的运行按钮运行指定的代码。"
