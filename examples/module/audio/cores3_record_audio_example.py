@@ -31,14 +31,13 @@ def setup():
         mux=AudioModule.MUX_NATIONAL,
     )
     audio_0.set_hp_mic(True)
-    print("Start record audio")
+    print("Recording...")
     audio_0.record(rate=16000, bits=16, channel=AudioModule.STEREO, duration=3000)
-    print("record done")
-    print("Start play")
+    print("Recording complete")
     audio_0.play_raw(
         audio_0.pcm_buffer, rate=16000, bits=16, channel=AudioModule.STEREO, duration=-1
     )
-    print("play done")
+    print("Playback started")
 
 
 def loop():
@@ -53,7 +52,8 @@ if __name__ == "__main__":
             loop()
     except (Exception, KeyboardInterrupt) as e:
         try:
-            audio_0.deinit()
+            if audio_0 is not None:
+                audio_0.deinit()
             from utility import print_error_msg
 
             print_error_msg(e)

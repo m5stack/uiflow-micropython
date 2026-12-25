@@ -64,7 +64,7 @@ Record Audio
 
 Open the |cores3_record_audio_example.m5f2| project in UiFlow2.
 
-This example records audio from the microphone and saves it to a PCM buffer, then plays it out through the speaker.
+Connect a headset with a microphone before running this example. It records three seconds of stereo audio into a PCM buffer, then starts playback. The last message means playback has started.
 
 UiFlow2 Code Block:
 
@@ -72,7 +72,11 @@ UiFlow2 Code Block:
 
 Example output:
 
-    None
+.. code-block:: text
+
+    Recording...
+    Recording complete
+    Playback started
 
 
 MicroPython Example
@@ -85,7 +89,7 @@ This example reads an audio file from the file system and plays it.
 
 MicroPython Code Block:
 
-    .. literalinclude:: ../../../examples/module/audio/cores3_playback_controls_example.py
+    .. literalinclude:: ../../../examples/module/audio/cores3_play_wav_example.py
         :language: python
         :linenos:
 
@@ -115,7 +119,7 @@ Example output:
 Record Audio
 ^^^^^^^^^^^^
 
-This example records audio from the microphone and saves it to a PCM buffer, then plays it out through the speaker.
+Connect a headset with a microphone before running this example. It records three seconds of stereo audio into a PCM buffer, then starts playback. The last message means playback has started.
 
 MicroPython Code Block:
 
@@ -125,7 +129,11 @@ MicroPython Code Block:
 
 Example output:
 
-    None
+.. code-block:: text
+
+    Recording...
+    Recording complete
+    Playback started
 
 
 **API**

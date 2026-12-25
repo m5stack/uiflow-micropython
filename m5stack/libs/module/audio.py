@@ -131,9 +131,9 @@ class AudioModule:
     :param i2s_di: I2S data input pin.
     :param i2s_do: I2S data output pin.
     :param i2s_mclk: I2S master clock pin.
-    :param work_mode: Work mode (0: line in, 1: headphone).
+    :param int work_mode: Use MODE_LINE (0) for line input or MODE_HEADPHONE (1, default) for a headset.
     :param offset: Generally speaking, when using line in, offset is False; if the input is connected to an ADC microphone, offset is True. (Only valid in line in mode).
-    :param mux: TRRS plug wiring. MUX_NATIONAL is value 0 and MUX_AMERICAN is value 1; the v1.1 protocol names the same values in reverse, but the physical routing is unchanged.
+    :param int mux: TRRS wiring. MUX_NATIONAL is 0 (default) and MUX_AMERICAN is 1. The v1.1 protocol reverses the names but keeps the same physical routing.
 
     Firmware 0x02 (Module-Audio v1.1) adds a headset microphone relay on
     register 0x11. The default input path is LINE/MIC, matching v1.0;
@@ -277,10 +277,10 @@ class AudioModule:
         self.spk.tone(freq, duration)
 
     def play_wav(self, buf: bytes, duration: int = -1) -> None:
-        """Play a WAV buffer.
+        """Start playing a WAV buffer in the background.
 
         :param bytes buf: The WAV buffer to play.
-        :param int duration: Duration of the WAV buffer in milliseconds. when duration is -1, it will play until stopped. (default is -1).
+        :param int duration: Maximum playback time in milliseconds. The default of -1 plays the entire WAV buffer once.
         :return: None
 
         UiFlow2 Code Block:
@@ -300,13 +300,13 @@ class AudioModule:
     def play_raw(
         self, buf: bytes, rate: int = 16000, bits: int = 16, channel: int = 2, duration: int = -1
     ) -> None:
-        """Play a pcm buffer.
+        """Start playing a PCM buffer in the background.
 
         :param bytes buf: The PCM buffer to play.
         :param int rate: Sample rate (default is 16000).
         :param int bits: Bit depth (default is 16).
         :param int channel: Number of channels (default is 2).
-        :param int duration: Duration of the PCM buffer in milliseconds. when duration is -1, it will play until stopped. (default is -1).
+        :param int duration: Maximum playback time in milliseconds. The default of -1 plays the entire PCM buffer once.
         :return: None
 
         UiFlow2 Code Block:

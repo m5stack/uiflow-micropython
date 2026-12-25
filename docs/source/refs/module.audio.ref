@@ -24,7 +24,7 @@
 
 .. |cores3_play_wav_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/cores3_play_wav_example.png
 .. |cores3_playback_controls_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/cores3_playback_controls_example.png
-.. |cores3_record_audio_example.png| image:: https://static-cdn.m5stack.com/mpy_docs/module/audio/cores3_record_audio_example.png
+.. |cores3_record_audio_example.png| image:: ../../_static/module/audio/cores3_record_audio_example.png
 
 .. |cores3_play_wav_example.m5f2| raw:: html
 
