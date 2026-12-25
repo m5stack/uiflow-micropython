@@ -19,8 +19,17 @@ def main():
             raise AssertionError("{}: expected {}, got {}".format(key, value, actual))
         print("{} = {}".format(key, actual))
 
-    nvs.set_i32("range", MIN_I32)
-    for value in (MIN_I32 - 1, MAX_I32 + 1, -(1 << 64), (1 << 64) + 1):
+    original = 123
+    nvs.set_i32("range", original)
+    for value in (
+        MIN_I32 - 1,
+        MAX_I32 + 1,
+        -(1 << 64),
+        (1 << 64) + 1,
+        # These would look like -1 and INT32_MIN if truncated to 32 bits.
+        -(1 << 48) + 0xFFFFFFFF,
+        -(1 << 64) + 0x80000000,
+    ):
         try:
             nvs.set_i32("range", value)
         except OverflowError as exc:
@@ -29,7 +38,7 @@ def main():
             raise AssertionError("expected OverflowError for {}".format(value))
 
         actual = nvs.get_i32("range")
-        if actual != MIN_I32:
+        if actual != original:
             raise AssertionError("out-of-range write changed value to {}".format(actual))
 
     for key in ("min", "max", "range"):

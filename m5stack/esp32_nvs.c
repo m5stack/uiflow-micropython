@@ -31,7 +31,6 @@
 #include "py/runtime.h"
 #include "py/mperrno.h"
 #include "py/mphal.h"
-#include "py/objint.h"
 #include "modesp32.h"
 #include "nvs_flash.h"
 #include "nvs.h"
@@ -131,52 +130,19 @@ static mp_obj_t esp32_nvs_get_u16(mp_obj_t self_in, mp_obj_t key_in) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(esp32_nvs_get_u16_obj, esp32_nvs_get_u16);
 
-// esp32_nvs_get_i32_value converts a Python integer to a signed 32-bit integer.
-static int32_t esp32_nvs_get_i32_value(mp_obj_t arg) {
-    if (arg == mp_const_false) {
-        return 0;
-    } else if (arg == mp_const_true) {
-        return 1;
-    } else if (mp_obj_is_small_int(arg)) {
-        return MP_OBJ_SMALL_INT_VALUE(arg);
-    }
-
-    if (!mp_obj_is_exact_type(arg, &mp_type_int)) {
-        mp_obj_t as_int = mp_unary_op(MP_UNARY_OP_INT_MAYBE, arg);
-        if (as_int == MP_OBJ_NULL) {
-            mp_raise_TypeError_int_conversion(arg);
-        }
-        arg = as_int;
-        if (mp_obj_is_small_int(arg)) {
-            return MP_OBJ_SMALL_INT_VALUE(arg);
-        }
-        if (!mp_obj_is_exact_type(arg, &mp_type_int)) {
-            mp_raise_TypeError_int_conversion(arg);
-        }
-    }
-
-    byte buf[sizeof(int32_t)];
-    if (!mp_obj_int_to_bytes_impl(arg, true, sizeof(buf), buf)) {
-        mp_raise_msg(&mp_type_OverflowError, MP_ERROR_TEXT("value out of range for signed 32-bit integer"));
-    }
-
-    uint32_t raw = ((uint32_t)buf[0] << 24) | ((uint32_t)buf[1] << 16) | ((uint32_t)buf[2] << 8) | (uint32_t)buf[3];
-    int sign = mp_obj_int_sign(arg);
-    if ((sign >= 0 && raw > (uint32_t)INT32_MAX) ||
-        (sign < 0 && raw <= (uint32_t)INT32_MAX)) {
-        mp_raise_msg(&mp_type_OverflowError, MP_ERROR_TEXT("value out of range for signed 32-bit integer"));
-    }
-    if (raw <= INT32_MAX) {
-        return (int32_t)raw;
-    }
-    return -1 - (int32_t)(UINT32_MAX - raw);
-}
-
 // esp32_nvs_set_i32 sets a 32-bit integer value
 static mp_obj_t esp32_nvs_set_i32(mp_obj_t self_in, mp_obj_t key_in, mp_obj_t value_in) {
     esp32_nvs_obj_t *self = MP_OBJ_TO_PTR(self_in);
     const char *key = mp_obj_str_get_str(key_in);
-    int32_t value = esp32_nvs_get_i32_value(value_in);
+    // The 32-bit MPZ conversion checks the magnitude before applying the sign,
+    // so it rejects INT32_MIN. Compare the full integer before narrowing it.
+    int32_t value;
+    if (!mp_obj_is_small_int(value_in) && mp_obj_is_int(value_in)
+        && mp_obj_equal(value_in, mp_obj_new_int(INT32_MIN))) {
+        value = INT32_MIN;
+    } else {
+        value = mp_obj_get_int(value_in);
+    }
     check_esp_err(nvs_set_i32(self->namespace, key, value));
     return mp_const_none;
 }
