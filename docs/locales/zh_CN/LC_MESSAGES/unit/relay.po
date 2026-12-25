@@ -96,7 +96,11 @@ msgstr ""
 msgid "Methods"
 msgstr ""
 
-#: ../../source/unit/relay.rst:51 c2473a15c27a468d9cd52545d7937e4e
+#: ../../source/unit/relay.rst:51
+msgid "Gets the relay switch status."
+msgstr "获取继电器开关状态。"
+
+#: ../../source/unit/relay.rst:78
 msgid "Set the relay status."
 msgstr "设置继电器开关状态。"
 

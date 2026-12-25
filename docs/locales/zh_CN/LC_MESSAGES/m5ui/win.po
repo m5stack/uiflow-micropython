@@ -478,9 +478,13 @@ msgstr ""
 msgid "set_pos.png"
 msgstr ""
 
-#: ../../en/m5ui/win.rst:263 732c83f16a454bc990dfdf7e1b25d28e
+#: ../../source/m5ui/win.rst:114
 msgid "Set the default text color for the window."
 msgstr "设置 window 的默认文本颜色。"
+
+#: ../../source/m5ui/win.rst:200
+msgid "Set the x-coordinate of the window."
+msgstr "设置 window 的 x 坐标。"
 
 #: ../../en/m5ui/win.rst:269 e94e54580a8f456b9941d86e465e55ad
 msgid "|set_x.png|"
@@ -502,9 +506,13 @@ msgstr ""
 msgid "set_y.png"
 msgstr ""
 
-#: ../../en/m5ui/win.rst:295 cc18c62b1d5e48f99a8ed6b596038d13
+#: ../../source/m5ui/win.rst:96
 msgid "Set the default text font for the window."
 msgstr "设置 window 的默认文本字体。"
+
+#: ../../source/m5ui/win.rst:232
+msgid "Set the size of the window."
+msgstr "设置 window 的尺寸。"
 
 #: ../../en/m5ui/win.rst:303 93ac24232cfa47a9b5e8aa83221ec6ba
 msgid "|set_size.png|"

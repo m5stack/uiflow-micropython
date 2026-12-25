@@ -152,6 +152,10 @@ msgid "Returns"
 msgstr "返回"
 
 #: ../../source/unit/dualbutton.rst:80
+msgid "The blue and red :class:`hardware.Button` objects."
+msgstr "蓝色和红色 :class:`hardware.Button` 按键对象。"
+
+#: ../../source/unit/dualbutton.rst:87
 msgid "The following methods belong to each returned ``hardware.Button`` object."
 msgstr "以下方法属于每个返回的 ``hardware.Button`` 对象。"
 

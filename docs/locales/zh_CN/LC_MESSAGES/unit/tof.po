@@ -113,7 +113,11 @@ msgstr ""
 msgid "Methods"
 msgstr ""
 
-#: ../../source/unit/tof.rst:54 b005b1c0d4744d6c9a925c57ab9611d1
+#: ../../source/unit/tof.rst:54
+msgid "Get distance in centimeters."
+msgstr "获取以厘米为单位的距离。"
+
+#: ../../source/unit/tof.rst:56
 msgid "distance in centimeters."
 msgstr "距离，单位为厘米。"
 

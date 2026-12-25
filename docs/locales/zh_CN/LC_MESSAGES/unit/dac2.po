@@ -141,9 +141,13 @@ msgstr ""
 msgid "setVoltage.png"
 msgstr ""
 
-#: ../../source/unit/dac2.rst:84 4b69d337901e4a41804b913a55c43b2f
+#: ../../source/unit/dac2.rst:71
 msgid "Sets the output voltage of the DAC. Both channels are selected by default."
 msgstr "设置 DAC 的输出电压。默认选择两个通道。"
+
+#: ../../source/unit/dac2.rst:88
+msgid "Sets the output voltage for both channels."
+msgstr "设置两个通道的输出电压。"
 
 #: ../../source/unit/dac2.rst:86 bb85a8a4c94941a6b993a37068703289
 msgid ""

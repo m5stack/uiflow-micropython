@@ -412,9 +412,13 @@ msgstr ""
 msgid "set_pos.png"
 msgstr ""
 
-#: ../../en/m5ui/msgbox.rst:237 fcbaf4965b2c4ac9b9040ebd699fc240
+#: ../../source/m5ui/msgbox.rst:129
 msgid "Set the default text color for the msgbox."
 msgstr "设置 msgbox 的默认文本颜色。"
+
+#: ../../source/m5ui/msgbox.rst:209
+msgid "Set the x-coordinate of the msgbox."
+msgstr "设置msgbox的 x 坐标。"
 
 #: ../../en/m5ui/msgbox.rst:243 beab43a7cd714156928d936b44595c14
 msgid "|set_x.png|"
@@ -436,9 +440,13 @@ msgstr ""
 msgid "set_y.png"
 msgstr ""
 
-#: ../../en/m5ui/msgbox.rst:269 4015e66038584bfd9452bef4dd72978f
+#: ../../source/m5ui/msgbox.rst:109
 msgid "Set the default text font for the msgbox."
 msgstr "设置 msgbox 的默认文本字体。"
+
+#: ../../source/m5ui/msgbox.rst:241
+msgid "Set the size of the msgbox."
+msgstr "设置msgbox的尺寸。"
 
 #: ../../en/m5ui/msgbox.rst:277 7ca1b2b7730d452b84e56f3ff371e59a
 msgid "|set_size.png|"
@@ -716,9 +724,13 @@ msgstr "按钮文本所使用的字体。"
 msgid "The position of the button (\"header\" or \"footer\")."
 msgstr "按钮的位置（“header” 或 “footer”）。"
 
-#: ce04d7bc474a4138972b10598c477073 m5ui.msgbox.M5Msgbox.add_button:12 of
+#: ../../source/m5ui/msgbox.rst:78
 msgid "The close button."
 msgstr "关闭按钮。"
+
+#: ../../../m5stack/libs/m5ui/msgbox.py:docstring of m5ui.msgbox.M5Msgbox.add_button:12
+msgid "The created button object."
+msgstr "创建的按钮对象。"
 
 #: cdf7d987b76a4d34a3a6ef2b93e288f8 m5ui.msgbox.M5Msgbox.add_button:17 of
 msgid "|add_button.png|"
