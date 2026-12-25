@@ -3,14 +3,19 @@ USB Device
 
 .. currentmodule:: usb.device
 
-usb device support.
+To use a board as a USB HID keyboard or mouse, connect the computer to a
+native USB port configured for device mode. A USB-to-UART bridge or a
+dedicated USB Serial/JTAG port cannot carry HID reports.
 
+On Tab5, use the USB-C port. The USB-A port operates in host mode.
+On CoreP4X, the firmware uses the high-speed USB OTG controller for
+device mode. USB Serial/JTAG uses different pins.
 
-Supported devices
------------------
+Boards with the USB device package
+----------------------------------
 
-USB HID keyboard and mouse are supported on the following devices in standard
-UIFlow2 firmware.
+The standard UIFlow2 firmware for the following boards includes
+``usb.device``.
 
 * AirQ
 * Atom EchoS3R
@@ -44,8 +49,11 @@ UIFlow2 firmware.
 * Unit PoE-P4
 * Unit PoE-P4X
 
-BLE HID over GATT is not supported by ``usb.device`` or exposed by the
-UIFlow2 firmware on any device.
+BLE HID
+-------
+
+``usb.device`` handles USB connections only. UIFlow2 does not provide a
+built-in API for BLE HID over GATT.
 
 
 VID/PID customization

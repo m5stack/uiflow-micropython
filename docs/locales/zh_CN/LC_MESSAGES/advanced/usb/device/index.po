@@ -25,154 +25,174 @@ msgid "USB Device"
 msgstr "USB 设备"
 
 #: ../../source/advanced/usb/device/index.rst:6
-msgid "usb device support."
-msgstr "USB 设备支持。"
+msgid ""
+"To use a board as a USB HID keyboard or mouse, connect the computer to a "
+"native USB port configured for device mode. A USB-to-UART bridge or a "
+"dedicated USB Serial/JTAG port cannot carry HID reports."
+msgstr ""
+"要将主机用作 USB HID 键盘或鼠标，请将电脑连接到配置为设备模式的原生 USB 接口。USB "
+"转串口芯片和专用 USB Serial/JTAG 接口都无法传输 HID 报告。"
 
 #: ../../source/advanced/usb/device/index.rst:10
-msgid "Supported devices"
-msgstr "支持的设备"
-
-#: ../../source/advanced/usb/device/index.rst:12
 msgid ""
-"USB HID keyboard and mouse are supported on the following devices in "
-"standard UIFlow2 firmware."
-msgstr "标准 UIFlow2 固件在以下设备上支持 USB HID 键盘和鼠标。"
+"On Tab5, use the USB-C port. The USB-A port operates in host mode. On "
+"CoreP4X, the firmware uses the high-speed USB OTG controller for device "
+"mode. USB Serial/JTAG uses different pins."
+msgstr ""
+"Tab5 请使用 USB-C 接口。USB-A 接口工作在主机模式。CoreP4X 固件使用高速 USB "
+"OTG 控制器实现设备模式，USB Serial/JTAG 使用另一组引脚。"
 
 #: ../../source/advanced/usb/device/index.rst:15
+msgid "Boards with the USB device package"
+msgstr "内置 USB 设备库的机型"
+
+#: ../../source/advanced/usb/device/index.rst:17
+msgid ""
+"The standard UIFlow2 firmware for the following boards includes "
+"``usb.device``."
+msgstr "以下机型的标准 UIFlow2 固件包含 ``usb.device`` 库。"
+
+#: ../../source/advanced/usb/device/index.rst:20
 msgid "AirQ"
 msgstr "AirQ"
 
-#: ../../source/advanced/usb/device/index.rst:16
+#: ../../source/advanced/usb/device/index.rst:21
 msgid "Atom EchoS3R"
 msgstr "Atom EchoS3R"
 
-#: ../../source/advanced/usb/device/index.rst:17
+#: ../../source/advanced/usb/device/index.rst:22
 msgid "AtomS3"
 msgstr "AtomS3"
 
-#: ../../source/advanced/usb/device/index.rst:18
+#: ../../source/advanced/usb/device/index.rst:23
 msgid "AtomS3 Lite"
 msgstr "AtomS3 Lite"
 
-#: ../../source/advanced/usb/device/index.rst:19
+#: ../../source/advanced/usb/device/index.rst:24
 msgid "AtomS3R"
 msgstr "AtomS3R"
 
-#: ../../source/advanced/usb/device/index.rst:20
+#: ../../source/advanced/usb/device/index.rst:25
 msgid "AtomS3R-CAM"
 msgstr "AtomS3R-CAM"
 
-#: ../../source/advanced/usb/device/index.rst:21
+#: ../../source/advanced/usb/device/index.rst:26
 msgid "AtomS3U"
 msgstr "AtomS3U"
 
-#: ../../source/advanced/usb/device/index.rst:22
+#: ../../source/advanced/usb/device/index.rst:27
 msgid "Capsule"
 msgstr "Capsule"
 
-#: ../../source/advanced/usb/device/index.rst:23
+#: ../../source/advanced/usb/device/index.rst:28
 msgid "Cardputer"
 msgstr "Cardputer"
 
-#: ../../source/advanced/usb/device/index.rst:24
+#: ../../source/advanced/usb/device/index.rst:29
 msgid "Cardputer Adv"
 msgstr "Cardputer Adv"
 
-#: ../../source/advanced/usb/device/index.rst:25
+#: ../../source/advanced/usb/device/index.rst:30
 msgid "CoreP4X"
 msgstr "CoreP4X"
 
-#: ../../source/advanced/usb/device/index.rst:26
+#: ../../source/advanced/usb/device/index.rst:31
 msgid "CoreS3"
 msgstr "CoreS3"
 
-#: ../../source/advanced/usb/device/index.rst:27
+#: ../../source/advanced/usb/device/index.rst:32
 msgid "Dial"
 msgstr "Dial"
 
-#: ../../source/advanced/usb/device/index.rst:28
+#: ../../source/advanced/usb/device/index.rst:33
 msgid "DinMeter"
 msgstr "DinMeter"
 
-#: ../../source/advanced/usb/device/index.rst:29
+#: ../../source/advanced/usb/device/index.rst:34
 msgid "DualKey"
 msgstr "DualKey"
 
-#: ../../source/advanced/usb/device/index.rst:30
+#: ../../source/advanced/usb/device/index.rst:35
 msgid "PaperColor"
 msgstr "PaperColor"
 
-#: ../../source/advanced/usb/device/index.rst:31
+#: ../../source/advanced/usb/device/index.rst:36
 msgid "PaperDIY"
 msgstr "PaperDIY"
 
-#: ../../source/advanced/usb/device/index.rst:32
+#: ../../source/advanced/usb/device/index.rst:37
 msgid "PaperMono"
 msgstr "PaperMono"
 
-#: ../../source/advanced/usb/device/index.rst:33
+#: ../../source/advanced/usb/device/index.rst:38
 msgid "PaperS3"
 msgstr "PaperS3"
 
-#: ../../source/advanced/usb/device/index.rst:34
+#: ../../source/advanced/usb/device/index.rst:39
 msgid "PowerHub"
 msgstr "PowerHub"
 
-#: ../../source/advanced/usb/device/index.rst:35
+#: ../../source/advanced/usb/device/index.rst:40
 msgid "StackChan"
 msgstr "StackChan"
 
-#: ../../source/advanced/usb/device/index.rst:36
+#: ../../source/advanced/usb/device/index.rst:41
 msgid "StamPLC"
 msgstr "StamPLC"
 
-#: ../../source/advanced/usb/device/index.rst:37
+#: ../../source/advanced/usb/device/index.rst:42
 msgid "StampS3"
 msgstr "StampS3"
 
-#: ../../source/advanced/usb/device/index.rst:38
+#: ../../source/advanced/usb/device/index.rst:43
 msgid "StampS3Bat"
 msgstr "StampS3Bat"
 
-#: ../../source/advanced/usb/device/index.rst:39
+#: ../../source/advanced/usb/device/index.rst:44
 msgid "StampS3 Mini"
 msgstr "StampS3 Mini"
 
-#: ../../source/advanced/usb/device/index.rst:40
+#: ../../source/advanced/usb/device/index.rst:45
 msgid "StickS3"
 msgstr "StickS3"
 
-#: ../../source/advanced/usb/device/index.rst:41
+#: ../../source/advanced/usb/device/index.rst:46
 msgid "StopWatch"
 msgstr "StopWatch"
 
-#: ../../source/advanced/usb/device/index.rst:42
+#: ../../source/advanced/usb/device/index.rst:47
 msgid "Tab5"
 msgstr "Tab5"
 
-#: ../../source/advanced/usb/device/index.rst:43
+#: ../../source/advanced/usb/device/index.rst:48
 msgid "Tab5X"
 msgstr "Tab5X"
 
-#: ../../source/advanced/usb/device/index.rst:44
+#: ../../source/advanced/usb/device/index.rst:49
 msgid "Unit PoE-P4"
 msgstr "Unit PoE-P4"
 
-#: ../../source/advanced/usb/device/index.rst:45
+#: ../../source/advanced/usb/device/index.rst:50
 msgid "Unit PoE-P4X"
 msgstr "Unit PoE-P4X"
 
-#: ../../source/advanced/usb/device/index.rst:47
-msgid ""
-"BLE HID over GATT is not supported by ``usb.device`` or exposed by the "
-"UIFlow2 firmware on any device."
-msgstr "``usb.device`` 和 UIFlow2 固件在所有设备上均不支持 BLE HID over GATT。"
+#: ../../source/advanced/usb/device/index.rst:53
+msgid "BLE HID"
+msgstr "BLE HID"
 
-#: ../../source/advanced/usb/device/index.rst:52
+#: ../../source/advanced/usb/device/index.rst:55
+msgid ""
+"``usb.device`` handles USB connections only. UIFlow2 does not provide a "
+"built-in API for BLE HID over GATT."
+msgstr ""
+"``usb.device`` 仅用于 USB 连接。UIFlow2 目前没有内置的 BLE HID over "
+"GATT 接口。"
+
+#: ../../source/advanced/usb/device/index.rst:60
 msgid "VID/PID customization"
 msgstr "VID/PID 自定义"
 
-#: ../../source/advanced/usb/device/index.rst:54
+#: ../../source/advanced/usb/device/index.rst:62
 msgid ""
 "``Keyboard()`` and ``Mouse()`` use the firmware's default USB device "
 "descriptor. The shared USB device can be reconfigured with "
@@ -185,7 +205,7 @@ msgstr ""
 "``id_product``、``manufacturer_str`` 和 ``product_str``。重新配置前需先停用 "
 "USB 设备："
 
-#: ../../source/advanced/usb/device/index.rst:77
+#: ../../source/advanced/usb/device/index.rst:85
 msgid ""
 "The vendor and product IDs are 16-bit values; use IDs assigned for your "
 "device. Reconfiguring re-enumerates the USB device, may disconnect the USB "
@@ -196,6 +216,6 @@ msgstr ""
 "举 USB 设备，可能断开 USB CDC 控制台，并可能导致主机保留先前 VID/PID 的驱动设"
 "置。"
 
-#: ../../source/advanced/usb/device/index.rst:84
+#: ../../source/advanced/usb/device/index.rst:92
 msgid "Modules"
 msgstr "模块"
