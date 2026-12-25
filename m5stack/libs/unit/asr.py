@@ -14,8 +14,11 @@ class ASRUnit:
 
     The UART is fixed at 115200 baud, 8 data bits, no parity, and 1 stop bit.
 
-    :param int id: UART peripheral ID (0, 1, or 2). Default is 2; this is not a Grove port name.
-    :param list|tuple port: UART pin pair in (rx, tx) order. port[0] is RX and port[1] is TX; passing None raises TypeError.
+    On NanoC6, use UART1 for the Grove connector. UART2 requires GPIO4 for RX and GPIO5 for TX.
+
+    :param int id: UART peripheral ID (0, 1, or 2). Defaults to 1.
+    :param list|tuple port: Grove port pins in (rx, tx) order. The host receives on port[0] and transmits on port[1]. Passing None raises TypeError.
+    :param bool verbose: Enable verbose output. Default is False.
 
     UiFlow2 Code Block:
 
@@ -88,7 +91,7 @@ class ASRUnit:
         0xFF: ["Hi,M Five", None],
     }
 
-    def __init__(self, id: Literal[0, 1, 2] = 2, port: list | tuple = None, verbose: bool = False):
+    def __init__(self, id: Literal[0, 1, 2] = 1, port: list | tuple = None, verbose: bool = False):
         self.uart = UART(id, tx=port[1], rx=port[0])
         self.uart.init(115200, bits=8, parity=None, stop=1)
         self.uart.irq(handler=self._handler, trigger=UART.IRQ_RXIDLE)

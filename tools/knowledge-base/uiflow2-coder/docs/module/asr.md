@@ -106,14 +106,16 @@ if __name__ == "__main__":
 ## `ASRModule`
 Voice recognition hardware module.
 
-- Parameter `id` (`int`): UART port ID for communication. Default is 2.
-- Parameter `tx` (`int`): TX pin number.
-- Parameter `rx` (`int`): RX pin number.
+The UART is fixed at 115200 baud, 8 data bits, no parity, and 1 stop bit.
+
+- Parameter `id` (`int`): UART peripheral ID (0, 1, or 2). Defaults to 1.
+- Parameter `tx` (`int`): TX GPIO pin number.
+- Parameter `rx` (`int`): RX GPIO pin number.
 - Parameter `verbose` (`bool`): Enable verbose output. Default is False.
 
 ```python
-from unit import ASRUnit
+from module import ASRModule
 
-# Initialize with UART1, TX on pin 2, RX on pin 1
-asr = ASRModule(id=2, tx=2, rx=1)
+# Core2 uses UART2 with RX on GPIO34 and TX on GPIO27.
+asr = ASRModule(id=2, tx=27, rx=34)
 ```

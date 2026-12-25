@@ -9,7 +9,7 @@ class ASRModule(ASRUnit):
 
     The UART is fixed at 115200 baud, 8 data bits, no parity, and 1 stop bit.
 
-    :param int id: UART peripheral ID (0, 1, or 2). Default is 2; this is not a Grove port name.
+    :param int id: UART peripheral ID (0, 1, or 2). Defaults to 1.
     :param int tx: TX GPIO pin number.
     :param int rx: RX GPIO pin number.
     :param bool verbose: Enable verbose output. Default is False.
@@ -24,9 +24,9 @@ class ASRModule(ASRUnit):
 
             from module import ASRModule
 
-            # UART2, RX on pin 1, TX on pin 2
-            asr = ASRModule(id=2, tx=2, rx=1)
+            # Core2 uses UART2 with RX on GPIO34 and TX on GPIO27.
+            asr = ASRModule(id=2, tx=27, rx=34)
     """
 
-    def __init__(self, id=2, tx=-1, rx=-1, verbose: bool = False):
+    def __init__(self, id=1, tx=-1, rx=-1, verbose: bool = False):
         super().__init__(id, port=(rx, tx), verbose=verbose)

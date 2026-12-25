@@ -47,6 +47,7 @@ def setup():
         "rec cmd handler state:", 0, 178, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18
     )
 
+    # CoreS3 Port A: UART2, RX on GPIO1, TX on GPIO2
     asr_0 = ASRUnit(2, port=(1, 2))
     print(asr_0.search_command_num("hello"))
     print(asr_0.search_command_word(0x32))
@@ -82,13 +83,18 @@ if __name__ == "__main__":
 ## `ASRUnit`
 Voice recognition hardware module.
 
-- Parameter `id` (`int`): UART port ID for communication. Default is 2.
-- Parameter `port` (`list|tuple`): Tuple containing TX and RX pin numbers.
+The UART is fixed at 115200 baud, 8 data bits, no parity, and 1 stop bit.
+
+On NanoC6, use UART1 for the Grove connector. UART2 requires GPIO4 for RX and GPIO5 for TX.
+
+- Parameter `id` (`int`): UART peripheral ID (0, 1, or 2). Defaults to 1.
+- Parameter `port` (`list|tuple`): Grove port pins in (rx, tx) order. The host receives on port[0] and transmits on port[1]. Passing None raises TypeError.
+- Parameter `verbose` (`bool`): Enable verbose output. Default is False.
 
 ```python
 from unit import ASRUnit
 
-# Initialize with UART1, TX on pin 2, RX on pin 1
+# CoreS3 Port A: UART2, RX on GPIO1, TX on GPIO2
 asr = ASRUnit(id=2, port=(1, 2))
 ```
 

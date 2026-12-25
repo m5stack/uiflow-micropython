@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UIFlow2 Programming Guide \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 17:10+0800\n"
+"POT-Creation-Date: 2026-12-25 14:41+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: zh_CN <LL@li.org>\n"
@@ -112,10 +112,8 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../m5stack/libs/module/asr.py:docstring of module.asr.ASRModule:5
-msgid ""
-"UART peripheral ID (0, 1, or 2). Default is 2; this is not a Grove port name."
-msgstr ""
-"UART 外设编号（0、1 或 2）。默认值为 2；此参数不是 Grove 端口名称。"
+msgid "UART peripheral ID (0, 1, or 2). Defaults to 1."
+msgstr "UART 外设编号（0、1 或 2），默认为 1。"
 
 #: ../../../m5stack/libs/module/asr.py:docstring of module.asr.ASRModule:6
 msgid "TX GPIO pin number."
