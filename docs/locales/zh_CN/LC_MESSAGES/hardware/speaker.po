@@ -28,7 +28,7 @@ msgstr "Speaker"
 msgid ""
 "The Speaker is used to control the built-in speaker inside the host device. "
 "Below is the detailed support for Speaker on the host:"
-msgstr "Speaker 用于控制主机内部集成的按键。以下是主机的 Speaker 支持详细："
+msgstr "Speaker 用于控制主机内置的扬声器或蜂鸣器。各主机的支持情况如下。"
 
 #: ../../source/hardware/speaker.rst:18 ../../source/hardware/speaker.rst:76
 msgid "Controller"
