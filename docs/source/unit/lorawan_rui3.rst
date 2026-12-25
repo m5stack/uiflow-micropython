@@ -396,9 +396,9 @@ Methods
 
     Joins the LoRa network using predefined join parameters.
 
-    :param int timeout: The timeout duration in milliseconds for the join command, default is 8000ms. With ``0``, the join request is sent without waiting and the method returns ``None``.
+    :param int timeout: The join timeout in milliseconds. The default is 8000 ms. Set it to ``0`` to send the join request without waiting for a response.
 
-    :returns: ``True`` if the module reports ``JOINED`` within the timeout, otherwise ``False``.
+    :returns: ``None`` when ``timeout=0``. For a nonzero timeout, the result is ``True`` if the module reports ``JOINED`` within the timeout and ``False`` otherwise.
 
     UIFLOW2:
 
@@ -450,9 +450,9 @@ Methods
 
     :param int port: The port number to send data through.
     :param bytes | str data: The data to send.
-    :param int timeout: The timeout duration in milliseconds for the send command, default is 600ms. With ``0``, the method sends without waiting and returns ``None``.
+    :param int timeout: The send timeout in milliseconds. The default is 600 ms. Set it to ``0`` to send the data without waiting for a response.
 
-    :returns: ``True`` if the module reports ``TX_DONE`` or ``SEND_CONFIRMED_OK``, otherwise ``False``.
+    :returns: ``None`` when ``timeout=0``. For a nonzero timeout, the result is ``True`` if the module reports ``TX_DONE`` or ``SEND_CONFIRMED_OK`` within the timeout and ``False`` otherwise.
 
     UIFLOW2:
 
@@ -1218,7 +1218,7 @@ Methods
 
     :param int frequency: The frequency to use for communication, range 150000000-960000000.
     :param int spreading_factor: The spreading factor, which can be {6, 7, 8, 9, 10, 11, 12}.
-    :param int bandwidth: The bandwidth in kHz, which can be {125, 250, 500}. This is sent directly to ``AT+P2P``; unlike ``set_p2p_bandwidth()``, pass the frequency in kHz, not the ``AT+PBW`` code.
+    :param int bandwidth: The bandwidth in kHz (``125``, ``250``, or ``500``). This method passes the value directly to ``AT+P2P``. For 125 kHz, pass ``125`` here. The equivalent ``AT+PBW`` code for ``set_p2p_bandwidth()`` is ``0``.
     :param int code_rate: The code rate, where possible values are {4/5=0, 4/6=1, 4/7=2, 4/8=3}.
     :param int preamble_length: The length of the preamble, which can be from 2 to 65535.
     :param int tx_power: The transmit power, which can be in the range {5-22}.
