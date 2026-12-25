@@ -92,11 +92,13 @@ msgstr ""
 "``port[1]`` 是 TRIG（输出）。"
 
 #: ../../source/unit/ultrasonic_io.rst:41
-msgid "Echo timeout in microseconds. The default is ``1000000``."
-msgstr "echo 信号的超时时间（单位：微秒）。默认值为 ``1000000``。"
+msgid ""
+"Timeout in microseconds for each phase of the echo measurement. The "
+"default is ``1000000``."
+msgstr "等待回波开始和结束分别计时，每个阶段的超时时间默认为 ``1000000`` 微秒。"
 
 #: ../../source/unit/ultrasonic_io.rst:43
-#: ../../source/unit/ultrasonic_io.rst:76
+#: ../../source/unit/ultrasonic_io.rst:81
 msgid "UIFLOW2:"
 msgstr "UiFlow2"
 
@@ -114,26 +116,33 @@ msgstr "方法"
 
 #: ../../source/unit/ultrasonic_io.rst:53
 msgid ""
-"Send a 10 us trigger pulse and measure the echo pulse width with "
-"``machine.time_pulse_us()``. The call blocks until the echo completes or "
-"``echo_timeout_us`` expires."
+"Send a 10 µs trigger pulse and measure the high pulse on ECHO with "
+"``machine.time_pulse_us()``. The driver applies ``echo_timeout_us`` "
+"separately when waiting for ECHO to go high and when waiting for it to go "
+"low."
 msgstr ""
-"发送 10 us 触发脉冲，并使用 ``machine.time_pulse_us()`` 测量回波脉冲宽度。该"
-"调用会阻塞，直到回波完成或 ``echo_timeout_us`` 超时。"
+"发送一个 10 µs 的触发脉冲，然后调用 ``machine.time_pulse_us()`` 测量 ECHO 的高电平脉宽。等待 ECHO "
+"变为高电平和等待它恢复低电平时，分别使用 ``echo_timeout_us`` 作为超时时间。"
 
 #: ../../source/unit/ultrasonic_io.rst:0
 msgid "Returns"
 msgstr "返回值"
 
 #: ../../source/unit/ultrasonic_io.rst:57
-msgid "Echo pulse duration in microseconds, or ``None`` on timeout/error."
-msgstr "回波脉冲持续时间（单位：微秒）；超时或出错时返回 ``None``。"
+msgid ""
+"The pulse width in microseconds on success. A timeout returns ``-2`` if "
+"ECHO never goes high or ``-1`` if ECHO stays high. If "
+"``machine.time_pulse_us()`` raises an exception, this method returns "
+"``None``."
+msgstr ""
+"测量成功时返回脉宽（微秒）。等待 ECHO 变为高电平超时返回 ``-2``，等待 ECHO 恢复低电平超时返回 ``-1``。如果 "
+"``machine.time_pulse_us()`` 抛出异常，此方法返回 ``None``。"
 
 #: ../../source/unit/ultrasonic_io.rst:0
 msgid "Return type"
 msgstr "返回类型"
 
-#: ../../source/unit/ultrasonic_io.rst:62
+#: ../../source/unit/ultrasonic_io.rst:65
 msgid ""
 "Calculate the distance to the target from the echo response time. This "
 "method calls ``tx_pulse_rx_echo()`` and then sleeps for 50 ms, so it blocks "
@@ -142,25 +151,37 @@ msgstr ""
 "根据回波响应时间计算到目标的距离。此方法会调用 ``tx_pulse_rx_echo()``，随后休"
 "眠 50 ms，因此至少会阻塞 50 ms 加上等待回波的时间。"
 
-#: ../../source/unit/ultrasonic_io.rst:66
+#: ../../source/unit/ultrasonic_io.rst:69
 msgid ""
 "Distance unit: ``1`` for millimeters (default) or ``2`` for centimeters."
 msgstr "距离单位：``1`` 表示毫米（默认），``2`` 表示厘米。"
 
-#: ../../source/unit/ultrasonic_io.rst:67
+#: ../../source/unit/ultrasonic_io.rst:70
 msgid ""
-"Distance in the requested unit, or ``None`` for unsupported ``mode`` values."
-msgstr "以指定单位表示的距离；``mode`` 不受支持时返回 ``None``。"
+"The distance in the requested unit, or ``None`` for an unsupported "
+"``mode``."
+msgstr "返回指定单位的距离。如果不支持指定的 ``mode``，则返回 ``None``。"
+
+#: ../../source/unit/ultrasonic_io.rst:0
+msgid "Raises"
+msgstr "异常"
 
 #: ../../source/unit/ultrasonic_io.rst:72
 msgid ""
-"If ``tx_pulse_rx_echo()`` times out and returns ``None``, the current driver "
-"does not check the return value and this method raises ``TypeError``."
-msgstr ""
-"如果 ``tx_pulse_rx_echo()`` 超时返回 ``None``，当前驱动不会检查该返回值，此方"
-"法会抛出 ``TypeError``。"
+"If ``tx_pulse_rx_echo()`` returns ``None`` after an exception and "
+"``mode`` is ``1`` or ``2``."
+msgstr "当 ``mode`` 为 ``1`` 或 ``2``，且 ``tx_pulse_rx_echo()`` 因底层异常返回 ``None`` 时触发。"
 
-#: ../../source/unit/ultrasonic_io.rst:78
+#: ../../source/unit/ultrasonic_io.rst:77
+msgid ""
+"The driver converts both timeout codes (``-2`` and ``-1``) to ``-1`` mm "
+"in mode ``1`` or ``-0.1`` cm in mode ``2``. Treat a negative distance as "
+"a timeout."
+msgstr ""
+"两种超时返回值（``-2`` 和 ``-1``）在模式 ``1`` 下都会换算为 ``-1`` 毫米，在模式 ``2`` 下都会换算为 "
+"``-0.1`` 厘米。距离为负数表示测量超时。"
+
+#: ../../source/unit/ultrasonic_io.rst:83
 msgid "|get_target_distance.png|"
 msgstr ""
 

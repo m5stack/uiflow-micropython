@@ -38,7 +38,7 @@ Constructors
     Initialize the ultrasonic unit with the specified port and echo timeout.
 
     :param tuple port: A two-item tuple in ``(echo, trigger)`` order: ``port[0]`` is ECHO (input) and ``port[1]`` is TRIG (output).
-    :param int echo_timeout_us: Echo timeout in microseconds. The default is ``1000000``.
+    :param int echo_timeout_us: Timeout in microseconds for each phase of the echo measurement. The default is ``1000000``.
 
     UIFLOW2:
 
@@ -50,11 +50,14 @@ Methods
 
 .. method:: UltrasoundIOUnit.tx_pulse_rx_echo()
 
-    Send a 10 us trigger pulse and measure the echo pulse width with
-    ``machine.time_pulse_us()``. The call blocks until the echo completes or
-    ``echo_timeout_us`` expires.
+    Send a 10 µs trigger pulse and measure the high pulse on ECHO with
+    ``machine.time_pulse_us()``. The driver applies ``echo_timeout_us`` separately
+    when waiting for ECHO to go high and when waiting for it to go low.
 
-    :returns: Echo pulse duration in microseconds, or ``None`` on timeout/error.
+    :returns: The pulse width in microseconds on success. A timeout returns
+              ``-2`` if ECHO never goes high or ``-1`` if ECHO stays high.
+              If ``machine.time_pulse_us()`` raises an exception, this method
+              returns ``None``.
     :rtype: int | None
 
 .. method:: UltrasoundIOUnit.get_target_distance(mode=1)
@@ -64,14 +67,16 @@ Methods
     blocks for at least 50 ms plus the echo wait time.
 
     :param int mode: Distance unit: ``1`` for millimeters (default) or ``2`` for centimeters.
-    :returns: Distance in the requested unit, or ``None`` for unsupported ``mode`` values.
+    :returns: The distance in the requested unit, or ``None`` for an unsupported ``mode``.
     :rtype: int | float | None
+    :raises TypeError: If ``tx_pulse_rx_echo()`` returns ``None`` after an exception
+                       and ``mode`` is ``1`` or ``2``.
 
     .. note::
 
-        If ``tx_pulse_rx_echo()`` times out and returns ``None``, the current
-        driver does not check the return value and this method raises
-        ``TypeError``.
+        The driver converts both timeout codes (``-2`` and ``-1``) to ``-1`` mm
+        in mode ``1`` or ``-0.1`` cm in mode ``2``. Treat a negative distance as
+        a timeout.
 
     UIFLOW2:
 

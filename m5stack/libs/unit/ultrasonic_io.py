@@ -36,9 +36,9 @@ class ULTRASONIC_IOUnit:
 
         params:
             port:
-                note: A two-item tuple in (echo, trigger) order: port[0] is ECHO (input) and port[1] is TRIG (output).
+                note: A tuple in (echo, trigger) order. port[0] is ECHO (input) and port[1] is TRIG (output).
             echo_timeout_us:
-                note: Timeout for the echo signal in microseconds, default is 1,000,000.
+                note: Timeout in microseconds for each phase of the echo measurement. The default is 1000000.
         """
         self.echo_timeout_us = echo_timeout_us
         # trigger pin (out)
@@ -50,13 +50,13 @@ class ULTRASONIC_IOUnit:
     def tx_pulse_rx_echo(self):
         """
         note:
-            en: Send a trigger pulse and wait to receive the echo response.
+            en: Send a 10 us trigger pulse and measure the high pulse on ECHO. Each edge has its own timeout.
 
         params:
             note:
 
         returns:
-            note: The duration of the echo response in microseconds or None if a timeout occurs.
+            note: The pulse width in microseconds, -2 if ECHO never goes high, or -1 if ECHO stays high. Returns None if machine.time_pulse_us() raises an exception.
         """
         self.trigger.value(0)
         time.sleep_us(5)
@@ -73,14 +73,14 @@ class ULTRASONIC_IOUnit:
     def get_target_distance(self, mode=1):
         """
         note:
-            en: Calculate the distance to the target based on echo response time.
+            en: Measure the echo pulse, wait 50 ms, then convert the pulse width to a distance.
 
         params:
             mode:
-                note: Distance unit: 1 for millimeters (default), 2 for centimeters.
+                note: Use 1 for millimeters (default) or 2 for centimeters.
 
         returns:
-            note: The distance to the target in the specified unit, or None for unsupported mode values.
+            note: The distance in the requested unit, or None for an unsupported mode. Both timeout codes give -1 mm or -0.1 cm. Modes 1 and 2 raise TypeError if tx_pulse_rx_echo() returns None.
         """
         echo_time = self.tx_pulse_rx_echo()
         time.sleep_ms(50)

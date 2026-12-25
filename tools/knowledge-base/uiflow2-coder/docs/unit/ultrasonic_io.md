@@ -32,6 +32,7 @@ def setup():
     label0 = Widgets.Label("label0", 2, 116, 1.0, 0xFFFFFF, 0x222222, Widgets.FONTS.DejaVu18)
 
     i2c0 = I2C(0, scl=Pin(1), sda=Pin(2), freq=100000)
+    # CoreS3 Port B: ECHO = GPIO8 (white wire), TRIG = GPIO9 (yellow wire).
     sonic_io_0 = UltrasoundIOUnit(port=(8, 9))
 
 def loop():
@@ -57,23 +58,25 @@ if __name__ == "__main__":
 
 ## Constructors
 
-### `class UltrasoundIOUnit(port, echo_timeout_us)`
+### `class UltrasoundIOUnit(port, echo_timeout_us=1000000)`
 
-    Initialize the ultrasonic unit with the specified port and echo timeout.
-
-    - Parameter `port`: A tuple representing the port pins for trigger (output) and echo (input).
-    - Parameter `echo_timeout_us` (`int`): Timeout for the echo signal in microseconds, default is 1,000,000.
+- Pass `port` as `(echo, trigger)`. The first pin is the ECHO input and the second is the TRIG output.
+- `echo_timeout_us` defaults to 1,000,000 µs. It applies separately to waiting for ECHO to go high and waiting for it to go low.
 
 ## Methods
 
 ### `UltrasoundIOUnit.tx_pulse_rx_echo()`
 
-    Send a trigger pulse and wait to receive the echo response.
+Send a 10 µs trigger pulse and measure the high pulse on ECHO with `machine.time_pulse_us()`.
 
-### `UltrasoundIOUnit.get_target_distance(mode)`
+- A successful measurement returns the pulse width in microseconds.
+- A timeout returns `-2` if ECHO never goes high or `-1` if ECHO stays high.
+- If `machine.time_pulse_us()` raises an exception, this method returns `None`.
 
-    Calculate the distance to the target based on echo response time.
+### `UltrasoundIOUnit.get_target_distance(mode=1)`
 
-    - Parameter `mode` (`int`): The unit of measurement for the distance. Use 1 for millimeters, 2 for centimeters.
+The method calls `tx_pulse_rx_echo()`, waits 50 ms, then converts the pulse width to a distance.
 
-    - Returns: The distance to the target in the specified unit.
+- Mode `1` (default) returns millimeters. Mode `2` returns centimeters. Other modes return `None`.
+- Both timeout codes produce `-1` mm in mode `1` or `-0.1` cm in mode `2`. Treat a negative distance as a timeout.
+- If `tx_pulse_rx_echo()` returns `None` after an exception, modes `1` and `2` raise `TypeError`.
