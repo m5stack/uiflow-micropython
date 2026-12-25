@@ -76,7 +76,7 @@ description: UIFlow2 MicroPython coding assistant. Use when writing, debugging, 
 
 <!-- BEGIN_DOC_TREE -->
 ```text
-docs/  (388 Markdown files, 22 directories; .md suffix omitted)
+docs/  (389 Markdown files, 22 directories; .md suffix omitted)
 Rule: an entry like unit/env means docs/unit/env.md; entries ending in / are directories.
 - root: COPYRIGHT
   - addon/: display_in, display_out
@@ -121,10 +121,10 @@ Rule: an entry like unit/env means docs/unit/env.md; entries ending in / are dir
            encoder4_motor_driver, encoder8, encoder_motor_driver, env, envpro, extencoder, extio, extio2, fader
            finger, fingerprint2, flash_light, gateway_h2, glass, glass2, gps_v11, grove2grove, hall_effect, hbridge
            heart, id, imu, imupro, ina226, ir, joystick, joystick2, key, kmeter, kmeter_iso, laser_rx, laser_tx, lcd
-           light, limit, lora_e220, lora_e220_433, lorawan_rui3, midi, minioled, miniscale, mq, mqtt, mqttpoe, nbiot
-           nbiot2, ncir, ncir2, neco, nfc, oled, op180, op90, pahub, pdm, pir, puzzle, qrcode, rca, reflective_ir
-           relay, relay2, relay4, rf433r, rf433t, rfid, rgb, roller485, rollercan, rtc, scales, scroll, servo180
-           servo360, servos8, servos8_v2, ssr, step16, synth, thermal, timerpwr, tmos, tof, tof4m, tof90
+           lcd_plus, light, limit, lora_e220, lora_e220_433, lorawan_rui3, midi, minioled, miniscale, mq, mqtt
+           mqttpoe, nbiot, nbiot2, ncir, ncir2, neco, nfc, oled, op180, op90, pahub, pdm, pir, puzzle, qrcode, rca
+           reflective_ir, relay, relay2, relay4, rf433r, rf433t, rfid, rgb, roller485, rollercan, rtc, scales, scroll
+           servo180, servo360, servos8, servos8_v2, ssr, step16, synth, thermal, timerpwr, tmos, tof, tof4m, tof90
            tube_pressure, tvoc, uhf_rfid, ultrasonic, ultrasonic_io, uwb, vibrator, watering, weight, weight_i2c
            zigbee
   - widgets/: _overview, circle, image+, image, label+, label

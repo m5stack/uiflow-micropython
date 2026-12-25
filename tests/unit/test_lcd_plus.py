@@ -16,6 +16,11 @@ class FakeI2C:
         self.calls = []
         self.response = b""
         self.write_count = None
+        self.addresses = [0x3E]
+
+    def scan(self):
+        self.calls.append(("scan",))
+        return self.addresses
 
     def readfrom_mem(self, address, command, length):
         self.calls.append(("read", address, command, length))
@@ -50,11 +55,12 @@ class LCDPlusUnitTests(unittest.TestCase):
         self.assertEqual(_attrs["LCDPlusUnit"], "lcd_plus")
         m5.addDisplay.assert_called_once_with(self.i2c, 0x3E, {"unit_lcd": True})
         self.assertIs(self.lcd.display, m5.addDisplay.return_value)
-        self.assertEqual(self.init_calls, [("write", 0x3E, b"\x3a\x00")])
+        self.assertEqual(self.init_calls, [("scan",), ("write", 0x3E, b"\x3a\x00")])
 
     def test_custom_address_is_shared(self):
         for address in (0x08, 0x77):
             with self.subTest(address=address):
+                self.i2c.addresses = [address]
                 lcd = LCDPlusUnit(self.i2c, address)
                 m5.addDisplay.assert_called_with(self.i2c, address, {"unit_lcd": True})
                 self.i2c.response = b"\x01\xf4"
@@ -73,6 +79,22 @@ class LCDPlusUnitTests(unittest.TestCase):
                 LCDPlusUnit(self.i2c, address)
         m5.addDisplay.assert_not_called()
         self.assertEqual(self.i2c.calls, [])
+
+    def test_missing_address_does_not_initialize_display(self):
+        m5.addDisplay.reset_mock()
+        self.i2c.addresses = [0x3E]
+        with self.assertRaisesRegex(ValueError, "0x3f.*not found"):
+            LCDPlusUnit(self.i2c, 0x3F)
+        self.assertEqual(self.i2c.calls, [("scan",)])
+        m5.addDisplay.assert_not_called()
+
+    def test_scan_failure_propagates_before_display_setup(self):
+        m5.addDisplay.reset_mock()
+        with patch.object(self.i2c, "scan", side_effect=OSError("I2C timeout")):
+            with self.assertRaisesRegex(OSError, "I2C timeout"):
+                LCDPlusUnit(self.i2c)
+        self.assertEqual(self.i2c.calls, [])
+        m5.addDisplay.assert_not_called()
 
     def test_display_initialization_error_propagates(self):
         m5.addDisplay.side_effect = OSError("display unavailable")
