@@ -55,19 +55,26 @@ msgstr "Bluetooth LE"
 
 #: ../../source/controllers/paper.rst:30
 msgid ""
-"Bluetooth LE is available on both models; see `M5 BLE <../system/"
-"m5ble.html>`_ for the ``m5ble`` and ``bleuart`` libraries. BLE central mode "
-"is enabled on both models. ``M5BLE.Client.scan()`` uses an active scan. For "
-"a passive central scan, use the raw ``bluetooth`` API and pass "
-"``active=False`` to ``gap_scan()``. Register an IRQ handler with "
-"``ble.irq()`` before scanning to receive scan results."
+"Both models support BLE central mode. See `M5 BLE <../system/m5ble.html>`_ "
+"for ``m5ble`` and `BLE UART <../system/bleuart.html>`_ for ``bleuart``."
 msgstr ""
-"两款机型均支持 Bluetooth LE；``m5ble`` 和 ``bleuart`` 库请参见 `M5 BLE <../system/m5ble.html>`_。"
-"两款机型均启用 BLE central（中心设备）模式。``M5BLE.Client.scan()`` 使用主动扫描。若需进行被动中心设备扫描，"
-"请使用原始 ``bluetooth`` API，向 ``gap_scan()`` 传入 ``active=False``。扫描前请通过 ``ble.irq()`` "
-"注册 IRQ 处理函数以接收扫描结果。"
+"两款机型均支持 BLE 中心设备模式。``m5ble`` 和 ``bleuart`` 库的用法分别见 `M5 BLE "
+"<../system/m5ble.html>`_ 和 `BLE UART "
+"<../system/bleuart.html>`_。"
 
-#: ../../source/controllers/paper.rst:40
+#: ../../source/controllers/paper.rst:32
+msgid ""
+"``M5BLE.Client.scan()`` performs an active scan. For a passive scan, use "
+"the ``bluetooth`` module and pass ``False`` as the fourth positional "
+"argument to ``gap_scan()``. Register a callback with ``ble.irq()`` before "
+"scanning to print each device's address and signal strength and report "
+"when the scan ends."
+msgstr ""
+"``M5BLE.Client.scan()`` 使用主动扫描。如需被动扫描，请使用 ``bluetooth`` 模块，将 "
+"``False`` 作为第四个位置参数传给 ``gap_scan()``。扫描前用 ``ble.irq()`` "
+"注册回调，打印扫描到的设备地址和信号强度，并在扫描结束时输出提示。"
+
+#: ../../source/controllers/paper.rst:66
 msgid ""
 "Wi-Fi and BLE share the 2.4 GHz radio. The firmware enables ESP-IDF Wi-Fi/"
 "Bluetooth coexistence, so both can be active at the same time. Simultaneous "
@@ -78,18 +85,18 @@ msgstr ""
 "制，因此两者可以同时工作。通过 ``network.WLAN.scan()`` 进行的 Wi-Fi 扫描与 "
 "BLE 扫描同时运行时，会分时使用射频，因此可能需要更长时间或漏掉广播包。"
 
-#: ../../source/controllers/paper.rst:43
+#: ../../source/controllers/paper.rst:69
 msgid "UI"
 msgstr "UI"
 
-#: ../../source/controllers/paper.rst:45
+#: ../../source/controllers/paper.rst:71
 msgid ""
 "M5Paper features touch panel, allowing you to directly tap on the tabs on "
 "the right side to switch to application."
 msgstr ""
 "M5Paper具有触摸功能，您可以直接点击右侧的选项卡来切换到相应的应用程序。"
 
-#: ../../source/controllers/paper.rst:47
+#: ../../source/controllers/paper.rst:73
 msgid "|flow.png|"
 msgstr ""
 
@@ -97,7 +104,7 @@ msgstr ""
 msgid "flow.png"
 msgstr ""
 
-#: ../../source/controllers/paper.rst:49
+#: ../../source/controllers/paper.rst:75
 msgid ""
 "In the CODE page, you can see your device's UIFlow mode, MAC address, and "
 "account information. You can also confirm the connection status of WiFi and "
@@ -106,7 +113,7 @@ msgstr ""
 "在CODE界面，您可以看到自己设备的UIFlow模式，MAC地址，账号信息。您还可以在UI左"
 "下角确认WiFi和服务器的连接情况。"
 
-#: ../../source/controllers/paper.rst:51
+#: ../../source/controllers/paper.rst:77
 msgid "|config.png|"
 msgstr ""
 
@@ -114,11 +121,11 @@ msgstr ""
 msgid "config.png"
 msgstr ""
 
-#: ../../source/controllers/paper.rst:53
+#: ../../source/controllers/paper.rst:79
 msgid "In the SETTING page, you can view your WiFi and server configuration."
 msgstr "在SETTING界面，您可以看到自己的WiFi配置信息和服务器地址。"
 
-#: ../../source/controllers/paper.rst:55
+#: ../../source/controllers/paper.rst:81
 msgid "|applist.png|"
 msgstr ""
 
@@ -126,7 +133,7 @@ msgstr ""
 msgid "applist.png"
 msgstr ""
 
-#: ../../source/controllers/paper.rst:57
+#: ../../source/controllers/paper.rst:83
 msgid ""
 "In the APPLIST page, you can directly tap on the file name and then tap the "
 "run button to execute the code."

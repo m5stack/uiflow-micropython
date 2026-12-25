@@ -27,15 +27,41 @@ Both M5Paper and M5PaperS3 support all four EPD modes, including ``EPD_FASTEST``
 Bluetooth LE
 ------------
 
-Bluetooth LE is available on both models; see `M5 BLE <../system/m5ble.html>`_ for the ``m5ble`` and ``bleuart`` libraries. BLE central mode is enabled on both models. ``M5BLE.Client.scan()`` uses an active scan. For a passive central scan, use the raw ``bluetooth`` API and pass ``active=False`` to ``gap_scan()``. Register an IRQ handler with ``ble.irq()`` before scanning to receive scan results.
+Both models support BLE central mode. See `M5 BLE <../system/m5ble.html>`_ for ``m5ble`` and `BLE UART <../system/bleuart.html>`_ for ``bleuart``.
+
+``M5BLE.Client.scan()`` performs an active scan. For a passive scan, use the ``bluetooth`` module and pass ``False`` as the fourth positional argument to ``gap_scan()``. Register a callback with ``ble.irq()`` before scanning to print each device's address and signal strength and report when the scan ends.
 
 .. code-block:: python
 
+    import binascii
     import bluetooth
+    import time
+
+    _IRQ_SCAN_RESULT = 5
+    _IRQ_SCAN_DONE = 6
+    scan_done = False
+
+    def on_scan(event, data):
+        global scan_done
+        if event == _IRQ_SCAN_RESULT:
+            addr_type, addr, adv_type, rssi, adv_data = data
+            print(binascii.hexlify(addr).decode(), rssi, "dBm")
+        elif event == _IRQ_SCAN_DONE:
+            scan_done = True
+            print("Scan complete")
 
     ble = bluetooth.BLE()
     ble.active(True)
+    ble.irq(on_scan)
     ble.gap_scan(5000, 30000, 30000, False)  # passive scan for 5 seconds
+
+    for _ in range(60):
+        if scan_done:
+            break
+        time.sleep_ms(100)
+    if not scan_done:
+        print("Scan timed out")
+    ble.irq(None)
 
 Wi-Fi and BLE share the 2.4 GHz radio. The firmware enables ESP-IDF Wi-Fi/Bluetooth coexistence, so both can be active at the same time. Simultaneous Wi-Fi scanning through ``network.WLAN.scan()`` and BLE scanning are time-sliced and may take longer or miss advertisements.
 
