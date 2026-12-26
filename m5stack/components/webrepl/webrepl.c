@@ -13,7 +13,11 @@
 #include "esp_timer.h"
 #include "esp_wifi.h"
 #include "esp_websocket_client.h"
+#if CONFIG_MBEDTLS_CERTIFICATE_BUNDLE
+#include "esp_crt_bundle.h"
+#endif
 #include "cJSON.h"
+#include "uiflow_utility.h"
 
 #include "py/mperrno.h"
 #include "py/mpstate.h"
@@ -24,7 +28,10 @@
 #include "shared/runtime/interrupt_char.h"
 
 #define WEBREPL_TAG "webrepl"
-#define WEBREPL_URI_TEMPLATE "ws://uiflow2.m5stack.com/ws/realtime?role=device&mac=%s"
+#define WEBREPL_NVS_ENABLE_KEY "webrepl_en"
+#define WEBREPL_NVS_SERVER_KEY "server"
+#define WEBREPL_SERVER_MAX_LEN 128
+#define WEBREPL_URI_PATH "/ws/realtime?role=device&mac=%s"
 
 #define WEBREPL_RX_BUF_SIZE 4096
 #define WEBREPL_TX_BUF_SIZE 8192
@@ -107,7 +114,70 @@ static inline void webrepl_wake_main_task(void) {
     mp_hal_wake_main_task();
 }
 
-static void webrepl_build_uri(void) {
+static bool webrepl_validate_server(const char *server) {
+    if (server == NULL || server[0] == '\0') {
+        return false;
+    }
+
+    const char *host = server;
+    const char *scheme_sep = strstr(server, "://");
+    if (scheme_sep != NULL) {
+        if (strncmp(server, "ws://", 5) == 0) {
+            host = server + 5;
+        } else if (strncmp(server, "wss://", 6) == 0) {
+            #if CONFIG_MBEDTLS_CERTIFICATE_BUNDLE
+            host = server + 6;
+            #else
+            ESP_LOGW(WEBREPL_TAG, "wss:// is unsupported without CONFIG_MBEDTLS_CERTIFICATE_BUNDLE");
+            return false;
+            #endif
+        } else {
+            ESP_LOGW(WEBREPL_TAG, "invalid server scheme");
+            return false;
+        }
+    }
+
+    if (host[0] == '\0' || host[0] == '/' || host[0] == ':') {
+        return false;
+    }
+    for (const char *p = server; *p != '\0'; p++) {
+        unsigned char c = (unsigned char)*p;
+        if (c <= 0x20 || c >= 0x7f || *p == '?' || *p == '#') {
+            return false;
+        }
+    }
+    return true;
+}
+
+static bool webrepl_read_server(char *server, size_t server_len) {
+    size_t len = server_len;
+    if (!nvs_read_str_helper((char *)UIFLOW_NVS_NAMESPACE, (char *)WEBREPL_NVS_SERVER_KEY, server, &len)) {
+        return false;
+    }
+    size_t actual_len = strlen(server);
+    while (actual_len > 0 && server[actual_len - 1] == '/') {
+        server[--actual_len] = '\0';
+    }
+    return webrepl_validate_server(server);
+}
+
+bool webrepl_should_start(void) {
+    // Provisioning contract: uiflow.webrepl_en (u8 == 1) + valid uiflow.server; read at boot (reboot required).
+    uint8_t enabled = 0;
+    if (!nvs_read_u8_helper((char *)UIFLOW_NVS_NAMESPACE, (char *)WEBREPL_NVS_ENABLE_KEY, &enabled) || enabled != 1) {
+        return false;
+    }
+    char server[WEBREPL_SERVER_MAX_LEN] = {0};
+    return webrepl_read_server(server, sizeof(server));
+}
+
+static bool webrepl_build_uri(void) {
+    char server[WEBREPL_SERVER_MAX_LEN] = {0};
+    if (!webrepl_read_server(server, sizeof(server))) {
+        ESP_LOGW(WEBREPL_TAG, "nvs %s not configured", WEBREPL_NVS_SERVER_KEY);
+        return false;
+    }
+
     uint8_t mac[6] = {0};
     char mac_str[13] = {0};
     // Match m5things device identity: P4 uses its own MAC, not the Wi-Fi coprocessor's.
@@ -122,7 +192,20 @@ static void webrepl_build_uri(void) {
 
     snprintf(mac_str, sizeof(mac_str), "%02x%02x%02x%02x%02x%02x",
         mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
-    snprintf(webrepl_uri, sizeof(webrepl_uri), WEBREPL_URI_TEMPLATE, mac_str);
+
+    const bool has_scheme = strncmp(server, "ws://", 5) == 0 || strncmp(server, "wss://", 6) == 0;
+    int written = snprintf(
+        webrepl_uri,
+        sizeof(webrepl_uri),
+        has_scheme ? "%s" WEBREPL_URI_PATH : "ws://%s" WEBREPL_URI_PATH,
+        server,
+        mac_str);
+    if (written < 0 || (size_t)written >= sizeof(webrepl_uri)) {
+        webrepl_uri[0] = '\0';
+        ESP_LOGW(WEBREPL_TAG, "webrepl uri truncated");
+        return false;
+    }
+    return true;
 }
 
 static void webrepl_rx_clear_locked(void) {
@@ -470,6 +553,9 @@ static esp_err_t webrepl_start_client(webrepl_session_t *session) {
         .ping_interval_sec = 30,
         .disable_auto_reconnect = true,
         .keep_alive_enable = true,
+        #if CONFIG_MBEDTLS_CERTIFICATE_BUNDLE
+        .crt_bundle_attach = esp_crt_bundle_attach,
+        #endif
     };
 
     webrepl_client = esp_websocket_client_init(&cfg);
@@ -597,7 +683,11 @@ void webrepl_task(void *pvParameter) {
     unsigned retries = 0;
     for (;;) {
         webrepl_wait_network(true);
-        webrepl_build_uri();
+        if (!webrepl_build_uri()) {
+            webrepl_wait_network(false);
+            retries = 0;
+            continue;
+        }
         webrepl_session_t session = webrepl_run_client();
         if (session.was_connected) {
             retries = 0;
